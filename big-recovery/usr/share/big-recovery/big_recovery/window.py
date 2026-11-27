@@ -529,7 +529,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
             self.toast(_("No network settings program is installed."))
 
     def open_files(self) -> None:
-        self.launch(self.desktop.files, _("No file manager is installed."))
+        self.launch(
+            desktop.tools(self.desktop, "files"), _("No file manager is installed.")
+        )
 
     def toggle_screen_reader(self) -> None:
         if shutil.which("orca") is None:
@@ -1153,7 +1155,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 "slate",
                 _("Terminal"),
                 _("Commands, for those who know them."),
-                lambda: self.launch(d.terminal, _("No terminal is installed.")),
+                lambda: self.launch(
+                    desktop.tools(d, "terminal"), _("No terminal is installed.")
+                ),
             ),
             option_tile(
                 "video-display-symbolic",
@@ -1171,7 +1175,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 _("Control Center"),
                 _("Every setting of the system."),
                 lambda: self.launch(
-                    (("bigcontrolcenter",),) + d.settings,
+                    (("bigcontrolcenter",),) + desktop.tools(d, "settings"),
                     _("No settings program is installed."),
                 ),
             ),

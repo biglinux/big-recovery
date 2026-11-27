@@ -134,5 +134,14 @@ def _watch_child(_info: Gio.DesktopAppInfo, pid: int, _data: object) -> None:
     GLib.child_watch_add(GLib.PRIORITY_DEFAULT, pid, lambda *_: None)
 
 
+def tools(desktop: Desktop, kind: str) -> tuple[tuple[str, ...], ...]:
+    """The desktop's own commands of a kind ("network", "files", "terminal",
+    "settings"), then those of the other desktops, which may be installed too."""
+    commands = dict.fromkeys(getattr(desktop, kind))
+    for other in DESKTOPS:
+        commands.update(dict.fromkeys(getattr(other, kind)))
+    return tuple(commands)
+
+
 def open_network(desktop: Desktop) -> bool:
-    return launch(desktop.network) or launch(NETWORK_FALLBACK)
+    return launch(tools(desktop, "network")) or launch(NETWORK_FALLBACK)
