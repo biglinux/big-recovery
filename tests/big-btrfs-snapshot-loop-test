@@ -25,6 +25,7 @@ sed -e "s|^CONFIG=.*|CONFIG=$work/big-btrfs-snapshot.conf|" \
 	-e "s|^TIMESHIFT_CONFIG=.*|TIMESHIFT_CONFIG=$work/timeshift.json|" \
 	-e "s|^LOCK=.*|LOCK=$work/lock|" \
 	-e "s|^RESTORE_HOOKS=.*|RESTORE_HOOKS=$hooks|" \
+	-e "s|^BROWSE=.*|BROWSE=$work/browse|" \
 	-e "s|device=\$(findmnt -nvo SOURCE /)|device=$loop|" "$script" >"$copy"
 chmod +x "$copy"
 grep -q "device=$loop" "$copy" || {
@@ -58,7 +59,7 @@ names() { run list --json | jq -r '.[].name'; }
 
 top
 btrfs subvolume create "$mnt/@" "$mnt/@home" >/dev/null
-mkdir -p "$mnt/@/etc" "$mnt/@/var/lib/pacman"
+mkdir -p "$mnt/@/etc" "$mnt/@/var/lib/pacman" "$mnt/@/home"
 printf 'PRETTY_NAME="Test Linux"\n' >"$mnt/@/etc/os-release"
 echo 1 >"$mnt/@/marker"
 echo 1 >"$mnt/@home/marker"
@@ -87,6 +88,34 @@ if command -v timeshift >/dev/null; then
 	listing=$(timeshift --list --snapshot-device "$loop" 2>&1)
 	check "Timeshift lists it" grep -q "$first" <<<"$listing" || printf '%s\n' "$listing"
 fi
+
+# size: a 20 MiB file that only the restore point still holds is what
+# removing it frees.
+top
+dd if=/dev/urandom of="$mnt/@/only-in-snapshot" bs=1M count=20 status=none
+untop
+sync
+held=$(run create)
+held=${held##* }
+held=${held%.}
+top
+rm "$mnt/@/only-in-snapshot"
+untop
+sync
+frees() { run size "$held" --json | jq -e '.frees >= 20 * 1024 * 1024' >/dev/null; }
+check "size counts what only the restore point holds" frees
+run delete "$held" >/dev/null
+
+# browse: read-only, no setuid, /home inside, closed by unbrowse.
+opened=$(run browse "$first")
+check "browse mounts the restore point" test "$(cat "$opened/marker")" = 1
+check "browse mounts /home inside it" test "$(cat "$opened/home/marker")" = 1
+read_only() { ! touch "$opened/new" 2>/dev/null; }
+check "browse is read-only" read_only
+no_setuid() { [[ ,$(findmnt -no OPTIONS "$opened"), == *,nosuid,* ]]; }
+check "browse mounts without setuid" no_setuid
+run unbrowse
+check "unbrowse closes it" test ! -e "$opened"
 
 # A restore swaps @, runs the restore hooks and keeps what was there as a
 # pre-restore snapshot.

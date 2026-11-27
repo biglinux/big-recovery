@@ -21,6 +21,8 @@ LOCK=/run/lock/big-btrfs-snapshot.lock
 RESTORE_HOOKS=/etc/timeshift/restore-hooks.d
 GRUB_MENU_SCRIPT=/etc/grub.d/41_snapshots-btrfs
 GRUB_MENU=/boot/grub/grub-btrfs.cfg
+# Where browse mounts restore points for a file manager to open.
+BROWSE=/run/big-btrfs-snapshot-files
 NAME_PATTERN='^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}$'
 LEVELS=(boot hourly daily weekly monthly)
 # Timeshift's own tag names; a snapshot carries them space separated.
@@ -60,6 +62,9 @@ usage() {
   restore NAME [--home] [--device DEV]
                                       bring the system back to NAME at the next
                                       start; --home also brings back /home
+  size NAME [--json] [--device DEV]   the disk space removing NAME frees
+  browse NAME [--device DEV]          open the files of NAME read-only; prints where
+  unbrowse                            close every restore point browse opened
   scheduled                           take what the schedule asks for, then prune
   prune                               remove what the schedule no longer keeps
 
@@ -144,6 +149,7 @@ top=
 snapshots=
 fs_uuid=
 fs_device=
+fs_source=
 running_system=no
 
 unmount_top() {
@@ -166,6 +172,7 @@ mount_top() {
 	top=$(mktemp -d /run/big-btrfs-snapshot.XXXXXX) || fail 'Could not create a mount point under /run.'
 	trap unmount_top EXIT
 	mount -o subvolid=5 "$device" "$top" || fail 'Could not mount %s.' "$device"
+	fs_source=$device
 	[[ -d $top/@ && ! -L $top/@ ]] ||
 		fail 'This btrfs has no @ subvolume, the layout restore points need.'
 	fs_uuid=$(findmnt -no UUID "$top")
@@ -237,11 +244,13 @@ has_tag() {
 # restore not yet started from, a /home brought back, or a snapshot started
 # from the boot menu.
 in_use() {
-	local mounts line majmin root
+	local mounts line majmin root target
 	[[ $running_system == yes ]] || return 1
-	mapfile -t mounts < <(findmnt -rno MAJ:MIN,FSROOT)
+	mapfile -t mounts < <(findmnt -rno MAJ:MIN,FSROOT,TARGET)
 	for line in "${mounts[@]}"; do
-		read -r majmin root <<<"$line"
+		read -r majmin root target <<<"$line"
+		# Opened by browse: read-only, and closed before a delete.
+		[[ $target == "$BROWSE/"* ]] && continue
 		[[ $majmin == "$fs_device" && $root == "/timeshift-btrfs/snapshots/$1/"* ]] && return 0
 	done
 	return 1
@@ -586,6 +595,58 @@ restore() {
 	say 'What it was until now is kept as restore point %s.' "$before"
 }
 
+# What removing a restore point frees: the data no other subvolume shares.
+# btrfs reads every file's extents for it, which takes a while on a full system.
+size() {
+	local name=$1 json=$2 dir=$snapshots/$1 paths=() line exclusive total=0
+	[[ -d $dir/@ && ! -L $dir/@ ]] || fail 'There is no restore point %s.' "$name"
+	paths=("$dir/@")
+	[[ -d $dir/@home && ! -L $dir/@home ]] && paths+=("$dir/@home")
+	while read -r _ exclusive _ _; do
+		[[ $exclusive =~ ^[0-9]+$ ]] && total=$((total + exclusive))
+	done < <(btrfs filesystem du -s --raw "${paths[@]}" 2>/dev/null) ||
+		fail 'Could not measure %s.' "$name"
+	if [[ $json == yes ]]; then
+		jq -cn --arg name "$name" --argjson frees "$total" '{name: $name, frees: $frees}'
+	else
+		say 'Removing %s frees %s.' "$name" "$(numfmt --to=iec-i --suffix=B "$total")"
+	fi
+}
+
+# Mounts a restore point read-only for a file manager, /home inside it when
+# it has one, and prints where. nosuid and noexec: a setuid program kept in an
+# old snapshot gives nobody its rights through this mount.
+browse() {
+	local name=$1 target=$BROWSE/$1 options=ro,nosuid,nodev,noexec
+	if findmnt -rn --mountpoint "$target" >/dev/null; then
+		printf '%s\n' "$target"
+		return
+	fi
+	[[ -d $snapshots/$name/@ && ! -L $snapshots/$name/@ ]] || fail 'There is no restore point %s.' "$name"
+	# Open to every user: the files inside keep their own permissions.
+	mkdir -p "$BROWSE" && chmod 0755 "$BROWSE" && mkdir -m 0755 "$target" ||
+		fail 'Could not create %s.' "$target"
+	mount -o "$options,subvol=timeshift-btrfs/snapshots/$name/@" "$fs_source" "$target" || {
+		rmdir "$target"
+		fail 'Could not open the files of %s.' "$name"
+	}
+	if [[ -d $snapshots/$name/@home && ! -L $snapshots/$name/@home && -d $target/home ]]; then
+		mount -o "$options,subvol=timeshift-btrfs/snapshots/$name/@home" "$fs_source" "$target/home" ||
+			warn 'Could not open /home of %s; the system files are open.' "$name"
+	fi
+	printf '%s\n' "$target"
+}
+
+# Closes what browse opened: one restore point, or all of them.
+stop_browsing() {
+	local target
+	for target in "$BROWSE/"${1:-*}; do
+		[[ -d $target && ! -L $target ]] || continue
+		umount -R "$target" 2>/dev/null
+		rmdir "$target" 2>/dev/null
+	done
+}
+
 list() {
 	local name json=$1 comment kinds
 	if [[ $json == yes ]]; then
@@ -613,7 +674,7 @@ list() {
 
 command=$1
 shift
-[[ $command == @(list|create|delete|restore|scheduled|prune) ]] || {
+[[ $command == @(list|create|delete|restore|scheduled|prune|size|browse|unbrowse) ]] || {
 	usage
 	[[ $command == @(-h|--help|help) ]]
 	exit
@@ -649,13 +710,21 @@ done
 [[ -n $device && $command == @(create|scheduled|prune) ]] &&
 	fail '--device is only for list, delete and restore.'
 
+if [[ $command == unbrowse ]]; then
+	stop_browsing
+	exit 0
+fi
 mount_top "$device"
-[[ $command == list ]] || take_lock
+[[ $command == @(list|size|browse) ]] || take_lock
 [[ $command == @(create|scheduled|prune) ]] && load_config
 load_snapshots
 
 case $command in
 list) list "$json" ;;
+size | browse)
+	((${#targets[@]} == 1)) || fail 'Name one restore point.'
+	"$command" "${targets[0]}" "$json"
+	;;
 create)
 	name=$(create_snapshot ondemand "$comment") || exit 1
 	load_snapshots
@@ -672,6 +741,7 @@ delete)
 			status=1
 			continue
 		}
+		stop_browsing "$name"
 		if remove_snapshot "$name"; then
 			say 'Removed %s.' "$name"
 		else
