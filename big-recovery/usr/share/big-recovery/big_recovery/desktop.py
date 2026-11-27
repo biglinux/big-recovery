@@ -46,12 +46,12 @@ BIGDESKTOP = Desktop(
     name="bigdesktop",
     journal_match="SYSLOG_IDENTIFIER=bigshell-session",
     # bigshell-settings opens only inside a running BigDesktop shell, which
-    # the recovery session does not start: a standalone tool goes first.
+    # the recovery session does not start. Without another desktop's window,
+    # NetworkManager's own nmtui lists the Wi-Fi networks to join.
     network=(
         ("kcmshell6", "kcm_networkmanagement"),
         ("gnome-control-center", "wifi"),
-        ("nm-connection-editor",),
-        ("bigshell-settings", "network"),
+        ("bigterminal", "--close-after-execute", "-e", "nmtui", "connect"),
     ),
     files=(("bigfiles",), ("nautilus",), ("dolphin",)),
     terminal=(("bigterminal",), ("kgx",), ("konsole",)),
