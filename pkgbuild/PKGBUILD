@@ -1,0 +1,27 @@
+# Maintainer: Bruno Goncalves <bigbruno@gmail.com>
+
+pkgname=big-recovery
+pkgver=$(date +%y.%m.%d)
+pkgrel=$(date +%H%M)
+pkgdesc="System Recovery: fix a computer that does not start its desktop, from the login screen"
+arch=('any')
+makedepends=('git')
+license=('GPL-3.0-or-later')
+url="https://github.com/biglinux/big-recovery"
+depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit' 'polkit-gnome' 'pacman'
+         'python-qrcode' 'inxi')
+optdepends=(
+    'big-driver-manager-cli: the Safe graphics start and video driver repair'
+    'biglinux-config: restore desktop settings'
+    'timeshift: restore points'
+    'grub: start once with another kernel or without the video driver'
+    'orca: screen reader'
+)
+# The build-package workflow exports the branch it builds (dev-* for testing).
+source=("git+${url}.git#branch=${BIGLINUX_GIT_BRANCH:-main}")
+md5sums=('SKIP')
+
+package() {
+    cd "${srcdir}/${pkgname}/${pkgname}"
+    cp -a usr "${pkgdir}/"
+}

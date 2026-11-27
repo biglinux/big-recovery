@@ -1,0 +1,87 @@
+#!/bin/bash
+# System Recovery as a login session: the compositor of the desktop the person
+# logged in to last, started from a clean configuration, running big-recovery
+# alone. Closing big-recovery ends the session: the login screen returns.
+
+if [[ ${1-} == --inner ]]; then
+	# big-recovery and the tools it opens change the user's own settings, for
+	# the next login, while the compositor keeps the clean ones it started with.
+	export XDG_CONFIG_HOME=$BIG_RECOVERY_USER_CONFIG
+	[[ -z ${BIG_RECOVERY_KWIN_CONFIG-} ]] ||
+		cp -f -- "$BIG_RECOVERY_KWIN_CONFIG/kwinoutputconfig.json" "$BIG_RECOVERY_KWIN_CONFIG/kwinoutputconfig.json.start" 2>/dev/null
+	# D-Bus activated services, such as the display settings' backend, reach
+	# the compositor only through the activation environment.
+	dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY \
+		XDG_CURRENT_DESKTOP XDG_MENU_PREFIX XDG_SESSION_TYPE
+	# pkexec asks for the password through the session's authentication agent.
+	for agent in /usr/lib/polkit-kde-authentication-agent-1 \
+		/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1; do
+		if [[ -x $agent ]]; then
+			"$agent" &
+			break
+		fi
+	done
+	exec /usr/bin/big-recovery
+fi
+
+export BIG_RECOVERY_USER_CONFIG=${XDG_CONFIG_HOME:-$HOME/.config}
+export XDG_SESSION_TYPE=wayland
+# On a boot where the login screen only came up drawn in software (written by
+# big-driver-manager-cli), the session is drawn the same way.
+safe_video=/run/big-driver-manager/safe-video.env
+if [[ -r $safe_video ]]; then
+	set -a
+	# shellcheck source=/dev/null
+	. "$safe_video"
+	set +a
+fi
+software=(LIBGL_ALWAYS_SOFTWARE=1 __GLX_VENDOR_LIBRARY_NAME=mesa GBM_BACKEND=dri
+	GBM_ALWAYS_SOFTWARE=1 GSK_RENDERER=gl
+	__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json)
+
+# A compositor failing within seconds is the video driver failing after login,
+# which the boot-time check does not see: once more, drawn in software.
+run() {
+	local started=$SECONDS status
+	"$@"
+	status=$?
+	if ((status != 0 && SECONDS - started < 10)) && [[ ${LIBGL_ALWAYS_SOFTWARE-} != 1 ]]; then
+		env "${software[@]}" "$@"
+		status=$?
+	fi
+	return "$status"
+}
+
+case $(/usr/bin/big-recovery --desktop) in
+bigdesktop)
+	# --greeter: no X11, no lock and nobody's settings.
+	export XDG_CURRENT_DESKTOP=big-compositor
+	run big-compositor --greeter --exit-with-session "$0" --inner
+	;;
+gnome)
+	export XDG_CURRENT_DESKTOP=GNOME
+	run mutter --wayland --no-x11 --display-server -- "$0" --inner
+	;;
+*)
+	# KWin starts from a configuration of its own, empty each time: a setting
+	# that broke the desktop (zoom at its maximum, an unreadable scale, a
+	# window rule) must not follow the user here. The system's defaults under
+	# /etc/xdg still apply, and the keyboard layout is the system's (--locale1).
+	export XDG_CURRENT_DESKTOP=KDE
+	export BIG_RECOVERY_KWIN_CONFIG=${XDG_RUNTIME_DIR:?}/big-recovery-kwin
+	rm -rf -- "$BIG_RECOVERY_KWIN_CONFIG"
+	mkdir -m 700 -- "$BIG_RECOVERY_KWIN_CONFIG"
+	# Arch ships only the prefixed menu; without it KDE's service database is empty.
+	[[ ! -e /etc/xdg/menus/plasma-applications.menu ]] || export XDG_MENU_PREFIX=plasma-
+	XDG_CONFIG_HOME=$BIG_RECOVERY_KWIN_CONFIG run kwin_wayland --xwayland --locale1 \
+		--exit-with-session="$0 --inner"
+	status=$?
+	# Monitors set up in the display settings stay for the next login.
+	layout=$BIG_RECOVERY_KWIN_CONFIG/kwinoutputconfig.json
+	if [[ -f $layout.start ]] && ! cmp -s -- "$layout" "$layout.start"; then
+		cp -f -- "$layout" "$BIG_RECOVERY_USER_CONFIG/kwinoutputconfig.json"
+	fi
+	rm -rf -- "$BIG_RECOVERY_KWIN_CONFIG"
+	exit "$status"
+	;;
+esac

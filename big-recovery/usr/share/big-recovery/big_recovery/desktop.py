@@ -1,0 +1,117 @@
+"""The desktop the person logged in to last, and its own tools.
+
+The user's journal keeps a line from each desktop's shell; the newest one
+names the desktop of the last login, the one that may have just failed.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+from dataclasses import dataclass
+
+from gi.repository import Gdk, Gio, GLib
+
+
+@dataclass(frozen=True)
+class Desktop:
+    name: str
+    journal_match: str  # a journalctl match for a line its shell writes
+    network: tuple[tuple[str, ...], ...]  # commands, the first installed one runs
+    files: tuple[tuple[str, ...], ...]
+    terminal: tuple[tuple[str, ...], ...]
+    settings: tuple[tuple[str, ...], ...]
+
+
+NETWORK_FALLBACK = (("nm-connection-editor",),)
+
+KDE = Desktop(
+    name="kde",
+    journal_match="_SYSTEMD_USER_UNIT=plasma-plasmashell.service",
+    network=(("kcmshell6", "kcm_networkmanagement"),),
+    files=(("dolphin",),),
+    terminal=(("konsole",),),
+    settings=(("systemsettings",),),
+)
+GNOME = Desktop(
+    name="gnome",
+    journal_match="_SYSTEMD_USER_UNIT=org.gnome.Shell@wayland.service",
+    network=(("gnome-control-center", "wifi"),),
+    files=(("nautilus",),),
+    terminal=(("ptyxis",), ("kgx",), ("gnome-terminal",)),
+    settings=(("gnome-control-center",),),
+)
+BIGDESKTOP = Desktop(
+    name="bigdesktop",
+    journal_match="SYSLOG_IDENTIFIER=bigshell-session",
+    network=(("bigshell-settings",),),
+    files=(("nautilus",), ("dolphin",)),
+    terminal=(("ashyterm",), ("kgx",), ("konsole",)),
+    settings=(("bigshell-settings",),),
+)
+DESKTOPS = (KDE, GNOME, BIGDESKTOP)
+# Installed desktops by the program that starts them, for an account whose
+# journal holds none of them yet (a first login that failed).
+SESSION_PROGRAMS = {
+    KDE: "startplasma-wayland",
+    GNOME: "gnome-shell",
+    BIGDESKTOP: "bigshell-session",
+}
+
+
+def _last_seen(desktop: Desktop) -> int:
+    """Microseconds since the epoch of the desktop's newest journal line, 0 for none."""
+    try:
+        result = subprocess.run(
+            [
+                "journalctl",
+                "--user",
+                "-n",
+                "1",
+                "-o",
+                "json",
+                "--output-fields=__REALTIME_TIMESTAMP",
+                desktop.journal_match,
+            ],
+            capture_output=True,
+            check=False,
+            encoding="utf-8",
+            timeout=10,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return 0
+    for line in result.stdout.splitlines():
+        try:
+            return int(json.loads(line)["__REALTIME_TIMESTAMP"])
+        except (ValueError, KeyError):
+            continue
+    return 0
+
+
+def last_desktop() -> Desktop:
+    seen = {desktop: _last_seen(desktop) for desktop in DESKTOPS}
+    newest = max(seen, key=seen.get)
+    if seen[newest]:
+        return newest
+    installed = [d for d in DESKTOPS if shutil.which(SESSION_PROGRAMS[d])]
+    return installed[0] if installed else KDE
+
+
+def launch(commands: tuple[tuple[str, ...], ...]) -> bool:
+    """Start the first installed command with an activation token, so the
+    compositor brings its window to the front; False when none is installed."""
+    for argv in commands:
+        if shutil.which(argv[0]):
+            info = Gio.AppInfo.create_from_commandline(
+                " ".join(GLib.shell_quote(arg) for arg in argv),
+                None,
+                Gio.AppInfoCreateFlags.NONE,
+            )
+            info.launch([], Gdk.Display.get_default().get_app_launch_context())
+            return True
+    return False
+
+
+def open_network(desktop: Desktop) -> bool:
+    return launch(desktop.network) or launch(NETWORK_FALLBACK)

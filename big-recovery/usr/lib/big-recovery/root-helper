@@ -1,0 +1,151 @@
+#!/bin/bash
+# The few system changes big-recovery makes, run through pkexec
+# (br.com.biglinux.recovery.policy). Each action is fixed; the only arguments
+# taken from the caller are names from fixed lists and a kernel release that
+# must have its /usr/lib/modules/RELEASE/vmlinuz.
+set -u
+export LC_ALL=C
+lock=/var/lib/pacman/db.lck
+
+# Stops when another program changes packages: pacman or pamac's libalpm keep
+# the lock open while they work, and auto-unlock-pacman holds it as a plain
+# file while it rebuilds the keyring. Otherwise a lock left behind by an
+# interrupted update goes: it stops every later pacman.
+release_stale_lock() {
+	[[ -e $lock ]] || return 0
+	# A oneshot unit reads "activating" while it works, never "active".
+	case $(systemctl show --property=ActiveState --value auto-unlock-pacman.service 2>/dev/null) in
+	"" | inactive | failed) ;;
+	*)
+		echo "another program is changing the system" >&2
+		exit 3
+		;;
+	esac
+	# While the lock exists nobody else can take it (O_EXCL): only a holder
+	# found now matters.
+	if [[ -n $(find /proc/[0-9]*/fd -lname "$lock" -print -quit 2>/dev/null) ]]; then
+		echo "another program is changing the system" >&2
+		exit 3
+	fi
+	rm -f "$lock"
+}
+
+# Runs a command as a system service outside the login session, with shutdown
+# blocked, and shows its output; the work goes on to the end even when the
+# session ends or this helper is killed.
+run_detached() {
+	local unit=big-recovery-$1 follower status
+	shift
+	if systemctl is-active --quiet "$unit.service"; then
+		echo "the same repair is still running" >&2
+		exit 3
+	fi
+	journalctl --follow --output=cat --unit="$unit" --since=now &
+	follower=$!
+	# --wait returns the service's own result; the service, not this
+	# command, runs the work, so it outlives the session.
+	systemd-run --wait --quiet --unit="$unit" --collect --setenv=LC_ALL=C \
+		--property=StandardOutput=journal --property=StandardError=journal \
+		systemd-inhibit --what=shutdown:sleep:idle --who="System Recovery" \
+		--why="Changing packages" "$@"
+	status=$?
+	sleep 1
+	kill "$follower" 2>/dev/null
+	# The journal can lag behind: on a failure, show its end again whole.
+	((status == 0)) || journalctl --output=cat --unit="$unit" --lines=30 --no-pager
+	return "$status"
+}
+
+# The id of a kernel release's entry in GRUB's advanced submenu.
+kernel_entry() {
+	awk -v release="gnulinux-$1" '
+		{
+			key = "$menuentry_id_option '\''"
+			at = index($0, key)
+			if (!at) next
+			id = substr($0, at + length(key))
+			id = substr(id, 1, index(id, "'\''") - 1)
+			rest = substr(id, length(release) + 1)
+			if (index(id, release) == 1 && index(id, "-advanced-") &&
+				(substr(rest, 1, 1) == " " || index(rest, "-advanced-") == 1)) {
+				print id
+				exit
+			}
+		}' /boot/grub/grub.cfg
+}
+
+case ${1-} in
+free-space)
+	shift
+	for part in "$@"; do
+		case $part in
+		journal) journalctl --vacuum-time=7d || exit 1 ;;
+		packages)
+			release_stale_lock
+			# Keeps the installed version of each package (CleanMethod KeepInstalled).
+			pacman -Sc --noconfirm || exit 1
+			;;
+		*)
+			echo "unknown part: $part" >&2
+			exit 2
+			;;
+		esac
+	done
+	;;
+finish-update)
+	release_stale_lock
+	# The hooks an interrupted update never ran (initramfs, boot menu) run
+	# even when -Syu fails; the result is the first failure.
+	# shellcheck disable=SC2016 # expanded by the sh -c that runs it
+	run_detached update sh -c '
+		status=0
+		pacman -Syu --noconfirm || status=1
+		mkinitcpio -P || status=1
+		if command -v update-grub >/dev/null; then
+			update-grub || status=1
+		fi
+		exit "$status"' || exit 1
+	;;
+next-boot-kernel)
+	release=${2-}
+	[[ $release =~ ^[A-Za-z0-9._+-]+$ && -f /usr/lib/modules/$release/vmlinuz ]] || {
+		echo "no such kernel" >&2
+		exit 2
+	}
+	entry=$(kernel_entry "$release")
+	[[ -n $entry ]] || {
+		echo "no GRUB entry for $release" >&2
+		exit 1
+	}
+	command -v grub-reboot >/dev/null || {
+		echo "grub-reboot is not installed" >&2
+		exit 1
+	}
+	# Inside the "Advanced options" submenu, grub-reboot takes the submenu's
+	# id, ">", the entry's id; with GRUB_DISABLE_SUBMENU the entry alone. It
+	# takes no "--"; every id starts with "gnulinux-".
+	submenu=gnulinux-advanced-${entry##*-advanced-}
+	if grep -qF -- "'$submenu'" /boot/grub/grub.cfg; then
+		entry="$submenu>$entry"
+	fi
+	grub-reboot "$entry" || exit 1
+	;;
+next-boot-safe-graphics)
+	entry=$(grep -oE "\\\$menuentry_id_option 'safe-graphics-[A-Za-z0-9-]+'" /boot/grub/grub.cfg |
+		head -n1 | cut -d"'" -f2)
+	[[ -n $entry ]] || {
+		echo "no Safe graphics entry" >&2
+		exit 1
+	}
+	command -v grub-reboot >/dev/null || {
+		echo "grub-reboot is not installed" >&2
+		exit 1
+	}
+	grub-reboot "$entry" || exit 1
+	;;
+*)
+	echo "usage: ${0##*/} free-space [journal] [packages] | finish-update |" \
+		"next-boot-kernel RELEASE | next-boot-safe-graphics" >&2
+	exit 2
+	;;
+esac

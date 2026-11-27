@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=System Recovery
+Name[pt_BR]=Restauração do sistema
+Comment=Fix a computer that does not start its desktop
+Comment[pt_BR]=Conserte um computador que não abre a área de trabalho
+Exec=/usr/lib/big-recovery/session
+TryExec=/usr/bin/big-recovery
+DesktopNames=BigRecovery
