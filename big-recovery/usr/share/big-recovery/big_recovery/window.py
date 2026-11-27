@@ -98,11 +98,12 @@ def page(title: str, *children: Gtk.Widget) -> Adw.NavigationPage:
 def choice(
     title: str,
     consequence: str,
-    button_label: str,
-    on_click: Callable[[], None],
+    button_label: str | None,
+    on_click: Callable[[], None] | None,
     primary: bool = False,
 ) -> Gtk.Box:
-    """One way to fix: what it is, what it does to the computer, and its button."""
+    """One way to fix: what it is, what it does to the computer, and its
+    button; without one, the card only informs."""
     box = Gtk.Box(spacing=16, css_classes=["tile", "choice"])
     if primary:
         box.add_css_class("current")
@@ -115,6 +116,8 @@ def choice(
     text.append(label(title, "tile-title"))
     text.append(label(consequence, "tile-text"))
     box.append(text)
+    if button_label is None or on_click is None:
+        return box
     button = named_button(
         button_label, f"{button_label}: {title}", "primary" if primary else "ghost"
     )
@@ -537,6 +540,30 @@ class RecoveryWindow(Adw.ApplicationWindow):
         settings.set_boolean("screen-reader-enabled", enabled)
         if enabled:
             desktop.launch((("orca", "--replace"),))
+            return
+        # Nothing watches the key outside GNOME Shell, so Orca is asked to quit.
+        Gio.bus_get_sync(Gio.BusType.SESSION).call(
+            "org.gnome.Orca1.Service",
+            "/org/gnome/Orca1/Service",
+            "org.gnome.Orca1.Service",
+            "Quit",
+            None,
+            None,
+            Gio.DBusCallFlags.NO_AUTO_START,
+            -1,
+            None,
+            self._screen_reader_quit_done,
+        )
+
+    def _screen_reader_quit_done(
+        self, bus: Gio.DBusConnection, result: Gio.AsyncResult
+    ) -> None:
+        try:
+            bus.call_finish(result)
+        except GLib.Error as error:
+            # Orca not running is the state asked for.
+            if not error.matches(Gio.DBusError.quark(), Gio.DBusError.SERVICE_UNKNOWN):
+                self.toast(_("The screen reader did not stop: %s") % error.message)
 
     def power(self, method: str) -> None:
         bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
@@ -894,13 +921,19 @@ class RecoveryWindow(Adw.ApplicationWindow):
         children = [label(_("Earlier versions of the system"), "detail-title")]
         for name, running in actions.kernels():
             if running:
-                text = _("The version in use now.")
-            else:
-                text = _("Used for the next start only. Restarts the computer.")
+                children.append(
+                    choice(
+                        _("System core %s") % name,
+                        _("The version in use now."),
+                        None,
+                        None,
+                    )
+                )
+                continue
             children.append(
                 choice(
                     _("System core %s") % name,
-                    text,
+                    _("Used for the next start only. Restarts the computer."),
                     _("Use"),
                     lambda k=name: self.run_steps(
                         _("Preparing the next start"),
@@ -949,8 +982,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
             choice(
                 _("Restore desktop settings"),
                 _(
-                    "Opens BigLinux Config, which saves a copy of each setting before "
-                    "restoring it."
+                    "Opens BigLinux Config, which returns desktop and program settings "
+                    "to their original state."
                 ),
                 _("Open"),
                 lambda: self.launch(

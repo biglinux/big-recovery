@@ -8,7 +8,10 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-HELPER = Path(__file__).resolve().parent.parent / "big-recovery/usr/lib/big-recovery/root-helper"
+HELPER = (
+    Path(__file__).resolve().parent.parent
+    / "big-recovery/usr/lib/big-recovery/root-helper"
+)
 UUID = "13def7cf-03d2-4c33-b2c6-56d292b22a54"
 GRUB_CFG = f"""\
 menuentry 'BigLinux' $menuentry_id_option 'gnulinux-simple-{UUID}' {{
@@ -31,7 +34,8 @@ class TestRootHelper(unittest.TestCase):
         self.dir = TemporaryDirectory()
         root = Path(self.dir.name)
         self.boot, self.modules, self.pacman, self.stubs = (
-            root / n for n in ("boot", "modules", "pacman", "stubs"))
+            root / n for n in ("boot", "modules", "pacman", "stubs")
+        )
         for d in (self.boot / "grub", self.modules, self.pacman, self.stubs):
             d.mkdir(parents=True)
         (self.boot / "grub/grub.cfg").write_text(GRUB_CFG)
@@ -39,7 +43,13 @@ class TestRootHelper(unittest.TestCase):
             (self.modules / release).mkdir()
             (self.modules / release / "vmlinuz").touch()
         self.calls = root / "calls"
-        for name in ("pacman", "grub-reboot", "journalctl", "systemd-run", "mkinitcpio"):
+        for name in (
+            "pacman",
+            "grub-reboot",
+            "journalctl",
+            "systemd-run",
+            "mkinitcpio",
+        ):
             (self.stubs / name).write_text(STUB)
             (self.stubs / name).chmod(0o755)
         # The state systemctl reports for auto-unlock-pacman.service.
@@ -59,7 +69,7 @@ class TestRootHelper(unittest.TestCase):
         (self.stubs / "systemctl").chmod(0o755)
         command = f'"{HELPER}" "$@"'
         if hold_lock:
-            command = f'exec 3< /var/lib/pacman/db.lck; {command}'
+            command = f"exec 3< /var/lib/pacman/db.lck; {command}"
         result = subprocess.run(
             ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
              "--tmpfs", "/tmp", "--bind", self.boot, "/boot",
@@ -76,10 +86,17 @@ class TestRootHelper(unittest.TestCase):
         return result.returncode, calls
 
     def test_refusals(self):
-        for args in ([], ["rm"], ["free-space", "home"], ["next-boot-kernel"],
-                     ["next-boot-kernel", "../../etc"], ["next-boot-kernel", "-x"],
-                     ["next-boot-kernel", "6.18*"], ["next-boot-kernel", "a\nb"],
-                     ["next-boot-kernel", "9.9.9"]):
+        for args in (
+            [],
+            ["rm"],
+            ["free-space", "home"],
+            ["next-boot-kernel"],
+            ["next-boot-kernel", "../../etc"],
+            ["next-boot-kernel", "-x"],
+            ["next-boot-kernel", "6.18*"],
+            ["next-boot-kernel", "a\nb"],
+            ["next-boot-kernel", "9.9.9"],
+        ):
             with self.subTest(args=args):
                 status, calls = self.run_helper(*args)
                 self.assertEqual(status, 2)
@@ -88,13 +105,18 @@ class TestRootHelper(unittest.TestCase):
     def test_kernel_entry_is_the_submenu_path(self):
         status, calls = self.run_helper("next-boot-kernel", "6.1.0-1")
         self.assertEqual(status, 0)
-        self.assertEqual(calls[-1], f"grub-reboot gnulinux-advanced-{UUID}>"
-                                    f"gnulinux-6.1.0-1 x64-advanced-{UUID}")
+        self.assertEqual(
+            calls[-1],
+            f"grub-reboot gnulinux-advanced-{UUID}>"
+            f"gnulinux-6.1.0-1 x64-advanced-{UUID}",
+        )
 
     def test_safe_graphics_entry(self):
         status, calls = self.run_helper("next-boot-safe-graphics")
-        self.assertEqual((status, calls[-1]),
-                         (0, f"grub-reboot safe-graphics-gnulinux-simple-{UUID}"))
+        self.assertEqual(
+            (status, calls[-1]),
+            (0, f"grub-reboot safe-graphics-gnulinux-simple-{UUID}"),
+        )
 
     def test_stale_lock_goes_before_the_cache_cleanup(self):
         (self.pacman / "db.lck").touch()
@@ -118,18 +140,24 @@ class TestRootHelper(unittest.TestCase):
 
     def test_kernel_prefix_is_not_another_kernel(self):
         cfg = self.boot / "grub/grub.cfg"
-        cfg.write_text(cfg.read_text().replace("6.1.0-1 x64", "6.1.0-1-rt x64", 1)
-                       + f"menuentry 'k' $menuentry_id_option 'gnulinux-6.1.0-1 x64-advanced-{UUID}' {{\n}}\n")
+        cfg.write_text(
+            cfg.read_text().replace("6.1.0-1 x64", "6.1.0-1-rt x64", 1)
+            + f"menuentry 'k' $menuentry_id_option 'gnulinux-6.1.0-1 x64-advanced-{UUID}' {{\n}}\n"
+        )
         status, calls = self.run_helper("next-boot-kernel", "6.1.0-1")
-        self.assertEqual((status, calls[-1]), (0, f"grub-reboot gnulinux-advanced-{UUID}>"
-                                                  f"gnulinux-6.1.0-1 x64-advanced-{UUID}"))
+        entry = f"gnulinux-advanced-{UUID}>gnulinux-6.1.0-1 x64-advanced-{UUID}"
+        self.assertEqual((status, calls[-1]), (0, f"grub-reboot {entry}"))
 
     def test_top_level_kernel_entry_without_submenu(self):
         cfg = self.boot / "grub/grub.cfg"
-        cfg.write_text(cfg.read_text().replace(f"'gnulinux-advanced-{UUID}'", "'other'"))
+        cfg.write_text(
+            cfg.read_text().replace(f"'gnulinux-advanced-{UUID}'", "'other'")
+        )
         status, calls = self.run_helper("next-boot-kernel", "6.1.0-1")
-        self.assertEqual((status, calls[-1]),
-                         (0, f"grub-reboot gnulinux-6.1.0-1 x64-advanced-{UUID}"))
+        self.assertEqual(
+            (status, calls[-1]),
+            (0, f"grub-reboot gnulinux-6.1.0-1 x64-advanced-{UUID}"),
+        )
 
     def test_keyring_rebuild_keeps_its_lock(self):
         (self.pacman / "db.lck").touch()

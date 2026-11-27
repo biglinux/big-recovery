@@ -115,9 +115,23 @@ def launch(commands: tuple[tuple[str, ...], ...]) -> bool:
                 None,
                 Gio.AppInfoCreateFlags.NONE,
             )
-            info.launch([], Gdk.Display.get_default().get_app_launch_context())
+            # No session manager adopts our orphans, and pkexec refuses to run
+            # once reparented to PID 1, so the child stays ours and is reaped here.
+            info.launch_uris_as_manager(
+                [],
+                Gdk.Display.get_default().get_app_launch_context(),
+                GLib.SpawnFlags.SEARCH_PATH | GLib.SpawnFlags.DO_NOT_REAP_CHILD,
+                None,
+                None,
+                _watch_child,
+                None,
+            )
             return True
     return False
+
+
+def _watch_child(_info: Gio.DesktopAppInfo, pid: int, _data: object) -> None:
+    GLib.child_watch_add(GLib.PRIORITY_DEFAULT, pid, lambda *_: None)
 
 
 def open_network(desktop: Desktop) -> bool:

@@ -13,14 +13,9 @@ if [[ ${1-} == --inner ]]; then
 	# the compositor only through the activation environment.
 	dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY \
 		XDG_CURRENT_DESKTOP XDG_MENU_PREFIX XDG_SESSION_TYPE
-	# pkexec asks for the password through the session's authentication agent.
-	for agent in /usr/lib/polkit-kde-authentication-agent-1 \
-		/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1; do
-		if [[ -x $agent ]]; then
-			"$agent" &
-			break
-		fi
-	done
+	# pkexec asks for the password through this agent. KDE's reports a
+	# cancelled dialog as a failed password, which pkexec cannot tell apart.
+	/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 	exec /usr/bin/big-recovery
 fi
 
