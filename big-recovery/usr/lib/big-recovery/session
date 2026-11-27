@@ -52,10 +52,12 @@ bigdesktop)
 	# --greeter: no X11, no lock and nobody's settings.
 	export XDG_CURRENT_DESKTOP=big-compositor
 	run big-compositor --greeter --exit-with-session "$0" --inner
+	status=$?
 	;;
 gnome)
 	export XDG_CURRENT_DESKTOP=GNOME
 	run mutter --wayland --no-x11 --display-server -- "$0" --inner
+	status=$?
 	;;
 *)
 	# KWin starts from a configuration of its own, empty each time: a setting
@@ -77,6 +79,11 @@ gnome)
 		cp -f -- "$layout" "$BIG_RECOVERY_USER_CONFIG/kwinoutputconfig.json"
 	fi
 	rm -rf -- "$BIG_RECOVERY_KWIN_CONFIG"
-	exit "$status"
 	;;
 esac
+# Plasma Login shows no login screen again after a session that ended with
+# an error, which leaves a black screen: the failure goes to the session log.
+if ((status != 0)); then
+	echo "big-recovery: the session ended with status $status" >&2
+fi
+exit 0
