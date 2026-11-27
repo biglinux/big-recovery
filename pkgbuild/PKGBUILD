@@ -9,20 +9,21 @@ makedepends=('git')
 license=('GPL-3.0-or-later')
 url="https://github.com/biglinux/big-recovery"
 depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit' 'polkit-gnome' 'pacman'
-         'python-qrcode' 'inxi')
+         'python-qrcode' 'inxi' 'btrfs-progs' 'jq')
 optdepends=(
     'big-driver-manager-cli: the Safe graphics start and video driver repair'
     'biglinux-driver-manager>=1:26.11.27: the Driver Manager on its video page'
     'biglinux-config: restore desktop settings'
-    'timeshift: restore points'
+    'grub-btrfs-timeshift: reinstall GRUB after a restore and list restore points in the boot menu'
     'grub: start once with another kernel or without the video driver'
     'orca: screen reader'
 )
+install=big-recovery.install
 # The build-package workflow exports the branch it builds (dev-* for testing).
 source=("git+${url}.git#branch=${BIGLINUX_GIT_BRANCH:-main}")
 md5sums=('SKIP')
 
 package() {
-    cd "${srcdir}/${pkgname}/${pkgname}"
-    cp -a usr "${pkgdir}/"
+    cd "${srcdir}/${pkgname}"
+    cp -a big-recovery/usr big-btrfs-snapshot/usr "${pkgdir}/"
 }
