@@ -675,8 +675,8 @@ msgid "2. What appears on the screen after you log in."
 msgstr "2. Mi jelenik meg a képernyőn bejelentkezés után."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "3. The link to the computer's report, beside this."
-msgstr "3. A számítógép jelentésének linkje, emellett."
+msgid "3. The link to the computer's report."
+msgstr "3. A számítógép jelentésének linkje."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Computer report"

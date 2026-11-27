@@ -662,8 +662,8 @@ msgid "2. What appears on the screen after you log in."
 msgstr "2. 로그인한 뒤 화면에 나타나는 것."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "3. The link to the computer's report, beside this."
-msgstr "3. 옆에 있는 컴퓨터 보고서의 링크."
+msgid "3. The link to the computer's report."
+msgstr "3. 컴퓨터 보고서의 링크."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Computer report"

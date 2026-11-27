@@ -35,6 +35,20 @@ def label(
     return widget
 
 
+def pairs(widgets: list[Gtk.Widget]) -> tuple[Gtk.Box, list[Gtk.Box]]:
+    """Four widgets in one row of equal columns, built as two pairs so a
+    breakpoint can stack the pairs (2x2) or everything (one column)."""
+    outer = Gtk.Box(spacing=16, homogeneous=True)
+    inners = []
+    for first, second in (widgets[:2], widgets[2:]):
+        inner = Gtk.Box(spacing=16, homogeneous=True)
+        inner.append(first)
+        inner.append(second)
+        outer.append(inner)
+        inners.append(inner)
+    return outer, inners
+
+
 def art_card(art: str, title: str, text: str, run: Callable[[], None]) -> Gtk.Button:
     """A large card with an illustration of the situation it is for."""
     button = Gtk.Button(
@@ -56,7 +70,7 @@ def art_card(art: str, title: str, text: str, run: Callable[[], None]) -> Gtk.Bu
         margin_start=16,
         margin_end=16,
     )
-    texts.append(label(title, "art-title", wrap=False))
+    texts.append(label(title, "art-title"))
     texts.append(label(text, "art-text", chars=26))
     box.append(texts)
     button.set_child(box)
@@ -107,7 +121,9 @@ def tile_grid(tiles: list[Gtk.Widget], columns: int = 4) -> Gtk.Grid:
     return grid
 
 
-def page(title: str, *children: Gtk.Widget) -> Adw.NavigationPage:
+def page(
+    title: str, *children: Gtk.Widget, breakpoints: tuple[Adw.Breakpoint, ...] = ()
+) -> Adw.NavigationPage:
     column = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
         spacing=16,
@@ -127,7 +143,12 @@ def page(title: str, *children: Gtk.Widget) -> Adw.NavigationPage:
     view.add_top_bar(
         Adw.HeaderBar(show_end_title_buttons=False, show_start_title_buttons=False)
     )
-    return Adw.NavigationPage(title=title, child=view)
+    if not breakpoints:
+        return Adw.NavigationPage(title=title, child=view)
+    adaptive = Adw.BreakpointBin(child=view, width_request=360, height_request=300)
+    for breakpoint in breakpoints:
+        adaptive.add_breakpoint(breakpoint)
+    return Adw.NavigationPage(title=title, child=adaptive)
 
 
 def choice(
@@ -215,7 +236,12 @@ def qr_code(text: str) -> Gtk.Widget | None:
 
 class RecoveryWindow(Adw.ApplicationWindow):
     def __init__(self, app: Adw.Application) -> None:
-        super().__init__(application=app, title=_("System Recovery"))
+        super().__init__(
+            application=app,
+            title=_("System Recovery"),
+            width_request=360,
+            height_request=360,
+        )
         provider = Gtk.CssProvider()
         provider.load_from_path(str(STYLE))
         Gtk.StyleContext.add_provider_for_display(
@@ -231,6 +257,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.busy = False
         self.dock_box = self.dock()
         root.append(self.dock_box)
+        narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 700sp"))
+        for text in self.session_labels:
+            narrow.add_setter(text, "visible", False)
+        self.add_breakpoint(narrow)
         self.set_content(root)
         # Leaving now would end the session in the middle of a change.
         self.connect("close-request", lambda *_: self.busy)
@@ -296,12 +326,12 @@ class RecoveryWindow(Adw.ApplicationWindow):
             margin_end=56,
             valign=Gtk.Align.CENTER,
         )
-        self.home_title = label(_("Checking the computer…"), "home-title", wrap=False)
+        self.home_title = label(_("Checking the computer…"), "home-title")
         self.home_subtitle = label("", "home-subtitle")
         self.home_subtitle.set_visible(False)
         column.append(self.home_title)
         column.append(self.home_subtitle)
-        row = Gtk.Box(spacing=16, homogeneous=True, margin_top=12)
+        checks_row = []
         for kind, icon, name in (
             ("disk", "drive-harddisk-symbolic", _("Disk space")),
             ("update", "software-update-available-symbolic", _("Update")),
@@ -310,15 +340,17 @@ class RecoveryWindow(Adw.ApplicationWindow):
         ):
             card = self.check_card(kind, icon, name)
             self.check_cards[kind] = card
-            row.append(card)
-        column.append(row)
+            checks_row.append(card)
+        checks_outer, checks_inners = pairs(checks_row)
+        checks_outer.set_margin_top(12)
+        column.append(checks_outer)
         self.cards_heading = label(
-            _("Need help solving problems in the system?"), "home-heading", wrap=False
+            _("Need help solving problems in the system?"), "home-heading"
         )
         self.cards_heading.set_margin_top(28)
         self.cards_heading.set_margin_bottom(12)
         column.append(self.cards_heading)
-        cards = Gtk.Box(spacing=16, homogeneous=True)
+        art_cards = []
         for art, title, text, run in (
             (
                 "screen",
@@ -345,19 +377,36 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 lambda: self.nav.push(self.help_page()),
             ),
         ):
-            cards.append(art_card(art, title, text, run))
-        column.append(cards)
+            art_cards.append(art_card(art, title, text, run))
+        cards_outer, cards_inners = pairs(art_cards)
+        column.append(cards_outer)
         tools = label(_("Tools"), "home-tools", wrap=False)
         tools.set_margin_top(28)
         tools.set_margin_bottom(6)
         column.append(tools)
-        column.append(self.tools_grid())
+        tools_box, tool_rows = self.tools()
+        column.append(tools_box)
         scroller = Gtk.ScrolledWindow(
             hscrollbar_policy=Gtk.PolicyType.NEVER,
             child=Adw.Clamp(maximum_size=1280, tightening_threshold=1280, child=column),
         )
+        # The person may be here because the screen is too small or too big.
+        adaptive = Adw.BreakpointBin(
+            child=scroller, width_request=360, height_request=300
+        )
+        medium = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 1000sp"))
+        narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 720sp"))
+        for outer in (checks_outer, cards_outer):
+            medium.add_setter(outer, "orientation", Gtk.Orientation.VERTICAL)
+            narrow.add_setter(outer, "orientation", Gtk.Orientation.VERTICAL)
+        for box in (*checks_inners, *cards_inners, *tool_rows):
+            narrow.add_setter(box, "orientation", Gtk.Orientation.VERTICAL)
+        for side in ("margin-start", "margin-end"):
+            narrow.add_setter(column, side, 20)
+        adaptive.add_breakpoint(medium)
+        adaptive.add_breakpoint(narrow)
         return Adw.NavigationPage(
-            title=_("System Recovery"), child=scroller, tag="home"
+            title=_("System Recovery"), child=adaptive, tag="home"
         )
 
     def check_card(self, kind: str, icon: str, name: str) -> Gtk.Box:
@@ -513,9 +562,14 @@ class RecoveryWindow(Adw.ApplicationWindow):
             text = _("The video card driver did not start")
         return text, _("See options"), lambda: self.nav.push(self.video_page())
 
-    def tools_grid(self) -> Gtk.Grid:
+    def tools(self) -> tuple[Gtk.Box, list[Gtk.Box]]:
+        """The tools in two rows of three; the rows, which a breakpoint can
+        stack into one column."""
         d = self.desktop
-        grid = Gtk.Grid(column_spacing=16, row_spacing=4, column_homogeneous=True)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        rows = [Gtk.Box(spacing=16, homogeneous=True) for _row in range(2)]
+        for row in rows:
+            box.append(row)
         for index, (icon, title, text, run) in enumerate(
             (
                 (
@@ -570,24 +624,25 @@ class RecoveryWindow(Adw.ApplicationWindow):
             )
         ):
             button = Gtk.Button(css_classes=["flat", "tool"])
-            row = Gtk.Box(spacing=12)
-            row.append(Gtk.Image(icon_name=icon, css_classes=["tool-icon"]))
+            content = Gtk.Box(spacing=12)
+            content.append(Gtk.Image(icon_name=icon, css_classes=["tool-icon"]))
             texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
-            texts.append(label(title, "tool-title", wrap=False))
-            texts.append(label(text, "tool-text", wrap=False))
-            row.append(texts)
-            button.set_child(row)
+            texts.append(label(title, "tool-title"))
+            texts.append(label(text, "tool-text"))
+            content.append(texts)
+            button.set_child(content)
             button.update_property([Gtk.AccessibleProperty.LABEL], [title])
             button.update_property([Gtk.AccessibleProperty.DESCRIPTION], [text])
             button.connect("clicked", lambda *_, r=run: r())
-            grid.attach(button, index % 3, index // 3, 1, 1)
-        return grid
+            rows[index // 3].append(button)
+        return box, rows
 
     def has(self, kind: str) -> bool:
         return any(f.kind == kind for f in self.findings)
 
     def dock(self) -> Gtk.Box:
         dock = Gtk.Box(spacing=6, css_classes=["panel"])
+        self.session_labels: list[Gtk.Label] = []
 
         def button(
             icon: Gtk.Widget,
@@ -602,6 +657,17 @@ class RecoveryWindow(Adw.ApplicationWindow):
             widget.connect("clicked", lambda *_: on_click())
             return widget
 
+        def session_button(
+            icon_name: str, text: str, on_click: Callable[[], None]
+        ) -> Gtk.Button:
+            """Named and with a tooltip, since a narrow screen shows the icon only."""
+            name = Gtk.Label(label=text)
+            self.session_labels.append(name)
+            widget = button(Gtk.Image(icon_name=icon_name), name, on_click)
+            widget.set_tooltip_text(text)
+            widget.update_property([Gtk.AccessibleProperty.LABEL], [text])
+            return widget
+
         logo = Gtk.Image(icon_name="big-logo", pixel_size=20)
         dock.append(button(logo, _("Recovery"), self.go_home, "home"))
         # Programs opened from this screen, to bring them back to the front.
@@ -614,8 +680,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
         dock.append(button(self.network_icon, self.network_label, self.open_network))
         dock.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
         dock.append(
-            button(
-                Gtk.Image(icon_name="system-log-out-symbolic"),
+            session_button(
+                "system-log-out-symbolic",
                 _("Back to login"),
                 lambda: self.confirm(
                     _("Go back to the login screen?"), _("Back to login"), self.close
@@ -623,8 +689,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
             )
         )
         dock.append(
-            button(
-                Gtk.Image(icon_name="system-reboot-symbolic"),
+            session_button(
+                "system-reboot-symbolic",
                 _("Restart"),
                 lambda: self.confirm(
                     _("Restart the computer?"),
@@ -634,8 +700,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
             )
         )
         dock.append(
-            button(
-                Gtk.Image(icon_name="system-shutdown-symbolic"),
+            session_button(
+                "system-shutdown-symbolic",
                 _("Shut down"),
                 lambda: self.confirm(
                     _("Shut down the computer?"),
@@ -1222,6 +1288,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         when this computer's browser and password wallet do not, and the
         computer's report as a link to send them."""
         cards = Gtk.Box(spacing=16, homogeneous=True)
+        help_cards = []
         for title, url, note in (
             (
                 _("BigLinux forum"),
@@ -1234,7 +1301,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 _("Talk with the community in real time. Good for quick questions."),
             ),
         ):
-            cards.append(self.help_card(title, url, note))
+            help_cards.append(self.help_card(title, url, note))
+            cards.append(help_cards[-1])
         tell = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL, spacing=6, css_classes=["help-box"]
         )
@@ -1244,7 +1312,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 "1. What you did before the problem (for example: updated and turned off)."
             ),
             _("2. What appears on the screen after you log in."),
-            _("3. The link to the computer's report, beside this."),
+            _("3. The link to the computer's report."),
         ):
             tell.append(label(line, "help-box-text"))
         report = Gtk.Box(spacing=16, css_classes=["help-box"])
@@ -1327,6 +1395,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
         bottom = Gtk.Box(spacing=16, homogeneous=True)
         bottom.append(tell)
         bottom.append(report)
+        medium = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 1000sp"))
+        narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 720sp"))
+        for box in (cards, bottom):
+            medium.add_setter(box, "orientation", Gtk.Orientation.VERTICAL)
+            narrow.add_setter(box, "orientation", Gtk.Orientation.VERTICAL)
+        for box in (*help_cards, report):
+            narrow.add_setter(box, "orientation", Gtk.Orientation.VERTICAL)
         return page(
             _("Ask for help"),
             label(_("Ask for help"), "detail-title"),
@@ -1338,6 +1413,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             ),
             cards,
             bottom,
+            breakpoints=(medium, narrow),
         )
 
     def help_card(self, title: str, url: str, note: str) -> Gtk.Box:

@@ -679,8 +679,8 @@ msgid "2. What appears on the screen after you log in."
 msgstr "2. Ce qui apparaît à l'écran après la connexion."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "3. The link to the computer's report, beside this."
-msgstr "3. Le lien vers le rapport de l'ordinateur, ici à côté."
+msgid "3. The link to the computer's report."
+msgstr "3. Le lien vers le rapport de l'ordinateur."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Computer report"

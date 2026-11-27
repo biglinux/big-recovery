@@ -667,8 +667,8 @@ msgid "2. What appears on the screen after you log in."
 msgstr "2. Oturum açtıktan sonra ekranda ne göründüğü."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "3. The link to the computer's report, beside this."
-msgstr "3. Bilgisayar raporunun bağlantısı, hemen yanda."
+msgid "3. The link to the computer's report."
+msgstr "3. Bilgisayar raporunun bağlantısı."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Computer report"
