@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 04:05-0300\n"
+"POT-Creation-Date: 2026-11-27 04:13-0300\n"
 "PO-Revision-Date: 2026-11-27 01:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -17,6 +17,28 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+msgid "Password"
+msgstr "Senha"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+msgid "Wi-Fi password"
+msgstr "Senha do Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#, python-format
+msgid "Type the password of the network “%s”."
+msgstr "Digite a senha da rede “%s”."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect"
+msgstr "Conectar"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
@@ -145,10 +167,6 @@ msgstr "SEM CONEXÃO"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect to Wi-Fi, a network cable or a phone over USB."
 msgstr "Conecte ao Wi-Fi, a um cabo de rede ou a um celular pelo USB."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect"
-msgstr "Conectar"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The update stopped halfway"

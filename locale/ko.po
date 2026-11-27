@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 04:05-0300\n"
+"POT-Creation-Date: 2026-11-27 04:13-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,28 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+msgid "Password"
+msgstr "비밀번호"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+msgid "Wi-Fi password"
+msgstr "Wi-Fi 비밀번호"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#, python-format
+msgid "Type the password of the network “%s”."
+msgstr "“%s” 네트워크의 비밀번호를 입력하세요."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+msgid "Cancel"
+msgstr "취소"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect"
+msgstr "연결"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
@@ -141,10 +163,6 @@ msgstr "연결 없음"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect to Wi-Fi, a network cable or a phone over USB."
 msgstr "Wi-Fi, 네트워크 케이블 또는 USB로 연결한 휴대폰으로 연결하십시오."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect"
-msgstr "연결"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The update stopped halfway"

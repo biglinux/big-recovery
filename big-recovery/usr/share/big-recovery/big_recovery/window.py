@@ -10,7 +10,7 @@ from pathlib import Path
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
-from big_recovery import actions, checks, desktop
+from big_recovery import actions, checks, desktop, wifi_agent
 
 _ = gettext.gettext
 ngettext = gettext.ngettext
@@ -215,6 +215,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             Gio.DBusSignalFlags.NONE,
             self.on_network_state,
         )
+        self.wifi_agent_watch = wifi_agent.register(self.system_bus, self)
 
     # Home ------------------------------------------------------------------
 
