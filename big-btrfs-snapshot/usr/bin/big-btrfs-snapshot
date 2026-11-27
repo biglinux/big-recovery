@@ -17,6 +17,7 @@ export TEXTDOMAIN=big-btrfs-snapshot
 
 CONFIG=/etc/big-btrfs-snapshot.conf
 TIMESHIFT_CONFIG=/etc/timeshift/timeshift.json
+TIMESHIFT_CRON=/etc/cron.d
 LOCK=/run/lock/big-btrfs-snapshot.lock
 RESTORE_HOOKS=/etc/timeshift/restore-hooks.d
 GRUB_MENU_SCRIPT=/etc/grub.d/41_snapshots-btrfs
@@ -100,6 +101,14 @@ import_timeshift_config() {
 			[[ $on == yes ]] && enabled[$level]=yes
 			[[ $count =~ ^[0-9]+$ ]] && keep[$level]=$count
 		done <<<"$settings"
+		write_config
+		# The schedule is ours from now on: Timeshift, still installed for
+		# systems not on btrfs, would take a second restore point each time.
+		write_record "$TIMESHIFT_CONFIG" '.schedule_boot = "false" | .schedule_hourly = "false"
+			| .schedule_daily = "false" | .schedule_weekly = "false" | .schedule_monthly = "false"' \
+			"$TIMESHIFT_CONFIG" || warn 'Could not turn off the schedule in %s.' "$TIMESHIFT_CONFIG"
+		rm -f "$TIMESHIFT_CRON/timeshift-hourly" "$TIMESHIFT_CRON/timeshift-boot"
+		return
 	fi
 	write_config
 }
@@ -241,16 +250,14 @@ has_tag() {
 }
 
 # Whether a subvolume of this restore point is mounted now: the root after a
-# restore not yet started from, a /home brought back, or a snapshot started
-# from the boot menu.
+# restore not yet started from, a /home brought back, a snapshot started from
+# the boot menu, or one browse opened. With "system", browse's do not count.
 in_use() {
 	local mounts line majmin root target
-	[[ $running_system == yes ]] || return 1
 	mapfile -t mounts < <(findmnt -rno MAJ:MIN,FSROOT,TARGET)
 	for line in "${mounts[@]}"; do
 		read -r majmin root target <<<"$line"
-		# Opened by browse: read-only, and closed before a delete.
-		[[ $target == "$BROWSE/"* ]] && continue
+		[[ $2 == system && $target == "$BROWSE/"* ]] && continue
 		[[ $majmin == "$fs_device" && $root == "/timeshift-btrfs/snapshots/$1/"* ]] && return 0
 	done
 	return 1
@@ -374,7 +381,7 @@ create_snapshot() {
 remove_snapshot() {
 	local name=$1 dir=$snapshots/$1 subvolume
 	if in_use "$name"; then
-		warn '%s holds the system or /home in use now; it can be removed after the next start.' "$name"
+		warn '%s is in use now (the running system, /home, or its files open in a file manager); it stays.' "$name"
 		return 1
 	fi
 	# A name from the command line has not passed load_snapshots' filter.
@@ -597,54 +604,83 @@ restore() {
 
 # What removing a restore point frees: the data no other subvolume shares.
 # btrfs reads every file's extents for it, which takes a while on a full system.
+# An estimate: btrfs counts the data uncompressed, and data shared only within
+# the restore point (reflinked copies) as not freed.
 size() {
-	local name=$1 json=$2 dir=$snapshots/$1 paths=() line exclusive total=0
-	[[ -d $dir/@ && ! -L $dir/@ ]] || fail 'There is no restore point %s.' "$name"
+	local name=$1 json=$2 dir=$snapshots/$1 paths=() measured exclusive total=0
 	paths=("$dir/@")
-	[[ -d $dir/@home && ! -L $dir/@home ]] && paths+=("$dir/@home")
+	[[ -d $dir/@home ]] && paths+=("$dir/@home")
+	measured=$(btrfs filesystem du -s --raw -- "${paths[@]}" 2>/dev/null) ||
+		fail 'Could not measure %s.' "$name"
 	while read -r _ exclusive _ _; do
 		[[ $exclusive =~ ^[0-9]+$ ]] && total=$((total + exclusive))
-	done < <(btrfs filesystem du -s --raw "${paths[@]}" 2>/dev/null) ||
-		fail 'Could not measure %s.' "$name"
+	done <<<"$measured"
 	if [[ $json == yes ]]; then
 		jq -cn --arg name "$name" --argjson frees "$total" '{name: $name, frees: $frees}'
 	else
-		say 'Removing %s frees %s.' "$name" "$(numfmt --to=iec-i --suffix=B "$total")"
+		say 'Removing %s frees about %s.' "$name" "$(numfmt --to=iec-i --suffix=B "$total")"
 	fi
 }
 
+# The account that asked, through pkexec or sudo; empty for a root shell.
+caller_uid() {
+	local uid=${PKEXEC_UID:-${SUDO_UID:-}}
+	[[ $uid =~ ^[0-9]+$ && $uid != 0 ]] && printf '%s\n' "$uid"
+}
+
 # Mounts a restore point read-only for a file manager, /home inside it when
-# it has one, and prints where. nosuid and noexec: a setuid program kept in an
-# old snapshot gives nobody its rights through this mount.
+# it has one, and prints where. It opens to the account that asked only: the
+# files keep the permissions they had then, which may have been wider than
+# now. nosuid and noexec: a setuid program kept in an old snapshot gives
+# nobody its rights through this mount.
 browse() {
-	local name=$1 target=$BROWSE/$1 options=ro,nosuid,nodev,noexec
-	if findmnt -rn --mountpoint "$target" >/dev/null; then
+	local name=$1 options=ro,nosuid,nodev,noexec uid owner target mounted
+	uid=$(caller_uid)
+	owner=${uid:-0}
+	target=$BROWSE/$owner/$name
+	if mounted=$(findmnt -rno MAJ:MIN,FSROOT --mountpoint "$target"); then
+		[[ $mounted == "$fs_device /timeshift-btrfs/snapshots/$name/@" ]] ||
+			fail '%s is open from another disk; close it with unbrowse first.' "$name"
 		printf '%s\n' "$target"
 		return
 	fi
-	[[ -d $snapshots/$name/@ && ! -L $snapshots/$name/@ ]] || fail 'There is no restore point %s.' "$name"
-	# Open to every user: the files inside keep their own permissions.
-	mkdir -p "$BROWSE" && chmod 0755 "$BROWSE" && mkdir -m 0755 "$target" ||
-		fail 'Could not create %s.' "$target"
+	# A mount of its own, private: what is opened here does not spread into
+	# the mount namespaces of services.
+	if ! findmnt -rn --mountpoint "$BROWSE" >/dev/null; then
+		mkdir -p "$BROWSE" &&
+			mount -t tmpfs -o mode=0755,nosuid,nodev,noexec,size=1M big-btrfs-snapshot "$BROWSE" &&
+			mount --make-private "$BROWSE" || fail 'Could not create %s.' "$BROWSE"
+	fi
+	if [[ ! -d $BROWSE/$owner ]]; then
+		mkdir -m 0700 "$BROWSE/$owner" && chown "$owner" "$BROWSE/$owner" ||
+			fail 'Could not create %s.' "$BROWSE/$owner"
+	fi
+	mkdir -m 0755 "$target" || fail 'Could not create %s.' "$target"
 	mount -o "$options,subvol=timeshift-btrfs/snapshots/$name/@" "$fs_source" "$target" || {
 		rmdir "$target"
 		fail 'Could not open the files of %s.' "$name"
 	}
-	if [[ -d $snapshots/$name/@home && ! -L $snapshots/$name/@home && -d $target/home ]]; then
+	# $target is a fresh read-only mount only root changes: a link at home
+	# would put /home over a folder of this system.
+	if [[ -d $snapshots/$name/@home && ! -L $snapshots/$name/@home && -d $target/home && ! -L $target/home ]]; then
 		mount -o "$options,subvol=timeshift-btrfs/snapshots/$name/@home" "$fs_source" "$target/home" ||
 			warn 'Could not open /home of %s; the system files are open.' "$name"
 	fi
 	printf '%s\n' "$target"
 }
 
-# Closes what browse opened: one restore point, or all of them.
+# Closes what browse opened, for one restore point or all, and of one account
+# or every account; returns non-zero when one stays open, in use.
 stop_browsing() {
-	local target
-	for target in "$BROWSE/"${1:-*}; do
+	local name=$1 owner=$2 target status=0
+	for target in "$BROWSE/"${owner:-*}/${name:-*}; do
 		[[ -d $target && ! -L $target ]] || continue
-		umount -R "$target" 2>/dev/null
-		rmdir "$target" 2>/dev/null
+		if ! umount -R "$target" 2>/dev/null || ! rmdir "$target"; then
+			warn '%s is still in use, so it stays open.' "$target"
+			status=1
+		fi
 	done
+	return "$status"
 }
 
 list() {
@@ -655,7 +691,7 @@ list() {
 				--arg tags "${tags[$name]}" --arg comment "${comments[$name]}" \
 				--argjson pamac "$([[ -n ${pamac[$name]} ]] && echo true || echo false)" \
 				--argjson home "$([[ -d $snapshots/$name/@home ]] && echo true || echo false)" \
-				--argjson in_use "$(in_use "$name" && echo true || echo false)" '{
+				--argjson in_use "$(in_use "$name" system && echo true || echo false)" '{
 					name: $name, created: $created, tags: ($tags | split(" ")),
 					comment: $comment, pamac: $pamac, home: $home, in_use: $in_use
 				}'
@@ -708,14 +744,17 @@ while (($#)); do
 done
 # The schedule and its settings belong to the system they run on.
 [[ -n $device && $command == @(create|scheduled|prune) ]] &&
-	fail '--device is only for list, delete and restore.'
+	fail '--device is only for list, size, browse, delete and restore.'
 
+# The timer runs on every system the package is on; only btrfs has a schedule.
+[[ $command == scheduled && -z $device && $(findmnt -no FSTYPE /) != btrfs ]] && exit 0
 if [[ $command == unbrowse ]]; then
-	stop_browsing
-	exit 0
+	# A root shell closes every account's; anyone else only their own.
+	stop_browsing '' "$(caller_uid)"
+	exit
 fi
 mount_top "$device"
-[[ $command == @(list|size|browse) ]] || take_lock
+[[ $command == @(list|size) ]] || take_lock
 [[ $command == @(create|scheduled|prune) ]] && load_config
 load_snapshots
 
@@ -723,6 +762,7 @@ case $command in
 list) list "$json" ;;
 size | browse)
 	((${#targets[@]} == 1)) || fail 'Name one restore point.'
+	[[ -n ${created[${targets[0]}]} ]] || fail 'There is no restore point %s.' "${targets[0]}"
 	"$command" "${targets[0]}" "$json"
 	;;
 create)
@@ -741,6 +781,7 @@ delete)
 			status=1
 			continue
 		}
+		# Open in a file manager it is in use; closing it lets it go.
 		stop_browsing "$name"
 		if remove_snapshot "$name"; then
 			say 'Removed %s.' "$name"

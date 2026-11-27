@@ -26,6 +26,7 @@ sed -e "s|^CONFIG=.*|CONFIG=$work/big-btrfs-snapshot.conf|" \
 	-e "s|^LOCK=.*|LOCK=$work/lock|" \
 	-e "s|^RESTORE_HOOKS=.*|RESTORE_HOOKS=$hooks|" \
 	-e "s|^BROWSE=.*|BROWSE=$work/browse|" \
+	-e "s|^TIMESHIFT_CRON=.*|TIMESHIFT_CRON=$work/cron|" \
 	-e "s|device=\$(findmnt -nvo SOURCE /)|device=$loop|" "$script" >"$copy"
 chmod +x "$copy"
 grep -q "device=$loop" "$copy" || {
@@ -33,6 +34,7 @@ grep -q "device=$loop" "$copy" || {
 	exit 2
 }
 cleanup() {
+	umount -R "$work/browse" 2>/dev/null
 	umount "$mnt" 2>/dev/null
 	losetup -d "$loop"
 	rm -rf "$work"
@@ -66,8 +68,13 @@ echo 1 >"$mnt/@home/marker"
 untop
 printf '{"schedule_daily":"true","count_daily":"2","schedule_weekly":"false","count_weekly":"3","include_btrfs_home_for_backup":"true"}' >"$work/timeshift.json"
 
-# Settings come from Timeshift's file the first time a command uses them.
+# Settings come from Timeshift's file the first time a command uses them, and
+# Timeshift's own schedule is turned off.
+mkdir "$work/cron"
+touch "$work/cron/timeshift-hourly"
 run prune >/dev/null
+check "Timeshift's schedule turned off" test "$(jq -r .schedule_daily "$work/timeshift.json")" = false
+check "Timeshift's cron entry removed" test ! -e "$work/cron/timeshift-hourly"
 check "settings imported from Timeshift" grep -qx 'DAILY_KEEP=2' "$work/big-btrfs-snapshot.conf"
 check "home setting imported" grep -qx 'HOME=yes' "$work/big-btrfs-snapshot.conf"
 
@@ -116,6 +123,47 @@ no_setuid() { [[ ,$(findmnt -no OPTIONS "$opened"), == *,nosuid,* ]]; }
 check "browse mounts without setuid" no_setuid
 run unbrowse
 check "unbrowse closes it" test ! -e "$opened"
+
+# Open in a file manager, a restore point is in use: prune keeps it, a busy
+# one is not deleted, and delete closes an idle one first.
+open_point=$(run create)
+open_point=${open_point##* }
+open_point=${open_point%.}
+top
+jq '.tags = ""' "$mnt/timeshift-btrfs/snapshots/$open_point/info.json" >"$work/i" &&
+	mv "$work/i" "$mnt/timeshift-btrfs/snapshots/$open_point/info.json"
+untop
+opened=$(run browse "$open_point")
+run prune >/dev/null 2>&1
+kept() { names | grep -qx "$open_point"; }
+check "prune keeps a restore point open in a file manager" kept
+(cd "$opened" && exec sleep 30) &
+busy=$!
+timeout 5 tail -f /dev/null
+run delete "$open_point" >/dev/null 2>&1
+check "delete leaves a restore point that is in use" kept
+kill "$busy"
+wait "$busy" 2>/dev/null
+run delete "$open_point" >/dev/null 2>&1
+gone() { ! names | grep -qx "$open_point"; }
+check "delete closes an idle open restore point and removes it" gone
+
+# A link at home inside a restore point never puts /home over a folder here.
+top
+btrfs subvolume snapshot "$mnt/@" "$mnt/linked" >/dev/null
+rmdir "$mnt/linked/home"
+mkdir "$work/outside"
+ln -s "$work/outside" "$mnt/linked/home"
+mkdir "$mnt/timeshift-btrfs/snapshots/2002-02-02_00-00-00"
+mv "$mnt/linked" "$mnt/timeshift-btrfs/snapshots/2002-02-02_00-00-00/@"
+btrfs subvolume snapshot "$mnt/@home" "$mnt/timeshift-btrfs/snapshots/2002-02-02_00-00-00/@home" >/dev/null
+printf '{"tags":"ondemand"}' >"$mnt/timeshift-btrfs/snapshots/2002-02-02_00-00-00/info.json"
+untop
+run browse 2002-02-02_00-00-00 >/dev/null 2>&1
+outside_untouched() { ! findmnt -rn --mountpoint "$work/outside" >/dev/null; }
+check "a link at home is not followed by browse" outside_untouched
+run unbrowse
+run delete 2002-02-02_00-00-00 >/dev/null
 
 # A restore swaps @, runs the restore hooks and keeps what was there as a
 # pre-restore snapshot.
