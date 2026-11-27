@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import os
 import re
 import secrets
@@ -78,14 +79,24 @@ def old_journal(journal: Path = JOURNAL, now: float | None = None) -> int:
 
 
 def empty_dir(path: Path) -> None:
-    """Delete what a directory holds, keeping the directory itself."""
+    """Delete what a directory holds, keeping the directory itself. What a
+    running program writes into it meanwhile stays: the recovery session's own
+    compositor refills its shader cache while the cache is emptied."""
+
+    def written_meanwhile(_function: object, _path: str, error: BaseException) -> None:
+        if not (
+            isinstance(error, OSError)
+            and error.errno in (errno.ENOENT, errno.ENOTEMPTY)
+        ):
+            raise error
+
     if not path.is_dir():
         return
     for entry in path.iterdir():
         if entry.is_dir() and not entry.is_symlink():
-            shutil.rmtree(entry, ignore_errors=False)
+            shutil.rmtree(entry, onexc=written_meanwhile)
         else:
-            entry.unlink()
+            entry.unlink(missing_ok=True)
 
 
 def empty_trash(trash: Path = TRASH) -> None:
