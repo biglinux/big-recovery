@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 02:37-0300\n"
+"POT-Creation-Date: 2026-11-27 04:05-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -448,17 +448,17 @@ msgid "Earlier versions of the system"
 msgstr "Dřívější verze systému"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "System core %s"
+msgstr "Jádro systému %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The version in use now."
 msgstr "Verze, která se právě používá."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Used for the next start only. Restarts the computer."
 msgstr "Použije se jen při dalším spuštění. Restartuje počítač."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "System core %s"
-msgstr "Jádro systému %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Use"

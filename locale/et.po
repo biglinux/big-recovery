@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 02:37-0300\n"
+"POT-Creation-Date: 2026-11-27 04:05-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -447,17 +447,17 @@ msgid "Earlier versions of the system"
 msgstr "Süsteemi varasemad versioonid"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "System core %s"
+msgstr "Süsteemi tuum %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The version in use now."
 msgstr "Praegu kasutusel olev versioon."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Used for the next start only. Restarts the computer."
 msgstr "Kasutatakse ainult järgmisel käivitusel. Taaskäivitab arvuti."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "System core %s"
-msgstr "Süsteemi tuum %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Use"
