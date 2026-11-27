@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from gi.repository import Gdk, Gio, GLib
@@ -109,10 +110,19 @@ def last_desktop() -> Desktop:
     return installed[0] if installed else KDE
 
 
-def launch(commands: tuple[tuple[str, ...], ...]) -> bool:
+Started = Callable[[int, tuple[str, ...]], None] | None
+Ended = Callable[[int], None] | None
+
+
+def launch(
+    commands: tuple[tuple[str, ...], ...],
+    started: Started = None,
+    ended: Ended = None,
+) -> bool:
     """Start the first installed command with an activation token, so the
     compositor brings its window to the front; False when none is installed.
-    A command may start with NAME=value words, set for that program only."""
+    A command may start with NAME=value words, set for that program only.
+    started and ended hear of the program's process."""
     for command in commands:
         program = next(i for i, word in enumerate(command) if "=" not in word)
         argv = command[program:]
@@ -134,15 +144,26 @@ def launch(commands: tuple[tuple[str, ...], ...]) -> bool:
                 GLib.SpawnFlags.SEARCH_PATH | GLib.SpawnFlags.DO_NOT_REAP_CHILD,
                 None,
                 None,
-                _watch_child,
+                lambda _info, pid, _data, argv=argv: _watch_child(
+                    pid, argv, started, ended
+                ),
                 None,
             )
             return True
     return False
 
 
-def _watch_child(_info: Gio.DesktopAppInfo, pid: int, _data: object) -> None:
-    GLib.child_watch_add(GLib.PRIORITY_DEFAULT, pid, lambda *_: None)
+def _watch_child(
+    pid: int, argv: tuple[str, ...], started: Started, ended: Ended
+) -> None:
+    if started:
+        started(pid, argv)
+
+    def exited(*_: object) -> None:
+        if ended:
+            ended(pid)
+
+    GLib.child_watch_add(GLib.PRIORITY_DEFAULT, pid, exited)
 
 
 def tools(desktop: Desktop, kind: str) -> tuple[tuple[str, ...], ...]:
@@ -154,5 +175,9 @@ def tools(desktop: Desktop, kind: str) -> tuple[tuple[str, ...], ...]:
     return tuple(commands)
 
 
-def open_network(desktop: Desktop) -> bool:
-    return launch(tools(desktop, "network")) or launch(NETWORK_FALLBACK)
+def open_network(
+    desktop: Desktop, started: Started = None, ended: Ended = None
+) -> bool:
+    return launch(tools(desktop, "network"), started, ended) or launch(
+        NETWORK_FALLBACK, started, ended
+    )

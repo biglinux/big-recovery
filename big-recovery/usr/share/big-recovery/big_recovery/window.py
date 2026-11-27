@@ -10,7 +10,7 @@ from pathlib import Path
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
-from big_recovery import actions, checks, desktop, wifi_agent
+from big_recovery import actions, checks, desktop, wifi_agent, windows
 
 _ = gettext.gettext
 ngettext = gettext.ngettext
@@ -604,6 +604,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         logo = Gtk.Image(icon_name="big-logo", pixel_size=20)
         dock.append(button(logo, _("Recovery"), self.go_home, "home"))
+        # Programs opened from this screen, to bring them back to the front.
+        self.running = Gtk.Box(spacing=6)
+        self.running_buttons: dict[int, Gtk.Button] = {}
+        dock.append(self.running)
         dock.append(Gtk.Box(hexpand=True))
         self.network_icon = Gtk.Image()
         self.update_network_icon()
@@ -641,6 +645,40 @@ class RecoveryWindow(Adw.ApplicationWindow):
             )
         )
         return dock
+
+    def program_started(self, pid: int, argv: tuple[str, ...]) -> None:
+        name, icon = argv[0].rsplit("/", 1)[-1], "application-x-executable-symbolic"
+        found = Gio.DesktopAppInfo.search(name)
+        info = Gio.DesktopAppInfo.new(found[0][0]) if found and found[0] else None
+        if info:
+            name, icon = info.get_name(), info.get_icon()
+        image = (
+            Gtk.Image.new_from_gicon(icon)
+            if not isinstance(icon, str)
+            else Gtk.Image(icon_name=icon)
+        )
+        box = Gtk.Box(spacing=8)
+        box.append(image)
+        box.append(Gtk.Label(label=name))
+        widget = Gtk.Button(
+            child=box, css_classes=["flat", "running"], tooltip_text=name
+        )
+        widget.connect("clicked", lambda *_: self.raise_program(pid, argv))
+        self.running_buttons[pid] = widget
+        self.running.append(widget)
+
+    def program_ended(self, pid: int) -> None:
+        widget = self.running_buttons.pop(pid, None)
+        if widget:
+            self.running.remove(widget)
+
+    def raise_program(self, pid: int, argv: tuple[str, ...]) -> None:
+        """Bring a program's window to the front. KWin does it through a
+        script; elsewhere starting the program again raises the open window
+        of programs that keep a single instance."""
+        if self.desktop.name == "kde" and windows.raise_kwin(pid):
+            return
+        desktop.launch((argv,))
 
     def go_home(self) -> None:
         self.nav.pop_to_tag("home")
@@ -687,11 +725,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.toasts.add_toast(Adw.Toast(title=text, timeout=5))
 
     def launch(self, commands: tuple[tuple[str, ...], ...], missing: str) -> None:
-        if not desktop.launch(commands):
+        if not desktop.launch(commands, self.program_started, self.program_ended):
             self.toast(missing)
 
     def open_network(self) -> None:
-        if not desktop.open_network(self.desktop):
+        if not desktop.open_network(
+            self.desktop, self.program_started, self.program_ended
+        ):
             self.toast(_("No network settings program is installed."))
 
     def open_files(self) -> None:
