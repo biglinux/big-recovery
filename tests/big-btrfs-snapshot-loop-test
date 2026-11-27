@@ -1,0 +1,221 @@
+#!/bin/bash
+# big-btrfs-snapshot against a btrfs in a file, as root on a test machine:
+#   sudo tests/big-btrfs-snapshot-loop-test
+# The script under test runs as a copy whose settings, lock and restore hooks
+# point into a scratch directory, and whose own system is the btrfs in the
+# file, so the machine's own are never touched.
+# Timeshift, when installed, is the oracle that it still lists what we write.
+
+script=$(dirname "$(readlink -f "$0")")/../big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+((EUID == 0)) || {
+	echo "run as root" >&2
+	exit 2
+}
+
+# Not /tmp: it may be mounted noexec, and the copy and the hooks must run.
+work=$(mktemp -d /var/tmp/big-btrfs-snapshot-test.XXXXXX)
+image=$work/disk.img
+mnt=$work/mnt
+hooks=$work/hooks
+copy=$work/big-btrfs-snapshot
+mkdir "$mnt" "$hooks"
+truncate -s 3G "$image"
+loop=$(losetup --find --show "$image")
+sed -e "s|^CONFIG=.*|CONFIG=$work/big-btrfs-snapshot.conf|" \
+	-e "s|^TIMESHIFT_CONFIG=.*|TIMESHIFT_CONFIG=$work/timeshift.json|" \
+	-e "s|^LOCK=.*|LOCK=$work/lock|" \
+	-e "s|^RESTORE_HOOKS=.*|RESTORE_HOOKS=$hooks|" \
+	-e "s|device=\$(findmnt -nvo SOURCE /)|device=$loop|" "$script" >"$copy"
+chmod +x "$copy"
+grep -q "device=$loop" "$copy" || {
+	echo "the copy still takes the machine's own disk" >&2
+	exit 2
+}
+cleanup() {
+	umount "$mnt" 2>/dev/null
+	losetup -d "$loop"
+	rm -rf "$work"
+}
+trap cleanup EXIT
+mkfs.btrfs -q "$loop"
+
+failures=0
+check() {
+	local what=$1
+	shift
+	if "$@"; then
+		printf 'ok    %s\n' "$what"
+	else
+		printf 'FAIL  %s\n' "$what"
+		failures=$((failures + 1))
+		return 1
+	fi
+}
+top() { mount -o subvolid=5 "$loop" "$mnt"; }
+untop() { umount "$mnt"; }
+run() { "$copy" "$@"; }
+names() { run list --json | jq -r '.[].name'; }
+
+top
+btrfs subvolume create "$mnt/@" "$mnt/@home" >/dev/null
+mkdir -p "$mnt/@/etc" "$mnt/@/var/lib/pacman"
+printf 'PRETTY_NAME="Test Linux"\n' >"$mnt/@/etc/os-release"
+echo 1 >"$mnt/@/marker"
+echo 1 >"$mnt/@home/marker"
+untop
+printf '{"schedule_daily":"true","count_daily":"2","schedule_weekly":"false","count_weekly":"3","include_btrfs_home_for_backup":"true"}' >"$work/timeshift.json"
+
+# Settings come from Timeshift's file the first time a command uses them.
+run prune >/dev/null
+check "settings imported from Timeshift" grep -qx 'DAILY_KEEP=2' "$work/big-btrfs-snapshot.conf"
+check "home setting imported" grep -qx 'HOME=yes' "$work/big-btrfs-snapshot.conf"
+
+first=$(run create --comment 'first "quoted" ação')
+first=${first##* }
+first=${first%.}
+top
+check "created @ and @home" test -d "$mnt/timeshift-btrfs/snapshots/$first/@" -a -d "$mnt/timeshift-btrfs/snapshots/$first/@home"
+check "info.json keeps the comment" test "$(jq -r .comments "$mnt/timeshift-btrfs/snapshots/$first/info.json")" = 'first "quoted" ação'
+check "info.json lists both subvolumes" test "$(jq -r '.subvolumes | keys | join(",")' "$mnt/timeshift-btrfs/snapshots/$first/info.json")" = '@,@home'
+check "on-demand tag link" test -L "$mnt/timeshift-btrfs/snapshots-ondemand/$first"
+check "info.json in Timeshift's spacing, which grub-btrfs reads" grep -q '^  "tags" : "ondemand",$' "$mnt/timeshift-btrfs/snapshots/$first/info.json"
+echo 2 >"$mnt/@/marker"
+echo 2 >"$mnt/@home/marker"
+untop
+
+if command -v timeshift >/dev/null; then
+	listing=$(timeshift --list --snapshot-device "$loop" 2>&1)
+	check "Timeshift lists it" grep -q "$first" <<<"$listing" || printf '%s\n' "$listing"
+fi
+
+# A restore swaps @, runs the restore hooks and keeps what was there as a
+# pre-restore snapshot.
+printf '#!/bin/sh\necho "$TS_SNAPSHOT_PATH" >%s/hook-ran\n' "$work" >"$hooks/50-record"
+chmod +x "$hooks/50-record"
+run restore "$first" >/dev/null
+rm "$hooks/50-record"
+check "restore hook ran on the restore point" grep -q "/timeshift-btrfs/snapshots/$first$" "$work/hook-ran"
+top
+check "restored @" test "$(cat "$mnt/@/marker")" = 1
+check "/home left alone without --home" test "$(cat "$mnt/@home/marker")" = 2
+for dir in "$mnt"/timeshift-btrfs/snapshots/*/; do
+	dir=${dir%/}
+	[[ ${dir##*/} == "$first" ]] || before=${dir##*/}
+done
+check "previous @ kept" test "$(cat "$mnt/timeshift-btrfs/snapshots/$before/@/marker")" = 2
+check "pre-restore record" test "$(jq -r .comments "$mnt/timeshift-btrfs/snapshots/$before/info.json")" = "Before restoring '$(date -d "@$(jq -r .created "$mnt/timeshift-btrfs/snapshots/$first/info.json")" '+%Y-%m-%d %H:%M:%S')'"
+check "no staging left" test ! -e "$mnt/@.restoring"
+untop
+
+sleep 1
+run restore "$first" --home >/dev/null
+top
+check "restored /home with --home" test "$(cat "$mnt/@home/marker")" = 1
+untop
+
+# A failing restore hook undoes the swap.
+top
+echo 3 >"$mnt/@/marker"
+untop
+printf '#!/bin/sh\nexit 1\n' >"$hooks/50-fail"
+chmod +x "$hooks/50-fail"
+count=$(names | wc -l)
+run restore "$first" 2>/dev/null
+check "failed hook exits non-zero" test $? -ne 0
+rm "$hooks/50-fail"
+top
+check "failed hook leaves @ as it was" test "$(cat "$mnt/@/marker")" = 3
+check "failed hook keeps no staging" test ! -e "$mnt/@.restoring"
+untop
+check "failed hook adds no snapshot" test "$(names | wc -l)" = "$count"
+
+# A system left by a restore that stopped midway becomes a restore point.
+top
+btrfs subvolume create "$mnt/@.restoring" >/dev/null
+echo leftover >"$mnt/@.restoring/marker"
+untop
+run restore "$first" >/dev/null
+check "restore after an interrupted one succeeds" test $? -eq 0
+leftover_kept() {
+	run list --json | jq -e '.[] | select(.comment == "Left by an interrupted restore")' >/dev/null &&
+		top && grep -rqx leftover "$mnt"/timeshift-btrfs/snapshots/*/@/marker
+	local found=$?
+	untop
+	return "$found"
+}
+check "the leftover is kept as a restore point" leftover_kept
+
+# Links are never followed: a link where a restore point's @ should be is
+# skipped, and the target it points to stays.
+top
+# A subvolume: the delete ioctl refuses a plain folder whatever the code does.
+btrfs subvolume create "$mnt/victim" >/dev/null
+mkdir -p "$mnt/timeshift-btrfs/snapshots/2001-01-01_00-00-00"
+echo keep >"$mnt/victim/file"
+ln -s ../../../victim "$mnt/timeshift-btrfs/snapshots/2001-01-01_00-00-00/@"
+printf '{"tags":""}' >"$mnt/timeshift-btrfs/snapshots/2001-01-01_00-00-00/info.json"
+untop
+for command in create scheduled prune; do
+	"$copy" "$command" --device "$loop" >/dev/null 2>&1
+	check "$command refuses --device" test $? -ne 0
+done
+"$copy" list --device "$loop" >/dev/null
+check "list takes --device" test $? -eq 0
+link_skipped() { ! names | grep -q 2001-01-01; }
+check "a restore point whose @ is a link is not listed" link_skipped
+run delete 2001-01-01_00-00-00 >/dev/null 2>&1
+top
+check "the link's target survives a delete" test -f "$mnt/victim/file"
+rm -rf "$mnt/timeshift-btrfs/snapshots/2001-01-01_00-00-00"
+btrfs subvolume delete "$mnt/victim" >/dev/null
+untop
+
+# Pruning: daily keeps 2; a comment or Pamac's record keeps one regardless.
+for name in $(names); do run delete "$name" >/dev/null; done
+check "delete removes everything" test -z "$(names)"
+top
+for days in 9 8 7 6 5; do
+	run create >/dev/null
+	sleep 1
+done
+i=0
+all=()
+for dir in "$mnt"/timeshift-btrfs/snapshots/*/; do
+	dir=${dir%/}
+	name=${dir##*/}
+	all+=("$name")
+	days=$((9 - i))
+	jq --arg c "$(date -d "-$days days" +%s)" '.created = $c | .tags = "daily"' \
+		"$mnt/timeshift-btrfs/snapshots/$name/info.json" >"$work/i" && mv "$work/i" "$mnt/timeshift-btrfs/snapshots/$name/info.json"
+	case $i in
+	0) jq '.comments = "keep"' "$mnt/timeshift-btrfs/snapshots/$name/info.json" >"$work/i" && mv "$work/i" "$mnt/timeshift-btrfs/snapshots/$name/info.json" ;;
+	1) echo '{}' >"$mnt/timeshift-btrfs/snapshots/$name/pamac.json" ;;
+	esac
+	i=$((i + 1))
+done
+untop
+run prune >/dev/null
+left=$(names | tr '\n' ' ')
+check "commented one kept" grep -q "${all[0]}" <<<"$left"
+check "Pamac's kept" grep -q "${all[1]}" <<<"$left"
+# Timeshift counts the commented one toward the limit of 2, so of the other
+# three dailies only the newest stays.
+check "older dailies beyond the count removed" test "$left" = "${all[0]} ${all[1]} ${all[4]} "
+
+# The schedule: due, then not due within the day.
+for name in $(names); do run delete "$name" >/dev/null; done
+run scheduled >/dev/null
+check "scheduled takes a daily" test "$(run list --json | jq -r '.[0].tags | join(" ")')" = daily
+run scheduled >/dev/null
+check "scheduled is not due again" test "$(names | wc -l)" = 1
+for name in $(names); do run delete "$name" >/dev/null; done
+run create >/dev/null
+run scheduled >/dev/null
+check "a fresh on-demand one also counts as daily" test "$(run list --json | jq -r '.[0].tags | join(" ")')" = "daily ondemand"
+check "and no second one is taken" test "$(names | wc -l)" = 1
+
+path_refused() { ! "$copy" delete ../x 2>/dev/null; }
+check "rejects a path as a name" path_refused
+
+printf '%s failure(s)\n' "$failures"
+exit $((failures > 0))

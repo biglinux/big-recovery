@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the restore point schedule after each start and every hour
+
+[Timer]
+# A start snapshot is due once per boot; the delay keeps it out of the way of
+# the login.
+OnBootSec=10min
+OnUnitActiveSec=1h
+
+[Install]
+WantedBy=timers.target

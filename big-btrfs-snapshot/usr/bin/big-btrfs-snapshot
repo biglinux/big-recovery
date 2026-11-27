@@ -1,0 +1,698 @@
+#!/bin/bash
+# Restore points of a btrfs system in Timeshift's layout, which Timeshift,
+# Pamac and grub-btrfs all read: timeshift-btrfs/snapshots/<date>/@ (and @home)
+# at the top of the filesystem, with an info.json beside them.
+#
+# This is bash on purpose: restoring matters most after an update went wrong,
+# and an interrupted update can break Python while bash, coreutils and
+# btrfs-progs keep working, here and on the live system.
+#
+# Every step that changes the disk checks its own result instead of relying on
+# `set -e`, so a failure says which step failed and what was left as it was.
+
+# Root runs its own tools and startup files, never ones the caller's
+# environment names (jq reads $HOME/.jq).
+export PATH=/usr/bin HOME=/root
+export TEXTDOMAIN=big-btrfs-snapshot
+
+CONFIG=/etc/big-btrfs-snapshot.conf
+TIMESHIFT_CONFIG=/etc/timeshift/timeshift.json
+LOCK=/run/lock/big-btrfs-snapshot.lock
+RESTORE_HOOKS=/etc/timeshift/restore-hooks.d
+GRUB_MENU_SCRIPT=/etc/grub.d/41_snapshots-btrfs
+GRUB_MENU=/boot/grub/grub-btrfs.cfg
+NAME_PATTERN='^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}$'
+LEVELS=(boot hourly daily weekly monthly)
+# Timeshift's own tag names; a snapshot carries them space separated.
+TAGS=("${LEVELS[@]}" ondemand)
+# A snapshot pins the blocks it shares; below this a write during the
+# snapshot can run out of space and leave the system unable to start.
+MIN_FREE=$((1024 * 1024 * 1024))
+
+# Messages go through gettext; the format is the translated text.
+# shellcheck disable=SC2059
+say() {
+	local format
+	format=$(gettext "$1")
+	shift
+	printf "$format\n" "$@"
+}
+
+# shellcheck disable=SC2059
+warn() {
+	local format
+	format=$(gettext "$1")
+	shift
+	printf "big-btrfs-snapshot: $format\n" "$@" >&2
+}
+
+fail() {
+	warn "$@"
+	exit 1
+}
+
+usage() {
+	say 'Usage: big-btrfs-snapshot COMMAND
+
+  list [--json] [--device DEV]        the restore points
+  create [--comment TEXT]             take one now
+  delete NAME... [--device DEV]       remove these restore points
+  restore NAME [--home] [--device DEV]
+                                      bring the system back to NAME at the next
+                                      start; --home also brings back /home
+  scheduled                           take what the schedule asks for, then prune
+  prune                               remove what the schedule no longer keeps
+
+--device names the disk of an installed system, from a live system.'
+}
+
+# Settings ---------------------------------------------------------------------
+
+declare -A enabled keep
+include_home=no
+
+# Taken over once from Timeshift, so each person keeps the schedule they had.
+import_timeshift_config() {
+	local level on count settings
+	enabled=([daily]=yes)
+	keep=([boot]=5 [hourly]=6 [daily]=5 [weekly]=3 [monthly]=2)
+	if [[ -f $TIMESHIFT_CONFIG ]]; then
+		settings=$(jq -r '
+			def on(key): if .[key] == "true" then "yes" else "no" end;
+			"boot \(on("schedule_boot")) \(.count_boot)",
+			"hourly \(on("schedule_hourly")) \(.count_hourly)",
+			"daily \(on("schedule_daily")) \(.count_daily)",
+			"weekly \(on("schedule_weekly")) \(.count_weekly)",
+			"monthly \(on("schedule_monthly")) \(.count_monthly)",
+			"home \(on("include_btrfs_home_for_backup")) 0"
+		' "$TIMESHIFT_CONFIG") || fail 'Could not read %s.' "$TIMESHIFT_CONFIG"
+		enabled=()
+		while read -r level on count; do
+			if [[ $level == home ]]; then
+				include_home=$on
+				continue
+			fi
+			[[ $on == yes ]] && enabled[$level]=yes
+			[[ $count =~ ^[0-9]+$ ]] && keep[$level]=$count
+		done <<<"$settings"
+	fi
+	write_config
+}
+
+write_config() {
+	local level key
+	{
+		printf '%s\n' \
+			'# Restore points taken on a schedule. NAME=yes turns that schedule on;' \
+			'# NAME_KEEP is how many of its restore points stay, whether it is on' \
+			'# or not. HOME=yes takes /home as well.'
+		for level in "${LEVELS[@]}"; do
+			key=${level^^}
+			printf '%s=%s\n%s_KEEP=%s\n' "$key" "${enabled[$level]:-no}" "$key" "${keep[$level]}"
+		done
+		printf 'HOME=%s\n' "$include_home"
+	} >"$CONFIG.new" || fail 'Could not write %s.' "$CONFIG"
+	mv -f "$CONFIG.new" "$CONFIG" || fail 'Could not write %s.' "$CONFIG"
+}
+
+load_config() {
+	[[ -f $CONFIG ]] || import_timeshift_config
+	local line key value level
+	enabled=()
+	keep=([boot]=5 [hourly]=6 [daily]=5 [weekly]=3 [monthly]=2)
+	while IFS= read -r line || [[ -n $line ]]; do
+		[[ -z $line || $line == '#'* ]] && continue
+		key=${line%%=*}
+		value=${line#*=}
+		level=${key%_KEEP}
+		level=${level,,}
+		if [[ $key == HOME && $value =~ ^(yes|no)$ ]]; then
+			include_home=$value
+		elif [[ " ${LEVELS[*]} " == *" $level "* && $key == *_KEEP && $value =~ ^[0-9]+$ ]]; then
+			keep[$level]=$value
+		elif [[ " ${LEVELS[*]} " == *" $level "* && $key != *_KEEP && $value =~ ^(yes|no)$ ]]; then
+			[[ $value == yes ]] && enabled[$level]=yes
+		else
+			fail '%s: this line is not understood: %s' "$CONFIG" "$line"
+		fi
+	done <"$CONFIG"
+}
+
+# The filesystem ---------------------------------------------------------------
+
+top=
+snapshots=
+fs_uuid=
+fs_device=
+running_system=no
+
+unmount_top() {
+	[[ -n $top ]] || return
+	umount "$top" 2>/dev/null
+	rmdir "$top" 2>/dev/null
+}
+
+# Mounts the top of the btrfs, where @ and the snapshots sit side by side.
+# Without a device it is the running system's: the device / is mounted from,
+# never a UUID, which a cloned disk shares.
+mount_top() {
+	local device=$1 link
+	if [[ -z $device ]]; then
+		[[ $(findmnt -no FSTYPE /) == btrfs ]] ||
+			fail 'This system is not on btrfs, so it has no restore points of this kind.'
+		device=$(findmnt -nvo SOURCE /)
+	fi
+	[[ -b $device ]] || fail '%s is not a disk partition.' "$device"
+	top=$(mktemp -d /run/big-btrfs-snapshot.XXXXXX) || fail 'Could not create a mount point under /run.'
+	trap unmount_top EXIT
+	mount -o subvolid=5 "$device" "$top" || fail 'Could not mount %s.' "$device"
+	[[ -d $top/@ && ! -L $top/@ ]] ||
+		fail 'This btrfs has no @ subvolume, the layout restore points need.'
+	fs_uuid=$(findmnt -no UUID "$top")
+	# One superblock, one device number: what tells this system from a clone.
+	# Raw output: the aligned one pads the value, and in_use compares it with
+	# the raw list of mounts.
+	fs_device=$(findmnt -rno MAJ:MIN "$top")
+	[[ $fs_device == "$(findmnt -rno MAJ:MIN /)" ]] && running_system=yes
+	snapshots=$top/timeshift-btrfs/snapshots
+	# Nothing here follows a link: on another system's disk a link could send a
+	# delete or a write anywhere.
+	for link in "$top/timeshift-btrfs" "$snapshots" "$top/@home" "$top/@.restoring" "$top/@home.restoring"; do
+		[[ -L $link ]] && fail '%s is a link, which restore points never are; nothing was done.' "$link"
+	done
+}
+
+take_lock() {
+	exec 9>"$LOCK" || fail 'Could not open %s.' "$LOCK"
+	flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
+}
+
+boot_time() {
+	local uptime
+	read -r uptime _ </proc/uptime
+	printf '%s\n' $(($(date +%s) - ${uptime%.*}))
+}
+
+# Snapshot records -------------------------------------------------------------
+
+names=()
+declare -A created tags comments pamac
+
+load_snapshots() {
+	local dir name
+	names=()
+	for dir in "$snapshots"/*/; do
+		dir=${dir%/}
+		name=${dir##*/}
+		[[ $name =~ $NAME_PATTERN && ! -L $dir && ! -L $dir/@ && ! -L $dir/@home ]] || continue
+		[[ -f $dir/info.json && ! -L $dir/info.json ]] || continue
+		# The separator is not whitespace to `read`, so an empty field stays a
+		# field; a comment's own line breaks become spaces.
+		if ! IFS=$'\x1f' read -r "created[$name]" "tags[$name]" "comments[$name]" < <(
+			jq -r '[(.created // ""), (.tags // ""), (.comments // "" | gsub("[\n\u001f]"; " "))]
+				| map(tostring) | join("\u001f")' "$dir/info.json" 2>/dev/null
+		); then
+			warn 'Skipping %s: its info.json cannot be read.' "$name"
+			continue
+		fi
+		if ! [[ ${created[$name]} =~ ^[0-9]+$ ]]; then
+			created[$name]=$(name_time "$name") || continue
+		fi
+		pamac[$name]=
+		[[ -f $dir/pamac.json ]] && pamac[$name]=yes
+		names+=("$name")
+	done
+}
+
+# The moment a name stands for, in seconds since the epoch.
+name_time() {
+	date -d "${1:0:10} ${1:11:2}:${1:14:2}:${1:17:2}" +%s
+}
+
+has_tag() {
+	[[ " ${tags[$1]} " == *" $2 "* ]]
+}
+
+# Whether a subvolume of this restore point is mounted now: the root after a
+# restore not yet started from, a /home brought back, or a snapshot started
+# from the boot menu.
+in_use() {
+	local mounts line majmin root
+	[[ $running_system == yes ]] || return 1
+	mapfile -t mounts < <(findmnt -rno MAJ:MIN,FSROOT)
+	for line in "${mounts[@]}"; do
+		read -r majmin root <<<"$line"
+		[[ $majmin == "$fs_device" && $root == "/timeshift-btrfs/snapshots/$1/"* ]] && return 0
+	done
+	return 1
+}
+
+# info.json is replaced whole, so a reader never sees half of it. grub-btrfs
+# reads the kind and the comment only in Timeshift's spacing, `"key" : value`.
+write_record() {
+	local file=$1 json
+	shift
+	json=$(jq "$@") || return 1
+	printf '%s\n' "$json" | sed 's/^\(\s*"[^"]*"\): /\1 : /' >"$file.new" &&
+		mv -f "$file.new" "$file"
+}
+
+set_tags() {
+	local name=$1 tag list=()
+	shift
+	for tag in "${TAGS[@]}"; do
+		[[ " $* " == *" $tag "* ]] && list+=("$tag")
+	done
+	tags[$name]=${list[*]}
+	write_record "$snapshots/$name/info.json" --arg tags "${tags[$name]}" '.tags = $tags' \
+		"$snapshots/$name/info.json" || warn 'Could not change the kinds of %s.' "$name"
+}
+
+# What Timeshift lists a snapshot by; the subvolumes are the ones present.
+# `live` stays false: Timeshift treats a live snapshot as the running root,
+# and this tool tells that from what is mounted, never from a clock.
+write_info() {
+	local dir=$1 moment=$2 kinds=$3 comment=$4 distro='' key value root=false home=false
+	if [[ -f $dir/@/usr/lib/os-release && ! -L $dir/@/usr/lib/os-release ]]; then
+		while IFS='=' read -r key value; do
+			[[ $key == PRETTY_NAME ]] || continue
+			distro=${value#\"}
+			distro=${distro%\"}
+		done <"$dir/@/usr/lib/os-release"
+	fi
+	[[ -d $dir/@ ]] && root=true
+	[[ -d $dir/@home ]] && home=true
+	write_record "$dir/info.json" -n \
+		--arg created "$moment" --arg uuid "$fs_uuid" --arg distro "$distro" \
+		--arg tags "$kinds" --arg comments "$comment" --argjson root "$root" --argjson home "$home" '{
+			created: $created, "sys-uuid": $uuid, "sys-distro": $distro,
+			"app-version": "big-btrfs-snapshot", file_count: "0", tags: $tags,
+			comments: $comments, live: "false", type: "btrfs",
+			subvolumes: ((if $root then {"@": ["@", "-1", "0", "0", $uuid]} else {} end)
+				+ if $home then {"@home": ["@home", "-1", "0", "0", $uuid]} else {} end)
+		}'
+}
+
+# Timeshift keeps one symlink per kind; recreated whole after every change.
+link_tags() {
+	local tag name link
+	for tag in "${TAGS[@]}"; do
+		[[ -L $snapshots-$tag ]] && continue
+		mkdir -p "$snapshots-$tag" || continue
+		for link in "$snapshots-$tag"/*; do
+			[[ -L $link ]] && rm -f "$link"
+		done
+		for name in "${names[@]}"; do
+			has_tag "$name" "$tag" && ln -s "../snapshots/$name" "$snapshots-$tag/$name"
+		done
+	done
+}
+
+# grub-btrfs's daemon follows only snapshots taken while Timeshift runs.
+refresh_boot_menu() {
+	[[ $running_system == yes && -x $GRUB_MENU_SCRIPT && -f $GRUB_MENU ]] || return 0
+	[[ $(findmnt -no FSROOT /) == /timeshift-btrfs/* ]] && return 0
+	"$GRUB_MENU_SCRIPT" >/dev/null 2>&1 9>&- || warn 'The boot menu was not updated.'
+}
+
+# Commands ---------------------------------------------------------------------
+
+# Creates the folder of a new snapshot, named for this second or the next free
+# one, and prints its name. mkdir without -p is what claims a name: a name
+# taken twice must never put one snapshot inside another.
+reserve_name() {
+	local now name tries
+	now=$(date +%s)
+	mkdir -p "$snapshots" || return 1
+	for ((tries = 0; tries < 60; tries++)); do
+		name=$(date -d "@$((now + tries))" +%Y-%m-%d_%H-%M-%S)
+		if mkdir "$snapshots/$name" 2>/dev/null; then
+			printf '%s\n' "$name"
+			return 0
+		fi
+		[[ -e $snapshots/$name ]] || return 1
+	done
+	return 1
+}
+
+create_snapshot() {
+	local kinds=$1 comment=$2 name dir free
+	free=$(df --output=avail -B1 "$top" | tail -n1)
+	((free >= MIN_FREE)) ||
+		fail 'Less than 1 GB is free on the disk; a restore point needs at least that.'
+	name=$(reserve_name) || fail 'Could not create a folder under %s.' "$snapshots"
+	dir=$snapshots/$name
+	if ! btrfs subvolume snapshot "$top/@" "$dir/@" >/dev/null; then
+		rmdir "$dir"
+		fail 'Could not take the restore point of the system.'
+	fi
+	if [[ $include_home == yes && -d $top/@home ]] &&
+		! btrfs subvolume snapshot "$top/@home" "$dir/@home" >/dev/null; then
+		btrfs subvolume delete "$dir/@" >/dev/null
+		rmdir "$dir"
+		fail 'Could not take the restore point of /home; nothing was kept.'
+	fi
+	if ! write_info "$dir" "$(date +%s)" "$kinds" "$comment"; then
+		btrfs subvolume delete "$dir"/@* >/dev/null
+		rm -f "$dir/info.json.new"
+		rmdir "$dir"
+		fail 'Could not write the record of the restore point; nothing was kept.'
+	fi
+	printf '%s\n' "$name"
+}
+
+# Returns non-zero, with the reason said, when the snapshot stays.
+remove_snapshot() {
+	local name=$1 dir=$snapshots/$1 subvolume
+	if in_use "$name"; then
+		warn '%s holds the system or /home in use now; it can be removed after the next start.' "$name"
+		return 1
+	fi
+	# A name from the command line has not passed load_snapshots' filter.
+	if [[ -L $dir || -L $dir/@ || -L $dir/@home ]]; then
+		warn '%s holds a link where a restore point never has one; nothing was removed.' "$name"
+		return 1
+	fi
+	for subvolume in "$dir/@" "$dir/@home"; do
+		[[ -d $subvolume ]] || continue
+		if ! btrfs subvolume delete --recursive "$subvolume" >/dev/null; then
+			warn 'Could not remove %s; it stays.' "$subvolume"
+			return 1
+		fi
+	done
+	rm -f -- "$dir/info.json" "$dir/pamac.json" "$dir/delete"
+	rmdir -- "$dir" 2>/dev/null || {
+		warn '%s still holds other files; the folder stays.' "$dir"
+		return 1
+	}
+}
+
+level_limit() {
+	local level=$1 count=$2 now
+	now=$(date +%s)
+	case $level in
+	hourly) printf '%s\n' $((now - count * 3600)) ;;
+	daily) printf '%s\n' $((now - count * 86400)) ;;
+	weekly) printf '%s\n' $((now - count * 604800)) ;;
+	monthly) date -d "-$count month" +%s ;;
+	esac
+}
+
+# Timeshift's rule: past a kind's count, its oldest restore points lose that
+# kind once they are older than the count's span; a restore point left with no
+# kind goes. A comment, or one of Pamac's, keeps it.
+prune() {
+	local level name list count limit kept tag
+	for level in "${LEVELS[@]}"; do
+		list=()
+		for name in "${names[@]}"; do
+			[[ -z ${pamac[$name]} ]] && has_tag "$name" "$level" && list+=("$name")
+		done
+		count=${#list[@]}
+		((count > keep[$level])) || continue
+		[[ $level == boot ]] || limit=$(level_limit "$level" "${keep[$level]}")
+		for name in "${list[@]}"; do
+			((count > keep[$level])) || break
+			if [[ $level != boot ]]; then
+				[[ -z ${comments[$name]} ]] || continue
+				((created[$name] < limit)) || continue
+			fi
+			kept=()
+			for tag in ${tags[$name]}; do
+				[[ $tag != "$level" ]] && kept+=("$tag")
+			done
+			set_tags "$name" "${kept[@]}"
+			count=$((count - 1))
+		done
+	done
+	list=()
+	for name in "${names[@]}"; do
+		if [[ -n ${tags[$name]} || -n ${pamac[$name]} || -n ${comments[$name]} ]] ||
+			! remove_snapshot "$name"; then
+			list+=("$name")
+		else
+			say 'Removed %s.' "$name"
+		fi
+	done
+	names=("${list[@]}")
+}
+
+scheduled() {
+	local level name latest now boot due=() reuse=
+	now=$(date +%s)
+	boot=$(boot_time)
+	for level in "${LEVELS[@]}"; do
+		[[ ${enabled[$level]} == yes ]] || continue
+		latest=0
+		for name in "${names[@]}"; do
+			has_tag "$name" "$level" && ((created[$name] > latest)) && latest=${created[$name]}
+		done
+		case $level in
+		boot) ((latest < boot)) ;;
+		hourly) ((latest < now - 3600 + 60)) ;;
+		daily) ((latest < now - 86400 + 60)) ;;
+		weekly) ((latest < now - 604800 + 60)) ;;
+		monthly) ((latest < $(date -d '-1 month' +%s) + 60)) ;;
+		esac && due+=("$level")
+	done
+	if ((${#due[@]})); then
+		# As Timeshift does: a restore point from the last hour, taken since
+		# this start, also serves as the scheduled one.
+		for name in "${names[@]}"; do
+			[[ -z ${pamac[$name]} ]] && ((created[$name] > now - 3600 + 59 && created[$name] >= boot)) &&
+				reuse=$name
+		done
+		if [[ -n $reuse ]]; then
+			# The kinds it has are words; splitting them is the point.
+			# shellcheck disable=SC2086
+			set_tags "$reuse" ${tags[$reuse]} "${due[@]}"
+			say 'Restore point %s now also counts as: %s.' "$reuse" "${due[*]}"
+		else
+			name=$(create_snapshot "${due[*]}" '') || exit 1
+			say 'Took restore point %s (%s).' "$name" "${due[*]}"
+		fi
+	fi
+	prune
+}
+
+# A subvolume left at the top by a restore that stopped midway is a system
+# someone may need: it becomes a restore point, never deleted.
+keep_leftovers() {
+	local part name
+	for part in @ @home; do
+		[[ -e $top/$part.restoring ]] || continue
+		name=$(reserve_name) || fail 'Could not create a folder under %s.' "$snapshots"
+		mv -T "$top/$part.restoring" "$snapshots/$name/$part" ||
+			fail 'Could not keep %s, left by an earlier restore; nothing was done.' "$top/$part.restoring"
+		write_info "$snapshots/$name" "$(date +%s)" ondemand 'Left by an interrupted restore' ||
+			warn 'Could not write the record of %s.' "$name"
+		say 'A restore that stopped midway left a system behind; it is kept as restore point %s.' "$name"
+	done
+}
+
+# Packages put what must run after a restore here, Timeshift's place: GRUB is
+# reinstalled from the restored @ so the loader matches its modules. Only the
+# running system's own hooks run: the restored disk's would run outside it.
+run_restore_hooks() {
+	local hook
+	if [[ ! -d $RESTORE_HOOKS ]]; then
+		warn 'This system has no %s, so the boot loader was not prepared for the restored system; if it does not start, repair it with biglinux-grub-restore.' "$RESTORE_HOOKS"
+		return 0
+	fi
+	for hook in "$RESTORE_HOOKS"/*; do
+		[[ -f $hook && -x $hook ]] || continue
+		# The hook can be stopped even while this script ignores the signals.
+		(
+			trap - INT TERM HUP
+			TS_SNAPSHOT_PATH=$1 exec "$hook"
+		) 9>&- || return 1
+	done
+	return 0
+}
+
+# Puts a copy of $part from $source in place of the one at the top, in one
+# rename, and leaves the one it replaced at $top/$part.restoring.
+swap_in() {
+	local source=$1 part=$2 restoring=$top/$2.restoring
+	btrfs subvolume snapshot "$source/$part" "$restoring" >/dev/null || {
+		warn 'Could not copy %s from the restore point; nothing was changed.' "$part"
+		return 1
+	}
+	# With --exchange the two swap names at once: there is never a moment
+	# without $part.
+	if ! mv --exchange -T "$restoring" "$top/$part"; then
+		btrfs subvolume delete "$restoring" >/dev/null
+		warn 'Could not put %s in place; nothing was changed.' "$part"
+		return 1
+	fi
+	# On disk before the hooks write the boot loader for it.
+	sync -f "$top"
+	[[ $part == @ ]] || return 0
+	run_restore_hooks "$source" && return 0
+	if ! mv --exchange -T "$restoring" "$top/@"; then
+		fail 'The boot loader could not be prepared and putting the previous system back failed: @ holds the restored system and %s the previous one.' "$restoring"
+	fi
+	sync -f "$top"
+	btrfs subvolume delete "$restoring" >/dev/null
+	# The hooks may have written a loader for the restored system before
+	# failing; writing it again from the previous one keeps them matching.
+	if ! run_restore_hooks "$top"; then
+		warn 'The boot loader may not match the system; if it does not start, repair it with biglinux-grub-restore.'
+	fi
+	warn 'The boot loader could not be prepared for the restored system, so the previous system was put back.'
+	return 1
+}
+
+restore() {
+	local name=$1 with_home=$2 source=$snapshots/$1 before part when
+	[[ -d $source/@ && ! -L $source/@ ]] || fail '%s has no system to restore.' "$name"
+	[[ $with_home == no || ! -L $source/@home ]] || fail '%s has no /home to restore.' "$name"
+	# On the running system a lock taken since this start may belong to an
+	# update still running; an older one was left by an interrupted update,
+	# which is what a restore undoes.
+	if [[ $running_system == yes && -e $top/@/var/lib/pacman/db.lck ]] &&
+		(($(stat -c %Y "$top/@/var/lib/pacman/db.lck") >= $(boot_time))); then
+		fail 'Packages are being installed or removed; restore once that ends.'
+	fi
+	keep_leftovers
+	when=$(date -d "@${created[$name]}" '+%Y-%m-%d %H:%M:%S')
+	# Where the replaced system goes, claimed before anything changes.
+	before=$(reserve_name) || fail 'Could not create a folder under %s; nothing was changed.' "$snapshots"
+
+	# From the first swap until the replaced system is in its place, an
+	# interruption would leave it where nothing records it.
+	trap '' INT TERM HUP
+	for part in @ @home; do
+		[[ $part == @ || ($with_home == yes && -d $source/@home) ]] || continue
+		if ! swap_in "$source" "$part"; then
+			[[ $part == @home ]] && {
+				warn '/home stays as it is; the system was restored.'
+				break
+			}
+			rmdir "$snapshots/$before"
+			exit 1
+		fi
+		mv -T "$top/$part.restoring" "$snapshots/$before/$part" ||
+			fail 'Could not keep the replaced system; it is at %s and will be kept as a restore point by the next restore.' "$top/$part.restoring"
+	done
+	sync -f "$top"
+	trap - INT TERM HUP
+
+	write_info "$snapshots/$before" "$(name_time "$before")" ondemand "Before restoring '$when'" ||
+		warn 'Could not write the record of %s.' "$before"
+	load_snapshots
+	link_tags
+	say 'The system will be as it was on %s after the next start.' "$when"
+	say 'What it was until now is kept as restore point %s.' "$before"
+}
+
+list() {
+	local name json=$1 comment kinds
+	if [[ $json == yes ]]; then
+		for name in "${names[@]}"; do
+			jq -cn --arg name "$name" --argjson created "${created[$name]}" \
+				--arg tags "${tags[$name]}" --arg comment "${comments[$name]}" \
+				--argjson pamac "$([[ -n ${pamac[$name]} ]] && echo true || echo false)" \
+				--argjson home "$([[ -d $snapshots/$name/@home ]] && echo true || echo false)" \
+				--argjson in_use "$(in_use "$name" && echo true || echo false)" '{
+					name: $name, created: $created, tags: ($tags | split(" ")),
+					comment: $comment, pamac: $pamac, home: $home, in_use: $in_use
+				}'
+		done | jq -s .
+		return
+	fi
+	for name in "${names[@]}"; do
+		# Free text from a file: no terminal control sequence reaches the screen.
+		comment=${comments[$name]//[$'\x01'-$'\x1f'$'\x7f']/ }
+		kinds=${tags[$name]//[$'\x01'-$'\x1f'$'\x7f']/ }
+		printf '%s  %-22s %s\n' "$name" "${kinds// /,}${pamac[$name]:+,pamac}" "$comment"
+	done
+}
+
+# Entry ------------------------------------------------------------------------
+
+command=$1
+shift
+[[ $command == @(list|create|delete|restore|scheduled|prune) ]] || {
+	usage
+	[[ $command == @(-h|--help|help) ]]
+	exit
+}
+((EUID == 0)) || fail 'This needs administrator rights; run it with sudo.'
+
+device=
+json=no
+comment=
+with_home=no
+targets=()
+while (($#)); do
+	case $1 in
+	--json) json=yes ;;
+	--home) with_home=yes ;;
+	--comment)
+		comment=$2
+		shift
+		;;
+	--device)
+		device=$2
+		shift
+		;;
+	-*) fail 'Unknown option %s.' "$1" ;;
+	*)
+		[[ $1 =~ $NAME_PATTERN ]] || fail '%s is not the name of a restore point.' "$1"
+		targets+=("$1")
+		;;
+	esac
+	shift
+done
+# The schedule and its settings belong to the system they run on.
+[[ -n $device && $command == @(create|scheduled|prune) ]] &&
+	fail '--device is only for list, delete and restore.'
+
+mount_top "$device"
+[[ $command == list ]] || take_lock
+[[ $command == @(create|scheduled|prune) ]] && load_config
+load_snapshots
+
+case $command in
+list) list "$json" ;;
+create)
+	name=$(create_snapshot ondemand "$comment") || exit 1
+	load_snapshots
+	link_tags
+	refresh_boot_menu
+	say 'Took restore point %s.' "$name"
+	;;
+delete)
+	((${#targets[@]})) || fail 'Name the restore points to remove.'
+	status=0
+	for name in "${targets[@]}"; do
+		[[ -d $snapshots/$name && ! -L $snapshots/$name ]] || {
+			warn 'There is no restore point %s.' "$name"
+			status=1
+			continue
+		}
+		if remove_snapshot "$name"; then
+			say 'Removed %s.' "$name"
+		else
+			status=1
+		fi
+	done
+	load_snapshots
+	link_tags
+	refresh_boot_menu
+	exit "$status"
+	;;
+restore)
+	((${#targets[@]} == 1)) || fail 'Name the one restore point to bring back.'
+	[[ -n ${created[${targets[0]}]} ]] || fail 'There is no restore point %s.' "${targets[0]}"
+	restore "${targets[0]}" "$with_home"
+	;;
+scheduled | prune)
+	[[ $command == scheduled ]] && scheduled
+	[[ $command == prune ]] && prune
+	load_snapshots
+	link_tags
+	refresh_boot_menu
+	;;
+esac
