@@ -647,23 +647,23 @@ class RecoveryWindow(Adw.ApplicationWindow):
         return dock
 
     def program_started(self, pid: int, argv: tuple[str, ...]) -> None:
-        name, icon = argv[0].rsplit("/", 1)[-1], "application-x-executable-symbolic"
+        if not windows.kwin_running():
+            return
+        name = argv[0].rsplit("/", 1)[-1]
+        image = Gtk.Image(icon_name="application-x-executable-symbolic")
         found = Gio.DesktopAppInfo.search(name)
-        info = Gio.DesktopAppInfo.new(found[0][0]) if found and found[0] else None
-        if info:
-            name, icon = info.get_name(), info.get_icon()
-        image = (
-            Gtk.Image.new_from_gicon(icon)
-            if not isinstance(icon, str)
-            else Gtk.Image(icon_name=icon)
-        )
+        if found and found[0]:
+            info = Gio.DesktopAppInfo.new(found[0][0])
+            name = info.get_name()
+            if icon := info.get_icon():
+                image.set_from_gicon(icon)
         box = Gtk.Box(spacing=8)
         box.append(image)
         box.append(Gtk.Label(label=name))
         widget = Gtk.Button(
             child=box, css_classes=["flat", "running"], tooltip_text=name
         )
-        widget.connect("clicked", lambda *_: self.raise_program(pid, argv))
+        widget.connect("clicked", lambda *_: windows.raise_kwin(pid))
         self.running_buttons[pid] = widget
         self.running.append(widget)
 
@@ -671,14 +671,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
         widget = self.running_buttons.pop(pid, None)
         if widget:
             self.running.remove(widget)
-
-    def raise_program(self, pid: int, argv: tuple[str, ...]) -> None:
-        """Bring a program's window to the front. KWin does it through a
-        script; elsewhere starting the program again raises the open window
-        of programs that keep a single instance."""
-        if self.desktop.name == "kde" and windows.raise_kwin(pid):
-            return
-        desktop.launch((argv,))
 
     def go_home(self) -> None:
         self.nav.pop_to_tag("home")
