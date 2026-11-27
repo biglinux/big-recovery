@@ -36,7 +36,7 @@ KDE = Desktop(
 )
 GNOME = Desktop(
     name="gnome",
-    journal_match="_SYSTEMD_USER_UNIT=org.gnome.Shell@wayland.service",
+    journal_match="SYSLOG_IDENTIFIER=gnome-shell",
     network=(("gnome-control-center", "wifi"),),
     files=(("nautilus",),),
     terminal=(("ptyxis",), ("kgx",), ("gnome-terminal",)),
@@ -45,10 +45,17 @@ GNOME = Desktop(
 BIGDESKTOP = Desktop(
     name="bigdesktop",
     journal_match="SYSLOG_IDENTIFIER=bigshell-session",
-    network=(("bigshell-settings",),),
-    files=(("nautilus",), ("dolphin",)),
-    terminal=(("ashyterm",), ("kgx",), ("konsole",)),
-    settings=(("bigshell-settings",),),
+    # bigshell-settings opens only inside a running BigDesktop shell, which
+    # the recovery session does not start: a standalone tool goes first.
+    network=(
+        ("kcmshell6", "kcm_networkmanagement"),
+        ("gnome-control-center", "wifi"),
+        ("nm-connection-editor",),
+        ("bigshell-settings", "network"),
+    ),
+    files=(("bigfiles",), ("nautilus",), ("dolphin",)),
+    terminal=(("bigterminal",), ("kgx",), ("konsole",)),
+    settings=(("gnome-control-center",), ("systemsettings",)),
 )
 DESKTOPS = (KDE, GNOME, BIGDESKTOP)
 # Installed desktops by the program that starts them, for an account whose
