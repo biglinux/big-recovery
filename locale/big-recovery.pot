@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 02:19-0300\n"
+"POT-Creation-Date: 2026-11-27 02:37-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -221,6 +221,11 @@ msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen reader (Orca) is not installed."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "The screen reader did not stop: %s"
 msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -482,8 +487,8 @@ msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"Opens BigLinux Config, which saves a copy of each setting before restoring "
-"it."
+"Opens BigLinux Config, which returns desktop and program settings to their "
+"original state."
 msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py

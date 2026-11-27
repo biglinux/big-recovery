@@ -17,6 +17,7 @@ for po in locale/*.po; do
 	lang=${po##*/}
 	lang=${lang%.po}
 	msgmerge --quiet --update --backup=none --no-fuzzy-matching --add-location=file "$po" "locale/$domain.pot"
+	msgattrib --no-obsolete -o "$po" "$po"
 	mkdir -p "$tree/locale/$lang/LC_MESSAGES"
 	msgfmt --check -o "$tree/locale/$lang/LC_MESSAGES/$domain.mo" "$po"
 done

@@ -1,0 +1,640 @@
+# Bulgarian translations for big-recovery package.
+# Copyright (C) 2026 THE big-recovery'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the big-recovery package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-recovery\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 02:37-0300\n"
+"PO-Revision-Date: 2026-11-27 02:19-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Square code with the summary, for a phone camera"
+msgstr "Квадратен код с обобщението, за камерата на телефон"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "System Recovery"
+msgstr "Възстановяване на системата"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected"
+msgstr "Свързано"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No internet"
+msgstr "Няма интернет"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "SYSTEM RECOVERY"
+msgstr "ВЪЗСТАНОВЯВАНЕ НА СИСТЕМАТА"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Start here"
+msgstr "Започнете оттук"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%d problem found"
+msgid_plural "%d problems, in the order they need to be fixed"
+msgstr[0] "Открит е %d проблем"
+msgstr[1] "%d проблема, в реда, в който трябва да се решат"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Fix all in order"
+msgstr "Решаване на всичко поред"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Frees system space and finishes the update. Asks before anything else."
+msgstr ""
+"Освобождава място в системата и довършва актуализацията. За всичко друго "
+"пита предварително."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No problem was found automatically. Choose below what you are seeing."
+msgstr "Не е открит проблем автоматично. Изберете по-долу какво виждате."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "MORE OPTIONS"
+msgstr "ОЩЕ ВЪЗМОЖНОСТИ"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save my files"
+msgstr "Запазване на файловете ми"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Copy documents and photos to a USB stick."
+msgstr "Копирайте документи и снимки на USB флашка."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose by what I see"
+msgstr "Избор според това, което виждам"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Screen, internet, disk, update or image size."
+msgstr "Екран, интернет, диск, актуализация или размер на изображението."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Ask for help"
+msgstr "Молба за помощ"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "A summary to send from your phone."
+msgstr "Обобщение за изпращане от телефона."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to an earlier day"
+msgstr "Връщане към по-ранен ден"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undoes changes to the system made after that day."
+msgstr "Отменя промените в системата, направени след този ден."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet, then choose Fix all in order again."
+msgstr ""
+"Свържете се с интернет и после отново изберете „Решаване на всичко поред“."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Deleting temporary files"
+msgstr "Изтриване на временните файлове"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Fixing in order"
+msgstr "Решаване поред"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Check the items that are left, if any."
+msgstr "Проверете оставащите точки, ако има такива."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "FULL"
+msgstr "ПЪЛЕН"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The disk is full"
+msgstr "Дискът е пълен"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shows what takes up space. You choose what to delete."
+msgstr "Показва какво заема място. Вие избирате какво да се изтрие."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Fix"
+msgstr "Решаване"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%(percent)d%% used · %(free)s free of %(total)s"
+msgstr "%(percent)d%% заети · %(free)s свободни от %(total)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "NO CONNECTION"
+msgstr "НЯМА ВРЪЗКА"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to Wi-Fi, a network cable or a phone over USB."
+msgstr "Свържете се към Wi-Fi, мрежов кабел или телефон през USB."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect"
+msgstr "Свързване"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "Актуализацията спря по средата"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "WAITING"
+msgstr "ИЗЧАКВА"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Needs internet. Fix item %d first."
+msgstr "Нужен е интернет. Първо решете точка %d."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "INTERRUPTED"
+msgstr "ПРЕКЪСНАТА"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finishes the update where it stopped."
+msgstr "Довършва актуализацията оттам, където е спряла."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See what to do"
+msgstr "Какво да направя"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen goes black"
+msgstr "Екранът става черен"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "SAFE MODE"
+msgstr "БЕЗОПАСЕН РЕЖИМ"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen is drawn without the video card, more slowly."
+msgstr "Екранът се изчертава без видеокартата, по-бавно."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "NO DRIVER"
+msgstr "НЯМА ДРАЙВЕР"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The video card is missing the program that shows the image."
+msgstr "На видеокартата липсва програмата, която показва изображението."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Advanced"
+msgstr "Разширени"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Screen reader"
+msgstr "Екранен четец"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back to login"
+msgstr "Обратно към входа"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart"
+msgstr "Рестартиране"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down"
+msgstr "Изключване"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No network settings program is installed."
+msgstr "Не е инсталирана програма за мрежови настройки."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No file manager is installed."
+msgstr "Не е инсталиран файлов мениджър."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen reader (Orca) is not installed."
+msgstr "Екранният четец (Orca) не е инсталиран."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "The screen reader did not stop: %s"
+msgstr "Екранният четец не спря: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "The computer refused: %s"
+msgstr "Компютърът отказа: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Starting…"
+msgstr "Започване…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Show details"
+msgstr "Показване на подробности"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Do not turn off the computer."
+msgstr "Не изключвайте компютъра."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Done"
+msgstr "Готово"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart now"
+msgstr "Рестартиране сега"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back to start"
+msgstr "Обратно към началото"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "It did not work"
+msgstr "Не се получи"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Show this screen to someone who can help, or try again."
+msgstr ""
+"Покажете този екран на някого, който може да помогне, или опитайте отново."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "This needs the password of an administrator of this computer."
+msgstr "Нужна е паролата на администратор на този компютър."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Copies of installed programs"
+msgstr "Копия на инсталирани програми"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Old versions kept after updates. They can be downloaded again."
+msgstr ""
+"Стари версии, запазени след актуализациите. Могат да бъдат изтеглени отново."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Old system records"
+msgstr "Стари системни записи"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Technical notes older than 7 days."
+msgstr "Технически бележки, по-стари от 7 дни."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Temporary files"
+msgstr "Временни файлове"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Created by programs and created again when needed."
+msgstr "Създават се от програмите и се създават отново при нужда."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Files you already deleted."
+msgstr "Файлове, които вече сте изтрили."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Trash"
+msgstr "Кошче"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Measuring…"
+msgstr "Измерване…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free space"
+msgstr "Освобождаване на място"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Free %s"
+msgstr "Освобождаване на %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%(size)s · %(what)s"
+msgstr "%(size)s · %(what)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Emptying the trash"
+msgstr "Изпразване на кошчето"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Freeing space"
+msgstr "Освобождаване на мястото"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The space was freed. You can go on to the next item."
+msgstr "Мястото е освободено. Можете да продължите към следващата точка."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Choose what can be deleted. Documents, photos and music are not on this list."
+msgstr ""
+"Изберете какво може да се изтрие. Документите, снимките и музиката не са в "
+"този списък."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Only what is switched on is deleted."
+msgstr "Изтрива се само включеното."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"When an update stops in the middle, some programs are left half replaced and "
+"the computer may not start the desktop."
+msgstr ""
+"Когато актуализация спре по средата, някои програми остават наполовина "
+"заменени и компютърът може да не стартира работния плот."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first"
+msgstr "Първо се свържете с интернет"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi, a network cable or a phone over USB."
+msgstr "Wi-Fi, мрежов кабел или телефон през USB."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finish the update"
+msgstr "Довършване на актуализацията"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Downloads and installs what is missing. Takes several minutes and needs "
+"internet."
+msgstr ""
+"Изтегля и инсталира това, което липсва. Отнема няколко минути и изисква "
+"интернет."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finish update"
+msgstr "Довършване на актуализацията"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finishing the update"
+msgstr "Актуализацията се довършва"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update is finished. Restart the computer to use it."
+msgstr ""
+"Актуализацията е завършена. Рестартирайте компютъра, за да я използвате."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"The program that makes the video card show the image did not start. Choose "
+"one way, in this order."
+msgstr ""
+"Програмата, която кара видеокартата да показва изображението, не се "
+"стартира. Изберете един начин, в този ред."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install the video card program again"
+msgstr "Повторно инсталиране на програмата за видеокартата"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Opens the Driver Manager, which installs the recommended driver. Needs "
+"internet."
+msgstr ""
+"Отваря Мениджъра на драйвери, който инсталира препоръчания драйвер. Изисква "
+"интернет."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open"
+msgstr "Отваряне"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The Driver Manager is not installed."
+msgstr "Мениджърът на драйвери не е инсталиран."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Start once without the video card"
+msgstr "Еднократно стартиране без видеокартата"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The image is slower, for this one start only. Restarts the computer."
+msgstr ""
+"Изображението е по-бавно, само при това едно стартиране. Рестартира "
+"компютъра."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Prepare"
+msgstr "Подготовка"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preparing the next start"
+msgstr "Подготвяне на следващото стартиране"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The next start uses the screen without the video card."
+msgstr "Следващото стартиране използва екрана без видеокартата."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Start with an earlier version of the system"
+msgstr "Стартиране с по-ранна версия на системата"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Uses the system core from before the update, for one start."
+msgstr ""
+"Използва ядрото на системата отпреди актуализацията, за едно стартиране."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose"
+msgstr "Избор"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Earlier versions of the system"
+msgstr "По-ранни версии на системата"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The version in use now."
+msgstr "Версията, която се използва сега."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Used for the next start only. Restarts the computer."
+msgstr "Използва се само при следващото стартиране. Рестартира компютъра."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "System core %s"
+msgstr "Ядро на системата %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Use"
+msgstr "Използване"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The next start uses this version."
+msgstr "Следващото стартиране използва тази версия."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen returns to the recommended size at the next login."
+msgstr "Екранът се връща към препоръчания размер при следващото влизане."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The image is too big, too small or turned"
+msgstr "Изображението е твърде голямо, твърде малко или завъртяно"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Return the screen to the recommended size"
+msgstr "Връщане на екрана към препоръчания размер"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Removes the saved resolution, scale, rotation and zoom of your desktop."
+msgstr ""
+"Премахва запазените резолюция, мащаб, завъртане и увеличение на работния "
+"плот."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Return to recommended"
+msgstr "Връщане към препоръчаното"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop freezes or looks messy"
+msgstr "Работният плот замръзва или изглежда разбъркан"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore desktop settings"
+msgstr "Възстановяване на настройките на работния плот"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Opens BigLinux Config, which returns desktop and program settings to their "
+"original state."
+msgstr ""
+"Отваря BigLinux Config, който връща настройките на работния плот и "
+"програмите в първоначалното им състояние."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "BigLinux Config is not installed."
+msgstr "BigLinux Config не е инсталиран."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Or shows the image wrong."
+msgstr "Или показва изображението грешно."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Or the computer was turned off during it."
+msgstr "Или компютърът е бил изключен по време на нея."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi, cable or phone."
+msgstr "Wi-Fi, кабел или телефон."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Programs do not open or do not save."
+msgstr "Програмите не се отварят или не записват."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Or the zoom does not go away."
+msgstr "Или увеличението не изчезва."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Panels, icons or effects broke."
+msgstr "Панели, икони или ефекти се развалиха."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "What are you seeing?"
+msgstr "Какво виждате?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the summary to a USB stick"
+msgstr "Запазване на обобщението на USB флашка"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Show the summary"
+msgstr "Показване на обобщението"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Show this screen to someone who can help, or point your phone's camera at "
+"the square to send the summary."
+msgstr ""
+"Покажете този екран на някого, който може да помогне, или насочете камерата "
+"на телефона си към квадрата, за да изпратите обобщението."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Summary saved."
+msgstr "Обобщението е запазено."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"A restore point brings the system back to how it was on that day. Programs "
+"and updates installed after it are undone."
+msgstr ""
+"Точката за възстановяване връща системата в състоянието, в което е била в "
+"онзи ден. Програмите и актуализациите, инсталирани след нея, се отменят."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose a restore point"
+msgstr "Избор на точка за възстановяване"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Opens Timeshift with the restore points of this computer."
+msgstr "Отваря Timeshift с точките за възстановяване на този компютър."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Timeshift is not installed."
+msgstr "Timeshift не е инсталиран."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore points also appear in the menu shown when the computer starts."
+msgstr ""
+"Точките за възстановяване се показват и в менюто, което се появява при "
+"стартиране на компютъра."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "Терминал"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Commands, for those who know them."
+msgstr "Команди, за тези, които ги познават."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No terminal is installed."
+msgstr "Не е инсталиран терминал."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Driver Manager"
+msgstr "Мениджър на драйвери"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video, Wi-Fi and printer drivers."
+msgstr "Драйвери за видео, Wi-Fi и принтер."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Control Center"
+msgstr "Контролен център"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Every setting of the system."
+msgstr "Всички настройки на системата."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No settings program is installed."
+msgstr "Не е инсталирана програма за настройки."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "BigLinux forum"
+msgstr "Форум на BigLinux"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Questions and answers from the community."
+msgstr "Въпроси и отговори от общността."
+
+#: locale/br.com.biglinux.recovery.policy.in
+msgid "Repair the system from System Recovery"
+msgstr "Поправяне на системата чрез Възстановяване на системата"
+
+#: locale/br.com.biglinux.recovery.policy.in
+msgid "Authentication is required to repair the system"
+msgstr "Нужно е удостоверяване, за да се поправи системата"

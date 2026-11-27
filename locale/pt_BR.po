@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 02:19-0300\n"
+"POT-Creation-Date: 2026-11-27 02:37-0300\n"
 "PO-Revision-Date: 2026-11-27 01:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -226,6 +226,11 @@ msgstr "Nenhum gerenciador de arquivos está instalado."
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen reader (Orca) is not installed."
 msgstr "O leitor de tela (Orca) não está instalado."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "The screen reader did not stop: %s"
+msgstr "O leitor de tela não parou: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -499,11 +504,11 @@ msgstr "Restaurar as configurações da área de trabalho"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"Opens BigLinux Config, which saves a copy of each setting before restoring "
-"it."
+"Opens BigLinux Config, which returns desktop and program settings to their "
+"original state."
 msgstr ""
-"Abre o BigLinux Config, que guarda uma cópia de cada configuração antes de "
-"restaurá-la."
+"Abre o BigLinux Config, que devolve as configurações da área de trabalho e "
+"dos programas ao estado original."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux Config is not installed."
