@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150">
+<defs><linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#99c1f1"/><stop offset="1" stop-color="#3584e4"/></linearGradient>
+<clipPath id="s"><rect x="34" y="22" width="132" height="84" rx="4"/></clipPath></defs>
+<rect x="28" y="16" width="144" height="96" rx="9" fill="#3d3846"/>
+<g clip-path="url(#s)"><rect x="34" y="22" width="132" height="84" fill="url(#w)"/>
+<g transform="rotate(-9 110 70)"><rect x="56" y="30" width="156" height="104" rx="5" fill="#ffffff"/>
+<rect x="62" y="36" width="144" height="92" rx="3" fill="#f6d32d"/><circle cx="168" cy="58" r="10" fill="#ffffff" opacity=".9"/>
+<path d="M62 128l40-48 26 28 18-18 60 38z" fill="#26a269"/><path d="M62 128l40-48 16 18" fill="#2ec27e"/></g></g>
+<rect x="88" y="112" width="24" height="12" fill="#5e5c64"/><rect x="70" y="122" width="60" height="6" rx="3" fill="#5e5c64"/>
+<circle cx="160" cy="104" r="18" fill="#ffffff" stroke="#3d3846" stroke-width="4"/><path d="M152 104h16M160 96v16" stroke="#3d3846" stroke-width="4" stroke-linecap="round"/>
+<path d="M173 117l10 10" stroke="#3d3846" stroke-width="6" stroke-linecap="round"/>
+</svg>

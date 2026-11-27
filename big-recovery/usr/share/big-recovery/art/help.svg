@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150">
+<rect x="64" y="14" width="66" height="122" rx="12" fill="#3d3846"/><rect x="70" y="26" width="54" height="96" rx="4" fill="#ffffff"/>
+<g fill="#3d3846"><rect x="78" y="38" width="14" height="14"/><rect x="102" y="38" width="14" height="14"/><rect x="78" y="62" width="14" height="14"/>
+<rect x="96" y="58" width="6" height="6"/><rect x="104" y="66" width="6" height="6"/><rect x="110" y="58" width="6" height="6"/><rect x="96" y="72" width="6" height="6"/><rect x="110" y="72" width="6" height="6"/></g>
+<g fill="#ffffff"><rect x="81" y="41" width="8" height="8"/><rect x="105" y="41" width="8" height="8"/><rect x="81" y="65" width="8" height="8"/></g>
+<g fill="#3d3846"><rect x="83" y="43" width="4" height="4"/><rect x="107" y="43" width="4" height="4"/><rect x="83" y="67" width="4" height="4"/></g>
+<rect x="78" y="90" width="38" height="5" rx="2.5" fill="#c0bfbc"/><rect x="78" y="100" width="28" height="5" rx="2.5" fill="#deddda"/>
+<path d="M134 40h38a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-22l-12 10v-10h-4a8 8 0 0 1-8-8v-22a8 8 0 0 1 8-8z" fill="#3584e4"/>
+<circle cx="146" cy="59" r="3.5" fill="#ffffff"/><circle cx="157" cy="59" r="3.5" fill="#ffffff"/><circle cx="168" cy="59" r="3.5" fill="#ffffff"/>
+</svg>

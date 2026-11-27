@@ -7,6 +7,7 @@ the symptom by hand.
 
 from __future__ import annotations
 
+import re
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
@@ -73,6 +74,27 @@ def network() -> Finding | None:
     )
 
 
+def connection_type() -> str:
+    """NetworkManager's type of the connection in use ("802-3-ethernet",
+    "802-11-wireless", ...), or "" when there is none or no NetworkManager."""
+    try:
+        reply = Gio.bus_get_sync(Gio.BusType.SYSTEM).call_sync(
+            "org.freedesktop.NetworkManager",
+            "/org/freedesktop/NetworkManager",
+            "org.freedesktop.DBus.Properties",
+            "Get",
+            GLib.Variant(
+                "(ss)", ("org.freedesktop.NetworkManager", "PrimaryConnectionType")
+            ),
+            GLib.VariantType("(v)"),
+            Gio.DBusCallFlags.NONE,
+            3000,
+        )
+    except GLib.Error:
+        return ""
+    return reply.unpack()[0]
+
+
 def _package_manager_running(proc: Path = PROC) -> bool:
     for process in proc.iterdir():
         if not process.name.isdigit():
@@ -97,6 +119,18 @@ def interrupted_transaction(log_tail: str) -> bool:
         "[ALPM] transaction completed" not in after
         and "[ALPM] transaction failed" not in after
     )
+
+
+def last_transaction_time(log_tail: str) -> GLib.DateTime | None:
+    """When the last pacman transaction in the log started."""
+    times = re.findall(
+        r"^\[([^\]]+)\] \[ALPM\] transaction started", log_tail, re.MULTILINE
+    )
+    if not times:
+        return None
+    # pacman writes ISO 8601 with a "-0300" offset; GLib wants "-03:00".
+    stamp = re.sub(r"([+-]\d\d)(\d\d)$", r"\1:\2", times[-1])
+    return GLib.DateTime.new_from_iso8601(stamp, None)
 
 
 def boot_time(stat: Path = PROC / "stat") -> float:
@@ -124,7 +158,14 @@ def update(log: Path = PACMAN_LOG, lock: Path = PACMAN_LOCK) -> Finding | None:
     interrupted = interrupted_transaction(tail)
     if not (stale_lock or interrupted):
         return None
-    return Finding("update", {"stale_lock": stale_lock, "interrupted": interrupted})
+    return Finding(
+        "update",
+        {
+            "stale_lock": stale_lock,
+            "interrupted": interrupted,
+            "started": last_transaction_time(tail),
+        },
+    )
 
 
 def _firmware_only(drm: Path = DRM) -> bool:
@@ -136,6 +177,14 @@ def _firmware_only(drm: Path = DRM) -> bool:
         if driver not in FIRMWARE_DRIVERS:
             return False
     return True
+
+
+def video_driver(drm: Path = DRM) -> str:
+    """The kernel driver of the first video card, "" when there is none."""
+    for card in sorted(drm.glob("card[0-9]*")):
+        if "-" not in card.name:
+            return (card / "device" / "driver").resolve().name
+    return ""
 
 
 def video() -> Finding | None:

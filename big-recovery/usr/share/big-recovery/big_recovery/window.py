@@ -19,6 +19,10 @@ STYLE = Path(__file__).with_name("style.css")
 FORUM = "https://forum.biglinux.com.br"
 QR_BYTES = 600
 
+ART = Path(__file__).parent.parent / "art"
+# The checks in the order their fixes come: an update needs room and a
+# connection; the video driver comes last.
+FIX_ORDER = ("disk", "network", "update", "video")
 Step = Callable[[Callable[[bool], None], Callable[[str], None]], None]
 
 
@@ -29,6 +33,37 @@ def label(
     if chars:
         widget.set_max_width_chars(chars)
     return widget
+
+
+def art_card(art: str, title: str, text: str, run: Callable[[], None]) -> Gtk.Button:
+    """A large card with an illustration of the situation it is for."""
+    button = Gtk.Button(
+        css_classes=["art-card"], overflow=Gtk.Overflow.HIDDEN, hexpand=True
+    )
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    field = Gtk.Box(css_classes=["art-field"], height_request=136)
+    image = Gtk.Image.new_from_file(str(ART / f"{art}.svg"))
+    image.set_pixel_size(128)
+    image.set_hexpand(True)
+    image.set_accessible_role(Gtk.AccessibleRole.PRESENTATION)
+    field.append(image)
+    box.append(field)
+    texts = Gtk.Box(
+        orientation=Gtk.Orientation.VERTICAL,
+        spacing=4,
+        margin_top=12,
+        margin_bottom=14,
+        margin_start=16,
+        margin_end=16,
+    )
+    texts.append(label(title, "art-title", wrap=False))
+    texts.append(label(text, "art-text", chars=26))
+    box.append(texts)
+    button.set_child(box)
+    button.update_property([Gtk.AccessibleProperty.LABEL], [title])
+    button.update_property([Gtk.AccessibleProperty.DESCRIPTION], [text])
+    button.connect("clicked", lambda *_: run())
+    return button
 
 
 def chip(icon: str, color: str) -> Gtk.Box:
@@ -167,6 +202,7 @@ def qr_code(text: str) -> Gtk.Widget | None:
         content_width=side,
         content_height=side,
         halign=Gtk.Align.START,
+        valign=Gtk.Align.START,
         accessible_role=Gtk.AccessibleRole.IMG,
     )
     area.set_draw_func(draw)
@@ -223,6 +259,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         """Run the checks again and show the home page with what they found."""
         self.home = self.home_page()
         self.nav.replace([self.home])
+        self.run_checks()
 
     def on_network_state(
         self,
@@ -233,8 +270,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         _signal: str,
         parameters: GLib.Variant,
     ) -> None:
-        connected = parameters.unpack()[0] == checks.NM_CONNECTED_GLOBAL
-        self.network_label.set_label(_("Connected") if connected else _("No internet"))
+        self.update_network_icon()
         self.network_changed = True
         self.refresh_if_home()
 
@@ -248,313 +284,402 @@ class RecoveryWindow(Adw.ApplicationWindow):
             self.refresh()
 
     def home_page(self) -> Adw.NavigationPage:
-        self.findings = checks.all_findings()
-        connected = not self.has("network")
-        self.network_label.set_label(_("Connected") if connected else _("No internet"))
+        """The checks as cards that fill in as each one finishes, the four
+        ways to look for help, and the tools; everything usable at once."""
+        self.findings = []
+        self.check_cards: dict[str, Gtk.Box] = {}
         column = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
-            spacing=14,
+            margin_top=24,
+            margin_bottom=24,
+            margin_start=56,
+            margin_end=56,
             valign=Gtk.Align.CENTER,
-            margin_top=28,
-            margin_bottom=12,
-            margin_start=32,
-            margin_end=32,
         )
-        head = Gtk.Box(spacing=12)
-        titles = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        titles.append(label(_("SYSTEM RECOVERY"), "eyebrow", wrap=False))
-        titles.append(label(_("Start here"), "section", wrap=False))
-        head.append(titles)
-        head.append(Gtk.Box(hexpand=True))
-        count = len(self.findings)
-        if count:
-            found = label(
-                ngettext(
-                    "%d problem found",
-                    "%d problems, in the order they need to be fixed",
-                    count,
-                )
-                % count,
-                "muted",
-                wrap=False,
-            )
-            found.set_valign(Gtk.Align.CENTER)
-            head.append(found)
-            if any(f.kind in ("disk", "update") for f in self.findings):
-                run_all = Gtk.Button(
-                    label=_("Fix all in order"),
-                    css_classes=["ghost"],
-                    valign=Gtk.Align.CENTER,
-                )
-                run_all.update_property(
-                    [Gtk.AccessibleProperty.DESCRIPTION],
-                    [
-                        _(
-                            "Frees system space and finishes the update. Asks before anything else."
-                        )
-                    ],
-                )
-                run_all.connect("clicked", lambda *_: self.fix_all())
-                head.append(run_all)
-        column.append(head)
-
-        if count:
-            column.append(self.stepper(count))
-            steps = Gtk.Box(spacing=16, homogeneous=True)
-            current_given = False
-            for number, finding in enumerate(self.findings, 1):
-                waiting = finding.kind == "update" and self.has("network")
-                current = not current_given and not waiting
-                current_given = current_given or current
-                steps.append(self.step_tile(finding, current, waiting))
-            column.append(steps)
-        else:
-            column.append(
-                label(
-                    _(
-                        "No problem was found automatically. "
-                        "Choose below what you are seeing."
-                    ),
-                    "tile-text",
-                )
-            )
-
-        more = label(_("MORE OPTIONS"), "eyebrow", wrap=False)
-        more.set_margin_top(18)
-        column.append(more)
-        column.append(
-            tile_grid(
-                [
-                    option_tile(
-                        "folder-documents-symbolic",
-                        "green",
-                        _("Save my files"),
-                        _("Copy documents and photos to a USB stick."),
-                        self.open_files,
-                    ),
-                    option_tile(
-                        "edit-find-symbolic",
-                        "blue",
-                        _("Choose by what I see"),
-                        _("Screen, internet, disk, update or image size."),
-                        lambda: self.nav.push(self.symptoms_page()),
-                    ),
-                    option_tile(
-                        "help-browser-symbolic",
-                        "orange",
-                        _("Ask for help"),
-                        _("A summary to send from your phone."),
-                        lambda: self.nav.push(self.help_page()),
-                    ),
-                    option_tile(
-                        "document-open-recent-symbolic",
-                        "slate",
-                        _("Go back to an earlier day"),
-                        _("Undoes changes to the system made after that day."),
-                        lambda: self.nav.push(self.restore_page()),
-                    ),
-                ]
-            )
+        self.home_title = label(_("Checking the computer…"), "home-title", wrap=False)
+        self.home_subtitle = label("", "home-subtitle")
+        self.home_subtitle.set_visible(False)
+        column.append(self.home_title)
+        column.append(self.home_subtitle)
+        row = Gtk.Box(spacing=16, homogeneous=True, margin_top=12)
+        for kind, icon, name in (
+            ("disk", "drive-harddisk-symbolic", _("Disk space")),
+            ("update", "software-update-available-symbolic", _("Update")),
+            ("network", "network-wired-symbolic", _("Internet")),
+            ("video", "video-display-symbolic", _("Video card")),
+        ):
+            card = self.check_card(kind, icon, name)
+            self.check_cards[kind] = card
+            row.append(card)
+        column.append(row)
+        self.cards_heading = label(
+            _("Need help solving problems in the system?"), "home-heading", wrap=False
         )
+        self.cards_heading.set_margin_top(28)
+        self.cards_heading.set_margin_bottom(12)
+        column.append(self.cards_heading)
+        cards = Gtk.Box(spacing=16, homogeneous=True)
+        for art, title, text, run in (
+            (
+                "screen",
+                _("The screen looks wrong"),
+                _("Black, too big or too small, rotated or zoomed in."),
+                lambda: self.nav.push(self.screen_page()),
+            ),
+            (
+                "desktop",
+                _("The desktop freezes"),
+                _("Or the panel and the icons are gone or out of place."),
+                lambda: self.nav.push(self.desktop_page()),
+            ),
+            (
+                "restore",
+                _("Go back to an earlier day"),
+                _("Undoes changes made to the system after that day."),
+                lambda: self.nav.push(self.restore_page()),
+            ),
+            (
+                "help",
+                _("Ask for help"),
+                _("Forum and Telegram, from your phone."),
+                lambda: self.nav.push(self.help_page()),
+            ),
+        ):
+            cards.append(art_card(art, title, text, run))
+        column.append(cards)
+        tools = label(_("Tools"), "home-tools", wrap=False)
+        tools.set_margin_top(28)
+        tools.set_margin_bottom(6)
+        column.append(tools)
+        column.append(self.tools_grid())
         scroller = Gtk.ScrolledWindow(
             hscrollbar_policy=Gtk.PolicyType.NEVER,
-            child=Adw.Clamp(maximum_size=1120, child=column),
+            child=Adw.Clamp(maximum_size=1280, tightening_threshold=1280, child=column),
         )
         return Adw.NavigationPage(
             title=_("System Recovery"), child=scroller, tag="home"
         )
 
-    def fix_all(self) -> None:
-        """The fixes that delete nothing of the person's and can be done
-        again, in order: space (temporary files, old package copies and
-        records; never the trash), then the update. No internet stops it at
-        the network settings; the video driver always asks."""
-        if self.has("update") and self.has("network"):
-            self.open_network()
-            self.toast(
-                _("Connect to the internet, then choose Fix all in order again.")
+    def check_card(self, kind: str, icon: str, name: str) -> Gtk.Box:
+        card = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=8, css_classes=["check"]
+        )
+        top = Gtk.Box(spacing=8)
+        top.append(Gtk.Image(icon_name=icon, css_classes=["check-kind"]))
+        top.append(label(name, "check-name", wrap=False))
+        top.append(Gtk.Box(hexpand=True))
+        top.append(Adw.Spinner(width_request=16, height_request=16))
+        card.append(top)
+        card.append(label(_("Checking…"), "check-result"))
+        return card
+
+    def run_checks(self) -> None:
+        """Each check on its own thread; the cards fill in as they finish and
+        the findings stay in fix order."""
+        measures = {
+            "disk": lambda: (checks.disk(), shutil.disk_usage("/")),
+            "update": lambda: (checks.update(), None),
+            "network": lambda: (checks.network(), checks.connection_type()),
+            "video": lambda: (checks.video(), checks.video_driver()),
+        }
+        self.pending_checks = len(measures)
+        home = self.home
+        for kind, measure in measures.items():
+            threading.Thread(
+                target=lambda k=kind, m=measure: GLib.idle_add(
+                    self.check_done, home, k, *m()
+                ),
+                daemon=True,
+            ).start()
+
+    def check_done(
+        self, home: Adw.NavigationPage, kind: str, finding: checks.Finding | None, fact
+    ) -> None:
+        if home is not self.home:
+            return  # the home page was rebuilt since this check started
+        if finding:
+            self.findings.append(finding)
+            self.findings.sort(key=lambda f: FIX_ORDER.index(f.kind))
+        self.pending_checks -= 1
+        self.fill_check(kind, finding, fact)
+        # Problem numbers and what waits for what change with each finding.
+        for other in FIX_ORDER:
+            if other != kind and self.has(other):
+                self.fill_check(
+                    other, next(f for f in self.findings if f.kind == other), None
+                )
+        if self.pending_checks == 0:
+            count = len(self.findings)
+            if count:
+                self.home_title.set_label(
+                    ngettext("%d problem found", "%d problems found", count) % count
+                )
+                if self.has("disk") and self.has("update"):
+                    self.home_subtitle.set_label(
+                        _(
+                            "Fix them in the order of the numbers: without free space, the update cannot finish."
+                        )
+                    )
+                    self.home_subtitle.set_visible(True)
+                self.cards_heading.set_label(_("Is something else happening?"))
+            else:
+                self.home_title.set_label(
+                    _("The automatic check did not identify problems.")
+                )
+
+    def fill_check(self, kind: str, finding: checks.Finding | None, fact) -> None:
+        card = self.check_cards[kind]
+        top, result = card.get_first_child(), card.get_first_child().get_next_sibling()
+        while result.get_next_sibling():
+            card.remove(result.get_next_sibling())
+        top.remove(top.get_last_child())
+        if finding is None:
+            card.remove_css_class("found")
+            top.append(
+                Gtk.Image(icon_name="emblem-ok-symbolic", css_classes=["check-ok"])
             )
+            result.set_label(self.check_fact(kind, fact))
             return
-        steps: list[Step] = []
-        if self.has("disk"):
-            steps.append(
-                self.local_step(
-                    _("Deleting temporary files"),
-                    lambda: actions.empty_dir(actions.USER_CACHE),
+        card.add_css_class("found")
+        number = self.findings.index(finding) + 1
+        top.append(Gtk.Label(label=str(number), css_classes=["check-number"]))
+        text, action_text, run = self.check_problem(finding, fact)
+        result.set_label(text)
+        action = named_button(action_text, f"{action_text}: {text}", "primary")
+        action.set_halign(Gtk.Align.START)
+        action.connect("clicked", lambda *_: run())
+        # An update needs room and a connection: it waits for them.
+        if finding.kind == "update" and (self.has("disk") or self.has("network")):
+            action.set_sensitive(False)
+            result.set_label(
+                text
+                + "\n"
+                + (
+                    _("Free space before continuing.")
+                    if self.has("disk")
+                    else _("Connect to the internet first.")
                 )
             )
-            steps.append(self.root_step(["free-space", "journal", "packages"]))
-        if self.has("update"):
-            steps.append(self.root_step(["finish-update"]))
-        self.run_steps(
-            _("Fixing in order"),
-            steps,
-            _("Check the items that are left, if any."),
-            restart=self.has("update"),
-        )
+        card.append(action)
+
+    def check_fact(self, kind: str, fact) -> str:
+        if kind == "disk" and fact is not None:
+            return _("%(free)s free of %(total)s") % {
+                "free": GLib.format_size(fact.free),
+                "total": GLib.format_size(fact.total),
+            }
+        if kind == "update":
+            return _("The last one finished")
+        if kind == "network":
+            return {
+                "802-3-ethernet": _("Connected by cable"),
+                "802-11-wireless": _("Connected to Wi-Fi"),
+            }.get(fact, _("Connected"))
+        if kind == "video" and fact:
+            return _("Driver in use: %s") % fact
+        return _("No problem seen")
+
+    def check_problem(
+        self, finding: checks.Finding, fact
+    ) -> tuple[str, str, Callable[[], None]]:
+        detail = finding.detail
+        if finding.kind == "disk":
+            return (
+                _("Only %(free)s free of %(total)s")
+                % {
+                    "free": GLib.format_size(detail["free"]),
+                    "total": GLib.format_size(detail["total"]),
+                },
+                _("Free space"),
+                lambda: self.nav.push(self.disk_page()),
+            )
+        if finding.kind == "network":
+            return _("No connection"), _("Connect"), self.open_network
+        if finding.kind == "update":
+            started = detail.get("started")
+            text = (
+                _("Stopped halfway on %s") % started.to_local().format("%x %H:%M")
+                if detail["interrupted"] and started
+                else _("Stopped halfway")
+            )
+            return (
+                text,
+                _("Continue the update"),
+                lambda: self.nav.push(self.update_page()),
+            )
+        if detail["safe_video"]:
+            text = _("Drawn without the video card driver (safe mode)")
+        else:
+            text = _("The video card driver did not start")
+        return text, _("See options"), lambda: self.nav.push(self.video_page())
+
+    def tools_grid(self) -> Gtk.Grid:
+        d = self.desktop
+        grid = Gtk.Grid(column_spacing=16, row_spacing=4, column_homogeneous=True)
+        for index, (icon, title, text, run) in enumerate(
+            (
+                (
+                    "folder-symbolic",
+                    _("My files"),
+                    _("Copy, view or delete files."),
+                    self.open_files,
+                ),
+                (
+                    "system-software-install-symbolic",
+                    _("Programs"),
+                    _("Install or remove programs."),
+                    lambda: self.launch(
+                        (("pamac-manager",),), _("Pamac is not installed.")
+                    ),
+                ),
+                (
+                    "video-display-symbolic",
+                    _("Drivers"),
+                    _("Video, Wi-Fi and printer."),
+                    lambda: self.launch(
+                        (("big-driver-manager",),),
+                        _("The Driver Manager is not installed."),
+                    ),
+                ),
+                (
+                    "computer-symbolic",
+                    _("Computer information"),
+                    _("To show whoever is helping."),
+                    lambda: self.launch(
+                        (("big-hardware-info",),),
+                        _("Big Hardware Info is not installed."),
+                    ),
+                ),
+                (
+                    "emblem-system-symbolic",
+                    _("Control Center"),
+                    _("All the settings."),
+                    lambda: self.launch(
+                        (("bigcontrolcenter",),) + desktop.tools(d, "settings"),
+                        _("No settings program is installed."),
+                    ),
+                ),
+                (
+                    "utilities-terminal-symbolic",
+                    _("Terminal"),
+                    _("For those who use commands."),
+                    lambda: self.launch(
+                        desktop.tools(d, "terminal"), _("No terminal is installed.")
+                    ),
+                ),
+            )
+        ):
+            button = Gtk.Button(css_classes=["flat", "tool"])
+            row = Gtk.Box(spacing=12)
+            row.append(Gtk.Image(icon_name=icon, css_classes=["tool-icon"]))
+            texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
+            texts.append(label(title, "tool-title", wrap=False))
+            texts.append(label(text, "tool-text", wrap=False))
+            row.append(texts)
+            button.set_child(row)
+            button.update_property([Gtk.AccessibleProperty.LABEL], [title])
+            button.update_property([Gtk.AccessibleProperty.DESCRIPTION], [text])
+            button.connect("clicked", lambda *_, r=run: r())
+            grid.attach(button, index % 3, index // 3, 1, 1)
+        return grid
 
     def has(self, kind: str) -> bool:
         return any(f.kind == kind for f in self.findings)
 
-    def stepper(self, count: int) -> Gtk.Grid:
-        grid = Gtk.Grid(column_homogeneous=True, column_spacing=16)
-        for index in range(count):
-            cell = Gtk.Box()
-            node = Gtk.Label(label=str(index + 1), css_classes=["node"])
-            if index == 0:
-                node.add_css_class("current")
-            cell.append(node)
-            if index < count - 1:
-                cell.append(
-                    Gtk.Box(
-                        css_classes=["rail"],
-                        hexpand=True,
-                        valign=Gtk.Align.CENTER,
-                        margin_start=8,
-                    )
-                )
-            grid.attach(cell, index, 0, 1, 1)
-        return grid
-
-    def step_tile(
-        self, finding: checks.Finding, current: bool, waiting: bool
-    ) -> Gtk.Box:
-        kind, detail = finding.kind, finding.detail
-        extra = None
-        if kind == "disk":
-            icon, color, state, level = (
-                "drive-harddisk-symbolic",
-                "orange",
-                _("FULL"),
-                "warn",
-            )
-            title = _("The disk is full")
-            text = _("Shows what takes up space. You choose what to delete.")
-            action, run = _("Fix"), lambda: self.nav.push(self.disk_page())
-            used = detail["used"] / detail["total"]
-            bar = Gtk.LevelBar(
-                min_value=0, max_value=1, value=used, css_classes=["disk"]
-            )
-            for name in ("low", "high", "full"):
-                bar.remove_offset_value(name)
-            extra = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-            extra.append(bar)
-            extra.append(
-                label(
-                    _("%(percent)d%% used · %(free)s free of %(total)s")
-                    % {
-                        "percent": round(used * 100),
-                        "free": GLib.format_size(detail["free"]),
-                        "total": GLib.format_size(detail["total"]),
-                    },
-                    "caption",
-                    "muted",
-                )
-            )
-        elif kind == "network":
-            icon, color, level = "network-wireless-offline-symbolic", "red", "bad"
-            state, title = _("NO CONNECTION"), _("No internet")
-            text = _("Connect to Wi-Fi, a network cable or a phone over USB.")
-            action, run = _("Connect"), self.open_network
-        elif kind == "update":
-            icon, color = "system-software-update-symbolic", "blue"
-            title = _("The update stopped halfway")
-            if waiting:
-                network_number = next(
-                    i for i, f in enumerate(self.findings, 1) if f.kind == "network"
-                )
-                state, level = _("WAITING"), "wait"
-                text = _("Needs internet. Fix item %d first.") % network_number
-            else:
-                state, level = _("INTERRUPTED"), "bad"
-                text = _("Finishes the update where it stopped.")
-            action, run = _("See what to do"), lambda: self.nav.push(self.update_page())
-        else:
-            icon, color, level = "video-display-symbolic", "purple", "warn"
-            title = _("The screen goes black")
-            if detail["safe_video"]:
-                state = _("SAFE MODE")
-                text = _("The screen is drawn without the video card, more slowly.")
-            else:
-                state = _("NO DRIVER")
-                text = _("The video card is missing the program that shows the image.")
-            action, run = _("See what to do"), lambda: self.nav.push(self.video_page())
-
-        tile = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=10,
-            css_classes=["tile"],
-            hexpand=True,
-        )
-        if current:
-            tile.add_css_class("current")
-        if waiting:
-            tile.add_css_class("waiting")
-        top = Gtk.Box(spacing=12)
-        top.append(chip(icon, color))
-        top.append(Gtk.Box(hexpand=True))
-        state_label = label(state, "state", level, wrap=False)
-        state_label.set_valign(Gtk.Align.CENTER)
-        top.append(state_label)
-        tile.append(top)
-        tile.append(label(title, "tile-title", chars=18))
-        tile.append(label(text, "tile-text", chars=24))
-        if extra:
-            tile.append(extra)
-        tile.append(Gtk.Box(vexpand=True))
-        if not waiting:
-            button = named_button(
-                action, f"{action}: {title}", "primary" if current else "ghost"
-            )
-            button.set_halign(Gtk.Align.START)
-            button.connect("clicked", lambda *_: run())
-            tile.append(button)
-        return tile
-
     def dock(self) -> Gtk.Box:
-        dock = Gtk.Box(spacing=2, css_classes=["dock"], halign=Gtk.Align.CENTER)
+        dock = Gtk.Box(spacing=6, css_classes=["panel"])
 
         def button(
-            icon: str, text: str | Gtk.Label, on_click: Callable[[], None]
+            icon: Gtk.Widget,
+            text: str | Gtk.Label,
+            on_click: Callable[[], None],
+            *classes,
         ) -> Gtk.Button:
             box = Gtk.Box(spacing=8)
-            box.append(Gtk.Image(icon_name=icon))
+            box.append(icon)
             box.append(text if isinstance(text, Gtk.Label) else Gtk.Label(label=text))
-            widget = Gtk.Button(child=box, css_classes=["flat"])
+            widget = Gtk.Button(child=box, css_classes=["flat", *classes])
             widget.connect("clicked", lambda *_: on_click())
             return widget
 
-        dock.append(
-            button(
-                "applications-engineering-symbolic",
-                _("Advanced"),
-                lambda: self.nav.push(self.advanced_page()),
-            )
-        )
+        logo = Gtk.Image(icon_name="big-logo", pixel_size=20)
+        dock.append(button(logo, _("Recovery"), self.go_home, "home"))
+        dock.append(Gtk.Box(hexpand=True))
+        self.network_icon = Gtk.Image()
+        self.update_network_icon()
+        dock.append(button(self.network_icon, self.network_label, self.open_network))
         dock.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
         dock.append(
-            button("network-wireless-symbolic", self.network_label, self.open_network)
-        )
-        dock.append(
             button(
-                "preferences-desktop-accessibility-symbolic",
-                _("Screen reader"),
-                self.toggle_screen_reader,
+                Gtk.Image(icon_name="system-log-out-symbolic"),
+                _("Back to login"),
+                lambda: self.confirm(
+                    _("Go back to the login screen?"), _("Back to login"), self.close
+                ),
             )
         )
-        dock.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
-        dock.append(button("system-log-out-symbolic", _("Back to login"), self.close))
         dock.append(
-            button("system-reboot-symbolic", _("Restart"), lambda: self.power("Reboot"))
+            button(
+                Gtk.Image(icon_name="system-reboot-symbolic"),
+                _("Restart"),
+                lambda: self.confirm(
+                    _("Restart the computer?"),
+                    _("Restart"),
+                    lambda: self.power("Reboot"),
+                ),
+            )
         )
         dock.append(
             button(
-                "system-shutdown-symbolic",
+                Gtk.Image(icon_name="system-shutdown-symbolic"),
                 _("Shut down"),
-                lambda: self.power("PowerOff"),
+                lambda: self.confirm(
+                    _("Shut down the computer?"),
+                    _("Shut down"),
+                    lambda: self.power("PowerOff"),
+                ),
             )
         )
         return dock
+
+    def go_home(self) -> None:
+        self.nav.pop_to_tag("home")
+
+    def update_network_icon(self) -> None:
+        kind = checks.connection_type()
+        self.network_icon.set_from_icon_name(
+            {
+                "802-3-ethernet": "network-wired-symbolic",
+                "802-11-wireless": "network-wireless-symbolic",
+            }.get(
+                kind,
+                "network-offline-symbolic"
+                if not kind
+                else "network-transmit-receive-symbolic",
+            )
+        )
+        self.network_label.set_label(
+            {
+                "802-3-ethernet": _("Internet by cable"),
+                "802-11-wireless": _("Wi-Fi"),
+                "": _("No internet"),
+            }.get(kind, _("Connected"))
+        )
+
+    def confirm(self, heading: str, action: str, run: Callable[[], None]) -> None:
+        """Ask before leaving: programs opened here close with the session,
+        and one of them may be changing the system (Pamac, a terminal)."""
+        dialog = Adw.AlertDialog(
+            heading=heading,
+            body=_("The programs opened from this screen will be closed."),
+        )
+        dialog.add_response("cancel", _("Cancel"))
+        dialog.add_response("go", action)
+        dialog.set_response_appearance("go", Adw.ResponseAppearance.SUGGESTED)
+        dialog.set_default_response("cancel")
+        dialog.set_close_response("cancel")
+        dialog.connect("response", lambda _d, r: r == "go" and run())
+        dialog.present(self)
 
     # Launchers -------------------------------------------------------------
 
@@ -725,6 +850,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             )
         self.home = self.home_page()
         self.nav.replace([self.home, result])
+        self.run_checks()
 
     def root_step(self, args: list[str]) -> Step:
         def step(done: Callable[[bool], None], line: Callable[[str], None]) -> None:
@@ -1038,105 +1164,180 @@ class RecoveryWindow(Adw.ApplicationWindow):
             ),
         )
 
-    def symptoms_page(self) -> Adw.NavigationPage:
-        tiles = [
-            option_tile(
-                "video-display-symbolic",
-                "purple",
+    def screen_page(self) -> Adw.NavigationPage:
+        return page(
+            _("The screen looks wrong"),
+            label(_("The screen looks wrong"), "detail-title"),
+            choice(
                 _("The screen goes black"),
-                _("Or shows the image wrong."),
+                _(
+                    "Options for the video card: a start without its driver, an earlier system core, the Driver Manager."
+                ),
+                _("See options"),
                 lambda: self.nav.push(self.video_page()),
+                primary=True,
             ),
-            option_tile(
-                "system-software-update-symbolic",
-                "blue",
-                _("The update stopped halfway"),
-                _("Or the computer was turned off during it."),
-                lambda: self.nav.push(self.update_page()),
-            ),
-            option_tile(
-                "network-wireless-symbolic",
-                "red",
-                _("No internet"),
-                _("Wi-Fi, cable or phone."),
-                self.open_network,
-            ),
-            option_tile(
-                "drive-harddisk-symbolic",
-                "orange",
-                _("The disk is full"),
-                _("Programs do not open or do not save."),
-                lambda: self.nav.push(self.disk_page()),
-            ),
-            option_tile(
-                "preferences-desktop-display-symbolic",
-                "slate",
-                _("The image is too big, too small or turned"),
-                _("Or the zoom does not go away."),
+            choice(
+                _("Too big, too small, rotated or zoomed in"),
+                _("Puts resolution, scale, zoom and rotation back to the defaults."),
+                _("See options"),
                 lambda: self.nav.push(self.display_page()),
             ),
-            option_tile(
-                "preferences-desktop-symbolic",
-                "green",
-                _("The desktop freezes or looks messy"),
-                _("Panels, icons or effects broke."),
-                lambda: self.nav.push(self.desktop_page()),
-            ),
-        ]
-        return page(
-            _("Choose by what I see"),
-            label(_("What are you seeing?"), "detail-title"),
-            tile_grid(tiles, 3),
         )
 
     def help_page(self) -> Adw.NavigationPage:
-        code = actions.help_code()
-        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        body.append(
-            Adw.Spinner(width_request=32, height_request=32, halign=Gtk.Align.START)
-        )
-        save = Gtk.Button(
-            label=_("Save the summary to a USB stick"),
-            halign=Gtk.Align.START,
-            css_classes=["ghost"],
-            sensitive=False,
-        )
-
-        def ready(text: str) -> None:
-            body.remove(body.get_first_child())
-            qr = qr_code(text)
-            if qr:
-                body.append(qr)
-            summary = label(text, "log")
-            summary.set_selectable(True)
-            body.append(Gtk.Expander(label=_("Show the summary"), child=summary))
-            save.connect(
-                "clicked", lambda *_: self.save_text(f"big-recovery-{code}.txt", text)
-            )
-            save.set_sensitive(True)
-
-        # inxi and the journal take seconds: never on the main loop.
-        findings, desktop_info = self.findings, self.desktop
-        threading.Thread(
-            target=lambda: GLib.idle_add(
-                ready, actions.report(code, desktop_info, findings)
+        """The forum and the Telegram group as codes for a phone, which works
+        when this computer's browser and password wallet do not, and the
+        computer's report as a link to send them."""
+        cards = Gtk.Box(spacing=16, homogeneous=True)
+        for title, url, note in (
+            (
+                _("BigLinux forum"),
+                "https://forum.biglinux.com.br",
+                _("Create a topic telling what happened. The answers stay saved."),
             ),
-            daemon=True,
-        ).start()
+            (
+                _("Telegram group"),
+                "https://t.me/biglinux",
+                _("Talk with the community in real time. Good for quick questions."),
+            ),
+        ):
+            cards.append(self.help_card(title, url, note))
+        tell = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=6, css_classes=["help-box"]
+        )
+        tell.append(label(_("What to tell"), "help-box-title"))
+        for line in (
+            _(
+                "1. What you did before the problem (for example: updated and turned off)."
+            ),
+            _("2. What appears on the screen after you log in."),
+            _("3. The link to the computer's report, beside this."),
+        ):
+            tell.append(label(line, "help-box-text"))
+        report = Gtk.Box(spacing=16, css_classes=["help-box"])
+        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, hexpand=True)
+        texts.append(label(_("Computer report"), "help-box-title"))
+        texts.append(
+            label(
+                _(
+                    "Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The link lasts 7 days."
+                ),
+                "help-box-text",
+                chars=40,
+            )
+        )
+        link = label("", "help-url", wrap=False)
+        link.set_selectable(True)
+        link.set_visible(False)
+        texts.append(link)
+        buttons = Gtk.Box(spacing=8)
+        create = named_button(
+            _("Create the report link"), _("Create the report link"), "primary"
+        )
+        save = named_button(
+            _("Save to a file"), _("Save the report to a file"), "ghost"
+        )
+        buttons.append(create)
+        buttons.append(save)
+        texts.append(buttons)
+        report.append(texts)
+        code_box = Gtk.Box(valign=Gtk.Align.CENTER)
+        report.append(code_box)
+
+        def uploaded(process: Gio.Subprocess, result: Gio.AsyncResult) -> None:
+            ok, out, err = process.communicate_utf8_finish(result)
+            create.set_sensitive(True)
+            if not (ok and process.get_successful() and out.strip()):
+                self.toast(err.strip() or _("The report could not be sent."))
+                return
+            url = out.strip()
+            link.set_label(url.removeprefix("https://"))
+            link.set_visible(True)
+            child = code_box.get_first_child()
+            if child:
+                code_box.remove(child)
+            qr = qr_code(url)
+            if qr:
+                qr.add_css_class("help-qr")
+                code_box.append(qr)
+
+        def create_link() -> None:
+            # The report goes to a service on the internet: only on request.
+            create.set_sensitive(False)
+            self.run_report(["--upload-report"], uploaded)
+
+        def save_file() -> None:
+            def chosen(dialog: Gtk.FileDialog, result: Gio.AsyncResult) -> None:
+                try:
+                    path = dialog.save_finish(result).get_path()
+                except GLib.Error:
+                    return  # the person cancelled the dialog
+                self.run_report(
+                    ["--save-report", path],
+                    lambda p, r: self.toast(
+                        _("Report saved.")
+                        if p.communicate_utf8_finish(r)[0] and p.get_successful()
+                        else _("The report could not be saved.")
+                    ),
+                )
+
+            Gtk.FileDialog(initial_name="big-hardware-info.html").save(
+                self, None, chosen
+            )
+
+        create.connect("clicked", lambda *_: create_link())
+        save.connect("clicked", lambda *_: save_file())
+        bottom = Gtk.Box(spacing=16, homogeneous=True)
+        bottom.append(tell)
+        bottom.append(report)
         return page(
             _("Ask for help"),
             label(_("Ask for help"), "detail-title"),
             label(
                 _(
-                    "Show this screen to someone who can help, or point your phone's camera "
-                    "at the square to send the summary."
+                    "Use your phone: it does not depend on this computer and works even if this one has no internet."
                 ),
                 "tile-text",
             ),
-            label(code, "code"),
-            body,
-            save,
+            cards,
+            bottom,
         )
+
+    def help_card(self, title: str, url: str, note: str) -> Gtk.Box:
+        card = Gtk.Box(spacing=20, css_classes=["help-box", "help-card"], hexpand=True)
+        qr = qr_code(url)
+        if qr:
+            qr.add_css_class("help-qr")
+            card.append(qr)
+        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, hexpand=True)
+        texts.append(label(title, "help-box-title"))
+        texts.append(label(_("Point the phone's camera, or type:"), "help-box-text"))
+        texts.append(label(url.removeprefix("https://"), "help-url", wrap=False))
+        texts.append(label(note, "help-box-text", chars=30))
+        browser = named_button(
+            _("Open in this computer's browser"),
+            f"{_("Open in this computer's browser")}: {title}",
+            "ghost",
+        )
+        browser.set_halign(Gtk.Align.START)
+        browser.set_margin_top(6)
+        browser.connect(
+            "clicked", lambda *_: Gtk.UriLauncher.new(url).launch(self, None, None)
+        )
+        texts.append(browser)
+        card.append(texts)
+        return card
+
+    def run_report(self, args: list[str], done) -> None:
+        if not shutil.which("big-hardware-info"):
+            self.toast(_("Big Hardware Info is not installed."))
+            return
+        process = Gio.Subprocess.new(
+            ["big-hardware-info", *args],
+            Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
+        )
+        process.communicate_utf8_async(None, None, done)
 
     def save_text(self, name: str, text: str) -> None:
         def chosen(dialog: Gtk.FileDialog, result: Gio.AsyncResult) -> None:
@@ -1189,47 +1390,3 @@ class RecoveryWindow(Adw.ApplicationWindow):
             )
         )
         return page(_("Go back to an earlier day"), *children)
-
-    def advanced_page(self) -> Adw.NavigationPage:
-        d = self.desktop
-        tiles = [
-            option_tile(
-                "utilities-terminal-symbolic",
-                "slate",
-                _("Terminal"),
-                _("Commands, for those who know them."),
-                lambda: self.launch(
-                    desktop.tools(d, "terminal"), _("No terminal is installed.")
-                ),
-            ),
-            option_tile(
-                "video-display-symbolic",
-                "purple",
-                _("Driver Manager"),
-                _("Video, Wi-Fi and printer drivers."),
-                lambda: self.launch(
-                    (("big-driver-manager",),),
-                    _("The Driver Manager is not installed."),
-                ),
-            ),
-            option_tile(
-                "emblem-system-symbolic",
-                "blue",
-                _("Control Center"),
-                _("Every setting of the system."),
-                lambda: self.launch(
-                    (("bigcontrolcenter",),) + desktop.tools(d, "settings"),
-                    _("No settings program is installed."),
-                ),
-            ),
-            option_tile(
-                "web-browser-symbolic",
-                "orange",
-                _("BigLinux forum"),
-                _("Questions and answers from the community."),
-                lambda: Gtk.UriLauncher(uri=FORUM).launch(self, None, None),
-            ),
-        ]
-        return page(
-            _("Advanced"), label(_("Advanced"), "detail-title"), tile_grid(tiles)
-        )
