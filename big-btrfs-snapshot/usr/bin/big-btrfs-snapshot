@@ -14,6 +14,13 @@
 # environment names (jq reads $HOME/.jq).
 export PATH=/usr/bin HOME=/root
 export TEXTDOMAIN=big-btrfs-snapshot
+# sudo and pkexec drop the language: the messages, and the boot menu the GRUB
+# generators write, take the system's.
+if [[ -z ${LANG:-} && -r /etc/locale.conf ]]; then
+	while IFS='=' read -r key value; do
+		[[ $key == LANG ]] && export LANG=${value//\"/}
+	done </etc/locale.conf
+fi
 
 CONFIG=/etc/big-btrfs-snapshot.conf
 TIMESHIFT_CONFIG=/etc/timeshift/timeshift.json
