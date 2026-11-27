@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import gettext
-import io
 import shutil
 import threading
 from collections.abc import Callable
@@ -18,6 +17,7 @@ ngettext = gettext.ngettext
 
 STYLE = Path(__file__).with_name("style.css")
 FORUM = "https://forum.biglinux.com.br"
+QR_BYTES = 600
 
 Step = Callable[[Callable[[bool], None], Callable[[str], None]], None]
 
@@ -134,27 +134,44 @@ def named_button(text: str, name: str, *classes: str) -> Gtk.Button:
     return button
 
 
-def qr_picture(text: str) -> Gtk.Widget | None:
-    """The summary as a QR code for a phone camera; None without python-qrcode."""
+def qr_code(text: str) -> Gtk.Widget | None:
+    """The start of the summary as a QR code for a phone camera, drawn from
+    its module matrix; None without python-qrcode. The whole summary is
+    shown and saved below it: past QR_BYTES a phone camera reads the squares
+    poorly from a screen."""
     try:
         import qrcode
-        from qrcode.image.pure import PyPNGImage
     except ImportError:
         return None
-    image = qrcode.make(
-        text.encode("utf-8"), image_factory=PyPNGImage, box_size=5, border=2
+    code = qrcode.QRCode(border=4, error_correction=qrcode.constants.ERROR_CORRECT_L)
+    code.add_data(text.encode("utf-8")[:QR_BYTES])
+    code.make(fit=True)
+    matrix = code.get_matrix()
+    module = 4
+
+    def draw(_area: Gtk.DrawingArea, cr, _width: int, _height: int) -> None:
+        cr.set_source_rgb(1, 1, 1)
+        cr.paint()
+        cr.set_source_rgb(0, 0, 0)
+        for y, row in enumerate(matrix):
+            for x, dark in enumerate(row):
+                if dark:
+                    cr.rectangle(x * module, y * module, module, module)
+        cr.fill()
+
+    side = len(matrix) * module
+    area = Gtk.DrawingArea(
+        content_width=side,
+        content_height=side,
+        halign=Gtk.Align.START,
+        accessible_role=Gtk.AccessibleRole.IMG,
     )
-    data = io.BytesIO()
-    image.save(data)
-    texture = Gdk.Texture.new_from_bytes(GLib.Bytes.new(data.getvalue()))
-    picture = Gtk.Picture(
-        paintable=texture, can_shrink=False, halign=Gtk.Align.START, css_classes=["qr"]
-    )
-    picture.update_property(
+    area.set_draw_func(draw)
+    area.update_property(
         [Gtk.AccessibleProperty.LABEL],
         [_("Square code with the summary, for a phone camera")],
     )
-    return picture
+    return area
 
 
 class RecoveryWindow(Adw.ApplicationWindow):
@@ -951,8 +968,40 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
     def help_page(self) -> Adw.NavigationPage:
         code = actions.help_code()
-        text = actions.report(code, self.desktop, self.findings)
-        children: list[Gtk.Widget] = [
+        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        body.append(
+            Adw.Spinner(width_request=32, height_request=32, halign=Gtk.Align.START)
+        )
+        save = Gtk.Button(
+            label=_("Save the summary to a USB stick"),
+            halign=Gtk.Align.START,
+            css_classes=["ghost"],
+            sensitive=False,
+        )
+
+        def ready(text: str) -> None:
+            body.remove(body.get_first_child())
+            qr = qr_code(text)
+            if qr:
+                body.append(qr)
+            summary = label(text, "log")
+            summary.set_selectable(True)
+            body.append(Gtk.Expander(label=_("Show the summary"), child=summary))
+            save.connect(
+                "clicked", lambda *_: self.save_text(f"big-recovery-{code}.txt", text)
+            )
+            save.set_sensitive(True)
+
+        # inxi and the journal take seconds: never on the main loop.
+        findings, desktop_info = self.findings, self.desktop
+        threading.Thread(
+            target=lambda: GLib.idle_add(
+                ready, actions.report(code, desktop_info, findings)
+            ),
+            daemon=True,
+        ).start()
+        return page(
+            _("Ask for help"),
             label(_("Ask for help"), "detail-title"),
             label(
                 _(
@@ -962,23 +1011,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 "tile-text",
             ),
             label(code, "code"),
-        ]
-        qr = qr_picture(text)
-        if qr:
-            children.append(qr)
-        summary = label(text, "log")
-        summary.set_selectable(True)
-        children.append(Gtk.Expander(label=_("Show the summary"), child=summary))
-        save = Gtk.Button(
-            label=_("Save the summary to a USB stick"),
-            halign=Gtk.Align.START,
-            css_classes=["ghost"],
+            body,
+            save,
         )
-        save.connect(
-            "clicked", lambda *_: self.save_text(f"big-recovery-{code}.txt", text)
-        )
-        children.append(save)
-        return page(_("Ask for help"), *children)
 
     def save_text(self, name: str, text: str) -> None:
         def chosen(dialog: Gtk.FileDialog, result: Gio.AsyncResult) -> None:

@@ -78,7 +78,9 @@ def _package_manager_running(proc: Path = PROC) -> bool:
         if not process.name.isdigit():
             continue
         try:
-            if (process / "comm").read_text(encoding="utf-8").strip() in PACKAGE_MANAGERS:
+            if (process / "comm").read_text(
+                encoding="utf-8"
+            ).strip() in PACKAGE_MANAGERS:
                 return True
         except OSError:
             continue  # ended while being read
