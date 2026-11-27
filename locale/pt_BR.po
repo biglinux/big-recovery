@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 02:14-0300\n"
+"POT-Creation-Date: 2026-11-27 02:19-0300\n"
 "PO-Revision-Date: 2026-11-27 01:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -48,6 +48,16 @@ msgid "%d problem found"
 msgid_plural "%d problems, in the order they need to be fixed"
 msgstr[0] "%d problema encontrado"
 msgstr[1] "%d problemas, na ordem em que precisam ser resolvidos"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Fix all in order"
+msgstr "Resolver tudo em ordem"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Frees system space and finishes the update. Asks before anything else."
+msgstr ""
+"Libera espaço do sistema e conclui a atualização. Pergunta antes de qualquer "
+"outra coisa."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No problem was found automatically. Choose below what you are seeing."
@@ -90,6 +100,22 @@ msgstr "Voltar a um dia anterior"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undoes changes to the system made after that day."
 msgstr "Desfaz mudanças no sistema feitas depois desse dia."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet, then choose Fix all in order again."
+msgstr "Conecte à internet e escolha Resolver tudo em ordem de novo."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Deleting temporary files"
+msgstr "Apagando arquivos temporários"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Fixing in order"
+msgstr "Resolvendo em ordem"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Check the items that are left, if any."
+msgstr "Veja os itens que restaram, se houver."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "FULL"
@@ -293,10 +319,6 @@ msgstr "Liberar %s"
 #, python-format
 msgid "%(size)s · %(what)s"
 msgstr "%(size)s · %(what)s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "Apagando arquivos temporários"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Emptying the trash"

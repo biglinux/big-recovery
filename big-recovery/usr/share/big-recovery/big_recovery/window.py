@@ -236,6 +236,22 @@ class RecoveryWindow(Adw.ApplicationWindow):
             )
             found.set_valign(Gtk.Align.CENTER)
             head.append(found)
+            if any(f.kind in ("disk", "update") for f in self.findings):
+                run_all = Gtk.Button(
+                    label=_("Fix all in order"),
+                    css_classes=["ghost"],
+                    valign=Gtk.Align.CENTER,
+                )
+                run_all.update_property(
+                    [Gtk.AccessibleProperty.DESCRIPTION],
+                    [
+                        _(
+                            "Frees system space and finishes the update. Asks before anything else."
+                        )
+                    ],
+                )
+                run_all.connect("clicked", lambda *_: self.fix_all())
+                head.append(run_all)
         column.append(head)
 
         if count:
@@ -302,6 +318,35 @@ class RecoveryWindow(Adw.ApplicationWindow):
         )
         return Adw.NavigationPage(
             title=_("System Recovery"), child=scroller, tag="home"
+        )
+
+    def fix_all(self) -> None:
+        """The fixes that delete nothing of the person's and can be done
+        again, in order: space (temporary files, old package copies and
+        records; never the trash), then the update. No internet stops it at
+        the network settings; the video driver always asks."""
+        if self.has("update") and self.has("network"):
+            self.open_network()
+            self.toast(
+                _("Connect to the internet, then choose Fix all in order again.")
+            )
+            return
+        steps: list[Step] = []
+        if self.has("disk"):
+            steps.append(
+                self.local_step(
+                    _("Deleting temporary files"),
+                    lambda: actions.empty_dir(actions.USER_CACHE),
+                )
+            )
+            steps.append(self.root_step(["free-space", "journal", "packages"]))
+        if self.has("update"):
+            steps.append(self.root_step(["finish-update"]))
+        self.run_steps(
+            _("Fixing in order"),
+            steps,
+            _("Check the items that are left, if any."),
+            restart=self.has("update"),
         )
 
     def has(self, kind: str) -> bool:
