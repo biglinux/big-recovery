@@ -1238,8 +1238,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
         save = named_button(
             _("Save to a file"), _("Save the report to a file"), "ghost"
         )
+        waiting = Adw.Spinner(width_request=20, height_request=20, visible=False)
         buttons.append(create)
         buttons.append(save)
+        buttons.append(waiting)
         texts.append(buttons)
         report.append(texts)
         code_box = Gtk.Box(valign=Gtk.Align.CENTER)
@@ -1248,6 +1250,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         def uploaded(process: Gio.Subprocess, result: Gio.AsyncResult) -> None:
             ok, out, err = process.communicate_utf8_finish(result)
             create.set_sensitive(True)
+            waiting.set_visible(False)
             if not (ok and process.get_successful() and out.strip()):
                 self.toast(err.strip() or _("The report could not be sent."))
                 return
@@ -1265,6 +1268,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         def create_link() -> None:
             # The report goes to a service on the internet: only on request.
             create.set_sensitive(False)
+            waiting.set_visible(True)
             self.run_report(["--upload-report"], uploaded)
 
         def save_file() -> None:
