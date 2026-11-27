@@ -25,6 +25,8 @@ class Desktop:
 
 
 NETWORK_FALLBACK = (("nm-connection-editor",),)
+# GNOME's settings exit at once unless the session names itself GNOME.
+GNOME_SETTINGS = "XDG_CURRENT_DESKTOP=GNOME"
 
 KDE = Desktop(
     name="kde",
@@ -37,10 +39,10 @@ KDE = Desktop(
 GNOME = Desktop(
     name="gnome",
     journal_match="SYSLOG_IDENTIFIER=gnome-shell",
-    network=(("gnome-control-center", "wifi"),),
+    network=((GNOME_SETTINGS, "gnome-control-center", "wifi"),),
     files=(("nautilus",),),
     terminal=(("ptyxis",), ("kgx",), ("gnome-terminal",)),
-    settings=(("gnome-control-center",),),
+    settings=((GNOME_SETTINGS, "gnome-control-center"),),
 )
 BIGDESKTOP = Desktop(
     name="bigdesktop",
@@ -52,12 +54,12 @@ BIGDESKTOP = Desktop(
     # NetworkManager's own nmtui lists the Wi-Fi networks to join.
     network=(
         ("kcmshell6", "kcm_networkmanagement"),
-        ("gnome-control-center", "wifi"),
+        (GNOME_SETTINGS, "gnome-control-center", "wifi"),
         ("bigterminal", "--close-after-execute", "-e", "nmtui", "connect"),
     ),
     files=(("bigfiles",), ("nautilus",), ("dolphin",)),
     terminal=(("bigterminal",), ("kgx",), ("konsole",)),
-    settings=(("gnome-control-center",), ("systemsettings",)),
+    settings=((GNOME_SETTINGS, "gnome-control-center"), ("systemsettings",)),
 )
 DESKTOPS = (KDE, GNOME, BIGDESKTOP)
 # Installed desktops by the program that starts them, for an account whose
@@ -109,19 +111,26 @@ def last_desktop() -> Desktop:
 
 def launch(commands: tuple[tuple[str, ...], ...]) -> bool:
     """Start the first installed command with an activation token, so the
-    compositor brings its window to the front; False when none is installed."""
-    for argv in commands:
+    compositor brings its window to the front; False when none is installed.
+    A command may start with NAME=value words, set for that program only."""
+    for command in commands:
+        program = next(i for i, word in enumerate(command) if "=" not in word)
+        argv = command[program:]
         if shutil.which(argv[0]):
             info = Gio.AppInfo.create_from_commandline(
                 " ".join(GLib.shell_quote(arg) for arg in argv),
                 None,
                 Gio.AppInfoCreateFlags.NONE,
             )
+            context = Gdk.Display.get_default().get_app_launch_context()
+            for assignment in command[:program]:
+                name, value = assignment.split("=", 1)
+                context.setenv(name, value)
             # No session manager adopts our orphans, and pkexec refuses to run
             # once reparented to PID 1, so the child stays ours and is reaped here.
             info.launch_uris_as_manager(
                 [],
-                Gdk.Display.get_default().get_app_launch_context(),
+                context,
                 GLib.SpawnFlags.SEARCH_PATH | GLib.SpawnFlags.DO_NOT_REAP_CHILD,
                 None,
                 None,
