@@ -12,6 +12,7 @@ depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit' 'polkit-gnome' '
          'python-qrcode' 'inxi')
 optdepends=(
     'big-driver-manager-cli: the Safe graphics start and video driver repair'
+    'biglinux-driver-manager>=1:26.11.27: the Driver Manager on its video page'
     'biglinux-config: restore desktop settings'
     'timeshift: restore points'
     'grub: start once with another kernel or without the video driver'

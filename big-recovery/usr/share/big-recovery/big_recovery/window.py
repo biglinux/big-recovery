@@ -929,7 +929,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 ),
                 _("Open"),
                 lambda: self.launch(
-                    (("big-driver-manager",),),
+                    (("big-driver-manager", "--page", "video"),),
                     _("The Driver Manager is not installed."),
                 ),
                 primary=True,
