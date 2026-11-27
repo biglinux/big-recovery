@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 04:13-0300\n"
+"POT-Creation-Date: 2026-11-27 14:06-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,6 +32,7 @@ msgid "Type the password of the network “%s”."
 msgstr "Upišite lozinku mreže „%s”."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -49,187 +50,280 @@ msgid "System Recovery"
 msgstr "Oporavak sustava"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected"
-msgstr "Povezano"
+msgid "Checking the computer…"
+msgstr "Provjera računala…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No internet"
-msgstr "Nema interneta"
+msgid "Disk space"
+msgstr "Prostor na disku"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SYSTEM RECOVERY"
-msgstr "OPORAVAK SUSTAVA"
+msgid "Update"
+msgstr "Ažuriranje"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Start here"
-msgstr "Počnite ovdje"
+msgid "Internet"
+msgstr "Internet"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%d problem found"
-msgid_plural "%d problems, in the order they need to be fixed"
-msgstr[0] "Pronađen je %d problem"
-msgstr[1] "%d problema, redoslijedom kojim ih treba riješiti"
-msgstr[2] "%d problema, redoslijedom kojim ih treba riješiti"
+msgid "Video card"
+msgstr "Grafička kartica"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix all in order"
-msgstr "Riješi sve redom"
+msgid "Need help solving problems in the system?"
+msgstr "Trebate pomoć s problemima u sustavu?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Frees system space and finishes the update. Asks before anything else."
-msgstr ""
-"Oslobađa prostor sustava i dovršava ažuriranje. Za sve ostalo najprije pita."
+msgid "The screen looks wrong"
+msgstr "Zaslon ne izgleda kako treba"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No problem was found automatically. Choose below what you are seeing."
-msgstr "Nijedan problem nije automatski pronađen. Ispod odaberite što vidite."
+msgid "Black, too big or too small, rotated or zoomed in."
+msgstr "Crn, prevelik ili premalen, okrenut ili uvećan."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "MORE OPTIONS"
-msgstr "VIŠE MOGUĆNOSTI"
+msgid "The desktop freezes"
+msgstr "Radna površina se zamrzava"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save my files"
-msgstr "Spremi moje datoteke"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Copy documents and photos to a USB stick."
-msgstr "Kopirajte dokumente i fotografije na USB stick."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Choose by what I see"
-msgstr "Odaberi prema onome što vidim"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen, internet, disk, update or image size."
-msgstr "Zaslon, internet, disk, ažuriranje ili veličina slike."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Ask for help"
-msgstr "Zatraži pomoć"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "A summary to send from your phone."
-msgstr "Sažetak za slanje s telefona."
+msgid "Or the panel and the icons are gone or out of place."
+msgstr "Ili su ploča i ikone nestale ili nisu na mjestu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
 msgstr "Vrati se na raniji dan"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Undoes changes to the system made after that day."
-msgstr "Poništava promjene u sustavu napravljene nakon toga dana."
+msgid "Undoes changes made to the system after that day."
+msgstr "Poništava promjene sustava nakon toga dana."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet, then choose Fix all in order again."
-msgstr "Povežite se na internet, a zatim ponovno odaberite „Riješi sve redom”."
+msgid "Ask for help"
+msgstr "Zatraži pomoć"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "Brisanje privremenih datoteka"
+msgid "Forum and Telegram, from your phone."
+msgstr "Forum i Telegram, s vašeg telefona."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fixing in order"
-msgstr "Rješavanje redom"
+msgid "Tools"
+msgstr "Alati"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Check the items that are left, if any."
-msgstr "Provjerite preostale stavke, ako ih ima."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "FULL"
-msgstr "PUN"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The disk is full"
-msgstr "Disk je pun"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Shows what takes up space. You choose what to delete."
-msgstr "Prikazuje što zauzima prostor. Vi birate što izbrisati."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix"
-msgstr "Riješi"
+msgid "Checking…"
+msgstr "Provjera…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "%(percent)d%% used · %(free)s free of %(total)s"
-msgstr "%(percent)d%% zauzeto · %(free)s slobodno od %(total)s"
+msgid "%d problem found"
+msgid_plural "%d problems found"
+msgstr[0] "Pronađen je %d problem"
+msgstr[1] "Pronađena su %d problema"
+msgstr[2] "Pronađeno je %d problema"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO CONNECTION"
-msgstr "NEMA VEZE"
+msgid ""
+"Fix them in the order of the numbers: without free space, the update cannot "
+"finish."
+msgstr ""
+"Rješavajte ih redoslijedom brojeva: bez slobodnog prostora ažuriranje se ne "
+"može dovršiti."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to Wi-Fi, a network cable or a phone over USB."
-msgstr "Povežite se na Wi-Fi, mrežni kabel ili telefon preko USB-a."
+msgid "Is something else happening?"
+msgstr "Događa li se nešto drugo?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "Ažuriranje je stalo na pola puta"
+msgid "The automatic check did not identify problems."
+msgstr "Automatska provjera nije pronašla probleme."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "WAITING"
-msgstr "ČEKA"
+msgid "Free space before continuing."
+msgstr "Najprije oslobodite prostor."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first."
+msgstr "Najprije se povežite na internet."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "Needs internet. Fix item %d first."
-msgstr "Treba internet. Najprije riješite stavku %d."
+msgid "%(free)s free of %(total)s"
+msgstr "Slobodno %(free)s od %(total)s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "INTERRUPTED"
-msgstr "PREKINUTO"
+msgid "The last one finished"
+msgstr "Posljednje je dovršeno"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Finishes the update where it stopped."
-msgstr "Dovršava ažuriranje od mjesta gdje je stalo."
+msgid "Connected by cable"
+msgstr "Povezano kabelom"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "See what to do"
-msgstr "Što učiniti"
+msgid "Connected to Wi-Fi"
+msgstr "Povezano na Wi-Fi"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen goes black"
-msgstr "Zaslon postaje crn"
+msgid "Connected"
+msgstr "Povezano"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SAFE MODE"
-msgstr "SIGURNI NAČIN"
+#, python-format
+msgid "Driver in use: %s"
+msgstr "Upravljački program u upotrebi: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen is drawn without the video card, more slowly."
-msgstr "Slika se iscrtava bez grafičke kartice, sporije."
+msgid "No problem seen"
+msgstr "Nije uočen problem"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO DRIVER"
-msgstr "NEMA UPRAVLJAČKOG PROGRAMA"
+#, python-format
+msgid "Only %(free)s free of %(total)s"
+msgstr "Slobodno samo %(free)s od %(total)s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The video card is missing the program that shows the image."
-msgstr "Grafičkoj kartici nedostaje program koji prikazuje sliku."
+msgid "Free space"
+msgstr "Oslobodi prostor"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Advanced"
-msgstr "Napredno"
+msgid "No connection"
+msgstr "Nema veze"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen reader"
-msgstr "Čitač zaslona"
+#, python-format
+msgid "Stopped halfway on %s"
+msgstr "Stalo na pola puta %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Stopped halfway"
+msgstr "Stalo na pola puta"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Continue the update"
+msgstr "Nastavi ažuriranje"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drawn without the video card driver (safe mode)"
+msgstr "Prikaz bez upravljačkog programa grafičke kartice (siguran način)"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The video card driver did not start"
+msgstr "Upravljački program grafičke kartice nije se pokrenuo"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See options"
+msgstr "Pogledaj mogućnosti"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "My files"
+msgstr "Moje datoteke"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Copy, view or delete files."
+msgstr "Kopirajte, pregledajte ili izbrišite datoteke."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Programs"
+msgstr "Programi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install or remove programs."
+msgstr "Instalirajte ili uklonite programe."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Pamac is not installed."
+msgstr "Pamac nije instaliran."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drivers"
+msgstr "Upravljački programi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video, Wi-Fi and printer."
+msgstr "Video, Wi-Fi i pisač."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The Driver Manager is not installed."
+msgstr "Upravitelj upravljačkih programa nije instaliran."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer information"
+msgstr "Podaci o računalu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "To show whoever is helping."
+msgstr "Za prikaz onome tko pomaže."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Big Hardware Info is not installed."
+msgstr "Big Hardware Info nije instaliran."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Control Center"
+msgstr "Centar za upravljanje"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "All the settings."
+msgstr "Sve postavke."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No settings program is installed."
+msgstr "Nije instaliran nijedan program za postavke."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "Terminal"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "For those who use commands."
+msgstr "Za one koji koriste naredbe."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No terminal is installed."
+msgstr "Nije instaliran nijedan terminal."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery"
+msgstr "Oporavak"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
 msgstr "Natrag na prijavu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to the login screen?"
+msgstr "Vratiti se na zaslon za prijavu?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart"
 msgstr "Ponovno pokreni"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart the computer?"
+msgstr "Ponovno pokrenuti računalo?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Shut down"
 msgstr "Isključi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down the computer?"
+msgstr "Isključiti računalo?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet by cable"
+msgstr "Internet kabelom"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No internet"
+msgstr "Nema interneta"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The programs opened from this screen will be closed."
+msgstr "Programi otvoreni s ovog zaslona bit će zatvoreni."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No network settings program is installed."
@@ -326,10 +420,6 @@ msgid "Measuring…"
 msgstr "Mjerenje…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free space"
-msgstr "Oslobodi prostor"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Free %s"
 msgstr "Oslobodi %s"
@@ -338,6 +428,10 @@ msgstr "Oslobodi %s"
 #, python-format
 msgid "%(size)s · %(what)s"
 msgstr "%(size)s · %(what)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Deleting temporary files"
+msgstr "Brisanje privremenih datoteka"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Emptying the trash"
@@ -361,6 +455,10 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only what is switched on is deleted."
 msgstr "Briše se samo ono što je uključeno."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "Ažuriranje je stalo na pola puta"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -404,6 +502,10 @@ msgstr ""
 "Ažuriranje je dovršeno. Ponovno pokrenite računalo da biste ga koristili."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen goes black"
+msgstr "Zaslon postaje crn"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program that makes the video card show the image did not start. Choose "
 "one way, in this order."
@@ -426,10 +528,6 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open"
 msgstr "Otvori"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The Driver Manager is not installed."
-msgstr "Upravitelj upravljačkih programa nije instaliran."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Start once without the video card"
@@ -532,48 +630,106 @@ msgid "BigLinux Config is not installed."
 msgstr "BigLinux Config nije instaliran."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or shows the image wrong."
-msgstr "Ili prikazuje sliku pogrešno."
+msgid ""
+"Options for the video card: a start without its driver, an earlier system "
+"core, the Driver Manager."
+msgstr ""
+"Mogućnosti za grafičku karticu: pokretanje bez njezina upravljačkog "
+"programa, ranija jezgra sustava, Upravitelj upravljačkih programa."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the computer was turned off during it."
-msgstr "Ili je računalo isključeno tijekom njega."
+msgid "Too big, too small, rotated or zoomed in"
+msgstr "Preveliko, premalo, okrenuto ili uvećano"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Wi-Fi, cable or phone."
-msgstr "Wi-Fi, kabel ili telefon."
+msgid "Puts resolution, scale, zoom and rotation back to the defaults."
+msgstr ""
+"Vraća razlučivost, skaliranje, zumiranje i rotaciju na zadane vrijednosti."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Programs do not open or do not save."
-msgstr "Programi se ne otvaraju ili ne spremaju."
+msgid "BigLinux forum"
+msgstr "BigLinux forum"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the zoom does not go away."
-msgstr "Ili zumiranje ne nestaje."
+msgid "Create a topic telling what happened. The answers stay saved."
+msgstr "Otvorite temu i opišite što se dogodilo. Odgovori ostaju spremljeni."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Panels, icons or effects broke."
-msgstr "Ploče, ikone ili efekti su se pokvarili."
+msgid "Telegram group"
+msgstr "Telegram grupa"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "What are you seeing?"
-msgstr "Što vidite?"
+msgid "Talk with the community in real time. Good for quick questions."
+msgstr "Razgovarajte sa zajednicom u stvarnom vremenu. Dobro za brza pitanja."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save the summary to a USB stick"
-msgstr "Spremi sažetak na USB stick"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Show the summary"
-msgstr "Prikaži sažetak"
+msgid "What to tell"
+msgstr "Što navesti"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"Show this screen to someone who can help, or point your phone's camera at "
-"the square to send the summary."
+"1. What you did before the problem (for example: updated and turned off)."
+msgstr "1. Što ste radili prije problema (na primjer: ažurirali i isključili)."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "2. What appears on the screen after you log in."
+msgstr "2. Što se pojavi na zaslonu nakon prijave."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "3. The link to the computer's report, beside this."
+msgstr "3. Poveznicu na izvještaj o računalu, pokraj ovoga."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer report"
+msgstr "Izvještaj o računalu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The "
+"link lasts 7 days."
 msgstr ""
-"Pokažite ovaj zaslon nekome tko može pomoći ili usmjerite kameru telefona "
-"prema kvadratu kako biste poslali sažetak."
+"Izrađuje ga Big Hardware Info, bez serijskih brojeva, MAC i IP adresa. "
+"Poveznica vrijedi 7 dana."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create the report link"
+msgstr "Izradi poveznicu na izvještaj"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the report to a file"
+msgstr "Spremi izvještaj u datoteku"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save to a file"
+msgstr "Spremi u datoteku"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be sent."
+msgstr "Izvještaj nije moguće poslati."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "Izvještaj je spremljen."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be saved."
+msgstr "Izvještaj nije moguće spremiti."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Use your phone: it does not depend on this computer and works even if this "
+"one has no internet."
+msgstr ""
+"Koristite telefon: ne ovisi o ovom računalu i radi čak i ako ovo računalo "
+"nema internet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Point the phone's camera, or type:"
+msgstr "Usmjerite kameru telefona ili upišite:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open in this computer's browser"
+msgstr "Otvori u pregledniku ovog računala"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Summary saved."
@@ -604,46 +760,6 @@ msgid "Restore points also appear in the menu shown when the computer starts."
 msgstr ""
 "Točke vraćanja pojavljuju se i u izborniku koji se prikazuje pri pokretanju "
 "računala."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Terminal"
-msgstr "Terminal"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Commands, for those who know them."
-msgstr "Naredbe, za one koji ih znaju."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No terminal is installed."
-msgstr "Nije instaliran nijedan terminal."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Driver Manager"
-msgstr "Upravitelj upravljačkih programa"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Video, Wi-Fi and printer drivers."
-msgstr "Upravljački programi za grafiku, Wi-Fi i pisač."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Control Center"
-msgstr "Centar za upravljanje"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Every setting of the system."
-msgstr "Sve postavke sustava."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No settings program is installed."
-msgstr "Nije instaliran nijedan program za postavke."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "BigLinux forum"
-msgstr "BigLinux forum"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Questions and answers from the community."
-msgstr "Pitanja i odgovori zajednice."
 
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"

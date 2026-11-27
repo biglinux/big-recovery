@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 04:13-0300\n"
+"POT-Creation-Date: 2026-11-27 14:06-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,6 +31,7 @@ msgid "Type the password of the network “%s”."
 msgstr "“%s” 네트워크의 비밀번호를 입력하세요."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancel"
 msgstr "취소"
 
@@ -48,186 +49,277 @@ msgid "System Recovery"
 msgstr "시스템 복구"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected"
-msgstr "연결됨"
+msgid "Checking the computer…"
+msgstr "컴퓨터를 확인하는 중…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No internet"
-msgstr "인터넷 없음"
+msgid "Disk space"
+msgstr "디스크 공간"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SYSTEM RECOVERY"
-msgstr "시스템 복구"
+msgid "Update"
+msgstr "업데이트"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Start here"
-msgstr "여기서 시작"
+msgid "Internet"
+msgstr "인터넷"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%d problem found"
-msgid_plural "%d problems, in the order they need to be fixed"
-msgstr[0] "문제 %d개, 해결할 순서대로 표시"
+msgid "Video card"
+msgstr "그래픽 카드"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix all in order"
-msgstr "순서대로 모두 해결"
+msgid "Need help solving problems in the system?"
+msgstr "시스템 문제를 해결하는 데 도움이 필요하십니까?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Frees system space and finishes the update. Asks before anything else."
-msgstr ""
-"시스템 공간을 확보하고 업데이트를 마칩니다. 그 밖의 작업은 하기 전에 먼저 묻"
-"습니다."
+msgid "The screen looks wrong"
+msgstr "화면이 이상합니다"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No problem was found automatically. Choose below what you are seeing."
-msgstr "자동으로 찾은 문제가 없습니다. 지금 보이는 상황을 아래에서 고르십시오."
+msgid "Black, too big or too small, rotated or zoomed in."
+msgstr "검게 나오거나, 너무 크거나 작거나, 돌아가 있거나 확대되어 있습니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "MORE OPTIONS"
-msgstr "기타 옵션"
+msgid "The desktop freezes"
+msgstr "데스크톱이 멈춥니다"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save my files"
-msgstr "내 파일 저장"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Copy documents and photos to a USB stick."
-msgstr "문서와 사진을 USB 메모리에 복사합니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Choose by what I see"
-msgstr "보이는 상황으로 고르기"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen, internet, disk, update or image size."
-msgstr "화면, 인터넷, 디스크, 업데이트 또는 표시 크기."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Ask for help"
-msgstr "도움 요청"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "A summary to send from your phone."
-msgstr "휴대폰으로 보낼 수 있는 요약입니다."
+msgid "Or the panel and the icons are gone or out of place."
+msgstr "또는 패널과 아이콘이 사라졌거나 제자리에 없습니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
 msgstr "이전 날짜로 되돌리기"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Undoes changes to the system made after that day."
-msgstr "그날 이후 시스템에 생긴 변경 사항을 되돌립니다."
+msgid "Undoes changes made to the system after that day."
+msgstr "그날 이후 시스템에 생긴 변경을 되돌립니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet, then choose Fix all in order again."
-msgstr "인터넷에 연결한 다음 '순서대로 모두 해결'을 다시 고르십시오."
+msgid "Ask for help"
+msgstr "도움 요청"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "임시 파일을 삭제하는 중"
+msgid "Forum and Telegram, from your phone."
+msgstr "휴대폰에서 포럼과 Telegram으로."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fixing in order"
-msgstr "순서대로 해결하는 중"
+msgid "Tools"
+msgstr "도구"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Check the items that are left, if any."
-msgstr "남은 항목이 있으면 확인하십시오."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "FULL"
-msgstr "가득 참"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The disk is full"
-msgstr "디스크가 가득 찼습니다"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Shows what takes up space. You choose what to delete."
-msgstr "무엇이 공간을 차지하는지 보여 줍니다. 삭제할 항목은 직접 고릅니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix"
-msgstr "해결"
+msgid "Checking…"
+msgstr "확인하는 중…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "%(percent)d%% used · %(free)s free of %(total)s"
-msgstr "%(percent)d%% 사용 · %(total)s 중 %(free)s 남음"
+msgid "%d problem found"
+msgid_plural "%d problems found"
+msgstr[0] "문제 %d개를 찾았습니다"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO CONNECTION"
+msgid ""
+"Fix them in the order of the numbers: without free space, the update cannot "
+"finish."
+msgstr ""
+"번호 순서대로 해결하십시오. 여유 공간이 없으면 업데이트를 마칠 수 없습니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Is something else happening?"
+msgstr "다른 문제도 있습니까?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The automatic check did not identify problems."
+msgstr "자동 검사에서 문제를 찾지 못했습니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free space before continuing."
+msgstr "계속하기 전에 공간을 확보하십시오."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first."
+msgstr "먼저 인터넷에 연결하십시오."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%(free)s free of %(total)s"
+msgstr "%(total)s 중 %(free)s 남음"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The last one finished"
+msgstr "마지막 업데이트를 마쳤습니다"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected by cable"
+msgstr "케이블로 연결됨"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected to Wi-Fi"
+msgstr "Wi-Fi에 연결됨"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected"
+msgstr "연결됨"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Driver in use: %s"
+msgstr "사용 중인 드라이버: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No problem seen"
+msgstr "보이는 문제 없음"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Only %(free)s free of %(total)s"
+msgstr "%(total)s 중 %(free)s만 남음"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free space"
+msgstr "공간 확보"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No connection"
 msgstr "연결 없음"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to Wi-Fi, a network cable or a phone over USB."
-msgstr "Wi-Fi, 네트워크 케이블 또는 USB로 연결한 휴대폰으로 연결하십시오."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "업데이트가 중간에 멈췄습니다"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "WAITING"
-msgstr "대기 중"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "Needs internet. Fix item %d first."
-msgstr "인터넷이 필요합니다. 먼저 %d번 항목을 해결하십시오."
+msgid "Stopped halfway on %s"
+msgstr "%s에 중간에 멈춤"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "INTERRUPTED"
-msgstr "중단됨"
+msgid "Stopped halfway"
+msgstr "중간에 멈춤"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Finishes the update where it stopped."
-msgstr "멈춘 곳부터 업데이트를 마칩니다."
+msgid "Continue the update"
+msgstr "업데이트 계속하기"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "See what to do"
-msgstr "해결 방법 보기"
+msgid "Drawn without the video card driver (safe mode)"
+msgstr "그래픽 카드 드라이버 없이 표시 중(안전 모드)"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen goes black"
-msgstr "화면이 검게 나옵니다"
+msgid "The video card driver did not start"
+msgstr "그래픽 카드 드라이버가 시작되지 않았습니다"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SAFE MODE"
-msgstr "안전 모드"
+msgid "See options"
+msgstr "방법 보기"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen is drawn without the video card, more slowly."
-msgstr "그래픽 카드 없이 화면을 그리므로 더 느립니다."
+msgid "My files"
+msgstr "내 파일"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO DRIVER"
-msgstr "드라이버 없음"
+msgid "Copy, view or delete files."
+msgstr "파일을 복사하거나 보거나 삭제합니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The video card is missing the program that shows the image."
-msgstr "그래픽 카드에 화면을 표시하는 프로그램이 없습니다."
+msgid "Programs"
+msgstr "프로그램"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Advanced"
-msgstr "고급"
+msgid "Install or remove programs."
+msgstr "프로그램을 설치하거나 제거합니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen reader"
-msgstr "스크린 리더"
+msgid "Pamac is not installed."
+msgstr "Pamac이 설치되어 있지 않습니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drivers"
+msgstr "드라이버"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video, Wi-Fi and printer."
+msgstr "그래픽, Wi-Fi, 프린터."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The Driver Manager is not installed."
+msgstr "드라이버 관리자가 설치되어 있지 않습니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer information"
+msgstr "컴퓨터 정보"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "To show whoever is helping."
+msgstr "도와주는 사람에게 보여 줄 정보입니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Big Hardware Info is not installed."
+msgstr "Big Hardware Info가 설치되어 있지 않습니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Control Center"
+msgstr "컨트롤 센터"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "All the settings."
+msgstr "모든 설정."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No settings program is installed."
+msgstr "설정 프로그램이 설치되어 있지 않습니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "터미널"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "For those who use commands."
+msgstr "명령어를 쓰는 분을 위한 도구."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No terminal is installed."
+msgstr "터미널이 설치되어 있지 않습니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery"
+msgstr "복구"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
 msgstr "로그인으로 돌아가기"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to the login screen?"
+msgstr "로그인 화면으로 돌아가시겠습니까?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart"
 msgstr "다시 시작"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart the computer?"
+msgstr "컴퓨터를 다시 시작하시겠습니까?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Shut down"
 msgstr "시스템 종료"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down the computer?"
+msgstr "컴퓨터를 종료하시겠습니까?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet by cable"
+msgstr "유선 인터넷"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No internet"
+msgstr "인터넷 없음"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The programs opened from this screen will be closed."
+msgstr "이 화면에서 연 프로그램은 닫힙니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No network settings program is installed."
@@ -324,10 +416,6 @@ msgid "Measuring…"
 msgstr "측정하는 중…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free space"
-msgstr "공간 확보"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Free %s"
 msgstr "%s 확보"
@@ -336,6 +424,10 @@ msgstr "%s 확보"
 #, python-format
 msgid "%(size)s · %(what)s"
 msgstr "%(size)s · %(what)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Deleting temporary files"
+msgstr "임시 파일을 삭제하는 중"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Emptying the trash"
@@ -357,6 +449,10 @@ msgstr "삭제해도 되는 것을 고르십시오. 문서, 사진, 음악은 �
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only what is switched on is deleted."
 msgstr "켜 둔 항목만 삭제됩니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "업데이트가 중간에 멈췄습니다"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -397,6 +493,10 @@ msgid "The update is finished. Restart the computer to use it."
 msgstr "업데이트를 마쳤습니다. 적용하려면 컴퓨터를 다시 시작하십시오."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen goes black"
+msgstr "화면이 검게 나옵니다"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program that makes the video card show the image did not start. Choose "
 "one way, in this order."
@@ -419,10 +519,6 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open"
 msgstr "열기"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The Driver Manager is not installed."
-msgstr "드라이버 관리자가 설치되어 있지 않습니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Start once without the video card"
@@ -522,48 +618,104 @@ msgid "BigLinux Config is not installed."
 msgstr "BigLinux Config가 설치되어 있지 않습니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or shows the image wrong."
-msgstr "또는 화면이 이상하게 나옵니다."
+msgid ""
+"Options for the video card: a start without its driver, an earlier system "
+"core, the Driver Manager."
+msgstr ""
+"그래픽 카드 관련 방법: 드라이버 없이 시작, 이전 시스템 핵심, 드라이버 관리자."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the computer was turned off during it."
-msgstr "또는 그동안 컴퓨터가 꺼졌습니다."
+msgid "Too big, too small, rotated or zoomed in"
+msgstr "너무 크거나 작음, 돌아가 있음 또는 확대되어 있음"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Wi-Fi, cable or phone."
-msgstr "Wi-Fi, 케이블 또는 휴대폰."
+msgid "Puts resolution, scale, zoom and rotation back to the defaults."
+msgstr "해상도, 배율, 확대, 회전을 기본값으로 되돌립니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Programs do not open or do not save."
-msgstr "프로그램이 열리지 않거나 저장되지 않습니다."
+msgid "BigLinux forum"
+msgstr "BigLinux 포럼"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the zoom does not go away."
-msgstr "또는 확대가 풀리지 않습니다."
+msgid "Create a topic telling what happened. The answers stay saved."
+msgstr "무슨 일이 있었는지 알리는 글을 올리십시오. 답변은 계속 저장됩니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Panels, icons or effects broke."
-msgstr "패널, 아이콘 또는 효과가 망가졌습니다."
+msgid "Telegram group"
+msgstr "Telegram 그룹"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "What are you seeing?"
-msgstr "어떤 상황인가요?"
+msgid "Talk with the community in real time. Good for quick questions."
+msgstr "커뮤니티와 실시간으로 대화합니다. 간단한 질문에 좋습니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save the summary to a USB stick"
-msgstr "요약을 USB 메모리에 저장"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Show the summary"
-msgstr "요약 보기"
+msgid "What to tell"
+msgstr "알려 줄 내용"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"Show this screen to someone who can help, or point your phone's camera at "
-"the square to send the summary."
+"1. What you did before the problem (for example: updated and turned off)."
+msgstr "1. 문제가 생기기 전에 한 일 (예: 업데이트 후 전원을 끔)."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "2. What appears on the screen after you log in."
+msgstr "2. 로그인한 뒤 화면에 나타나는 것."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "3. The link to the computer's report, beside this."
+msgstr "3. 옆에 있는 컴퓨터 보고서의 링크."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer report"
+msgstr "컴퓨터 보고서"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The "
+"link lasts 7 days."
 msgstr ""
-"도와줄 수 있는 사람에게 이 화면을 보여 주거나, 휴대폰 카메라로 사각형을 비추"
-"어 요약을 보내십시오."
+"Big Hardware Info가 만들며, 일련번호와 MAC 및 IP 주소는 들어가지 않습니다. 링"
+"크는 7일 동안 유효합니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create the report link"
+msgstr "보고서 링크 만들기"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the report to a file"
+msgstr "보고서를 파일로 저장"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save to a file"
+msgstr "파일로 저장"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be sent."
+msgstr "보고서를 보내지 못했습니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "보고서를 저장했습니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be saved."
+msgstr "보고서를 저장하지 못했습니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Use your phone: it does not depend on this computer and works even if this "
+"one has no internet."
+msgstr ""
+"휴대폰을 사용하십시오. 휴대폰은 이 컴퓨터와 상관없이 작동하므로, 이 컴퓨터에 "
+"인터넷이 없어도 쓸 수 있습니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Point the phone's camera, or type:"
+msgstr "휴대폰 카메라를 비추거나 다음 주소를 입력하십시오:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open in this computer's browser"
+msgstr "이 컴퓨터의 브라우저에서 열기"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Summary saved."
@@ -592,46 +744,6 @@ msgstr "Timeshift가 설치되어 있지 않습니다."
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points also appear in the menu shown when the computer starts."
 msgstr "복원 지점은 컴퓨터가 시작할 때 나오는 메뉴에도 나타납니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Terminal"
-msgstr "터미널"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Commands, for those who know them."
-msgstr "명령어를 아는 사람을 위한 기능입니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No terminal is installed."
-msgstr "터미널이 설치되어 있지 않습니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Driver Manager"
-msgstr "드라이버 관리자"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Video, Wi-Fi and printer drivers."
-msgstr "그래픽, Wi-Fi, 프린터 드라이버."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Control Center"
-msgstr "컨트롤 센터"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Every setting of the system."
-msgstr "시스템의 모든 설정."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No settings program is installed."
-msgstr "설정 프로그램이 설치되어 있지 않습니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "BigLinux forum"
-msgstr "BigLinux 포럼"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Questions and answers from the community."
-msgstr "커뮤니티의 질문과 답변."
 
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"

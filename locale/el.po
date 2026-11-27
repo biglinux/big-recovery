@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 04:13-0300\n"
+"POT-Creation-Date: 2026-11-27 14:06-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,6 +31,7 @@ msgid "Type the password of the network “%s”."
 msgstr "Πληκτρολογήστε τον κωδικό του δικτύου «%s»."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancel"
 msgstr "Ακύρωση"
 
@@ -48,187 +49,279 @@ msgid "System Recovery"
 msgstr "Επαναφορά συστήματος"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected"
-msgstr "Συνδεδεμένο"
+msgid "Checking the computer…"
+msgstr "Έλεγχος του υπολογιστή…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No internet"
-msgstr "Χωρίς ίντερνετ"
+msgid "Disk space"
+msgstr "Χώρος δίσκου"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SYSTEM RECOVERY"
-msgstr "ΕΠΑΝΑΦΟΡΑ ΣΥΣΤΗΜΑΤΟΣ"
+msgid "Update"
+msgstr "Ενημέρωση"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Start here"
-msgstr "Ξεκινήστε εδώ"
+msgid "Internet"
+msgstr "Ίντερνετ"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%d problem found"
-msgid_plural "%d problems, in the order they need to be fixed"
-msgstr[0] "Βρέθηκε %d πρόβλημα"
-msgstr[1] "%d προβλήματα, με τη σειρά που πρέπει να διορθωθούν"
+msgid "Video card"
+msgstr "Κάρτα γραφικών"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix all in order"
-msgstr "Διόρθωση όλων με τη σειρά"
+msgid "Need help solving problems in the system?"
+msgstr "Χρειάζεστε βοήθεια με προβλήματα του συστήματος;"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Frees system space and finishes the update. Asks before anything else."
-msgstr ""
-"Ελευθερώνει χώρο στο σύστημα και ολοκληρώνει την ενημέρωση. Για οτιδήποτε "
-"άλλο ρωτά πρώτα."
+msgid "The screen looks wrong"
+msgstr "Η οθόνη δεν φαίνεται σωστά"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No problem was found automatically. Choose below what you are seeing."
-msgstr "Δεν βρέθηκε αυτόματα κανένα πρόβλημα. Επιλέξτε παρακάτω τι βλέπετε."
+msgid "Black, too big or too small, rotated or zoomed in."
+msgstr "Μαύρη, πολύ μεγάλη ή πολύ μικρή, γυρισμένη ή μεγεθυμένη."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "MORE OPTIONS"
-msgstr "ΠΕΡΙΣΣΟΤΕΡΕΣ ΕΠΙΛΟΓΕΣ"
+msgid "The desktop freezes"
+msgstr "Η επιφάνεια εργασίας κολλάει"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save my files"
-msgstr "Αποθήκευση των αρχείων μου"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Copy documents and photos to a USB stick."
-msgstr "Αντιγράψτε έγγραφα και φωτογραφίες σε ένα στικάκι USB."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Choose by what I see"
-msgstr "Επιλογή με βάση αυτό που βλέπω"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen, internet, disk, update or image size."
-msgstr "Οθόνη, ίντερνετ, δίσκος, ενημέρωση ή μέγεθος εικόνας."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Ask for help"
-msgstr "Ζητήστε βοήθεια"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "A summary to send from your phone."
-msgstr "Μια σύνοψη για αποστολή από το κινητό σας."
+msgid "Or the panel and the icons are gone or out of place."
+msgstr "Ή ο πίνακας και τα εικονίδια χάθηκαν ή είναι σε λάθος θέση."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
 msgstr "Επιστροφή σε μια προηγούμενη μέρα"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Undoes changes to the system made after that day."
-msgstr "Αναιρεί τις αλλαγές στο σύστημα που έγιναν μετά από εκείνη τη μέρα."
+msgid "Undoes changes made to the system after that day."
+msgstr "Αναιρεί τις αλλαγές στο σύστημα μετά από εκείνη τη μέρα."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet, then choose Fix all in order again."
-msgstr "Συνδεθείτε στο ίντερνετ και επιλέξτε ξανά «Διόρθωση όλων με τη σειρά»."
+msgid "Ask for help"
+msgstr "Ζητήστε βοήθεια"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "Διαγραφή προσωρινών αρχείων"
+msgid "Forum and Telegram, from your phone."
+msgstr "Φόρουμ και Telegram, από το κινητό σας."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fixing in order"
-msgstr "Διόρθωση με τη σειρά"
+msgid "Tools"
+msgstr "Εργαλεία"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Check the items that are left, if any."
-msgstr "Ελέγξτε τα στοιχεία που απομένουν, αν υπάρχουν."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "FULL"
-msgstr "ΓΕΜΑΤΟΣ"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The disk is full"
-msgstr "Ο δίσκος είναι γεμάτος"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Shows what takes up space. You choose what to delete."
-msgstr "Δείχνει τι πιάνει χώρο. Εσείς επιλέγετε τι θα διαγραφεί."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix"
-msgstr "Διόρθωση"
+msgid "Checking…"
+msgstr "Έλεγχος…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "%(percent)d%% used · %(free)s free of %(total)s"
-msgstr "%(percent)d%% σε χρήση · %(free)s ελεύθερα από %(total)s"
+msgid "%d problem found"
+msgid_plural "%d problems found"
+msgstr[0] "Βρέθηκε %d πρόβλημα"
+msgstr[1] "Βρέθηκαν %d προβλήματα"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO CONNECTION"
-msgstr "ΧΩΡΙΣ ΣΥΝΔΕΣΗ"
+msgid ""
+"Fix them in the order of the numbers: without free space, the update cannot "
+"finish."
+msgstr ""
+"Διορθώστε τα με τη σειρά των αριθμών: χωρίς ελεύθερο χώρο, η ενημέρωση δεν "
+"μπορεί να ολοκληρωθεί."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to Wi-Fi, a network cable or a phone over USB."
-msgstr "Συνδεθείτε σε Wi-Fi, σε καλώδιο δικτύου ή σε κινητό μέσω USB."
+msgid "Is something else happening?"
+msgstr "Συμβαίνει κάτι άλλο;"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "Η ενημέρωση σταμάτησε στη μέση"
+msgid "The automatic check did not identify problems."
+msgstr "Ο αυτόματος έλεγχος δεν εντόπισε προβλήματα."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "WAITING"
-msgstr "ΣΕ ΑΝΑΜΟΝΗ"
+msgid "Free space before continuing."
+msgstr "Απελευθερώστε χώρο πριν συνεχίσετε."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first."
+msgstr "Συνδεθείτε πρώτα στο ίντερνετ."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "Needs internet. Fix item %d first."
-msgstr "Χρειάζεται ίντερνετ. Διορθώστε πρώτα το στοιχείο %d."
+msgid "%(free)s free of %(total)s"
+msgstr "%(free)s ελεύθερα από %(total)s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "INTERRUPTED"
-msgstr "ΔΙΑΚΟΠΗΚΕ"
+msgid "The last one finished"
+msgstr "Η τελευταία ολοκληρώθηκε"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Finishes the update where it stopped."
-msgstr "Ολοκληρώνει την ενημέρωση από εκεί που σταμάτησε."
+msgid "Connected by cable"
+msgstr "Συνδεδεμένο με καλώδιο"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "See what to do"
-msgstr "Δείτε τι να κάνετε"
+msgid "Connected to Wi-Fi"
+msgstr "Συνδεδεμένο σε Wi-Fi"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen goes black"
-msgstr "Η οθόνη μαυρίζει"
+msgid "Connected"
+msgstr "Συνδεδεμένο"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SAFE MODE"
-msgstr "ΑΣΦΑΛΗΣ ΛΕΙΤΟΥΡΓΙΑ"
+#, python-format
+msgid "Driver in use: %s"
+msgstr "Πρόγραμμα οδήγησης σε χρήση: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen is drawn without the video card, more slowly."
-msgstr "Η οθόνη σχεδιάζεται χωρίς την κάρτα γραφικών, πιο αργά."
+msgid "No problem seen"
+msgstr "Δεν εντοπίστηκε πρόβλημα"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO DRIVER"
-msgstr "ΧΩΡΙΣ ΠΡΟΓΡΑΜΜΑ ΟΔΗΓΗΣΗΣ"
+#, python-format
+msgid "Only %(free)s free of %(total)s"
+msgstr "Μόνο %(free)s ελεύθερα από %(total)s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The video card is missing the program that shows the image."
-msgstr "Στην κάρτα γραφικών λείπει το πρόγραμμα που δείχνει την εικόνα."
+msgid "Free space"
+msgstr "Απελευθέρωση χώρου"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Advanced"
-msgstr "Για προχωρημένους"
+msgid "No connection"
+msgstr "Χωρίς σύνδεση"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen reader"
-msgstr "Αναγνώστης οθόνης"
+#, python-format
+msgid "Stopped halfway on %s"
+msgstr "Σταμάτησε στη μέση στις %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Stopped halfway"
+msgstr "Σταμάτησε στη μέση"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Continue the update"
+msgstr "Συνέχιση της ενημέρωσης"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drawn without the video card driver (safe mode)"
+msgstr "Εμφάνιση χωρίς πρόγραμμα οδήγησης κάρτας γραφικών (ασφαλής λειτουργία)"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The video card driver did not start"
+msgstr "Το πρόγραμμα οδήγησης της κάρτας γραφικών δεν ξεκίνησε"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See options"
+msgstr "Προβολή επιλογών"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "My files"
+msgstr "Τα αρχεία μου"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Copy, view or delete files."
+msgstr "Αντιγραφή, προβολή ή διαγραφή αρχείων."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Programs"
+msgstr "Προγράμματα"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install or remove programs."
+msgstr "Εγκατάσταση ή αφαίρεση προγραμμάτων."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Pamac is not installed."
+msgstr "Το Pamac δεν είναι εγκατεστημένο."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drivers"
+msgstr "Προγράμματα οδήγησης"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video, Wi-Fi and printer."
+msgstr "Γραφικά, Wi-Fi και εκτυπωτής."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The Driver Manager is not installed."
+msgstr "Ο Διαχειριστής προγραμμάτων οδήγησης δεν είναι εγκατεστημένος."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer information"
+msgstr "Πληροφορίες υπολογιστή"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "To show whoever is helping."
+msgstr "Για να τις δείξετε σε όποιον βοηθά."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Big Hardware Info is not installed."
+msgstr "Το Big Hardware Info δεν είναι εγκατεστημένο."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Control Center"
+msgstr "Κέντρο Ελέγχου"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "All the settings."
+msgstr "Όλες οι ρυθμίσεις."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No settings program is installed."
+msgstr "Δεν είναι εγκατεστημένο κανένα πρόγραμμα ρυθμίσεων."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "Τερματικό"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "For those who use commands."
+msgstr "Για όσους χρησιμοποιούν εντολές."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No terminal is installed."
+msgstr "Δεν είναι εγκατεστημένο κανένα τερματικό."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery"
+msgstr "Επαναφορά"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
 msgstr "Επιστροφή στη σύνδεση"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to the login screen?"
+msgstr "Επιστροφή στην οθόνη σύνδεσης;"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart"
 msgstr "Επανεκκίνηση"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart the computer?"
+msgstr "Επανεκκίνηση του υπολογιστή;"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Shut down"
 msgstr "Τερματισμός"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down the computer?"
+msgstr "Τερματισμός του υπολογιστή;"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet by cable"
+msgstr "Ίντερνετ με καλώδιο"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No internet"
+msgstr "Χωρίς ίντερνετ"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The programs opened from this screen will be closed."
+msgstr "Τα προγράμματα που ανοίξατε από αυτή την οθόνη θα κλείσουν."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No network settings program is installed."
@@ -329,10 +422,6 @@ msgid "Measuring…"
 msgstr "Μέτρηση…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free space"
-msgstr "Απελευθέρωση χώρου"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Free %s"
 msgstr "Απελευθέρωση %s"
@@ -341,6 +430,10 @@ msgstr "Απελευθέρωση %s"
 #, python-format
 msgid "%(size)s · %(what)s"
 msgstr "%(size)s · %(what)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Deleting temporary files"
+msgstr "Διαγραφή προσωρινών αρχείων"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Emptying the trash"
@@ -364,6 +457,10 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only what is switched on is deleted."
 msgstr "Διαγράφεται μόνο ό,τι είναι ενεργοποιημένο."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "Η ενημέρωση σταμάτησε στη μέση"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -409,6 +506,10 @@ msgstr ""
 "χρησιμοποιήσετε."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen goes black"
+msgstr "Η οθόνη μαυρίζει"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program that makes the video card show the image did not start. Choose "
 "one way, in this order."
@@ -431,10 +532,6 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open"
 msgstr "Άνοιγμα"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The Driver Manager is not installed."
-msgstr "Ο Διαχειριστής προγραμμάτων οδήγησης δεν είναι εγκατεστημένος."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Start once without the video card"
@@ -542,48 +639,111 @@ msgid "BigLinux Config is not installed."
 msgstr "Το BigLinux Config δεν είναι εγκατεστημένο."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or shows the image wrong."
-msgstr "Ή δείχνει λάθος την εικόνα."
+msgid ""
+"Options for the video card: a start without its driver, an earlier system "
+"core, the Driver Manager."
+msgstr ""
+"Επιλογές για την κάρτα γραφικών: εκκίνηση χωρίς το πρόγραμμα οδήγησής της, "
+"προηγούμενος πυρήνας συστήματος, ο Διαχειριστής προγραμμάτων οδήγησης."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the computer was turned off during it."
-msgstr "Ή ο υπολογιστής έκλεισε κατά τη διάρκειά της."
+msgid "Too big, too small, rotated or zoomed in"
+msgstr "Πολύ μεγάλη, πολύ μικρή, γυρισμένη ή μεγεθυμένη"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Wi-Fi, cable or phone."
-msgstr "Wi-Fi, καλώδιο ή κινητό."
+msgid "Puts resolution, scale, zoom and rotation back to the defaults."
+msgstr ""
+"Επαναφέρει ανάλυση, κλίμακα, μεγέθυνση και περιστροφή στις προεπιλογές."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Programs do not open or do not save."
-msgstr "Τα προγράμματα δεν ανοίγουν ή δεν αποθηκεύουν."
+msgid "BigLinux forum"
+msgstr "Φόρουμ του BigLinux"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the zoom does not go away."
-msgstr "Ή η μεγέθυνση δεν φεύγει."
+msgid "Create a topic telling what happened. The answers stay saved."
+msgstr ""
+"Δημιουργήστε ένα θέμα και πείτε τι συνέβη. Οι απαντήσεις μένουν "
+"αποθηκευμένες."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Panels, icons or effects broke."
-msgstr "Πάνελ, εικονίδια ή εφέ χάλασαν."
+msgid "Telegram group"
+msgstr "Ομάδα Telegram"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "What are you seeing?"
-msgstr "Τι βλέπετε;"
+msgid "Talk with the community in real time. Good for quick questions."
+msgstr ""
+"Μιλήστε με την κοινότητα σε πραγματικό χρόνο. Καλό για γρήγορες ερωτήσεις."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save the summary to a USB stick"
-msgstr "Αποθήκευση της σύνοψης σε στικάκι USB"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Show the summary"
-msgstr "Εμφάνιση της σύνοψης"
+msgid "What to tell"
+msgstr "Τι να αναφέρετε"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"Show this screen to someone who can help, or point your phone's camera at "
-"the square to send the summary."
+"1. What you did before the problem (for example: updated and turned off)."
 msgstr ""
-"Δείξτε αυτή την οθόνη σε κάποιον που μπορεί να βοηθήσει ή στρέψτε την κάμερα "
-"του κινητού σας στο τετράγωνο για να στείλετε τη σύνοψη."
+"1. Τι κάνατε πριν από το πρόβλημα (για παράδειγμα: ενημερώσατε και τον "
+"κλείσατε)."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "2. What appears on the screen after you log in."
+msgstr "2. Τι εμφανίζεται στην οθόνη αφού συνδεθείτε."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "3. The link to the computer's report, beside this."
+msgstr "3. Τον σύνδεσμο της αναφοράς του υπολογιστή, εδώ δίπλα."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer report"
+msgstr "Αναφορά υπολογιστή"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The "
+"link lasts 7 days."
+msgstr ""
+"Δημιουργείται από το Big Hardware Info, χωρίς σειριακούς αριθμούς, "
+"διευθύνσεις MAC και IP. Ο σύνδεσμος ισχύει 7 ημέρες."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create the report link"
+msgstr "Δημιουργία συνδέσμου αναφοράς"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the report to a file"
+msgstr "Αποθήκευση της αναφοράς σε αρχείο"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save to a file"
+msgstr "Αποθήκευση σε αρχείο"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be sent."
+msgstr "Η αναφορά δεν ήταν δυνατό να σταλεί."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "Η αναφορά αποθηκεύτηκε."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be saved."
+msgstr "Η αναφορά δεν ήταν δυνατό να αποθηκευτεί."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Use your phone: it does not depend on this computer and works even if this "
+"one has no internet."
+msgstr ""
+"Χρησιμοποιήστε το κινητό σας: δεν εξαρτάται από αυτόν τον υπολογιστή και "
+"λειτουργεί ακόμη κι αν αυτός δεν έχει ίντερνετ."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Point the phone's camera, or type:"
+msgstr "Στρέψτε την κάμερα του κινητού ή πληκτρολογήστε:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open in this computer's browser"
+msgstr "Άνοιγμα στον περιηγητή αυτού του υπολογιστή"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Summary saved."
@@ -614,46 +774,6 @@ msgid "Restore points also appear in the menu shown when the computer starts."
 msgstr ""
 "Τα σημεία επαναφοράς εμφανίζονται και στο μενού που βλέπετε όταν ξεκινά ο "
 "υπολογιστής."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Terminal"
-msgstr "Τερματικό"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Commands, for those who know them."
-msgstr "Εντολές, για όσους τις ξέρουν."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No terminal is installed."
-msgstr "Δεν είναι εγκατεστημένο κανένα τερματικό."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Driver Manager"
-msgstr "Διαχειριστής προγραμμάτων οδήγησης"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Video, Wi-Fi and printer drivers."
-msgstr "Προγράμματα οδήγησης για κάρτα γραφικών, Wi-Fi και εκτυπωτή."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Control Center"
-msgstr "Κέντρο Ελέγχου"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Every setting of the system."
-msgstr "Όλες οι ρυθμίσεις του συστήματος."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No settings program is installed."
-msgstr "Δεν είναι εγκατεστημένο κανένα πρόγραμμα ρυθμίσεων."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "BigLinux forum"
-msgstr "Φόρουμ του BigLinux"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Questions and answers from the community."
-msgstr "Ερωτήσεις και απαντήσεις από την κοινότητα."
 
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"

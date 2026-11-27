@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 04:13-0300\n"
+"POT-Creation-Date: 2026-11-27 14:06-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,6 +31,7 @@ msgid "Type the password of the network “%s”."
 msgstr "Zadejte heslo sítě „%s“."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -48,188 +49,279 @@ msgid "System Recovery"
 msgstr "Obnova systému"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected"
-msgstr "Připojeno"
+msgid "Checking the computer…"
+msgstr "Kontrola počítače…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No internet"
-msgstr "Bez internetu"
+msgid "Disk space"
+msgstr "Místo na disku"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SYSTEM RECOVERY"
-msgstr "OBNOVA SYSTÉMU"
+msgid "Update"
+msgstr "Aktualizace"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Start here"
-msgstr "Začněte zde"
+msgid "Internet"
+msgstr "Internet"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%d problem found"
-msgid_plural "%d problems, in the order they need to be fixed"
-msgstr[0] "Nalezen %d problém"
-msgstr[1] "%d problémy v pořadí, v jakém je třeba je vyřešit"
-msgstr[2] "%d problémů v pořadí, v jakém je třeba je vyřešit"
+msgid "Video card"
+msgstr "Grafická karta"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix all in order"
-msgstr "Vyřešit vše popořadě"
+msgid "Need help solving problems in the system?"
+msgstr "Potřebujete pomoc s problémy v systému?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Frees system space and finishes the update. Asks before anything else."
-msgstr ""
-"Uvolní místo v systému a dokončí aktualizaci. Na cokoli dalšího se nejprve "
-"zeptá."
+msgid "The screen looks wrong"
+msgstr "Obrazovka nevypadá správně"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No problem was found automatically. Choose below what you are seeing."
-msgstr "Žádný problém nebyl automaticky nalezen. Níže vyberte, co vidíte."
+msgid "Black, too big or too small, rotated or zoomed in."
+msgstr "Černá, příliš velká nebo malá, otočená nebo přiblížená."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "MORE OPTIONS"
-msgstr "DALŠÍ MOŽNOSTI"
+msgid "The desktop freezes"
+msgstr "Pracovní plocha zamrzá"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save my files"
-msgstr "Uložit moje soubory"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Copy documents and photos to a USB stick."
-msgstr "Zkopírujte dokumenty a fotky na USB flash disk."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Choose by what I see"
-msgstr "Vybrat podle toho, co vidím"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen, internet, disk, update or image size."
-msgstr "Obrazovka, internet, disk, aktualizace nebo velikost obrazu."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Ask for help"
-msgstr "Požádat o pomoc"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "A summary to send from your phone."
-msgstr "Souhrn k odeslání z telefonu."
+msgid "Or the panel and the icons are gone or out of place."
+msgstr "Nebo panel a ikony zmizely či nejsou na svém místě."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
 msgstr "Vrátit se k dřívějšímu dni"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Undoes changes to the system made after that day."
+msgid "Undoes changes made to the system after that day."
 msgstr "Vrátí zpět změny systému provedené po tomto dni."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet, then choose Fix all in order again."
-msgstr "Připojte se k internetu a pak znovu zvolte „Vyřešit vše popořadě“."
+msgid "Ask for help"
+msgstr "Požádat o pomoc"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "Mazání dočasných souborů"
+msgid "Forum and Telegram, from your phone."
+msgstr "Fórum a Telegram, z vašeho telefonu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fixing in order"
-msgstr "Řešení popořadě"
+msgid "Tools"
+msgstr "Nástroje"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Check the items that are left, if any."
-msgstr "Zkontrolujte zbývající body, pokud nějaké zůstaly."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "FULL"
-msgstr "PLNÝ"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The disk is full"
-msgstr "Disk je plný"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Shows what takes up space. You choose what to delete."
-msgstr "Ukáže, co zabírá místo. Co smazat, vyberete vy."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix"
-msgstr "Vyřešit"
+msgid "Checking…"
+msgstr "Kontrola…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "%(percent)d%% used · %(free)s free of %(total)s"
-msgstr "%(percent)d%% využito · volno %(free)s z %(total)s"
+msgid "%d problem found"
+msgid_plural "%d problems found"
+msgstr[0] "Nalezen %d problém"
+msgstr[1] "Nalezeny %d problémy"
+msgstr[2] "Nalezeno %d problémů"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO CONNECTION"
-msgstr "BEZ PŘIPOJENÍ"
+msgid ""
+"Fix them in the order of the numbers: without free space, the update cannot "
+"finish."
+msgstr ""
+"Opravte je v pořadí čísel: bez volného místa nelze aktualizaci dokončit."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to Wi-Fi, a network cable or a phone over USB."
-msgstr "Připojte se k Wi-Fi, síťovému kabelu nebo k telefonu přes USB."
+msgid "Is something else happening?"
+msgstr "Děje se ještě něco jiného?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "Aktualizace se zastavila v půlce"
+msgid "The automatic check did not identify problems."
+msgstr "Automatická kontrola nezjistila žádné problémy."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "WAITING"
-msgstr "ČEKÁ"
+msgid "Free space before continuing."
+msgstr "Než budete pokračovat, uvolněte místo."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first."
+msgstr "Nejprve se připojte k internetu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "Needs internet. Fix item %d first."
-msgstr "Potřebuje internet. Nejprve vyřešte bod %d."
+msgid "%(free)s free of %(total)s"
+msgstr "Volno %(free)s z %(total)s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "INTERRUPTED"
-msgstr "PŘERUŠENA"
+msgid "The last one finished"
+msgstr "Poslední byla dokončena"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Finishes the update where it stopped."
-msgstr "Dokončí aktualizaci tam, kde se zastavila."
+msgid "Connected by cable"
+msgstr "Připojeno kabelem"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "See what to do"
-msgstr "Co dělat"
+msgid "Connected to Wi-Fi"
+msgstr "Připojeno k Wi-Fi"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen goes black"
-msgstr "Obrazovka zčerná"
+msgid "Connected"
+msgstr "Připojeno"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SAFE MODE"
-msgstr "NOUZOVÝ REŽIM"
+#, python-format
+msgid "Driver in use: %s"
+msgstr "Používaný ovladač: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen is drawn without the video card, more slowly."
-msgstr "Obraz se vykresluje bez grafické karty, pomaleji."
+msgid "No problem seen"
+msgstr "Žádný problém nezjištěn"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO DRIVER"
-msgstr "BEZ OVLADAČE"
+#, python-format
+msgid "Only %(free)s free of %(total)s"
+msgstr "Volno jen %(free)s z %(total)s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The video card is missing the program that shows the image."
-msgstr "Grafické kartě chybí program, který zobrazuje obraz."
+msgid "Free space"
+msgstr "Uvolnit místo"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Advanced"
-msgstr "Pokročilé"
+msgid "No connection"
+msgstr "Bez připojení"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen reader"
-msgstr "Čtečka obrazovky"
+#, python-format
+msgid "Stopped halfway on %s"
+msgstr "Zastavila se v půlce (%s)"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Stopped halfway"
+msgstr "Zastavila se v půlce"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Continue the update"
+msgstr "Pokračovat v aktualizaci"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drawn without the video card driver (safe mode)"
+msgstr "Zobrazeno bez ovladače grafické karty (nouzový režim)"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The video card driver did not start"
+msgstr "Ovladač grafické karty se nespustil"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See options"
+msgstr "Zobrazit možnosti"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "My files"
+msgstr "Moje soubory"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Copy, view or delete files."
+msgstr "Kopírovat, prohlížet nebo mazat soubory."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Programs"
+msgstr "Programy"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install or remove programs."
+msgstr "Instalovat nebo odebírat programy."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Pamac is not installed."
+msgstr "Pamac není nainstalován."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drivers"
+msgstr "Ovladače"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video, Wi-Fi and printer."
+msgstr "Grafika, Wi-Fi a tiskárna."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The Driver Manager is not installed."
+msgstr "Správce ovladačů není nainstalován."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer information"
+msgstr "Informace o počítači"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "To show whoever is helping."
+msgstr "K ukázání tomu, kdo pomáhá."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Big Hardware Info is not installed."
+msgstr "Big Hardware Info není nainstalován."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Control Center"
+msgstr "Ovládací centrum"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "All the settings."
+msgstr "Všechna nastavení."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No settings program is installed."
+msgstr "Není nainstalován žádný program pro nastavení."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "Terminál"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "For those who use commands."
+msgstr "Pro ty, kdo používají příkazy."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No terminal is installed."
+msgstr "Není nainstalován žádný terminál."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery"
+msgstr "Obnova"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
 msgstr "Zpět na přihlášení"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to the login screen?"
+msgstr "Vrátit se na přihlašovací obrazovku?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart"
 msgstr "Restartovat"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart the computer?"
+msgstr "Restartovat počítač?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Shut down"
 msgstr "Vypnout"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down the computer?"
+msgstr "Vypnout počítač?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet by cable"
+msgstr "Internet kabelem"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No internet"
+msgstr "Bez internetu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The programs opened from this screen will be closed."
+msgstr "Programy otevřené z této obrazovky se zavřou."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No network settings program is installed."
@@ -326,10 +418,6 @@ msgid "Measuring…"
 msgstr "Měření…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free space"
-msgstr "Uvolnit místo"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Free %s"
 msgstr "Uvolnit %s"
@@ -338,6 +426,10 @@ msgstr "Uvolnit %s"
 #, python-format
 msgid "%(size)s · %(what)s"
 msgstr "%(size)s · %(what)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Deleting temporary files"
+msgstr "Mazání dočasných souborů"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Emptying the trash"
@@ -360,6 +452,10 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only what is switched on is deleted."
 msgstr "Smaže se jen to, co je zapnuté."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "Aktualizace se zastavila v půlce"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -402,6 +498,10 @@ msgstr ""
 "Aktualizace je dokončena. Restartujte počítač, abyste ji mohli používat."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen goes black"
+msgstr "Obrazovka zčerná"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program that makes the video card show the image did not start. Choose "
 "one way, in this order."
@@ -424,10 +524,6 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open"
 msgstr "Otevřít"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The Driver Manager is not installed."
-msgstr "Správce ovladačů není nainstalován."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Start once without the video card"
@@ -529,48 +625,105 @@ msgid "BigLinux Config is not installed."
 msgstr "BigLinux Config není nainstalován."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or shows the image wrong."
-msgstr "Nebo zobrazuje obraz špatně."
+msgid ""
+"Options for the video card: a start without its driver, an earlier system "
+"core, the Driver Manager."
+msgstr ""
+"Možnosti pro grafickou kartu: spuštění bez jejího ovladače, dřívější jádro "
+"systému, Správce ovladačů."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the computer was turned off during it."
-msgstr "Nebo byl počítač během ní vypnut."
+msgid "Too big, too small, rotated or zoomed in"
+msgstr "Příliš velká, příliš malá, otočená nebo přiblížená"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Wi-Fi, cable or phone."
-msgstr "Wi-Fi, kabel nebo telefon."
+msgid "Puts resolution, scale, zoom and rotation back to the defaults."
+msgstr "Vrátí rozlišení, měřítko, přiblížení a otočení na výchozí hodnoty."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Programs do not open or do not save."
-msgstr "Programy se neotevírají nebo neukládají."
+msgid "BigLinux forum"
+msgstr "Fórum BigLinuxu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the zoom does not go away."
-msgstr "Nebo přiblížení nezmizí."
+msgid "Create a topic telling what happened. The answers stay saved."
+msgstr "Vytvořte téma a popište, co se stalo. Odpovědi zůstanou uložené."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Panels, icons or effects broke."
-msgstr "Panely, ikony nebo efekty se rozbily."
+msgid "Telegram group"
+msgstr "Skupina na Telegramu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "What are you seeing?"
-msgstr "Co vidíte?"
+msgid "Talk with the community in real time. Good for quick questions."
+msgstr "Pište si s komunitou v reálném čase. Hodí se pro rychlé dotazy."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save the summary to a USB stick"
-msgstr "Uložit souhrn na USB flash disk"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Show the summary"
-msgstr "Zobrazit souhrn"
+msgid "What to tell"
+msgstr "Co napsat"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"Show this screen to someone who can help, or point your phone's camera at "
-"the square to send the summary."
+"1. What you did before the problem (for example: updated and turned off)."
+msgstr "1. Co jste dělali před problémem (například: aktualizace a vypnutí)."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "2. What appears on the screen after you log in."
+msgstr "2. Co se zobrazí na obrazovce po přihlášení."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "3. The link to the computer's report, beside this."
+msgstr "3. Odkaz na zprávu o počítači, který najdete vedle."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer report"
+msgstr "Zpráva o počítači"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The "
+"link lasts 7 days."
 msgstr ""
-"Ukažte tuto obrazovku někomu, kdo může pomoci, nebo namiřte fotoaparát "
-"telefonu na čtverec a odešlete souhrn."
+"Vytvořená programem Big Hardware Info, bez sériových čísel a adres MAC a IP. "
+"Odkaz platí 7 dní."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create the report link"
+msgstr "Vytvořit odkaz na zprávu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the report to a file"
+msgstr "Uložit zprávu do souboru"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save to a file"
+msgstr "Uložit do souboru"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be sent."
+msgstr "Zprávu se nepodařilo odeslat."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "Zpráva uložena."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be saved."
+msgstr "Zprávu se nepodařilo uložit."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Use your phone: it does not depend on this computer and works even if this "
+"one has no internet."
+msgstr ""
+"Použijte telefon: nezávisí na tomto počítači a funguje, i když tento počítač "
+"nemá internet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Point the phone's camera, or type:"
+msgstr "Namiřte fotoaparát telefonu, nebo zadejte:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open in this computer's browser"
+msgstr "Otevřít v prohlížeči tohoto počítače"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Summary saved."
@@ -601,46 +754,6 @@ msgid "Restore points also appear in the menu shown when the computer starts."
 msgstr ""
 "Body obnovení se zobrazují také v nabídce, která se ukáže při spuštění "
 "počítače."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Terminal"
-msgstr "Terminál"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Commands, for those who know them."
-msgstr "Příkazy pro ty, kdo je znají."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No terminal is installed."
-msgstr "Není nainstalován žádný terminál."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Driver Manager"
-msgstr "Správce ovladačů"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Video, Wi-Fi and printer drivers."
-msgstr "Ovladače grafiky, Wi-Fi a tiskárny."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Control Center"
-msgstr "Ovládací centrum"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Every setting of the system."
-msgstr "Všechna nastavení systému."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No settings program is installed."
-msgstr "Není nainstalován žádný program pro nastavení."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "BigLinux forum"
-msgstr "Fórum BigLinuxu"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Questions and answers from the community."
-msgstr "Otázky a odpovědi komunity."
 
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"

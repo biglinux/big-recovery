@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 04:13-0300\n"
+"POT-Creation-Date: 2026-11-27 14:06-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,6 +32,7 @@ msgid "Type the password of the network “%s”."
 msgstr "Введите пароль сети «%s»."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -49,189 +50,280 @@ msgid "System Recovery"
 msgstr "Восстановление системы"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected"
-msgstr "Подключено"
+msgid "Checking the computer…"
+msgstr "Проверка компьютера…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No internet"
-msgstr "Нет интернета"
+msgid "Disk space"
+msgstr "Место на диске"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SYSTEM RECOVERY"
-msgstr "ВОССТАНОВЛЕНИЕ СИСТЕМЫ"
+msgid "Update"
+msgstr "Обновление"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Start here"
-msgstr "Начните отсюда"
+msgid "Internet"
+msgstr "Интернет"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%d problem found"
-msgid_plural "%d problems, in the order they need to be fixed"
-msgstr[0] "Найдена %d проблема"
-msgstr[1] "%d проблемы в том порядке, в котором их нужно исправить"
-msgstr[2] "%d проблем в том порядке, в котором их нужно исправить"
+msgid "Video card"
+msgstr "Видеокарта"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix all in order"
-msgstr "Исправить всё по порядку"
+msgid "Need help solving problems in the system?"
+msgstr "Нужна помощь с проблемами в системе?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Frees system space and finishes the update. Asks before anything else."
-msgstr ""
-"Освобождает место в системе и завершает обновление. Прежде чем делать что-то "
-"ещё, спрашивает."
+msgid "The screen looks wrong"
+msgstr "Экран выглядит неправильно"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No problem was found automatically. Choose below what you are seeing."
-msgstr "Автоматически проблем не найдено. Выберите ниже, что вы видите."
+msgid "Black, too big or too small, rotated or zoomed in."
+msgstr "Чёрный, слишком большой или маленький, повёрнут или увеличен."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "MORE OPTIONS"
-msgstr "ДРУГИЕ ВАРИАНТЫ"
+msgid "The desktop freezes"
+msgstr "Рабочий стол зависает"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save my files"
-msgstr "Сохранить мои файлы"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Copy documents and photos to a USB stick."
-msgstr "Скопируйте документы и фотографии на флешку."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Choose by what I see"
-msgstr "Выбрать по тому, что я вижу"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen, internet, disk, update or image size."
-msgstr "Экран, интернет, диск, обновление или размер изображения."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Ask for help"
-msgstr "Попросить помощи"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "A summary to send from your phone."
-msgstr "Сводка, которую можно отправить с телефона."
+msgid "Or the panel and the icons are gone or out of place."
+msgstr "Или панель и значки пропали или стоят не на месте."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
 msgstr "Вернуться к более раннему дню"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Undoes changes to the system made after that day."
-msgstr "Отменяет изменения в системе, сделанные после этого дня."
+msgid "Undoes changes made to the system after that day."
+msgstr "Отменяет изменения системы, сделанные после этого дня."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet, then choose Fix all in order again."
+msgid "Ask for help"
+msgstr "Попросить помощи"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Forum and Telegram, from your phone."
+msgstr "Форум и Telegram, с вашего телефона."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Tools"
+msgstr "Инструменты"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking…"
+msgstr "Проверка…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%d problem found"
+msgid_plural "%d problems found"
+msgstr[0] "Найдена %d проблема"
+msgstr[1] "Найдены %d проблемы"
+msgstr[2] "Найдено %d проблем"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Fix them in the order of the numbers: without free space, the update cannot "
+"finish."
 msgstr ""
-"Подключитесь к интернету, затем снова выберите «Исправить всё по порядку»."
+"Исправляйте их по порядку номеров: без свободного места обновление не сможет "
+"завершиться."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "Удаление временных файлов"
+msgid "Is something else happening?"
+msgstr "Происходит что-то ещё?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fixing in order"
-msgstr "Исправление по порядку"
+msgid "The automatic check did not identify problems."
+msgstr "Автоматическая проверка не нашла проблем."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Check the items that are left, if any."
-msgstr "Проверьте оставшиеся пункты, если они есть."
+msgid "Free space before continuing."
+msgstr "Сначала освободите место."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "FULL"
-msgstr "ЗАПОЛНЕН"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The disk is full"
-msgstr "Диск заполнен"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Shows what takes up space. You choose what to delete."
-msgstr "Показывает, что занимает место. Вы сами выбираете, что удалить."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix"
-msgstr "Исправить"
+msgid "Connect to the internet first."
+msgstr "Сначала подключитесь к интернету."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "%(percent)d%% used · %(free)s free of %(total)s"
-msgstr "Занято %(percent)d%% · свободно %(free)s из %(total)s"
+msgid "%(free)s free of %(total)s"
+msgstr "Свободно %(free)s из %(total)s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO CONNECTION"
-msgstr "НЕТ ПОДКЛЮЧЕНИЯ"
+msgid "The last one finished"
+msgstr "Последнее завершилось"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to Wi-Fi, a network cable or a phone over USB."
-msgstr "Подключитесь к Wi-Fi, сетевому кабелю или телефону через USB."
+msgid "Connected by cable"
+msgstr "Подключено по кабелю"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "Обновление остановилось на полпути"
+msgid "Connected to Wi-Fi"
+msgstr "Подключено к Wi-Fi"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "WAITING"
-msgstr "ОЖИДАНИЕ"
+msgid "Connected"
+msgstr "Подключено"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "Needs internet. Fix item %d first."
-msgstr "Нужен интернет. Сначала исправьте пункт %d."
+msgid "Driver in use: %s"
+msgstr "Используемый драйвер: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "INTERRUPTED"
-msgstr "ПРЕРВАНО"
+msgid "No problem seen"
+msgstr "Проблем не замечено"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Finishes the update where it stopped."
-msgstr "Завершает обновление с того места, где оно остановилось."
+#, python-format
+msgid "Only %(free)s free of %(total)s"
+msgstr "Свободно только %(free)s из %(total)s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "See what to do"
-msgstr "Что делать"
+msgid "Free space"
+msgstr "Освободить место"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen goes black"
-msgstr "Экран становится чёрным"
+msgid "No connection"
+msgstr "Нет подключения"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SAFE MODE"
-msgstr "БЕЗОПАСНЫЙ РЕЖИМ"
+#, python-format
+msgid "Stopped halfway on %s"
+msgstr "Остановилось на полпути %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen is drawn without the video card, more slowly."
-msgstr "Экран рисуется без видеокарты, медленнее."
+msgid "Stopped halfway"
+msgstr "Остановилось на полпути"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO DRIVER"
-msgstr "НЕТ ДРАЙВЕРА"
+msgid "Continue the update"
+msgstr "Продолжить обновление"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The video card is missing the program that shows the image."
-msgstr "У видеокарты нет программы, которая выводит изображение."
+msgid "Drawn without the video card driver (safe mode)"
+msgstr "Изображение без драйвера видеокарты (безопасный режим)"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Advanced"
-msgstr "Дополнительно"
+msgid "The video card driver did not start"
+msgstr "Драйвер видеокарты не запустился"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen reader"
-msgstr "Экранный диктор"
+msgid "See options"
+msgstr "Посмотреть варианты"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "My files"
+msgstr "Мои файлы"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Copy, view or delete files."
+msgstr "Копировать, просматривать или удалять файлы."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Programs"
+msgstr "Программы"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install or remove programs."
+msgstr "Установить или удалить программы."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Pamac is not installed."
+msgstr "Pamac не установлен."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drivers"
+msgstr "Драйверы"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video, Wi-Fi and printer."
+msgstr "Видео, Wi-Fi и принтер."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The Driver Manager is not installed."
+msgstr "Диспетчер драйверов не установлен."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer information"
+msgstr "Сведения о компьютере"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "To show whoever is helping."
+msgstr "Чтобы показать тому, кто помогает."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Big Hardware Info is not installed."
+msgstr "Big Hardware Info не установлен."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Control Center"
+msgstr "Центр управления"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "All the settings."
+msgstr "Все настройки."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No settings program is installed."
+msgstr "Не установлена программа настроек."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "Терминал"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "For those who use commands."
+msgstr "Для тех, кто работает с командами."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No terminal is installed."
+msgstr "Терминал не установлен."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery"
+msgstr "Восстановление"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
 msgstr "Вернуться ко входу"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to the login screen?"
+msgstr "Вернуться к экрану входа?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart"
 msgstr "Перезагрузить"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart the computer?"
+msgstr "Перезагрузить компьютер?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Shut down"
 msgstr "Выключить"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down the computer?"
+msgstr "Выключить компьютер?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet by cable"
+msgstr "Интернет по кабелю"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No internet"
+msgstr "Нет интернета"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The programs opened from this screen will be closed."
+msgstr "Программы, открытые с этого экрана, будут закрыты."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No network settings program is installed."
@@ -328,10 +420,6 @@ msgid "Measuring…"
 msgstr "Измерение…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free space"
-msgstr "Освободить место"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Free %s"
 msgstr "Освободить %s"
@@ -340,6 +428,10 @@ msgstr "Освободить %s"
 #, python-format
 msgid "%(size)s · %(what)s"
 msgstr "%(size)s · %(what)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Deleting temporary files"
+msgstr "Удаление временных файлов"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Emptying the trash"
@@ -363,6 +455,10 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only what is switched on is deleted."
 msgstr "Удаляется только то, что включено."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "Обновление остановилось на полпути"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -406,6 +502,10 @@ msgstr ""
 "Обновление завершено. Перезагрузите компьютер, чтобы начать им пользоваться."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen goes black"
+msgstr "Экран становится чёрным"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program that makes the video card show the image did not start. Choose "
 "one way, in this order."
@@ -428,10 +528,6 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open"
 msgstr "Открыть"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The Driver Manager is not installed."
-msgstr "Диспетчер драйверов не установлен."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Start once without the video card"
@@ -535,48 +631,108 @@ msgid "BigLinux Config is not installed."
 msgstr "BigLinux Config не установлен."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or shows the image wrong."
-msgstr "Или показывает изображение неправильно."
+msgid ""
+"Options for the video card: a start without its driver, an earlier system "
+"core, the Driver Manager."
+msgstr ""
+"Варианты для видеокарты: запуск без её драйвера, более раннее ядро системы, "
+"Диспетчер драйверов."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the computer was turned off during it."
-msgstr "Или компьютер выключился во время него."
+msgid "Too big, too small, rotated or zoomed in"
+msgstr "Слишком большое, маленькое, повёрнуто или увеличено"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Wi-Fi, cable or phone."
-msgstr "Wi-Fi, кабель или телефон."
+msgid "Puts resolution, scale, zoom and rotation back to the defaults."
+msgstr ""
+"Возвращает разрешение, масштаб, увеличение и поворот к значениям по "
+"умолчанию."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Programs do not open or do not save."
-msgstr "Программы не открываются или не сохраняют."
+msgid "BigLinux forum"
+msgstr "Форум BigLinux"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the zoom does not go away."
-msgstr "Или увеличение не отключается."
+msgid "Create a topic telling what happened. The answers stay saved."
+msgstr "Создайте тему и расскажите, что случилось. Ответы сохраняются."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Panels, icons or effects broke."
-msgstr "Сломались панели, значки или эффекты."
+msgid "Telegram group"
+msgstr "Группа в Telegram"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "What are you seeing?"
-msgstr "Что вы видите?"
+msgid "Talk with the community in real time. Good for quick questions."
+msgstr ""
+"Общение с сообществом в реальном времени. Подходит для быстрых вопросов."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save the summary to a USB stick"
-msgstr "Сохранить сводку на флешку"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Show the summary"
-msgstr "Показать сводку"
+msgid "What to tell"
+msgstr "Что рассказать"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"Show this screen to someone who can help, or point your phone's camera at "
-"the square to send the summary."
+"1. What you did before the problem (for example: updated and turned off)."
+msgstr "1. Что вы делали перед проблемой (например: обновили и выключили)."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "2. What appears on the screen after you log in."
+msgstr "2. Что появляется на экране после входа."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "3. The link to the computer's report, beside this."
+msgstr "3. Ссылку на отчёт о компьютере, рядом с этим блоком."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer report"
+msgstr "Отчёт о компьютере"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The "
+"link lasts 7 days."
 msgstr ""
-"Покажите этот экран тому, кто может помочь, или наведите камеру телефона на "
-"квадрат, чтобы отправить сводку."
+"Создаётся Big Hardware Info, без серийных номеров, MAC- и IP-адресов. Ссылка "
+"действует 7 дней."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create the report link"
+msgstr "Создать ссылку на отчёт"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the report to a file"
+msgstr "Сохранить отчёт в файл"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save to a file"
+msgstr "Сохранить в файл"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be sent."
+msgstr "Не удалось отправить отчёт."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "Отчёт сохранён."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be saved."
+msgstr "Не удалось сохранить отчёт."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Use your phone: it does not depend on this computer and works even if this "
+"one has no internet."
+msgstr ""
+"Используйте телефон: он не зависит от этого компьютера и работает, даже если "
+"здесь нет интернета."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Point the phone's camera, or type:"
+msgstr "Наведите камеру телефона или введите:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open in this computer's browser"
+msgstr "Открыть в браузере этого компьютера"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Summary saved."
@@ -607,46 +763,6 @@ msgid "Restore points also appear in the menu shown when the computer starts."
 msgstr ""
 "Точки восстановления также появляются в меню, которое показывается при "
 "запуске компьютера."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Terminal"
-msgstr "Терминал"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Commands, for those who know them."
-msgstr "Команды, для тех, кто их знает."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No terminal is installed."
-msgstr "Терминал не установлен."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Driver Manager"
-msgstr "Диспетчер драйверов"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Video, Wi-Fi and printer drivers."
-msgstr "Драйверы видеокарты, Wi-Fi и принтера."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Control Center"
-msgstr "Центр управления"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Every setting of the system."
-msgstr "Все настройки системы."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No settings program is installed."
-msgstr "Не установлена программа настроек."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "BigLinux forum"
-msgstr "Форум BigLinux"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Questions and answers from the community."
-msgstr "Вопросы и ответы сообщества."
 
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"

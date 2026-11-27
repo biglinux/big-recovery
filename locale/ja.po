@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 04:13-0300\n"
+"POT-Creation-Date: 2026-11-27 14:06-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,6 +31,7 @@ msgid "Type the password of the network “%s”."
 msgstr "ネットワーク「%s」のパスワードを入力してください。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -48,191 +49,277 @@ msgid "System Recovery"
 msgstr "システムの復旧"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected"
-msgstr "接続済み"
+msgid "Checking the computer…"
+msgstr "コンピューターを確認しています…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No internet"
-msgstr "インターネット未接続"
+msgid "Disk space"
+msgstr "ディスク容量"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SYSTEM RECOVERY"
-msgstr "システムの復旧"
+msgid "Update"
+msgstr "アップデート"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Start here"
-msgstr "まずはここから"
+msgid "Internet"
+msgstr "インターネット"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%d problem found"
-msgid_plural "%d problems, in the order they need to be fixed"
-msgstr[0] "%d 件の問題（解決する順に表示）"
+msgid "Video card"
+msgstr "ビデオカード"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix all in order"
-msgstr "順番にすべて解決"
+msgid "Need help solving problems in the system?"
+msgstr "システムの問題の解決に助けが必要ですか？"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Frees system space and finishes the update. Asks before anything else."
-msgstr ""
-"システムの容量を解放し、アップデートを完了します。それ以外のことをする前には"
-"確認します。"
+msgid "The screen looks wrong"
+msgstr "画面の表示がおかしい"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No problem was found automatically. Choose below what you are seeing."
-msgstr ""
-"自動では問題が見つかりませんでした。いま見えている状態を下から選んでくださ"
-"い。"
+msgid "Black, too big or too small, rotated or zoomed in."
+msgstr "真っ暗、大きすぎる、小さすぎる、回転している、または拡大されている。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "MORE OPTIONS"
-msgstr "その他のオプション"
+msgid "The desktop freezes"
+msgstr "デスクトップが固まる"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save my files"
-msgstr "ファイルを保存する"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Copy documents and photos to a USB stick."
-msgstr "文書や写真を USB メモリーにコピーします。"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Choose by what I see"
-msgstr "見えている状態から選ぶ"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen, internet, disk, update or image size."
-msgstr "画面、インターネット、ディスク、アップデート、表示の大きさ。"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Ask for help"
-msgstr "助けを求める"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "A summary to send from your phone."
-msgstr "スマートフォンから送れる概要です。"
+msgid "Or the panel and the icons are gone or out of place."
+msgstr "または、パネルやアイコンが消えたり、位置がずれたりしている。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
 msgstr "以前の日の状態に戻す"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Undoes changes to the system made after that day."
-msgstr "その日より後にシステムに加えられた変更を元に戻します。"
+msgid "Undoes changes made to the system after that day."
+msgstr "その日より後にシステムに加えた変更を取り消します。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet, then choose Fix all in order again."
-msgstr ""
-"インターネットに接続してから、もう一度「順番にすべて解決」を選んでください。"
+msgid "Ask for help"
+msgstr "助けを求める"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "一時ファイルを削除しています"
+msgid "Forum and Telegram, from your phone."
+msgstr "スマートフォンからフォーラムや Telegram へ。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fixing in order"
-msgstr "順番に解決しています"
+msgid "Tools"
+msgstr "ツール"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Check the items that are left, if any."
-msgstr "残っている項目があれば確認してください。"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "FULL"
-msgstr "満杯"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The disk is full"
-msgstr "ディスクがいっぱいです"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Shows what takes up space. You choose what to delete."
-msgstr "何が容量を使っているかを表示します。削除するものはあなたが選びます。"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix"
-msgstr "解決する"
+msgid "Checking…"
+msgstr "確認しています…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "%(percent)d%% used · %(free)s free of %(total)s"
-msgstr "%(percent)d%% 使用中 · %(total)s のうち空き %(free)s"
+msgid "%d problem found"
+msgid_plural "%d problems found"
+msgstr[0] "%d 件の問題が見つかりました"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO CONNECTION"
-msgstr "未接続"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to Wi-Fi, a network cable or a phone over USB."
+msgid ""
+"Fix them in the order of the numbers: without free space, the update cannot "
+"finish."
 msgstr ""
-"Wi-Fi、ネットワークケーブル、または USB でつないだスマートフォンで接続してく"
-"ださい。"
+"番号の順に対処してください。空き容量がないと、アップデートを完了できません。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "アップデートが途中で止まった"
+msgid "Is something else happening?"
+msgstr "ほかにも何か起きていますか？"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "WAITING"
-msgstr "待機中"
+msgid "The automatic check did not identify problems."
+msgstr "自動チェックでは問題は見つかりませんでした。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free space before continuing."
+msgstr "続ける前に容量を解放してください。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first."
+msgstr "先にインターネットに接続してください。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "Needs internet. Fix item %d first."
-msgstr "インターネットが必要です。先に項目 %d を解決してください。"
+msgid "%(free)s free of %(total)s"
+msgstr "%(total)s 中 %(free)s が空き"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "INTERRUPTED"
-msgstr "中断"
+msgid "The last one finished"
+msgstr "前回のアップデートは完了しています"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Finishes the update where it stopped."
-msgstr "止まったところからアップデートを完了します。"
+msgid "Connected by cable"
+msgstr "ケーブルで接続済み"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "See what to do"
-msgstr "対処方法を見る"
+msgid "Connected to Wi-Fi"
+msgstr "Wi-Fi に接続済み"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen goes black"
-msgstr "画面が真っ暗になる"
+msgid "Connected"
+msgstr "接続済み"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SAFE MODE"
-msgstr "セーフモード"
+#, python-format
+msgid "Driver in use: %s"
+msgstr "使用中のドライバー: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen is drawn without the video card, more slowly."
-msgstr "ビデオカードを使わずに画面を表示しています。動作は遅くなります。"
+msgid "No problem seen"
+msgstr "問題は見当たりません"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO DRIVER"
-msgstr "ドライバーなし"
+#, python-format
+msgid "Only %(free)s free of %(total)s"
+msgstr "空きは %(total)s 中 %(free)s のみ"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The video card is missing the program that shows the image."
-msgstr "ビデオカードに、画像を表示するプログラムがありません。"
+msgid "Free space"
+msgstr "容量を解放"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Advanced"
-msgstr "詳細"
+msgid "No connection"
+msgstr "接続なし"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen reader"
-msgstr "スクリーンリーダー"
+#, python-format
+msgid "Stopped halfway on %s"
+msgstr "%s に途中で止まりました"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Stopped halfway"
+msgstr "途中で止まりました"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Continue the update"
+msgstr "アップデートを続ける"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drawn without the video card driver (safe mode)"
+msgstr "ビデオカードのドライバーを使わずに表示中 (セーフモード)"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The video card driver did not start"
+msgstr "ビデオカードのドライバーが起動しませんでした"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See options"
+msgstr "選択肢を見る"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "My files"
+msgstr "自分のファイル"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Copy, view or delete files."
+msgstr "ファイルのコピー、表示、削除。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Programs"
+msgstr "プログラム"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install or remove programs."
+msgstr "プログラムのインストールや削除。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Pamac is not installed."
+msgstr "Pamac がインストールされていません。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drivers"
+msgstr "ドライバー"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video, Wi-Fi and printer."
+msgstr "ビデオ、Wi-Fi、プリンター。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The Driver Manager is not installed."
+msgstr "ドライバーマネージャーがインストールされていません。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer information"
+msgstr "コンピューターの情報"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "To show whoever is helping."
+msgstr "手伝ってくれる人に見せるために。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Big Hardware Info is not installed."
+msgstr "Big Hardware Info がインストールされていません。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Control Center"
+msgstr "コントロールセンター"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "All the settings."
+msgstr "すべての設定。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No settings program is installed."
+msgstr "設定プログラムがインストールされていません。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "ターミナル"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "For those who use commands."
+msgstr "コマンドを使う人向け。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No terminal is installed."
+msgstr "ターミナルがインストールされていません。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery"
+msgstr "復旧"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
 msgstr "ログイン画面に戻る"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to the login screen?"
+msgstr "ログイン画面に戻りますか？"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart"
 msgstr "再起動"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart the computer?"
+msgstr "コンピューターを再起動しますか？"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Shut down"
 msgstr "シャットダウン"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down the computer?"
+msgstr "コンピューターをシャットダウンしますか？"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet by cable"
+msgstr "有線インターネット"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No internet"
+msgstr "インターネット未接続"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The programs opened from this screen will be closed."
+msgstr "この画面から開いたプログラムは閉じられます。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No network settings program is installed."
@@ -330,10 +417,6 @@ msgid "Measuring…"
 msgstr "計測しています…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free space"
-msgstr "容量を解放"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Free %s"
 msgstr "%s を解放"
@@ -342,6 +425,10 @@ msgstr "%s を解放"
 #, python-format
 msgid "%(size)s · %(what)s"
 msgstr "%(size)s · %(what)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Deleting temporary files"
+msgstr "一時ファイルを削除しています"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Emptying the trash"
@@ -364,6 +451,10 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only what is switched on is deleted."
 msgstr "オンにしたものだけが削除されます。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "アップデートが途中で止まった"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -407,6 +498,10 @@ msgstr ""
 "アップデートが完了しました。反映するにはコンピューターを再起動してください。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen goes black"
+msgstr "画面が真っ暗になる"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program that makes the video card show the image did not start. Choose "
 "one way, in this order."
@@ -429,10 +524,6 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open"
 msgstr "開く"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The Driver Manager is not installed."
-msgstr "ドライバーマネージャーがインストールされていません。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Start once without the video card"
@@ -533,48 +624,106 @@ msgid "BigLinux Config is not installed."
 msgstr "BigLinux Config がインストールされていません。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or shows the image wrong."
-msgstr "または表示がおかしい。"
+msgid ""
+"Options for the video card: a start without its driver, an earlier system "
+"core, the Driver Manager."
+msgstr ""
+"ビデオカードの選択肢: ドライバーなしでの起動、以前のシステムの中核、ドライ"
+"バーマネージャー。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the computer was turned off during it."
-msgstr "または途中で電源が切れた。"
+msgid "Too big, too small, rotated or zoomed in"
+msgstr "大きすぎる、小さすぎる、回転している、または拡大されている"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Wi-Fi, cable or phone."
-msgstr "Wi-Fi、ケーブル、スマートフォン。"
+msgid "Puts resolution, scale, zoom and rotation back to the defaults."
+msgstr "解像度、拡大率、ズーム、回転を既定の状態に戻します。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Programs do not open or do not save."
-msgstr "プログラムが開かない、または保存できない。"
+msgid "BigLinux forum"
+msgstr "BigLinux フォーラム"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the zoom does not go away."
-msgstr "またはズームが元に戻らない。"
+msgid "Create a topic telling what happened. The answers stay saved."
+msgstr ""
+"何が起きたかを書いたトピックを作成します。回答は保存されたまま残ります。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Panels, icons or effects broke."
-msgstr "パネル、アイコン、効果が壊れた。"
+msgid "Telegram group"
+msgstr "Telegram グループ"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "What are you seeing?"
-msgstr "どんな状態ですか？"
+msgid "Talk with the community in real time. Good for quick questions."
+msgstr "コミュニティとリアルタイムで話せます。ちょっとした質問に向いています。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save the summary to a USB stick"
-msgstr "概要を USB メモリーに保存する"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Show the summary"
-msgstr "概要を表示する"
+msgid "What to tell"
+msgstr "伝えること"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"Show this screen to someone who can help, or point your phone's camera at "
-"the square to send the summary."
+"1. What you did before the problem (for example: updated and turned off)."
+msgstr "1. 問題が起きる前に何をしたか (例: アップデートして電源を切った)。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "2. What appears on the screen after you log in."
+msgstr "2. ログイン後に画面に何が表示されるか。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "3. The link to the computer's report, beside this."
+msgstr "3. コンピューターのレポートへのリンク (隣の欄)。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer report"
+msgstr "コンピューターのレポート"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The "
+"link lasts 7 days."
 msgstr ""
-"この画面を手伝ってくれる人に見せるか、スマートフォンのカメラを四角いコードに"
-"向けて概要を送ってください。"
+"Big Hardware Info が作成します。シリアル番号、MAC アドレス、IP アドレスは含み"
+"ません。リンクは 7 日間有効です。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create the report link"
+msgstr "レポートのリンクを作成"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the report to a file"
+msgstr "レポートをファイルに保存"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save to a file"
+msgstr "ファイルに保存"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be sent."
+msgstr "レポートを送信できませんでした。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "レポートを保存しました。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be saved."
+msgstr "レポートを保存できませんでした。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Use your phone: it does not depend on this computer and works even if this "
+"one has no internet."
+msgstr ""
+"スマートフォンを使ってください。このコンピューターとは別に動くので、ここがイ"
+"ンターネットにつながっていなくても使えます。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Point the phone's camera, or type:"
+msgstr "スマートフォンのカメラを向けるか、次を入力してください:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open in this computer's browser"
+msgstr "このコンピューターのブラウザーで開く"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Summary saved."
@@ -604,46 +753,6 @@ msgstr "Timeshift がインストールされていません。"
 msgid "Restore points also appear in the menu shown when the computer starts."
 msgstr ""
 "復元ポイントは、コンピューターの起動時に表示されるメニューにも表示されます。"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Terminal"
-msgstr "ターミナル"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Commands, for those who know them."
-msgstr "コマンドを使える人向けです。"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No terminal is installed."
-msgstr "ターミナルがインストールされていません。"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Driver Manager"
-msgstr "ドライバーマネージャー"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Video, Wi-Fi and printer drivers."
-msgstr "ビデオ、Wi-Fi、プリンターのドライバー。"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Control Center"
-msgstr "コントロールセンター"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Every setting of the system."
-msgstr "システムのすべての設定。"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No settings program is installed."
-msgstr "設定プログラムがインストールされていません。"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "BigLinux forum"
-msgstr "BigLinux フォーラム"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Questions and answers from the community."
-msgstr "コミュニティによる質問と回答。"
 
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"

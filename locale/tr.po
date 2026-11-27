@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 04:13-0300\n"
+"POT-Creation-Date: 2026-11-27 14:06-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,6 +31,7 @@ msgid "Type the password of the network “%s”."
 msgstr "“%s” ağının parolasını yazın."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancel"
 msgstr "İptal"
 
@@ -48,188 +49,276 @@ msgid "System Recovery"
 msgstr "Sistem Kurtarma"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected"
-msgstr "Bağlı"
+msgid "Checking the computer…"
+msgstr "Bilgisayar denetleniyor…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No internet"
-msgstr "İnternet yok"
+msgid "Disk space"
+msgstr "Disk alanı"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SYSTEM RECOVERY"
-msgstr "SİSTEM KURTARMA"
+msgid "Update"
+msgstr "Güncelleme"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Start here"
-msgstr "Buradan başlayın"
+msgid "Internet"
+msgstr "İnternet"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%d problem found"
-msgid_plural "%d problems, in the order they need to be fixed"
-msgstr[0] "%d sorun, düzeltilmesi gereken sırayla"
+msgid "Video card"
+msgstr "Ekran kartı"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix all in order"
-msgstr "Tümünü sırayla düzelt"
+msgid "Need help solving problems in the system?"
+msgstr "Sistemdeki sorunları çözmek için yardım mı gerekiyor?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Frees system space and finishes the update. Asks before anything else."
-msgstr ""
-"Sistemde yer açar ve güncellemeyi tamamlar. Başka bir şey yapmadan önce "
-"sorar."
+msgid "The screen looks wrong"
+msgstr "Ekran yanlış görünüyor"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No problem was found automatically. Choose below what you are seeing."
-msgstr ""
-"Otomatik olarak bir sorun bulunamadı. Gördüğünüz durumu aşağıdan seçin."
+msgid "Black, too big or too small, rotated or zoomed in."
+msgstr "Siyah, çok büyük veya çok küçük, döndürülmüş veya yakınlaştırılmış."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "MORE OPTIONS"
-msgstr "DİĞER SEÇENEKLER"
+msgid "The desktop freezes"
+msgstr "Masaüstü donuyor"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save my files"
-msgstr "Dosyalarımı kaydet"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Copy documents and photos to a USB stick."
-msgstr "Belgeleri ve fotoğrafları bir USB belleğe kopyalayın."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Choose by what I see"
-msgstr "Gördüğüme göre seç"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen, internet, disk, update or image size."
-msgstr "Ekran, internet, disk, güncelleme veya görüntü boyutu."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Ask for help"
-msgstr "Yardım iste"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "A summary to send from your phone."
-msgstr "Telefonunuzdan gönderebileceğiniz bir özet."
+msgid "Or the panel and the icons are gone or out of place."
+msgstr "Ya da panel ve simgeler kayboldu veya yerinde değil."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
 msgstr "Daha önceki bir güne dön"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Undoes changes to the system made after that day."
+msgid "Undoes changes made to the system after that day."
 msgstr "O günden sonra sistemde yapılan değişiklikleri geri alır."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet, then choose Fix all in order again."
-msgstr ""
-"İnternete bağlanın, ardından Tümünü sırayla düzelt seçeneğini yeniden seçin."
+msgid "Ask for help"
+msgstr "Yardım iste"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "Geçici dosyalar siliniyor"
+msgid "Forum and Telegram, from your phone."
+msgstr "Telefonunuzdan forum ve Telegram."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fixing in order"
-msgstr "Sırayla düzeltiliyor"
+msgid "Tools"
+msgstr "Araçlar"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Check the items that are left, if any."
-msgstr "Kalan madde varsa kontrol edin."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "FULL"
-msgstr "DOLU"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The disk is full"
-msgstr "Disk dolu"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Shows what takes up space. You choose what to delete."
-msgstr "Nelerin yer kapladığını gösterir. Neyin silineceğini siz seçersiniz."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Fix"
-msgstr "Düzelt"
+msgid "Checking…"
+msgstr "Denetleniyor…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "%(percent)d%% used · %(free)s free of %(total)s"
-msgstr "%%%(percent)d kullanılıyor · %(total)s alanın %(free)s kadarı boş"
+msgid "%d problem found"
+msgid_plural "%d problems found"
+msgstr[0] "%d sorun bulundu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO CONNECTION"
-msgstr "BAĞLANTI YOK"
+msgid ""
+"Fix them in the order of the numbers: without free space, the update cannot "
+"finish."
+msgstr "Numara sırasıyla düzeltin: boş alan olmadan güncelleme tamamlanamaz."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to Wi-Fi, a network cable or a phone over USB."
-msgstr "Wi-Fi'ye, bir ağ kablosuna veya USB ile bir telefona bağlanın."
+msgid "Is something else happening?"
+msgstr "Başka bir şey mi oluyor?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "Güncelleme yarıda kaldı"
+msgid "The automatic check did not identify problems."
+msgstr "Otomatik denetim sorun bulmadı."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "WAITING"
-msgstr "BEKLİYOR"
+msgid "Free space before continuing."
+msgstr "Devam etmeden önce yer açın."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first."
+msgstr "Önce internete bağlanın."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "Needs internet. Fix item %d first."
-msgstr "İnternet gerekiyor. Önce %d numaralı maddeyi düzeltin."
+msgid "%(free)s free of %(total)s"
+msgstr "Boş: %(free)s / %(total)s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "INTERRUPTED"
-msgstr "YARIDA KESİLDİ"
+msgid "The last one finished"
+msgstr "Sonuncusu tamamlandı"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Finishes the update where it stopped."
-msgstr "Güncellemeyi durduğu yerden tamamlar."
+msgid "Connected by cable"
+msgstr "Kabloyla bağlı"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "See what to do"
-msgstr "Ne yapılacağını gör"
+msgid "Connected to Wi-Fi"
+msgstr "Wi-Fi'ye bağlı"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen goes black"
-msgstr "Ekran kararıyor"
+msgid "Connected"
+msgstr "Bağlı"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "SAFE MODE"
-msgstr "GÜVENLİ KİP"
+#, python-format
+msgid "Driver in use: %s"
+msgstr "Kullanılan sürücü: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen is drawn without the video card, more slowly."
-msgstr "Ekran, ekran kartı olmadan, daha yavaş çiziliyor."
+msgid "No problem seen"
+msgstr "Sorun görülmedi"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "NO DRIVER"
-msgstr "SÜRÜCÜ YOK"
+#, python-format
+msgid "Only %(free)s free of %(total)s"
+msgstr "Boş: yalnızca %(free)s / %(total)s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The video card is missing the program that shows the image."
-msgstr "Ekran kartında görüntüyü gösteren program eksik."
+msgid "Free space"
+msgstr "Yer aç"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Advanced"
-msgstr "Gelişmiş"
+msgid "No connection"
+msgstr "Bağlantı yok"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Screen reader"
-msgstr "Ekran okuyucu"
+#, python-format
+msgid "Stopped halfway on %s"
+msgstr "Yarıda kaldı: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Stopped halfway"
+msgstr "Yarıda kaldı"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Continue the update"
+msgstr "Güncellemeye devam et"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drawn without the video card driver (safe mode)"
+msgstr "Ekran kartı sürücüsü olmadan çiziliyor (güvenli kip)"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The video card driver did not start"
+msgstr "Ekran kartı sürücüsü başlamadı"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See options"
+msgstr "Seçenekleri gör"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "My files"
+msgstr "Dosyalarım"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Copy, view or delete files."
+msgstr "Dosyaları kopyalayın, görüntüleyin veya silin."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Programs"
+msgstr "Programlar"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install or remove programs."
+msgstr "Program yükleyin veya kaldırın."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Pamac is not installed."
+msgstr "Pamac yüklü değil."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drivers"
+msgstr "Sürücüler"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video, Wi-Fi and printer."
+msgstr "Ekran, Wi-Fi ve yazıcı."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The Driver Manager is not installed."
+msgstr "Sürücü Yöneticisi yüklü değil."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer information"
+msgstr "Bilgisayar bilgileri"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "To show whoever is helping."
+msgstr "Yardım eden kişiye göstermek için."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Big Hardware Info is not installed."
+msgstr "Big Hardware Info yüklü değil."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Control Center"
+msgstr "Kontrol Merkezi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "All the settings."
+msgstr "Tüm ayarlar."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No settings program is installed."
+msgstr "Hiçbir ayar programı yüklü değil."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "Terminal"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "For those who use commands."
+msgstr "Komut kullananlar için."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No terminal is installed."
+msgstr "Hiçbir terminal yüklü değil."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery"
+msgstr "Kurtarma"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
 msgstr "Oturum açma ekranına dön"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to the login screen?"
+msgstr "Oturum açma ekranına dönülsün mü?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart"
 msgstr "Yeniden başlat"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart the computer?"
+msgstr "Bilgisayar yeniden başlatılsın mı?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Shut down"
 msgstr "Kapat"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down the computer?"
+msgstr "Bilgisayar kapatılsın mı?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet by cable"
+msgstr "Kabloyla internet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No internet"
+msgstr "İnternet yok"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The programs opened from this screen will be closed."
+msgstr "Bu ekrandan açılan programlar kapatılacak."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No network settings program is installed."
@@ -327,10 +416,6 @@ msgid "Measuring…"
 msgstr "Ölçülüyor…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free space"
-msgstr "Yer aç"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Free %s"
 msgstr "%s yer aç"
@@ -339,6 +424,10 @@ msgstr "%s yer aç"
 #, python-format
 msgid "%(size)s · %(what)s"
 msgstr "%(size)s · %(what)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Deleting temporary files"
+msgstr "Geçici dosyalar siliniyor"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Emptying the trash"
@@ -361,6 +450,10 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only what is switched on is deleted."
 msgstr "Yalnızca açık olanlar silinir."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "Güncelleme yarıda kaldı"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -402,6 +495,10 @@ msgid "The update is finished. Restart the computer to use it."
 msgstr "Güncelleme tamamlandı. Kullanmak için bilgisayarı yeniden başlatın."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen goes black"
+msgstr "Ekran kararıyor"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program that makes the video card show the image did not start. Choose "
 "one way, in this order."
@@ -423,10 +520,6 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open"
 msgstr "Aç"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The Driver Manager is not installed."
-msgstr "Sürücü Yöneticisi yüklü değil."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Start once without the video card"
@@ -529,48 +622,105 @@ msgid "BigLinux Config is not installed."
 msgstr "BigLinux Config yüklü değil."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or shows the image wrong."
-msgstr "Ya da görüntüyü yanlış gösteriyor."
+msgid ""
+"Options for the video card: a start without its driver, an earlier system "
+"core, the Driver Manager."
+msgstr ""
+"Ekran kartı için seçenekler: sürücüsü olmadan bir açılış, önceki bir sistem "
+"çekirdeği, Sürücü Yöneticisi."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the computer was turned off during it."
-msgstr "Ya da bu sırada bilgisayar kapandı."
+msgid "Too big, too small, rotated or zoomed in"
+msgstr "Çok büyük, çok küçük, döndürülmüş veya yakınlaştırılmış"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Wi-Fi, cable or phone."
-msgstr "Wi-Fi, kablo veya telefon."
+msgid "Puts resolution, scale, zoom and rotation back to the defaults."
+msgstr "Çözünürlük, ölçek, yakınlaştırma ve döndürmeyi varsayılana döndürür."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Programs do not open or do not save."
-msgstr "Programlar açılmıyor veya kaydetmiyor."
+msgid "BigLinux forum"
+msgstr "BigLinux forumu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the zoom does not go away."
-msgstr "Ya da yakınlaştırma geçmiyor."
+msgid "Create a topic telling what happened. The answers stay saved."
+msgstr "Ne olduğunu anlatan bir konu açın. Yanıtlar kayıtlı kalır."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Panels, icons or effects broke."
-msgstr "Paneller, simgeler veya efektler bozuldu."
+msgid "Telegram group"
+msgstr "Telegram grubu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "What are you seeing?"
-msgstr "Ne görüyorsunuz?"
+msgid "Talk with the community in real time. Good for quick questions."
+msgstr "Toplulukla anlık konuşun. Hızlı sorular için uygundur."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save the summary to a USB stick"
-msgstr "Özeti bir USB belleğe kaydet"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Show the summary"
-msgstr "Özeti göster"
+msgid "What to tell"
+msgstr "Neler anlatılmalı"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"Show this screen to someone who can help, or point your phone's camera at "
-"the square to send the summary."
+"1. What you did before the problem (for example: updated and turned off)."
+msgstr "1. Sorundan önce ne yaptığınız (örneğin: güncelleyip kapattınız)."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "2. What appears on the screen after you log in."
+msgstr "2. Oturum açtıktan sonra ekranda ne göründüğü."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "3. The link to the computer's report, beside this."
+msgstr "3. Bilgisayar raporunun bağlantısı, hemen yanda."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer report"
+msgstr "Bilgisayar raporu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The "
+"link lasts 7 days."
 msgstr ""
-"Bu ekranı yardım edebilecek birine gösterin veya özeti göndermek için "
-"telefonunuzun kamerasını kareye tutun."
+"Big Hardware Info ile hazırlanır; seri numaraları, MAC ve IP adresleri "
+"olmadan. Bağlantı 7 gün geçerlidir."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create the report link"
+msgstr "Rapor bağlantısı oluştur"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the report to a file"
+msgstr "Raporu bir dosyaya kaydet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save to a file"
+msgstr "Dosyaya kaydet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be sent."
+msgstr "Rapor gönderilemedi."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "Rapor kaydedildi."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be saved."
+msgstr "Rapor kaydedilemedi."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Use your phone: it does not depend on this computer and works even if this "
+"one has no internet."
+msgstr ""
+"Telefonunuzu kullanın: bu bilgisayara bağlı değildir ve bu bilgisayarda "
+"internet olmasa bile çalışır."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Point the phone's camera, or type:"
+msgstr "Telefonun kamerasını tutun veya şunu yazın:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open in this computer's browser"
+msgstr "Bu bilgisayarın tarayıcısında aç"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Summary saved."
@@ -600,46 +750,6 @@ msgstr "Timeshift yüklü değil."
 msgid "Restore points also appear in the menu shown when the computer starts."
 msgstr ""
 "Geri yükleme noktaları, bilgisayar açılırken gösterilen menüde de görünür."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Terminal"
-msgstr "Terminal"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Commands, for those who know them."
-msgstr "Bilenler için komutlar."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No terminal is installed."
-msgstr "Hiçbir terminal yüklü değil."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Driver Manager"
-msgstr "Sürücü Yöneticisi"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Video, Wi-Fi and printer drivers."
-msgstr "Ekran kartı, Wi-Fi ve yazıcı sürücüleri."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Control Center"
-msgstr "Kontrol Merkezi"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Every setting of the system."
-msgstr "Sistemin tüm ayarları."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No settings program is installed."
-msgstr "Hiçbir ayar programı yüklü değil."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "BigLinux forum"
-msgstr "BigLinux forumu"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Questions and answers from the community."
-msgstr "Topluluktan sorular ve yanıtlar."
 
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"
