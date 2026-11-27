@@ -199,12 +199,52 @@ class RecoveryWindow(Adw.ApplicationWindow):
         # Leaving now would end the session in the middle of a change.
         self.connect("close-request", lambda *_: self.busy)
         self.refresh()
+        # The home page and the dock show the connection, so they follow
+        # NetworkManager: the person may connect from the network window.
+        self.network_changed = False
+        self.nav.connect("popped", lambda *_: self.refresh_if_home())
+        # GIO keeps the shared connection only while someone holds it; losing
+        # it would close the connection and drop the subscription.
+        self.system_bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
+        self.system_bus.signal_subscribe(
+            "org.freedesktop.NetworkManager",
+            "org.freedesktop.NetworkManager",
+            "StateChanged",
+            "/org/freedesktop/NetworkManager",
+            None,
+            Gio.DBusSignalFlags.NONE,
+            self.on_network_state,
+        )
 
     # Home ------------------------------------------------------------------
 
     def refresh(self) -> None:
         """Run the checks again and show the home page with what they found."""
-        self.nav.replace([self.home_page()])
+        self.home = self.home_page()
+        self.nav.replace([self.home])
+
+    def on_network_state(
+        self,
+        _bus: Gio.DBusConnection,
+        _sender: str,
+        _path: str,
+        _interface: str,
+        _signal: str,
+        parameters: GLib.Variant,
+    ) -> None:
+        connected = parameters.unpack()[0] == checks.NM_CONNECTED_GLOBAL
+        self.network_label.set_label(_("Connected") if connected else _("No internet"))
+        self.network_changed = True
+        self.refresh_if_home()
+
+    def refresh_if_home(self) -> None:
+        if (
+            self.network_changed
+            and not self.busy
+            and self.nav.get_visible_page() is self.home
+        ):
+            self.network_changed = False
+            self.refresh()
 
     def home_page(self) -> Adw.NavigationPage:
         self.findings = checks.all_findings()
@@ -682,7 +722,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 ),
                 Gtk.Expander(label=_("Show details"), child=log),
             )
-        self.nav.replace([self.home_page(), result])
+        self.home = self.home_page()
+        self.nav.replace([self.home, result])
 
     def root_step(self, args: list[str]) -> Step:
         def step(done: Callable[[bool], None], line: Callable[[str], None]) -> None:
@@ -909,14 +950,15 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     ),
                 )
             )
-        children.append(
-            choice(
-                _("Start with an earlier version of the system"),
-                _("Uses the system core from before the update, for one start."),
-                _("Choose"),
-                lambda: self.nav.push(self.kernel_page()),
+        if any(not running for _name, running in actions.kernels()):
+            children.append(
+                choice(
+                    _("Start with an earlier version of the system"),
+                    _("Uses the system core from before the update, for one start."),
+                    _("Choose"),
+                    lambda: self.nav.push(self.kernel_page()),
+                )
             )
-        )
         return page(_("The screen goes black"), *children)
 
     def kernel_page(self) -> Adw.NavigationPage:
