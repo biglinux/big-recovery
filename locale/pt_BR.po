@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 14:06-0300\n"
+"POT-Creation-Date: 2026-11-27 14:47-0300\n"
 "PO-Revision-Date: 2026-11-27 01:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -47,7 +47,7 @@ msgstr "Código quadrado com o resumo, para a câmera do celular"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "System Recovery"
-msgstr "Restauração do sistema"
+msgstr "Recuperação do sistema"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Checking the computer…"
@@ -501,10 +501,6 @@ msgid "The update is finished. Restart the computer to use it."
 msgstr "A atualização terminou. Reinicie o computador para usá-la."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen goes black"
-msgstr "A tela fica preta"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program that makes the video card show the image did not start. Choose "
 "one way, in this order."
@@ -626,6 +622,10 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux Config is not installed."
 msgstr "O BigLinux Config não está instalado."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen goes black"
+msgstr "A tela fica preta"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -761,7 +761,7 @@ msgstr ""
 
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"
-msgstr "Reparar o sistema pela Restauração do sistema"
+msgstr "Reparar o sistema pela Recuperação do sistema"
 
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Authentication is required to repair the system"
