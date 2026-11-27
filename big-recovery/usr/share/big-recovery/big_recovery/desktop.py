@@ -17,7 +17,7 @@ from gi.repository import Gdk, Gio, GLib
 @dataclass(frozen=True)
 class Desktop:
     name: str
-    journal_match: str  # a journalctl match for a line its shell writes
+    journal_match: str  # a journalctl match for a line logged in its sessions
     network: tuple[tuple[str, ...], ...]  # commands, the first installed one runs
     files: tuple[tuple[str, ...], ...]
     terminal: tuple[tuple[str, ...], ...]
@@ -44,7 +44,9 @@ GNOME = Desktop(
 )
 BIGDESKTOP = Desktop(
     name="bigdesktop",
-    journal_match="SYSLOG_IDENTIFIER=bigshell-session",
+    # bigshell-session logs to the journal only from a terminal (greetd), so
+    # the user manager's own line for starting the shell marks the login.
+    journal_match="USER_UNIT=bigshell-hosted.service",
     # bigshell-settings opens only inside a running BigDesktop shell, which
     # the recovery session does not start. Without another desktop's window,
     # NetworkManager's own nmtui lists the Wi-Fi networks to join.
