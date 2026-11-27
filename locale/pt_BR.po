@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
-"Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery\n"
-"POT-Creation-Date: 2026-11-27 01:43-0300\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 02:14-0300\n"
 "PO-Revision-Date: 2026-11-27 01:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -516,20 +516,20 @@ msgid "What are you seeing?"
 msgstr "O que você está vendo?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Show this screen to someone who can help, or point your phone's camera at "
-"the square to send the summary."
-msgstr ""
-"Mostre esta tela a quem pode ajudar, ou aponte a câmera do celular para o "
-"quadrado para enviar o resumo."
+msgid "Save the summary to a USB stick"
+msgstr "Salvar o resumo num pendrive"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Show the summary"
 msgstr "Mostrar o resumo"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save the summary to a USB stick"
-msgstr "Salvar o resumo num pendrive"
+msgid ""
+"Show this screen to someone who can help, or point your phone's camera at "
+"the square to send the summary."
+msgstr ""
+"Mostre esta tela a quem pode ajudar, ou aponte a câmera do celular para o "
+"quadrado para enviar o resumo."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Summary saved."
@@ -600,3 +600,11 @@ msgstr "Fórum do BigLinux"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Questions and answers from the community."
 msgstr "Perguntas e respostas da comunidade."
+
+#: locale/br.com.biglinux.recovery.policy.in
+msgid "Repair the system from System Recovery"
+msgstr "Reparar o sistema pela Restauração do sistema"
+
+#: locale/br.com.biglinux.recovery.policy.in
+msgid "Authentication is required to repair the system"
+msgstr "É preciso se autenticar para reparar o sistema"

@@ -10,6 +10,9 @@ xgettext --language=Python --from-code=UTF-8 --add-location=file --sort-by-file 
 	--keyword=_ --keyword=ngettext:1,2 --package-name="$domain" \
 	--msgid-bugs-address="https://github.com/biglinux/$domain" \
 	--output="locale/$domain.pot" "$tree"/big-recovery/big_recovery/*.py
+# The password prompt's texts, through gettext's polkit ITS rules.
+xgettext --from-code=UTF-8 --add-location=file --join-existing \
+	--output="locale/$domain.pot" locale/br.com.biglinux.recovery.policy.in
 for po in locale/*.po; do
 	lang=${po##*/}
 	lang=${lang%.po}
@@ -17,4 +20,7 @@ for po in locale/*.po; do
 	mkdir -p "$tree/locale/$lang/LC_MESSAGES"
 	msgfmt --check -o "$tree/locale/$lang/LC_MESSAGES/$domain.mo" "$po"
 done
+mkdir -p "$tree/polkit-1/actions"
+msgfmt --xml --template=locale/br.com.biglinux.recovery.policy.in -d locale \
+	-o "$tree/polkit-1/actions/br.com.biglinux.recovery.policy"
 echo "updated: locale/$domain.pot, $(find locale -name '*.po' | wc -l) catalogs"
