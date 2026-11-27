@@ -1079,7 +1079,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
     def video_page(self) -> Adw.NavigationPage:
         children = [
-            label(_("The screen goes black"), "detail-title"),
+            label(_("Video card"), "detail-title"),
             label(
                 _(
                     "The program that makes the video card show the image did not "
@@ -1126,7 +1126,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     lambda: self.nav.push(self.kernel_page()),
                 )
             )
-        return page(_("The screen goes black"), *children)
+        return page(_("Video card"), *children)
 
     def kernel_page(self) -> Adw.NavigationPage:
         children = [label(_("Earlier versions of the system"), "detail-title")]
