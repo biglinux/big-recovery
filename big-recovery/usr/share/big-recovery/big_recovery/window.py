@@ -8,7 +8,7 @@ import threading
 from collections.abc import Callable
 from pathlib import Path
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
 
 from big_recovery import actions, checks, desktop, wifi_agent, windows
 
@@ -27,9 +27,11 @@ Step = Callable[[Callable[[bool], None], Callable[[str], None]], None]
 
 
 def label(
-    text: str, *classes: str, wrap: bool = True, chars: int | None = None
+    text: str, *classes: str, wrap: bool = True, chars: int | None = None, **props
 ) -> Gtk.Label:
-    widget = Gtk.Label(label=text, xalign=0, wrap=wrap, css_classes=list(classes))
+    widget = Gtk.Label(
+        label=text, xalign=0, wrap=wrap, css_classes=list(classes), **props
+    )
     if chars:
         widget.set_max_width_chars(chars)
     return widget
@@ -50,9 +52,13 @@ def pairs(widgets: list[Gtk.Widget]) -> tuple[Gtk.Box, list[Gtk.Box]]:
 
 
 def art_card(art: str, title: str, text: str, run: Callable[[], None]) -> Gtk.Button:
-    """A large card with an illustration of the situation it is for."""
+    """A large card with an illustration of the situation it is for; the
+    longer text is its tooltip and accessible description."""
     button = Gtk.Button(
-        css_classes=["art-card"], overflow=Gtk.Overflow.HIDDEN, hexpand=True
+        css_classes=["art-card"],
+        overflow=Gtk.Overflow.HIDDEN,
+        hexpand=True,
+        tooltip_text=text,
     )
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     field = Gtk.Box(css_classes=["art-field"], height_request=136)
@@ -62,17 +68,16 @@ def art_card(art: str, title: str, text: str, run: Callable[[], None]) -> Gtk.Bu
     image.set_accessible_role(Gtk.AccessibleRole.PRESENTATION)
     field.append(image)
     box.append(field)
-    texts = Gtk.Box(
-        orientation=Gtk.Orientation.VERTICAL,
-        spacing=4,
-        margin_top=12,
-        margin_bottom=14,
-        margin_start=16,
-        margin_end=16,
+    box.append(
+        label(
+            title,
+            "art-title",
+            margin_top=12,
+            margin_bottom=14,
+            margin_start=16,
+            margin_end=16,
+        )
     )
-    texts.append(label(title, "art-title"))
-    texts.append(label(text, "art-text", chars=26))
-    box.append(texts)
     button.set_child(box)
     button.update_property([Gtk.AccessibleProperty.LABEL], [title])
     button.update_property([Gtk.AccessibleProperty.DESCRIPTION], [text])
@@ -140,15 +145,26 @@ def page(
         child=Adw.Clamp(maximum_size=1120, child=column),
     )
     view = Adw.ToolbarView(content=scroller)
-    view.add_top_bar(
-        Adw.HeaderBar(show_end_title_buttons=False, show_start_title_buttons=False)
+    header = Adw.HeaderBar(
+        show_end_title_buttons=False,
+        show_start_title_buttons=False,
+        show_back_button=False,
     )
-    if not breakpoints:
-        return Adw.NavigationPage(title=title, child=view)
-    adaptive = Adw.BreakpointBin(child=view, width_request=360, height_request=300)
-    for breakpoint in breakpoints:
-        adaptive.add_breakpoint(breakpoint)
-    return Adw.NavigationPage(title=title, child=adaptive)
+    back = Gtk.Button(
+        child=Adw.ButtonContent(icon_name="go-previous-symbolic", label=_("Back")),
+        action_name="navigation.pop",
+    )
+    header.pack_start(back)
+    view.add_top_bar(header)
+    if breakpoints:
+        adaptive = Adw.BreakpointBin(child=view, width_request=360, height_request=300)
+        for breakpoint in breakpoints:
+            adaptive.add_breakpoint(breakpoint)
+        result = Adw.NavigationPage(title=title, child=adaptive)
+    else:
+        result = Adw.NavigationPage(title=title, child=view)
+    result.bind_property("can-pop", back, "visible", GObject.BindingFlags.SYNC_CREATE)
+    return result
 
 
 def choice(
@@ -344,9 +360,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         checks_outer, checks_inners = pairs(checks_row)
         checks_outer.set_margin_top(12)
         column.append(checks_outer)
-        self.cards_heading = label(
-            _("Need help solving problems in the system?"), "home-heading"
-        )
+        self.cards_heading = label(_("What is happening?"), "home-heading")
         self.cards_heading.set_margin_top(28)
         self.cards_heading.set_margin_bottom(12)
         column.append(self.cards_heading)
@@ -354,14 +368,14 @@ class RecoveryWindow(Adw.ApplicationWindow):
         for art, title, text, run in (
             (
                 "screen",
-                _("The screen looks wrong"),
+                _("Screen problem"),
                 _("Black, too big or too small, rotated or zoomed in."),
                 lambda: self.nav.push(self.screen_page()),
             ),
             (
                 "desktop",
-                _("The desktop freezes"),
-                _("Or the panel and the icons are gone or out of place."),
+                _("Desktop problem"),
+                _("It freezes, or the panel and the icons are gone or out of place."),
                 lambda: self.nav.push(self.desktop_page()),
             ),
             (
@@ -472,9 +486,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     self.home_subtitle.set_visible(True)
                 self.cards_heading.set_label(_("Is something else happening?"))
             else:
-                self.home_title.set_label(
-                    _("The automatic check did not identify problems.")
-                )
+                self.home_title.set_label(_("The check found no problems."))
 
     def fill_check(self, kind: str, finding: checks.Finding | None, fact) -> None:
         card = self.check_cards[kind]
@@ -623,13 +635,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 ),
             )
         ):
-            button = Gtk.Button(css_classes=["flat", "tool"])
+            button = Gtk.Button(css_classes=["flat", "tool"], tooltip_text=text)
             content = Gtk.Box(spacing=12)
             content.append(Gtk.Image(icon_name=icon, css_classes=["tool-icon"]))
-            texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
-            texts.append(label(title, "tool-title"))
-            texts.append(label(text, "tool-text"))
-            content.append(texts)
+            content.append(label(title, "tool-title"))
             button.set_child(content)
             button.update_property([Gtk.AccessibleProperty.LABEL], [title])
             button.update_property([Gtk.AccessibleProperty.DESCRIPTION], [text])
@@ -717,9 +726,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             return
         name = argv[0].rsplit("/", 1)[-1]
         image = Gtk.Image(icon_name="application-x-executable-symbolic")
-        found = Gio.DesktopAppInfo.search(name)
-        if found and found[0]:
-            info = Gio.DesktopAppInfo.new(found[0][0])
+        if info := desktop.app_info(argv):
             name = info.get_name()
             if icon := info.get_icon():
                 image.set_from_gicon(icon)
@@ -876,9 +883,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             child=Gtk.ScrolledWindow(child=log, min_content_height=240),
         )
         warning = label(_("Do not turn off the computer."), "tile-title")
-        progress = page(
-            title, label(title, "detail-title"), spinner, current, warning, details
-        )
+        progress = page(title, spinner, current, warning, details)
         progress.set_can_pop(False)
         self.nav.push(progress)
         self.set_busy(True)
@@ -1081,7 +1086,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
         free_button.connect("clicked", free)
         return page(
             _("Free space"),
-            label(_("Free space"), "detail-title"),
             label(
                 _(
                     "Choose what can be deleted. Documents, photos and music are not "
@@ -1097,7 +1101,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
     def update_page(self) -> Adw.NavigationPage:
         waiting = self.has("network")
         children = [
-            label(_("The update stopped halfway"), "detail-title"),
             label(
                 _(
                     "When an update stops in the middle, some programs are left half "
@@ -1137,7 +1140,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
     def video_page(self) -> Adw.NavigationPage:
         children = [
-            label(_("Video card"), "detail-title"),
             label(
                 _(
                     "The program that makes the video card show the image did not "
@@ -1187,7 +1189,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         return page(_("Video card"), *children)
 
     def kernel_page(self) -> Adw.NavigationPage:
-        children = [label(_("Earlier versions of the system"), "detail-title")]
+        children = []
         for name, running in actions.kernels():
             if running:
                 children.append(
@@ -1230,7 +1232,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
         title = _("The image is too big, too small or turned")
         return page(
             title,
-            label(title, "detail-title"),
             choice(
                 _("Return the screen to the recommended size"),
                 _(
@@ -1244,28 +1245,37 @@ class RecoveryWindow(Adw.ApplicationWindow):
         )
 
     def desktop_page(self) -> Adw.NavigationPage:
-        title = _("The desktop freezes or looks messy")
-        return page(
-            title,
-            label(title, "detail-title"),
+        children = []
+        has_layouts = desktop.installed(self.desktop.layouts) is not None
+        if has_layouts:
+            children.append(
+                choice(
+                    _("Choose a desktop layout"),
+                    _("One click puts the panel, the menu and the icons in place."),
+                    _("Choose"),
+                    lambda: self.launch(
+                        self.desktop.layouts,
+                        _("The desktop layouts are not installed."),
+                    ),
+                    primary=True,
+                )
+            )
+        children.append(
             choice(
-                _("Restore desktop settings"),
-                _(
-                    "Opens BigLinux Config, which returns desktop and program settings "
-                    "to their original state."
-                ),
+                _("Restore a program's settings"),
+                _("Returns the settings of the programs you choose to the original."),
                 _("Open"),
                 lambda: self.launch(
                     (("biglinux-config",),), _("BigLinux Config is not installed.")
                 ),
-                primary=True,
-            ),
+                primary=not has_layouts,
+            )
         )
+        return page(_("The desktop freezes or looks messy"), *children)
 
     def screen_page(self) -> Adw.NavigationPage:
         return page(
             _("The screen looks wrong"),
-            label(_("The screen looks wrong"), "detail-title"),
             choice(
                 _("The screen goes black"),
                 _(
@@ -1320,9 +1330,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         texts.append(label(_("Computer report"), "help-box-title"))
         texts.append(
             label(
-                _(
-                    "Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The link lasts 7 days."
-                ),
+                _("Without serial numbers, MAC or IP addresses."),
                 "help-box-text",
                 chars=40,
             )
@@ -1365,11 +1373,52 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 qr.add_css_class("help-qr")
                 code_box.append(qr)
 
-        def create_link() -> None:
-            # The report goes to a service on the internet: only on request.
+        def upload() -> None:
             create.set_sensitive(False)
             waiting.set_visible(True)
             self.run_report(["--upload-report"], uploaded)
+
+        def show() -> None:
+            folder = Path(GLib.get_user_cache_dir()) / "big-recovery"
+            folder.mkdir(exist_ok=True)
+            path = folder / "big-hardware-info.html"
+
+            def saved(process: Gio.Subprocess, result: Gio.AsyncResult) -> None:
+                ok, _out, err = process.communicate_utf8_finish(result)
+                if not (ok and process.get_successful()):
+                    self.toast(err.strip() or _("The report could not be made."))
+                    return
+                Gtk.FileLauncher.new(Gio.File.new_for_path(str(path))).launch(
+                    self, None, None
+                )
+
+            self.run_report(["--save-report", str(path)], saved)
+
+        def create_link() -> None:
+            # The report goes to a service on the internet: only once the
+            # person knows where and for how long.
+            dialog = Adw.AlertDialog(
+                heading=_("Send the report to filebin.net?"),
+                body=_(
+                    "filebin.net is a public service on the internet: anyone with "
+                    "the link can open the report, and the service deletes it after "
+                    "6 days."
+                ),
+            )
+            dialog.add_response("cancel", _("Cancel"))
+            dialog.add_response("show", _("Only show it"))
+            dialog.add_response("send", _("Send"))
+            dialog.set_response_appearance("send", Adw.ResponseAppearance.SUGGESTED)
+            dialog.set_close_response("cancel")
+
+            def answered(_dialog: Adw.AlertDialog, response: str) -> None:
+                if response == "send":
+                    upload()
+                elif response == "show":
+                    show()
+
+            dialog.connect("response", answered)
+            dialog.present(self)
 
         def save_file() -> None:
             def chosen(dialog: Gtk.FileDialog, result: Gio.AsyncResult) -> None:
@@ -1404,7 +1453,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
             narrow.add_setter(box, "orientation", Gtk.Orientation.VERTICAL)
         return page(
             _("Ask for help"),
-            label(_("Ask for help"), "detail-title"),
             label(
                 _(
                     "Use your phone: it does not depend on this computer and works even if this one has no internet."
@@ -1470,7 +1518,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
     def restore_page(self) -> Adw.NavigationPage:
         children = [
-            label(_("Go back to an earlier day"), "detail-title"),
             label(
                 _(
                     "A restore point brings the system back to how it was on that day. "

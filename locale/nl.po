@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:21-0300\n"
+"POT-Creation-Date: 2026-11-27 23:18-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -41,6 +41,10 @@ msgid "Connect"
 msgstr "Verbinden"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
 msgstr "Vierkante code met de samenvatting, voor een telefooncamera"
 
@@ -69,24 +73,24 @@ msgid "Video card"
 msgstr "Videokaart"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Need help solving problems in the system?"
-msgstr "Hulp nodig bij problemen in het systeem?"
+msgid "What is happening?"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen looks wrong"
-msgstr "Het scherm ziet er verkeerd uit"
+msgid "Screen problem"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Black, too big or too small, rotated or zoomed in."
 msgstr "Zwart, te groot of te klein, gedraaid of ingezoomd."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The desktop freezes"
-msgstr "Het bureaublad loopt vast"
+msgid "Desktop problem"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the panel and the icons are gone or out of place."
-msgstr "Of het paneel en de pictogrammen zijn weg of staan verkeerd."
+msgid "It freezes, or the panel and the icons are gone or out of place."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
@@ -132,8 +136,8 @@ msgid "Is something else happening?"
 msgstr "Gebeurt er iets anders?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The automatic check did not identify problems."
-msgstr "De automatische controle heeft geen problemen gevonden."
+msgid "The check found no problems."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -458,10 +462,6 @@ msgid "Only what is switched on is deleted."
 msgstr "Alleen wat aan staat, wordt verwijderd."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "De update is halverwege gestopt"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "When an update stops in the middle, some programs are left half replaced and "
 "the computer may not start the desktop."
@@ -500,6 +500,10 @@ msgstr "De update wordt afgemaakt"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The update is finished. Restart the computer to use it."
 msgstr "De update is klaar. Herstart de computer om hem te gebruiken."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "De update is halverwege gestopt"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -558,10 +562,6 @@ msgid "Choose"
 msgstr "Kiezen"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Earlier versions of the system"
-msgstr "Eerdere versies van het systeem"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "System core %s"
 msgstr "Systeemkern %s"
@@ -581,6 +581,10 @@ msgstr "Gebruiken"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The next start uses this version."
 msgstr "De volgende start gebruikt deze versie."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Earlier versions of the system"
+msgstr "Eerdere versies van het systeem"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen returns to the recommended size at the next login."
@@ -606,24 +610,36 @@ msgid "Return to recommended"
 msgstr "Terug naar aanbevolen"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The desktop freezes or looks messy"
-msgstr "Het bureaublad loopt vast of ziet er rommelig uit"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restore desktop settings"
-msgstr "Bureaubladinstellingen herstellen"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Opens BigLinux Config, which returns desktop and program settings to their "
-"original state."
+msgid "Choose a desktop layout"
 msgstr ""
-"Opent BigLinux Config, dat de instellingen van het bureaublad en de "
-"programma's terugzet naar hun oorspronkelijke staat."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "One click puts the panel, the menu and the icons in place."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop layouts are not installed."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore a program's settings"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Returns the settings of the programs you choose to the original."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux Config is not installed."
 msgstr "BigLinux Config is niet geïnstalleerd."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop freezes or looks messy"
+msgstr "Het bureaublad loopt vast of ziet er rommelig uit"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen looks wrong"
+msgstr "Het scherm ziet er verkeerd uit"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen goes black"
@@ -687,12 +703,8 @@ msgid "Computer report"
 msgstr "Computerrapport"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The "
-"link lasts 7 days."
+msgid "Without serial numbers, MAC or IP addresses."
 msgstr ""
-"Gemaakt door Big Hardware Info, zonder serienummers, MAC- en IP-adressen. De "
-"link blijft 7 dagen geldig."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Create the report link"
@@ -709,6 +721,28 @@ msgstr "Opslaan in bestand"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be sent."
 msgstr "Het rapport kon niet verzonden worden."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be made."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send the report to filebin.net?"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"filebin.net is a public service on the internet: anyone with the link can "
+"open the report, and the service deletes it after 6 days."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Only show it"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Report saved."

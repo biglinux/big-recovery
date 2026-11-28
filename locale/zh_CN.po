@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:21-0300\n"
+"POT-Creation-Date: 2026-11-27 23:18-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -42,6 +42,10 @@ msgid "Connect"
 msgstr "连接"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
 msgstr "带有摘要的方形二维码，供手机相机扫描"
 
@@ -70,24 +74,24 @@ msgid "Video card"
 msgstr "显卡"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Need help solving problems in the system?"
-msgstr "需要帮助解决系统中的问题吗？"
+msgid "What is happening?"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen looks wrong"
-msgstr "屏幕显示不正常"
+msgid "Screen problem"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Black, too big or too small, rotated or zoomed in."
 msgstr "黑屏、太大或太小、被旋转或被放大。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The desktop freezes"
-msgstr "桌面卡住"
+msgid "Desktop problem"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the panel and the icons are gone or out of place."
-msgstr "或者面板和图标不见了或位置不对。"
+msgid "It freezes, or the panel and the icons are gone or out of place."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
@@ -130,8 +134,8 @@ msgid "Is something else happening?"
 msgstr "还有其他情况吗？"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The automatic check did not identify problems."
-msgstr "自动检查没有发现问题。"
+msgid "The check found no problems."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -451,10 +455,6 @@ msgid "Only what is switched on is deleted."
 msgstr "只删除已打开开关的项目。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "更新中途停止了"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "When an update stops in the middle, some programs are left half replaced and "
 "the computer may not start the desktop."
@@ -489,6 +489,10 @@ msgstr "正在完成更新"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The update is finished. Restart the computer to use it."
 msgstr "更新已完成。请重新启动计算机以使用它。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "更新中途停止了"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -543,10 +547,6 @@ msgid "Choose"
 msgstr "选择"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Earlier versions of the system"
-msgstr "系统的早期版本"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "System core %s"
 msgstr "系统内核 %s"
@@ -566,6 +566,10 @@ msgstr "使用"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The next start uses this version."
 msgstr "下次启动将使用此版本。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Earlier versions of the system"
+msgstr "系统的早期版本"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen returns to the recommended size at the next login."
@@ -588,22 +592,36 @@ msgid "Return to recommended"
 msgstr "恢复为推荐设置"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The desktop freezes or looks messy"
-msgstr "桌面卡住或显示混乱"
+msgid "Choose a desktop layout"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restore desktop settings"
-msgstr "还原桌面设置"
+msgid "One click puts the panel, the menu and the icons in place."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Opens BigLinux Config, which returns desktop and program settings to their "
-"original state."
-msgstr "打开 BigLinux Config，将桌面和程序的设置恢复到初始状态。"
+msgid "The desktop layouts are not installed."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore a program's settings"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Returns the settings of the programs you choose to the original."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux Config is not installed."
 msgstr "未安装 BigLinux Config。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop freezes or looks messy"
+msgstr "桌面卡住或显示混乱"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen looks wrong"
+msgstr "屏幕显示不正常"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen goes black"
@@ -662,11 +680,8 @@ msgid "Computer report"
 msgstr "计算机报告"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The "
-"link lasts 7 days."
+msgid "Without serial numbers, MAC or IP addresses."
 msgstr ""
-"由 Big Hardware Info 生成，不含序列号、MAC 和 IP 地址。链接有效期为 7 天。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Create the report link"
@@ -683,6 +698,28 @@ msgstr "保存到文件"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be sent."
 msgstr "无法发送报告。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be made."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send the report to filebin.net?"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"filebin.net is a public service on the internet: anyone with the link can "
+"open the report, and the service deletes it after 6 days."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Only show it"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Report saved."

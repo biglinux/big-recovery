@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:21-0300\n"
+"POT-Creation-Date: 2026-11-27 23:18-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -42,6 +42,10 @@ msgid "Connect"
 msgstr "Conectează"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
 msgstr "Cod pătrat cu rezumatul, pentru camera telefonului"
 
@@ -70,24 +74,24 @@ msgid "Video card"
 msgstr "Placa video"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Need help solving problems in the system?"
-msgstr "Aveți nevoie de ajutor cu problemele sistemului?"
+msgid "What is happening?"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen looks wrong"
-msgstr "Ecranul nu arată bine"
+msgid "Screen problem"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Black, too big or too small, rotated or zoomed in."
 msgstr "Negru, prea mare sau prea mic, rotit sau mărit."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The desktop freezes"
-msgstr "Desktopul se blochează"
+msgid "Desktop problem"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the panel and the icons are gone or out of place."
-msgstr "Sau panoul și pictogramele au dispărut ori nu sunt la locul lor."
+msgid "It freezes, or the panel and the icons are gone or out of place."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
@@ -134,8 +138,8 @@ msgid "Is something else happening?"
 msgstr "Se întâmplă altceva?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The automatic check did not identify problems."
-msgstr "Verificarea automată nu a identificat probleme."
+msgid "The check found no problems."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -459,10 +463,6 @@ msgid "Only what is switched on is deleted."
 msgstr "Se șterge doar ce este activat."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "Actualizarea s-a oprit la jumătate"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "When an update stops in the middle, some programs are left half replaced and "
 "the computer may not start the desktop."
@@ -501,6 +501,10 @@ msgstr "Se finalizează actualizarea"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The update is finished. Restart the computer to use it."
 msgstr "Actualizarea s-a terminat. Reporniți calculatorul pentru a o folosi."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "Actualizarea s-a oprit la jumătate"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -561,10 +565,6 @@ msgid "Choose"
 msgstr "Alege"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Earlier versions of the system"
-msgstr "Versiuni anterioare ale sistemului"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "System core %s"
 msgstr "Nucleul sistemului %s"
@@ -584,6 +584,10 @@ msgstr "Folosește"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The next start uses this version."
 msgstr "Următoarea pornire folosește această versiune."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Earlier versions of the system"
+msgstr "Versiuni anterioare ale sistemului"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen returns to the recommended size at the next login."
@@ -608,24 +612,36 @@ msgid "Return to recommended"
 msgstr "Revino la recomandat"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The desktop freezes or looks messy"
-msgstr "Desktopul se blochează sau arată dezordonat"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restore desktop settings"
-msgstr "Restaurează setările desktopului"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Opens BigLinux Config, which returns desktop and program settings to their "
-"original state."
+msgid "Choose a desktop layout"
 msgstr ""
-"Deschide BigLinux Config, care readuce setările desktopului și ale "
-"programelor la starea inițială."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "One click puts the panel, the menu and the icons in place."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop layouts are not installed."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore a program's settings"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Returns the settings of the programs you choose to the original."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux Config is not installed."
 msgstr "BigLinux Config nu este instalat."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop freezes or looks messy"
+msgstr "Desktopul se blochează sau arată dezordonat"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen looks wrong"
+msgstr "Ecranul nu arată bine"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen goes black"
@@ -689,12 +705,8 @@ msgid "Computer report"
 msgstr "Raportul calculatorului"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The "
-"link lasts 7 days."
+msgid "Without serial numbers, MAC or IP addresses."
 msgstr ""
-"Creat de Big Hardware Info, fără numere de serie și fără adrese MAC și IP. "
-"Linkul este valabil 7 zile."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Create the report link"
@@ -711,6 +723,28 @@ msgstr "Salvează într-un fișier"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be sent."
 msgstr "Raportul nu a putut fi trimis."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be made."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send the report to filebin.net?"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"filebin.net is a public service on the internet: anyone with the link can "
+"open the report, and the service deletes it after 6 days."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Only show it"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Report saved."

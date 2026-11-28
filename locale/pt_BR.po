@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:21-0300\n"
+"POT-Creation-Date: 2026-11-27 23:18-0300\n"
 "PO-Revision-Date: 2026-11-27 01:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -42,6 +42,10 @@ msgid "Connect"
 msgstr "Conectar"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back"
+msgstr "Voltar"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
 msgstr "Código quadrado com o resumo, para a câmera do celular"
 
@@ -70,24 +74,24 @@ msgid "Video card"
 msgstr "Placa de vídeo"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Need help solving problems in the system?"
-msgstr "Precisa de ajuda para resolver problemas no sistema?"
+msgid "What is happening?"
+msgstr "O que está acontecendo?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen looks wrong"
-msgstr "A tela aparece errada"
+msgid "Screen problem"
+msgstr "Problema na tela"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Black, too big or too small, rotated or zoomed in."
 msgstr "Preta, grande ou pequena demais, virada ou com zoom."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The desktop freezes"
-msgstr "A área de trabalho trava"
+msgid "Desktop problem"
+msgstr "Problema na área de trabalho"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Or the panel and the icons are gone or out of place."
-msgstr "Ou o painel e os ícones sumiram ou estão fora do lugar."
+msgid "It freezes, or the panel and the icons are gone or out of place."
+msgstr "Trava, ou o painel e os ícones sumiram ou estão fora do lugar."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
@@ -133,8 +137,8 @@ msgid "Is something else happening?"
 msgstr "Está acontecendo outra coisa?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The automatic check did not identify problems."
-msgstr "A verificação automática não identificou problemas."
+msgid "The check found no problems."
+msgstr "A verificação não encontrou problemas."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -458,10 +462,6 @@ msgid "Only what is switched on is deleted."
 msgstr "Só o que estiver ligado é apagado."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "A atualização parou no meio"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "When an update stops in the middle, some programs are left half replaced and "
 "the computer may not start the desktop."
@@ -499,6 +499,10 @@ msgstr "Concluindo a atualização"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The update is finished. Restart the computer to use it."
 msgstr "A atualização terminou. Reinicie o computador para usá-la."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "A atualização parou no meio"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -557,10 +561,6 @@ msgid "Choose"
 msgstr "Escolher"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Earlier versions of the system"
-msgstr "Versões anteriores do sistema"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "System core %s"
 msgstr "Núcleo do sistema %s"
@@ -580,6 +580,10 @@ msgstr "Usar"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The next start uses this version."
 msgstr "O próximo início usa esta versão."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Earlier versions of the system"
+msgstr "Versões anteriores do sistema"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen returns to the recommended size at the next login."
@@ -604,24 +608,36 @@ msgid "Return to recommended"
 msgstr "Voltar ao recomendado"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The desktop freezes or looks messy"
-msgstr "A área de trabalho trava ou aparece bagunçada"
+msgid "Choose a desktop layout"
+msgstr "Escolher um modelo de área de trabalho"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restore desktop settings"
-msgstr "Restaurar as configurações da área de trabalho"
+msgid "One click puts the panel, the menu and the icons in place."
+msgstr "Um clique põe o painel, o menu e os ícones no lugar."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Opens BigLinux Config, which returns desktop and program settings to their "
-"original state."
-msgstr ""
-"Abre o BigLinux Config, que devolve as configurações da área de trabalho e "
-"dos programas ao estado original."
+msgid "The desktop layouts are not installed."
+msgstr "Os modelos de área de trabalho não estão instalados."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore a program's settings"
+msgstr "Restaurar as configurações de um programa"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Returns the settings of the programs you choose to the original."
+msgstr "Volta ao original as configurações dos programas que você escolher."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux Config is not installed."
 msgstr "O BigLinux Config não está instalado."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop freezes or looks messy"
+msgstr "A área de trabalho trava ou aparece bagunçada"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen looks wrong"
+msgstr "A tela aparece errada"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen goes black"
@@ -682,12 +698,8 @@ msgid "Computer report"
 msgstr "Relatório do computador"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Made by Big Hardware Info, without serial numbers, MAC and IP addresses. The "
-"link lasts 7 days."
-msgstr ""
-"Feito pelo Big Hardware Info, sem números de série nem endereços MAC e IP. O "
-"link dura 7 dias."
+msgid "Without serial numbers, MAC or IP addresses."
+msgstr "Sem números de série nem endereços MAC ou IP."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Create the report link"
@@ -704,6 +716,30 @@ msgstr "Salvar em um arquivo"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be sent."
 msgstr "Não foi possível enviar o relatório."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be made."
+msgstr "Não foi possível gerar o relatório."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send the report to filebin.net?"
+msgstr "Enviar o relatório para o filebin.net?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"filebin.net is a public service on the internet: anyone with the link can "
+"open the report, and the service deletes it after 6 days."
+msgstr ""
+"O filebin.net é um serviço público na internet: qualquer pessoa com o link "
+"pode abrir o relatório, e o serviço o apaga depois de 6 dias."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Only show it"
+msgstr "Só mostrar"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send"
+msgstr "Enviar"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Report saved."

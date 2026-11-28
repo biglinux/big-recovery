@@ -70,9 +70,13 @@ gnome)
 	mkdir -m 700 -- "$BIG_RECOVERY_KWIN_CONFIG"
 	# Arch ships only the prefixed menu; without it KDE's service database is empty.
 	[[ ! -e /etc/xdg/menus/plasma-applications.menu ]] || export XDG_MENU_PREFIX=plasma-
+	# Choosing a desktop layout restarts Plasma's shell, which here would cover
+	# the recovery screen; the layout reaches the next login all the same.
+	systemctl --user mask --runtime --quiet plasma-plasmashell.service
 	XDG_CONFIG_HOME=$BIG_RECOVERY_KWIN_CONFIG run kwin_wayland --xwayland --locale1 \
 		--exit-with-session="$0 --inner"
 	status=$?
+	systemctl --user unmask --runtime --quiet plasma-plasmashell.service
 	# Monitors set up in the display settings stay for the next login.
 	layout=$BIG_RECOVERY_KWIN_CONFIG/kwinoutputconfig.json
 	if [[ -f $layout.start ]] && ! cmp -s -- "$layout" "$layout.start"; then

@@ -49,7 +49,6 @@ button.ghost { border-radius: 10px; padding: 8px 14px; }
 
 
 /* Detail pages */
-.detail-title { font-size: 20pt; font-weight: 800; }
 .choice { padding: 16px 18px; }
 .choice .tile-title { font-size: 11pt; }
 .log {
@@ -81,10 +80,8 @@ button.ghost { border-radius: 10px; padding: 8px 14px; }
 .art-card:focus-visible { outline: 2px solid @accent_color; outline-offset: 2px; }
 .art-field { background: alpha(@accent_bg_color, 0.07); }
 .art-title { font-size: 17px; font-weight: 600; }
-.art-text { font-size: 14px; opacity: 0.75; }
 .tool { border-radius: 12px; padding: 10px 12px; }
 .tool-title { font-size: 15px; font-weight: 600; }
-.tool-text { font-size: 13px; opacity: 0.72; }
 .tool-icon { color: @accent_color; -gtk-icon-size: 22px; }
 
 /* Bottom bar */

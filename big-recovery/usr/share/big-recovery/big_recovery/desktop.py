@@ -12,7 +12,7 @@ import subprocess
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from gi.repository import Gdk, Gio, GLib
+from gi.repository import Gdk, Gio, GioUnix, GLib
 
 
 @dataclass(frozen=True)
@@ -23,6 +23,8 @@ class Desktop:
     files: tuple[tuple[str, ...], ...]
     terminal: tuple[tuple[str, ...], ...]
     settings: tuple[tuple[str, ...], ...]
+    # The desktop's ready-made layouts, chosen with one click.
+    layouts: tuple[tuple[str, ...], ...]
 
 
 NETWORK_FALLBACK = (("nm-connection-editor",),)
@@ -36,6 +38,7 @@ KDE = Desktop(
     files=(("dolphin",),),
     terminal=(("konsole",),),
     settings=(("systemsettings",),),
+    layouts=(("XDG_CURRENT_DESKTOP=KDE", "big-theme-gui"),),
 )
 GNOME = Desktop(
     name="gnome",
@@ -44,6 +47,7 @@ GNOME = Desktop(
     files=(("nautilus",),),
     terminal=(("ptyxis",), ("kgx",), ("gnome-terminal",)),
     settings=((GNOME_SETTINGS, "gnome-control-center"),),
+    layouts=(("big-gnome-center",),),
 )
 BIGDESKTOP = Desktop(
     name="bigdesktop",
@@ -61,6 +65,8 @@ BIGDESKTOP = Desktop(
     files=(("bigfiles",), ("nautilus",), ("dolphin",)),
     terminal=(("bigterminal",), ("kgx",), ("konsole",)),
     settings=((GNOME_SETTINGS, "gnome-control-center"), ("systemsettings",)),
+    # Its Looks open only inside the running shell, as its settings do.
+    layouts=(),
 )
 DESKTOPS = (KDE, GNOME, BIGDESKTOP)
 # Installed desktops by the program that starts them, for an account whose
@@ -114,6 +120,17 @@ Started = Callable[[int, tuple[str, ...]], None] | None
 Ended = Callable[[int], None] | None
 
 
+def installed(
+    commands: tuple[tuple[str, ...], ...],
+) -> tuple[tuple[str, ...], tuple[str, ...]] | None:
+    """The first installed command, split into its NAME=value words and its argv."""
+    for command in commands:
+        program = next(i for i, word in enumerate(command) if "=" not in word)
+        if shutil.which(command[program]):
+            return command[:program], command[program:]
+    return None
+
+
 def launch(
     commands: tuple[tuple[str, ...], ...],
     started: Started = None,
@@ -123,34 +140,31 @@ def launch(
     compositor brings its window to the front; False when none is installed.
     A command may start with NAME=value words, set for that program only.
     started and ended hear of the program's process."""
-    for command in commands:
-        program = next(i for i, word in enumerate(command) if "=" not in word)
-        argv = command[program:]
-        if shutil.which(argv[0]):
-            info = Gio.AppInfo.create_from_commandline(
-                " ".join(GLib.shell_quote(arg) for arg in argv),
-                None,
-                Gio.AppInfoCreateFlags.NONE,
-            )
-            context = Gdk.Display.get_default().get_app_launch_context()
-            for assignment in command[:program]:
-                name, value = assignment.split("=", 1)
-                context.setenv(name, value)
-            # No session manager adopts our orphans, and pkexec refuses to run
-            # once reparented to PID 1, so the child stays ours and is reaped here.
-            info.launch_uris_as_manager(
-                [],
-                context,
-                GLib.SpawnFlags.SEARCH_PATH | GLib.SpawnFlags.DO_NOT_REAP_CHILD,
-                None,
-                None,
-                lambda _info, pid, _data, argv=argv: _watch_child(
-                    pid, argv, started, ended
-                ),
-                None,
-            )
-            return True
-    return False
+    found = installed(commands)
+    if found is None:
+        return False
+    assignments, argv = found
+    info = Gio.AppInfo.create_from_commandline(
+        " ".join(GLib.shell_quote(arg) for arg in argv),
+        None,
+        Gio.AppInfoCreateFlags.NONE,
+    )
+    context = Gdk.Display.get_default().get_app_launch_context()
+    for assignment in assignments:
+        name, value = assignment.split("=", 1)
+        context.setenv(name, value)
+    # No session manager adopts our orphans, and pkexec refuses to run once
+    # reparented to PID 1, so the child stays ours and is reaped here.
+    info.launch_uris_as_manager(
+        [],
+        context,
+        GLib.SpawnFlags.SEARCH_PATH | GLib.SpawnFlags.DO_NOT_REAP_CHILD,
+        None,
+        None,
+        lambda _info, pid, _data: _watch_child(pid, argv, started, ended),
+        None,
+    )
+    return True
 
 
 def _watch_child(
@@ -164,6 +178,24 @@ def _watch_child(
             ended(pid)
 
     GLib.child_watch_add(GLib.PRIORITY_DEFAULT, pid, exited)
+
+
+def app_info(argv: tuple[str, ...]) -> Gio.AppInfo | None:
+    """The menu entry that runs exactly argv, for its name and icon. KDE names
+    a settings module's entry after the module kcmshell6 is given."""
+    if argv[0] == "kcmshell6" and len(argv) == 2:
+        try:
+            return GioUnix.DesktopAppInfo.new(f"{argv[1]}.desktop")
+        except TypeError:
+            return None  # no such entry
+    for info in Gio.AppInfo.get_all():
+        try:
+            ok, words = GLib.shell_parse_argv(info.get_commandline() or "")
+        except GLib.Error:
+            continue
+        if ok and tuple(w for w in words if not w.startswith("%")) == argv:
+            return info
+    return None
 
 
 def tools(desktop: Desktop, kind: str) -> tuple[tuple[str, ...], ...]:
