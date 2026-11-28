@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 14:58-0300\n"
+"POT-Creation-Date: 2026-11-27 22:21-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -720,11 +720,11 @@ msgid "Choose a restore point"
 msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Opens Timeshift with the restore points of this computer."
+msgid "Opens the restore points of this computer."
 msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Timeshift is not installed."
+msgid "Restore points are not installed."
 msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py

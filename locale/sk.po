@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 14:47-0300\n"
+"POT-Creation-Date: 2026-11-27 22:21-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -743,12 +743,12 @@ msgid "Choose a restore point"
 msgstr "Vybrať bod obnovy"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Opens Timeshift with the restore points of this computer."
-msgstr "Otvorí Timeshift s bodmi obnovy tohto počítača."
+msgid "Opens the restore points of this computer."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Timeshift is not installed."
-msgstr "Timeshift nie je nainštalovaný."
+msgid "Restore points are not installed."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points also appear in the menu shown when the computer starts."

@@ -1479,19 +1479,18 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 "tile-text",
             ),
         ]
-        if shutil.which("timeshift-launcher") or shutil.which("timeshift-gtk"):
-            children.append(
-                choice(
-                    _("Choose a restore point"),
-                    _("Opens Timeshift with the restore points of this computer."),
-                    _("Open"),
-                    lambda: self.launch(
-                        (("timeshift-launcher",), ("timeshift-gtk",)),
-                        _("Timeshift is not installed."),
-                    ),
-                    primary=True,
-                )
+        children.append(
+            choice(
+                _("Choose a restore point"),
+                _("Opens the restore points of this computer."),
+                _("Open"),
+                lambda: self.launch(
+                    (("big-btrfs-snapshot-gtk",),),
+                    _("Restore points are not installed."),
+                ),
+                primary=True,
             )
+        )
         children.append(
             label(
                 _(

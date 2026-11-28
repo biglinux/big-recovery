@@ -1,0 +1,60 @@
+.hero { border-radius: 18px; padding: 22px 26px; background: @card_bg_color;
+  border: 1px solid alpha(@card_fg_color, 0.08); box-shadow: 0 1px 3px alpha(black, 0.05); }
+.hero-title { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }
+.fact label { font-size: 14px; }
+.fact image { color: @accent_color; }
+.fact image.ok { color: @success_color; }
+.info { border-radius: 16px; padding: 16px 18px; background: @card_bg_color;
+  border: 1px solid alpha(@card_fg_color, 0.08); }
+.info-title { font-size: 15px; font-weight: 700; }
+.info-text { font-size: 13px; opacity: 0.75; }
+.section { font-size: 17px; font-weight: 700; }
+.section-sub { font-size: 13px; opacity: 0.65; }
+.day { font-size: 13px; font-weight: 700; opacity: 0.6; letter-spacing: 0.3px; }
+
+.rail-line { background: alpha(@card_fg_color, 0.14); min-width: 2px; }
+.rail-node { min-width: 14px; min-height: 14px; border-radius: 999px; border: 3px solid;
+  background: @window_bg_color; }
+.rail-node.scheduled { border-color: #43a047; }
+.rail-node.update { border-color: #4a90d9; }
+.rail-node.manual { border-color: #ab47bc; }
+.rail-node.before { border-color: #ffa000; }
+.rail-node.boot { border-color: #26a69a; }
+
+.point { border-radius: 14px; padding: 12px 14px; background: @card_bg_color;
+  border: 1px solid alpha(@card_fg_color, 0.08); }
+.point:hover { border-color: alpha(@accent_color, 0.4); }
+.point-time { font-size: 16px; font-weight: 700; font-feature-settings: "tnum"; }
+.point-kind { font-size: 13px; font-weight: 700; }
+.point-kind.scheduled { color: #388e3c; }
+.point-kind.update { color: #2f74c0; }
+.point-kind.manual { color: #8e24aa; }
+.point-kind.before { color: #e65100; }
+.point-kind.boot { color: #00897b; }
+window.dark .point-kind.scheduled { color: #81c784; }
+window.dark .point-kind.update { color: #90caf9; }
+window.dark .point-kind.manual { color: #ce93d8; }
+window.dark .point-kind.before { color: #ffb74d; }
+window.dark .point-kind.boot { color: #80cbc4; }
+.point-text { font-size: 13px; opacity: 0.78; }
+.chip { border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600;
+  background: alpha(@card_fg_color, 0.07); }
+.chip.live { background: alpha(#e5a50a, 0.2); color: #9c6e03; }
+button.restore { border-radius: 999px; padding: 6px 16px; font-weight: 600; }
+
+.dialog-title { font-size: 19px; font-weight: 700; }
+.big-number { font-size: 22px; font-weight: 800; }
+.pill-fact { border-radius: 999px; padding: 5px 12px; background: alpha(@card_fg_color, 0.06); font-size: 13px; font-weight: 600; }
+.pill-fact image { color: @accent_color; }
+.pill-fact.ok image { color: @success_color; }
+.strip { border-radius: 16px; background: @card_bg_color; border: 1px solid alpha(@card_fg_color, 0.08); }
+.strip-item { padding: 12px 16px; }
+.strip-item + .strip-item { border-left: 1px solid alpha(@card_fg_color, 0.08); }
+.strip-text { font-size: 14px; font-weight: 600; }
+.art-label { font-size: 13px; font-weight: 700; opacity: 0.75; }
+.home-choice { border-radius: 12px; padding: 12px 14px; background: alpha(#e5a50a, 0.1);
+  border: 1px solid alpha(#e5a50a, 0.35); }
+.home-warn { font-size: 13px; color: #9c6e03; }
+
+.size { font-size: 13px; font-weight: 600; opacity: 0.7; font-feature-settings: "tnum"; }
+.fact image { color: @accent_color; }
