@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<filter id="drop" x="-30%" y="-30%" width="160%" height="170%">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/><feOffset dy="2.2"/>
+<feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="contact" x="-30%" y="-30%" width="160%" height="170%">
+<feGaussianBlur in="SourceAlpha" stdDeviation=".8"/><feOffset dy=".9"/>
+<feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="drivetop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset="1" stop-color="#d5dde6"/></linearGradient>
+<linearGradient id="driveside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b6c4"/><stop offset="1" stop-color="#8695a6"/></linearGradient>
+<linearGradient id="used" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fb6ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+<linearGradient id="badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd38d"/><stop offset="1" stop-color="#1fa463"/></linearGradient>
+</defs>
+<g filter="url(#drop)">
+<rect x="4" y="15" width="34" height="18" rx="5" fill="url(#driveside)"/>
+<rect x="4" y="11" width="34" height="18" rx="5" fill="url(#drivetop)"/>
+</g>
+<rect x="9" y="18.5" width="14" height="3" rx="1.5" fill="#9aa8b8"/>
+<g filter="url(#contact)"><rect x="4" y="37" width="34" height="5" rx="2.5" fill="#dfe5ec"/></g>
+<rect x="4" y="37" width="9" height="5" rx="2.5" fill="url(#used)"/>
+<g filter="url(#drop)"><circle cx="37" cy="17" r="9" fill="url(#badge)"/></g>
+<path d="M32.8 17.2l3 3 5.4-5.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

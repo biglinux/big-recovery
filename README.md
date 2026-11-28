@@ -44,12 +44,30 @@ time; `big-btrfs-snapshot.timer` runs the schedule. Pamac's own snapshots
 Pamac keeps its own, and `set update=yes|no update-keep=N` changes that
 through `pamac config` where Pamac has the `SnapshotEnabled` setting.
 
+## big-free-space
+
+Free Up Space (`big-free-space-gtk`) shows the system's disk as a ring, with
+everything measured without a password. System Recovery opens it from its
+disk check and its tools.
+
+- The recommended cleanup removes what programs create again: the cached
+  packages that are not the installed version (`pacman -Sc`), `~/.cache`, and
+  system records older than 7 days.
+- Old restore points (opened in Restore Points) and the trash of every drive
+  are listed apart; the trash is emptied only after its own confirmation.
+- "What takes the disk" lists folders by size and opens them in the file
+  manager; it never deletes.
+- The window removes `~/.cache` and the trash as the person. The two system
+  parts go through `big-free-space packages journal`, run by pkexec
+  (`br.com.biglinux.free-space.policy`), which takes no other word.
+
 ## Checks
 
 ```bash
 python3 -m pytest -q tests
 scripts/update-translations.sh   # after changing a string
-shellcheck big-btrfs-snapshot/usr/bin/big-btrfs-snapshot tests/big-btrfs-snapshot-loop-test
+shellcheck big-btrfs-snapshot/usr/bin/big-btrfs-snapshot tests/big-btrfs-snapshot-loop-test \
+	big-free-space/usr/bin/big-free-space
 sudo tests/big-btrfs-snapshot-loop-test   # as root, on a test machine: a btrfs in a file
 ```
 

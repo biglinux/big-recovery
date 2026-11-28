@@ -25,5 +25,5 @@ md5sums=('SKIP')
 
 package() {
     cd "${srcdir}/${pkgname}"
-    cp -a big-recovery/usr big-btrfs-snapshot/usr "${pkgdir}/"
+    cp -a big-recovery/usr big-btrfs-snapshot/usr big-free-space/usr "${pkgdir}/"
 }

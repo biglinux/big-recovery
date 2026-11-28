@@ -10,15 +10,13 @@ from unittest import mock
 
 sys.path.insert(
     0,
-    str(Path(__file__).resolve().parent.parent / "big-recovery/usr/share/big-recovery"),
+    str(
+        Path(__file__).resolve().parent.parent
+        / "big-free-space/usr/share/big-free-space"
+    ),
 )
 
-import gi
-
-gi.require_version("Gtk", "4.0")
-gi.require_version("Adw", "1")
-
-from big_recovery.actions import empty_dir
+from big_free_space.space import empty_dir
 
 
 class TestEmptyDir(unittest.TestCase):
