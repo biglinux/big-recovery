@@ -687,7 +687,11 @@ class RecoveryWindow(Adw.ApplicationWindow):
             widget.update_property([Gtk.AccessibleProperty.LABEL], [text])
             return widget
 
-        logo = Gtk.Image(icon_name="big-logo", pixel_size=20)
+        # BigLinux's logo; distributions built on it without that icon get a home.
+        logo = Gtk.Image(
+            gicon=Gio.ThemedIcon.new_from_names(["big-logo", "go-home-symbolic"]),
+            pixel_size=20,
+        )
         dock.append(button(logo, _("Recovery"), self.go_home, "home"))
         # Programs opened from this screen, to bring them back to the front.
         self.running = Gtk.Box(spacing=6)

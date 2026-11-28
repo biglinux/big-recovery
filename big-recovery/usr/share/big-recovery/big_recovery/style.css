@@ -1,26 +1,26 @@
 .page {
-  background-image: radial-gradient(ellipse at 15% 0%, alpha(@accent_bg_color, 0.10), transparent 55%),
+  background-image: radial-gradient(ellipse at 15% 0%, alpha(var(--accent-bg-color), 0.10), transparent 55%),
                     radial-gradient(ellipse at 100% 100%, alpha(#9141ac, 0.07), transparent 50%);
 }
 .muted { opacity: 0.62; }
 
 .tile {
   border-radius: 16px; padding: 18px;
-  background-color: @card_bg_color;
+  background-color: var(--card-bg-color);
   background-image: linear-gradient(180deg, alpha(white, 0.035), transparent 60%);
-  border: 1px solid alpha(@card_fg_color, 0.07);
+  border: 1px solid alpha(var(--card-fg-color), 0.07);
   box-shadow: 0 1px 2px alpha(black, 0.10), 0 8px 24px alpha(black, 0.10);
   transition: transform 160ms ease-out, box-shadow 160ms ease-out, border-color 160ms;
 }
 button.tile:hover {
   transform: translateY(-2px);
-  border-color: alpha(@accent_color, 0.45);
+  border-color: alpha(var(--accent-color), 0.45);
   box-shadow: 0 2px 4px alpha(black, 0.12), 0 14px 32px alpha(black, 0.16);
 }
-button.tile:focus-visible { outline: 2px solid @accent_color; outline-offset: 2px; }
+button.tile:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 .tile.current {
-  border: 1px solid alpha(@accent_color, 0.65);
-  background-image: linear-gradient(160deg, alpha(@accent_bg_color, 0.16), transparent 55%);
+  border: 1px solid alpha(var(--accent-color), 0.65);
+  background-image: linear-gradient(160deg, alpha(var(--accent-bg-color), 0.16), transparent 55%);
 }
 
 .chip { min-width: 40px; min-height: 40px; border-radius: 12px; }
@@ -53,7 +53,7 @@ button.ghost { border-radius: 10px; padding: 8px 14px; }
 .choice .tile-title { font-size: 11pt; }
 .log {
   font-family: monospace; font-size: 9pt;
-  background: alpha(@card_fg_color, 0.05); border-radius: 10px; padding: 10px;
+  background: alpha(var(--card-fg-color), 0.05); border-radius: 10px; padding: 10px;
 }
 
 /* Home */
@@ -61,39 +61,39 @@ button.ghost { border-radius: 10px; padding: 8px 14px; }
 .home-subtitle { font-size: 14px; opacity: 0.72; }
 .home-heading { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
 .home-tools { font-size: 14px; font-weight: 600; opacity: 0.72; }
-.check { border-radius: 14px; padding: 12px 14px; background: @card_bg_color;
-  border: 1px solid alpha(@card_fg_color, 0.08); }
-.check.found { border-color: alpha(@warning_color, 0.55); background: mix(@card_bg_color, @warning_bg_color, 0.06); }
+.check { border-radius: 14px; padding: 12px 14px; background: var(--card-bg-color);
+  border: 1px solid alpha(var(--card-fg-color), 0.08); }
+.check.found { border-color: alpha(var(--warning-color), 0.55); background: color-mix(in srgb, var(--card-bg-color) 94%, var(--warning-bg-color)); }
 .check-name { font-size: 14px; font-weight: 600; }
 .check-result { font-size: 13px; opacity: 0.78; }
 .check-kind { opacity: 0.70; }
-.check-ok { color: @success_color; }
+.check-ok { color: var(--success-color); }
 .check-number { border-radius: 999px; min-width: 22px; min-height: 22px; font-size: 12px; font-weight: 700;
-  background: @warning_bg_color; color: @warning_fg_color; }
+  background: var(--warning-bg-color); color: var(--warning-fg-color); }
 .check button.primary { padding: 6px 14px; }
 .check button.primary:disabled { opacity: 0.5; }
-.art-card { border-radius: 16px; padding: 0; background: @card_bg_color;
-  border: 1px solid alpha(@card_fg_color, 0.08); box-shadow: 0 1px 2px alpha(black, 0.04);
+.art-card { border-radius: 16px; padding: 0; background: var(--card-bg-color);
+  border: 1px solid alpha(var(--card-fg-color), 0.08); box-shadow: 0 1px 2px alpha(black, 0.04);
   transition: transform 160ms ease-out, border-color 160ms, box-shadow 160ms; }
-.art-card:hover { transform: translateY(-2px); border-color: alpha(@accent_color, 0.55);
+.art-card:hover { transform: translateY(-2px); border-color: alpha(var(--accent-color), 0.55);
   box-shadow: 0 10px 24px -12px alpha(black, 0.25); }
-.art-card:focus-visible { outline: 2px solid @accent_color; outline-offset: 2px; }
-.art-field { background: alpha(@accent_bg_color, 0.07); }
+.art-card:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.art-field { background: alpha(var(--accent-bg-color), 0.07); }
 .art-title { font-size: 17px; font-weight: 600; }
 .tool { border-radius: 12px; padding: 10px 12px; }
 .tool-title { font-size: 15px; font-weight: 600; }
-.tool-icon { color: @accent_color; -gtk-icon-size: 22px; }
+.tool-icon { color: var(--accent-color); -gtk-icon-size: 22px; }
 
 /* Bottom bar */
-.panel { padding: 8px 10px; background-color: @card_bg_color; border-top: 1px solid alpha(@card_fg_color, 0.08); }
+.panel { padding: 8px 10px; background-color: var(--card-bg-color); border-top: 1px solid alpha(var(--card-fg-color), 0.08); }
 .panel button { border-radius: 999px; padding: 5px 14px; }
-.panel .home { background: alpha(@accent_bg_color, 0.14); }
-.panel .home label { font-weight: 600; color: @accent_color; }
+.panel .home { background: alpha(var(--accent-bg-color), 0.14); }
+.panel .home label { font-weight: 600; color: var(--accent-color); }
 
 /* Ask for help */
-.help-box { border-radius: 16px; padding: 18px 20px; background: @card_bg_color; border: 1px solid alpha(@card_fg_color, 0.08); }
+.help-box { border-radius: 16px; padding: 18px 20px; background: var(--card-bg-color); border: 1px solid alpha(var(--card-fg-color), 0.08); }
 .help-box-title { font-size: 17px; font-weight: 600; }
 .help-box-text { font-size: 14px; opacity: 0.78; }
 .help-url { font-size: 19px; font-weight: 700; }
 .help-qr { border-radius: 10px; }
-.panel .running { background: alpha(@card_fg_color, 0.06); }
+.panel .running { background: alpha(var(--card-fg-color), 0.06); }
