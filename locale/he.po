@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:51-0300\n"
+"POT-Creation-Date: 2026-11-28 19:06-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -189,6 +189,10 @@ msgid "Free space"
 msgstr "פינוי מקום"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free Up Space is not installed."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
 msgstr "אין חיבור"
 
@@ -224,6 +228,14 @@ msgstr "הקבצים שלי"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Copy, view or delete files."
 msgstr "העתקה, הצגה או מחיקה של קבצים."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See what takes the disk."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -390,77 +402,6 @@ msgstr "אפשר להראות את המסך הזה למישהו שיכול לע�
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This needs the password of an administrator of this computer."
 msgstr "לשם כך נדרשת הסיסמה של מנהל במחשב הזה."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Copies of installed programs"
-msgstr "עותקים של תוכנות מותקנות"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Old versions kept after updates. They can be downloaded again."
-msgstr "גרסאות ישנות שנשמרו אחרי עדכונים. אפשר להוריד אותן שוב."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Old system records"
-msgstr "רישומי מערכת ישנים"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Technical notes older than 7 days."
-msgstr "הערות טכניות בנות יותר מ־7 ימים."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Temporary files"
-msgstr "קבצים זמניים"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Created by programs and created again when needed."
-msgstr "נוצרים על ידי תוכנות ונוצרים שוב כשצריך."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Files you already deleted."
-msgstr "קבצים שכבר נמחקו על ידך."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Trash"
-msgstr "אשפה"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Measuring…"
-msgstr "מודד…"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "Free %s"
-msgstr "פינוי %s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%(size)s · %(what)s"
-msgstr "%(size)s · %(what)s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "מוחק קבצים זמניים"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Emptying the trash"
-msgstr "מרוקן את האשפה"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Freeing space"
-msgstr "מפנה מקום"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The space was freed. You can go on to the next item."
-msgstr "המקום פונה. אפשר להמשיך לפריט הבא."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Choose what can be deleted. Documents, photos and music are not on this list."
-msgstr "יש לבחור מה אפשר למחוק. מסמכים, תמונות ומוזיקה אינם ברשימה הזו."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Only what is switched on is deleted."
-msgstr "רק מה שמופעל יימחק."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""

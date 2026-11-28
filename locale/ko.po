@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:51-0300\n"
+"POT-Creation-Date: 2026-11-28 19:06-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -186,6 +186,10 @@ msgid "Free space"
 msgstr "공간 확보"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free Up Space is not installed."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
 msgstr "연결 없음"
 
@@ -221,6 +225,14 @@ msgstr "내 파일"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Copy, view or delete files."
 msgstr "파일을 복사하거나 보거나 삭제합니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See what takes the disk."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -387,77 +399,6 @@ msgstr "도와줄 수 있는 사람에게 이 화면을 보여 주거나 다시 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This needs the password of an administrator of this computer."
 msgstr "이 작업에는 이 컴퓨터 관리자의 암호가 필요합니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Copies of installed programs"
-msgstr "설치된 프로그램의 사본"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Old versions kept after updates. They can be downloaded again."
-msgstr "업데이트 후 남겨 둔 이전 버전입니다. 다시 내려받을 수 있습니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Old system records"
-msgstr "오래된 시스템 기록"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Technical notes older than 7 days."
-msgstr "7일이 지난 기술 기록입니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Temporary files"
-msgstr "임시 파일"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Created by programs and created again when needed."
-msgstr "프로그램이 만들며, 필요하면 다시 만들어집니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Files you already deleted."
-msgstr "이미 삭제한 파일입니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Trash"
-msgstr "휴지통"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Measuring…"
-msgstr "측정하는 중…"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "Free %s"
-msgstr "%s 확보"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%(size)s · %(what)s"
-msgstr "%(size)s · %(what)s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "임시 파일을 삭제하는 중"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Emptying the trash"
-msgstr "휴지통을 비우는 중"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Freeing space"
-msgstr "공간을 확보하는 중"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The space was freed. You can go on to the next item."
-msgstr "공간을 확보했습니다. 다음 항목으로 넘어가도 됩니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Choose what can be deleted. Documents, photos and music are not on this list."
-msgstr "삭제해도 되는 것을 고르십시오. 문서, 사진, 음악은 이 목록에 없습니다."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Only what is switched on is deleted."
-msgstr "켜 둔 항목만 삭제됩니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:51-0300\n"
+"POT-Creation-Date: 2026-11-28 19:06-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -189,6 +189,10 @@ msgid "Free space"
 msgstr "Liberar espacio"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free Up Space is not installed."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
 msgstr "Sin conexión"
 
@@ -225,6 +229,14 @@ msgstr "Mis archivos"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Copy, view or delete files."
 msgstr "Copiar, ver o borrar archivos."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See what takes the disk."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -392,81 +404,6 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This needs the password of an administrator of this computer."
 msgstr "Se necesita la contraseña de un administrador de este equipo."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Copies of installed programs"
-msgstr "Copias de programas instalados"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Old versions kept after updates. They can be downloaded again."
-msgstr ""
-"Versiones antiguas guardadas después de las actualizaciones. Se pueden "
-"descargar de nuevo."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Old system records"
-msgstr "Registros antiguos del sistema"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Technical notes older than 7 days."
-msgstr "Notas técnicas de más de 7 días."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Temporary files"
-msgstr "Archivos temporales"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Created by programs and created again when needed."
-msgstr "Los crean los programas y se vuelven a crear cuando hace falta."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Files you already deleted."
-msgstr "Archivos que ya borró."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Trash"
-msgstr "Papelera"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Measuring…"
-msgstr "Midiendo…"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "Free %s"
-msgstr "Liberar %s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%(size)s · %(what)s"
-msgstr "%(size)s · %(what)s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "Borrando archivos temporales"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Emptying the trash"
-msgstr "Vaciando la papelera"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Freeing space"
-msgstr "Liberando espacio"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The space was freed. You can go on to the next item."
-msgstr "Se liberó el espacio. Puede seguir con el siguiente punto."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Choose what can be deleted. Documents, photos and music are not on this list."
-msgstr ""
-"Elija lo que se puede borrar. Los documentos, fotos y música no están en "
-"esta lista."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Only what is switched on is deleted."
-msgstr "Solo se borra lo que esté activado."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""

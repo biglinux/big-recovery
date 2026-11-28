@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:51-0300\n"
+"POT-Creation-Date: 2026-11-28 19:06-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -188,6 +188,10 @@ msgid "Free space"
 msgstr "Frigör utrymme"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free Up Space is not installed."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
 msgstr "Ingen anslutning"
 
@@ -223,6 +227,14 @@ msgstr "Mina filer"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Copy, view or delete files."
 msgstr "Kopiera, visa eller ta bort filer."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See what takes the disk."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -389,79 +401,6 @@ msgstr "Visa den här skärmen för någon som kan hjälpa till, eller försök 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This needs the password of an administrator of this computer."
 msgstr "Det här kräver lösenordet för en administratör på den här datorn."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Copies of installed programs"
-msgstr "Kopior av installerade program"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Old versions kept after updates. They can be downloaded again."
-msgstr "Gamla versioner som sparats efter uppdateringar. De kan hämtas igen."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Old system records"
-msgstr "Gamla systemloggar"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Technical notes older than 7 days."
-msgstr "Tekniska anteckningar äldre än 7 dagar."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Temporary files"
-msgstr "Temporära filer"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Created by programs and created again when needed."
-msgstr "Skapas av program och skapas igen när de behövs."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Files you already deleted."
-msgstr "Filer som du redan har tagit bort."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Trash"
-msgstr "Papperskorg"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Measuring…"
-msgstr "Mäter…"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "Free %s"
-msgstr "Frigör %s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%(size)s · %(what)s"
-msgstr "%(size)s · %(what)s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "Tar bort temporära filer"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Emptying the trash"
-msgstr "Tömmer papperskorgen"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Freeing space"
-msgstr "Frigör utrymme"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The space was freed. You can go on to the next item."
-msgstr "Utrymmet har frigjorts. Du kan gå vidare till nästa punkt."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Choose what can be deleted. Documents, photos and music are not on this list."
-msgstr ""
-"Välj vad som får tas bort. Dokument, foton och musik finns inte i den här "
-"listan."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Only what is switched on is deleted."
-msgstr "Bara det som är påslaget tas bort."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""

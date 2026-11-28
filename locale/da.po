@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:51-0300\n"
+"POT-Creation-Date: 2026-11-28 19:06-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -188,6 +188,10 @@ msgid "Free space"
 msgstr "Frigør plads"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free Up Space is not installed."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
 msgstr "Ingen forbindelse"
 
@@ -223,6 +227,14 @@ msgstr "Mine filer"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Copy, view or delete files."
 msgstr "Kopiér, se eller slet filer."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See what takes the disk."
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -389,79 +401,6 @@ msgstr "Vis denne skærm til en, der kan hjælpe, eller prøv igen."
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This needs the password of an administrator of this computer."
 msgstr "Dette kræver adgangskoden til en administrator på denne computer."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Copies of installed programs"
-msgstr "Kopier af installerede programmer"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Old versions kept after updates. They can be downloaded again."
-msgstr "Gamle versioner, der er gemt efter opdateringer. De kan hentes igen."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Old system records"
-msgstr "Gamle systemlogge"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Technical notes older than 7 days."
-msgstr "Tekniske noter, der er ældre end 7 dage."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Temporary files"
-msgstr "Midlertidige filer"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Created by programs and created again when needed."
-msgstr "Oprettet af programmer og oprettet igen, når der er brug for dem."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Files you already deleted."
-msgstr "Filer, du allerede har slettet."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Trash"
-msgstr "Papirkurv"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Measuring…"
-msgstr "Måler…"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "Free %s"
-msgstr "Frigør %s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%(size)s · %(what)s"
-msgstr "%(size)s · %(what)s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Deleting temporary files"
-msgstr "Sletter midlertidige filer"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Emptying the trash"
-msgstr "Tømmer papirkurven"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Freeing space"
-msgstr "Frigør plads"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The space was freed. You can go on to the next item."
-msgstr "Pladsen er frigjort. Du kan gå videre til næste punkt."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Choose what can be deleted. Documents, photos and music are not on this list."
-msgstr ""
-"Vælg, hvad der kan slettes. Dokumenter, billeder og musik er ikke på denne "
-"liste."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Only what is switched on is deleted."
-msgstr "Kun det, der er slået til, bliver slettet."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""

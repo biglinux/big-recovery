@@ -556,7 +556,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     "total": GLib.format_size(detail["total"]),
                 },
                 _("Free space"),
-                lambda: self.nav.push(self.disk_page()),
+                lambda: self.launch(
+                    (("big-free-space-gtk",),), _("Free Up Space is not installed.")
+                ),
             )
         if finding.kind == "network":
             return _("No connection"), _("Connect"), self.open_network
@@ -579,7 +581,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         return text, _("See options"), lambda: self.nav.push(self.video_page())
 
     def tools(self) -> tuple[Gtk.Box, list[Gtk.Box]]:
-        """The tools in two rows of three; the rows, which a breakpoint can
+        """The tools in two rows of four; the rows, which a breakpoint can
         stack into one column."""
         d = self.desktop
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
@@ -593,6 +595,14 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     _("My files"),
                     _("Copy, view or delete files."),
                     self.open_files,
+                ),
+                (
+                    "drive-harddisk-symbolic",
+                    _("Free up space"),
+                    _("See what takes the disk."),
+                    lambda: self.launch(
+                        (("big-free-space-gtk",),), _("Free Up Space is not installed.")
+                    ),
                 ),
                 (
                     "system-software-install-symbolic",
@@ -647,7 +657,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
             button.update_property([Gtk.AccessibleProperty.LABEL], [title])
             button.update_property([Gtk.AccessibleProperty.DESCRIPTION], [text])
             button.connect("clicked", lambda *_, r=run: r())
-            rows[index // 3].append(button)
+            rows[index // 4].append(button)
+        # The free place keeps the second row's columns as wide as the first's.
+        rows[1].append(Gtk.Box())
         return box, rows
 
     def has(self, kind: str) -> bool:
@@ -1057,130 +1069,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         return step
 
-    def local_step(self, description: str, work: Callable[[], None]) -> Step:
-        def step(done: Callable[[bool], None], line: Callable[[str], None]) -> None:
-            line(description)
-
-            def run() -> None:
-                try:
-                    work()
-                except OSError as error:
-                    message = str(error)
-                    GLib.idle_add(lambda: (line(message), done(False)))
-                    return
-                GLib.idle_add(done, True)
-
-            threading.Thread(target=run, daemon=True).start()
-
-        return step
-
     # Pages -----------------------------------------------------------------
-
-    def disk_page(self) -> Adw.NavigationPage:
-        items = (
-            (
-                "packages",
-                _("Copies of installed programs"),
-                _("Old versions kept after updates. They can be downloaded again."),
-                True,
-            ),
-            (
-                "journal",
-                _("Old system records"),
-                _("Technical notes older than 7 days."),
-                True,
-            ),
-            (
-                "cache",
-                _("Temporary files"),
-                _("Created by programs and created again when needed."),
-                True,
-            ),
-            ("trash", _("Trash"), _("Files you already deleted."), False),
-        )
-        group = Adw.PreferencesGroup()
-        rows: dict[str, Adw.SwitchRow] = {}
-        for key, title, text, active in items:
-            rows[key] = Adw.SwitchRow(
-                title=title, subtitle=_("Measuring…"), active=active
-            )
-            group.add(rows[key])
-        sizes: dict[str, int] = {}
-        free_button = Gtk.Button(
-            label=_("Free space"),
-            halign=Gtk.Align.START,
-            css_classes=["primary"],
-            sensitive=False,
-        )
-
-        def update_total(*_args) -> None:
-            if not sizes:
-                return
-            total = sum(sizes[key] for key, row in rows.items() if row.get_active())
-            free_button.set_label(_("Free %s") % GLib.format_size(total))
-            free_button.set_sensitive(total > 0)
-
-        def measured(result: dict[str, int]) -> None:
-            sizes.update(result)
-            for key, _title, text, _active in items:
-                rows[key].set_subtitle(
-                    _("%(size)s · %(what)s")
-                    % {"size": GLib.format_size(sizes[key]), "what": text}
-                )
-            update_total()
-
-        def measure() -> None:
-            result = {
-                "packages": actions.removable_package_cache(),
-                "journal": actions.old_journal(),
-                "cache": actions.tree_size(actions.USER_CACHE),
-                "trash": actions.tree_size(actions.TRASH),
-            }
-            GLib.idle_add(measured, result)
-
-        threading.Thread(target=measure, daemon=True).start()
-        for row in rows.values():
-            row.connect("notify::active", update_total)
-
-        def free(*_args) -> None:
-            chosen = {key for key, row in rows.items() if row.get_active()}
-            # The person's own files first: they need no password and no
-            # package lock. One password for both system parts.
-            steps: list[Step] = []
-            if "cache" in chosen:
-                steps.append(
-                    self.local_step(
-                        _("Deleting temporary files"),
-                        lambda: actions.empty_dir(actions.USER_CACHE),
-                    )
-                )
-            if "trash" in chosen:
-                steps.append(
-                    self.local_step(_("Emptying the trash"), actions.empty_trash)
-                )
-            system = [part for part in ("journal", "packages") if part in chosen]
-            if system:
-                steps.append(self.root_step(["free-space", *system]))
-            self.run_steps(
-                _("Freeing space"),
-                steps,
-                _("The space was freed. You can go on to the next item."),
-            )
-
-        free_button.connect("clicked", free)
-        return page(
-            _("Free space"),
-            label(
-                _(
-                    "Choose what can be deleted. Documents, photos and music are not "
-                    "on this list."
-                ),
-                "tile-text",
-            ),
-            group,
-            free_button,
-            label(_("Only what is switched on is deleted."), "caption", "muted"),
-        )
 
     def update_page(self) -> Adw.NavigationPage:
         waiting = self.has("network")

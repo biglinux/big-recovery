@@ -118,26 +118,6 @@ class TestRootHelper(unittest.TestCase):
             (0, f"grub-reboot safe-graphics-gnulinux-simple-{UUID}"),
         )
 
-    def test_stale_lock_goes_before_the_cache_cleanup(self):
-        (self.pacman / "db.lck").touch()
-        status, calls = self.run_helper("free-space", "journal", "packages")
-        self.assertEqual(status, 0)
-        self.assertFalse((self.pacman / "db.lck").exists())
-        self.assertIn("pacman -Sc --noconfirm", calls)
-        self.assertIn("journalctl --vacuum-time=7d", calls)
-
-    def test_lock_in_use_is_left_alone(self):
-        (self.pacman / "db.lck").touch()
-        status, calls = self.run_helper("free-space", "packages", hold_lock=True)
-        self.assertEqual(status, 3)
-        self.assertTrue((self.pacman / "db.lck").exists())
-        self.assertNotIn("pacman -Sc --noconfirm", calls)
-
-    def test_no_lock_means_nothing_removed(self):
-        status, calls = self.run_helper("free-space", "packages")
-        self.assertEqual(status, 0)
-        self.assertIn("pacman -Sc --noconfirm", calls)
-
     def test_kernel_prefix_is_not_another_kernel(self):
         cfg = self.boot / "grub/grub.cfg"
         cfg.write_text(

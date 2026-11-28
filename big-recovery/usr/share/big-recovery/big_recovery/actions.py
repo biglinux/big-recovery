@@ -2,13 +2,10 @@
 
 from __future__ import annotations
 
-import errno
 import os
-import re
 import secrets
 import shutil
 import subprocess
-import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -18,90 +15,9 @@ from big_recovery import checks
 from big_recovery.desktop import BIGDESKTOP, GNOME, KDE, Desktop
 
 ROOT_HELPER = "/usr/lib/big-recovery/root-helper"
-PACKAGE_CACHE = Path("/var/cache/pacman/pkg")
-PACMAN_LOCAL = Path("/var/lib/pacman/local")
-JOURNAL = Path("/var/log/journal")
 MODULES = Path("/usr/lib/modules")
 SAFE_GRAPHICS_SCRIPT = Path("/etc/grub.d/11_big-driver-manager-safe-graphics")
-HOME = Path.home()
-USER_CACHE = Path(GLib.get_user_cache_dir())
-TRASH = Path(GLib.get_user_data_dir()) / "Trash"
 CONFIG = Path(GLib.get_user_config_dir())
-PACKAGE_SUFFIX = re.compile(r"-(x86_64|any|i686|aarch64)\.pkg\.tar\.[a-z0-9]+$")
-JOURNAL_KEEP_SECONDS = 7 * 24 * 3600
-
-
-def tree_size(path: Path) -> int:
-    """Bytes under a directory, without following links; unreadable parts count 0."""
-    total = 0
-    for root, dirs, files in os.walk(path, onerror=None):
-        for name in files:
-            try:
-                total += os.lstat(os.path.join(root, name)).st_size
-            except OSError:
-                continue
-    return total
-
-
-def removable_package_cache(
-    cache: Path = PACKAGE_CACHE, local: Path = PACMAN_LOCAL
-) -> int:
-    """Bytes of cached packages that are not the installed version (pacman -Sc)."""
-    try:
-        installed = {entry.name for entry in local.iterdir()}
-        files = list(cache.iterdir())
-    except OSError:
-        return 0
-    total = 0
-    for file in files:
-        stem = PACKAGE_SUFFIX.sub("", file.name)
-        if stem == file.name or stem in installed:
-            continue
-        try:
-            total += file.stat().st_size
-        except OSError:
-            continue
-    return total
-
-
-def old_journal(journal: Path = JOURNAL, now: float | None = None) -> int:
-    """Bytes of archived journal files older than the 7 days the vacuum keeps."""
-    now = now or time.time()
-    total = 0
-    for file in journal.glob("*/*@*.journal*"):
-        try:
-            stat = file.stat()
-        except OSError:
-            continue
-        if now - stat.st_mtime > JOURNAL_KEEP_SECONDS:
-            total += stat.st_size
-    return total
-
-
-def empty_dir(path: Path) -> None:
-    """Delete what a directory holds, keeping the directory itself. What a
-    running program writes into it meanwhile stays: the recovery session's own
-    compositor refills its shader cache while the cache is emptied."""
-
-    def written_meanwhile(_function: object, _path: str, error: BaseException) -> None:
-        if not (
-            isinstance(error, OSError)
-            and error.errno in (errno.ENOENT, errno.ENOTEMPTY)
-        ):
-            raise error
-
-    if not path.is_dir():
-        return
-    for entry in path.iterdir():
-        if entry.is_dir() and not entry.is_symlink():
-            shutil.rmtree(entry, onexc=written_meanwhile)
-        else:
-            entry.unlink(missing_ok=True)
-
-
-def empty_trash(trash: Path = TRASH) -> None:
-    empty_dir(trash / "files")
-    empty_dir(trash / "info")
 
 
 # pkexec's own exit statuses: the person closed the password dialog, or the

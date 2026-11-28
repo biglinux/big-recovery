@@ -7,6 +7,8 @@ set -u
 export LC_ALL=C
 lock=/var/lib/pacman/db.lck
 
+# kept: the same function as big-free-space's command; each privileged
+# command stays one file, the one its polkit action names.
 # Stops when another program changes packages: pacman or pamac's libalpm keep
 # the lock open while they work, and auto-unlock-pacman holds it as a plain
 # file while it rebuilds the keyring. Otherwise a lock left behind by an
@@ -75,23 +77,6 @@ kernel_entry() {
 }
 
 case ${1-} in
-free-space)
-	shift
-	for part in "$@"; do
-		case $part in
-		journal) journalctl --vacuum-time=7d || exit 1 ;;
-		packages)
-			release_stale_lock
-			# Keeps the installed version of each package (CleanMethod KeepInstalled).
-			pacman -Sc --noconfirm || exit 1
-			;;
-		*)
-			echo "unknown part: $part" >&2
-			exit 2
-			;;
-		esac
-	done
-	;;
 finish-update)
 	release_stale_lock
 	# The hooks an interrupted update never ran (initramfs, boot menu) run
@@ -144,8 +129,8 @@ next-boot-safe-graphics)
 	grub-reboot "$entry" || exit 1
 	;;
 *)
-	echo "usage: ${0##*/} free-space [journal] [packages] | finish-update |" \
-		"next-boot-kernel RELEASE | next-boot-safe-graphics" >&2
+	echo "usage: ${0##*/} finish-update | next-boot-kernel RELEASE |" \
+		"next-boot-safe-graphics" >&2
 	exit 2
 	;;
 esac
