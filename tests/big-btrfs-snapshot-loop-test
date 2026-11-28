@@ -111,6 +111,30 @@ untop
 sync
 frees() { run size "$held" --json | jq -e '.frees >= 20 * 1024 * 1024' >/dev/null; }
 check "size counts what only the restore point holds" frees
+counted() { run sizes --json | jq -e --arg n "$held" '.[] | select(.name == $n) | .frees >= 20 * 1024 * 1024' >/dev/null; }
+check "sizes counts it from quotas" counted
+quotas_on() {
+	top && btrfs quota status --is-enabled "$mnt"
+	local on=$?
+	untop
+	return "$on"
+}
+quotas_off() { ! quotas_on; }
+check "sizes turns quotas off again" quotas_off
+top && btrfs quota enable "$mnt" && untop
+run sizes >/dev/null
+check "sizes leaves quotas on when they were on" quotas_on
+# Left on by a count that was stopped: the mark makes the next count finish it.
+top && touch "$mnt/timeshift-btrfs/.big-btrfs-snapshot-quotas" && untop
+run sizes >/dev/null
+check "sizes turns off quotas a stopped count left on" quotas_off
+no_mark() {
+	top && test ! -e "$mnt/timeshift-btrfs/.big-btrfs-snapshot-quotas"
+	local gone=$?
+	untop
+	return "$gone"
+}
+check "and removes its mark" no_mark
 run delete "$held" >/dev/null
 
 # browse: read-only, no setuid, /home inside, closed by unbrowse.

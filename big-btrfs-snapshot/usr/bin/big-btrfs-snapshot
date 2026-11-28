@@ -71,6 +71,7 @@ usage() {
                                       bring the system back to NAME at the next
                                       start; --home also brings back /home
   size NAME [--json] [--device DEV]   the disk space removing NAME frees
+  sizes [--json] [--device DEV]       the same for every restore point, from quotas
   browse NAME [--device DEV]          open the files of NAME read-only; prints where
   unbrowse                            close every restore point browse opened
   scheduled                           take what the schedule asks for, then prune
@@ -207,7 +208,12 @@ mount_top() {
 
 take_lock() {
 	exec 9>"$LOCK" || fail 'Could not open %s.' "$LOCK"
-	flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
+	# The schedule waits its turn; a person is told at once.
+	if [[ $command == scheduled ]]; then
+		flock -w 1800 9 || fail 'Another big-btrfs-snapshot kept working for half an hour; the schedule runs again later.'
+	else
+		flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
+	fi
 }
 
 boot_time() {
@@ -635,6 +641,67 @@ caller_uid() {
 	[[ $uid =~ ^[0-9]+$ && $uid != 0 ]] && printf '%s\n' "$uid"
 }
 
+# What removing each restore point frees, from btrfs quotas: the space on disk,
+# compression and metadata included, for all of them in one scan. Quotas slow
+# down deleting snapshots, so when they are off they are on only for the count.
+# Quotas someone keeps (snapper, limits) are only read: turning them off would
+# erase their limits and groups.
+sizes() {
+	local json=$1 mark=$top/timeshift-btrfs/.big-btrfs-snapshot-quotas ours=no status counted
+	mkdir -p "$top/timeshift-btrfs" || fail 'Could not create %s.' "$top/timeshift-btrfs"
+	btrfs quota status --is-enabled "$top"
+	case $? in
+	0) [[ -f $mark ]] && ours=yes ;; # left on by a count that was stopped
+	1) ours=yes ;;
+	*) fail 'Could not tell whether quotas are on; nothing was changed.' ;;
+	esac
+	if [[ $ours == yes ]]; then
+		# The mark goes only once quotas are off again: a count stopped before
+		# that is finished by the next one.
+		: >"$mark" || fail 'Could not write %s.' "$mark"
+		trap 'btrfs quota disable "$top" && rm -f "$mark"; unmount_top' EXIT
+		# A deleted subvolume still being cleaned stops the scan from running.
+		btrfs subvolume sync "$top" || fail 'Could not count the space of the restore points.'
+		btrfs quota enable "$top" || fail 'Could not count the space of the restore points.'
+	else
+		status=$(btrfs quota status "$top") || fail 'Could not read the quota status.'
+		[[ $status == *"qgroup (full accounting)"* ]] ||
+			fail 'Quotas on this disk use simple accounting, which does not tell what removing a restore point frees.'
+	fi
+	status=$(btrfs quota status "$top") || fail 'Could not read the quota status.'
+	if [[ $ours == yes || $status != *"Inconsistent:"*"no"* ]]; then
+		btrfs quota rescan -w "$top" >/dev/null || fail 'Could not count the space of the restore points.'
+		status=$(btrfs quota status "$top") || fail 'Could not read the quota status.'
+	fi
+	[[ $status =~ Inconsistent:[[:space:]]+no ]] ||
+		fail 'The count is not up to date yet; try again in a few minutes.'
+	counted=$(btrfs --format json qgroup show --raw "$top") || fail 'Could not count the space of the restore points.'
+	if [[ $ours == yes ]]; then
+		if btrfs quota disable "$top"; then
+			rm -f "$mark"
+		else
+			warn 'Could not turn quotas off again on %s; the next count will.' "$fs_source"
+		fi
+		trap unmount_top EXIT
+	fi
+	# A restore point frees its @ and @home and any subvolume created inside them.
+	counted=$(jq -n --argjson shown "$counted" '[$ARGS.positional[] as $name
+		| "timeshift-btrfs/snapshots/\($name)/" as $dir
+		| [$shown["qgroup-show"][] | select(.path as $p
+			| $p == $dir + "@" or $p == $dir + "@home" or ($p | startswith($dir + "@/"))
+			or ($p | startswith($dir + "@home/"))) | .exclusive] as $mine
+		| {name: $name, frees: (if ($mine | length) > 0 then ($mine | add) else null end)}]' \
+		--args "${names[@]}") || fail 'Could not count the space of the restore points.'
+	if [[ $json == yes ]]; then
+		printf '%s\n' "$counted"
+		return
+	fi
+	jq -r '.[] | "\(.name) \(.frees // "unknown")"' <<<"$counted" | while read -r name frees; do
+		[[ $frees == unknown ]] || frees=$(numfmt --to=iec-i --suffix=B "$frees")
+		printf '%s  %s\n' "$name" "$frees"
+	done
+}
+
 # Mounts a restore point read-only for a file manager, /home inside it when
 # it has one, and prints where. It opens to the account that asked only: the
 # files keep the permissions they had then, which may have been wider than
@@ -717,7 +784,7 @@ list() {
 
 command=$1
 shift
-[[ $command == @(list|create|delete|restore|scheduled|prune|size|browse|unbrowse) ]] || {
+[[ $command == @(list|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse) ]] || {
 	usage
 	[[ $command == @(-h|--help|help) ]]
 	exit
@@ -751,7 +818,7 @@ while (($#)); do
 done
 # The schedule and its settings belong to the system they run on.
 [[ -n $device && $command == @(create|scheduled|prune) ]] &&
-	fail '--device is only for list, size, browse, delete and restore.'
+	fail '--device is only for list, size, sizes, browse, delete and restore.'
 
 # The timer runs on every system the package is on; only btrfs has a schedule.
 [[ $command == scheduled && -z $device && $(findmnt -no FSTYPE /) != btrfs ]] && exit 0
@@ -767,6 +834,7 @@ load_snapshots
 
 case $command in
 list) list "$json" ;;
+sizes) sizes "$json" ;;
 size | browse)
 	((${#targets[@]} == 1)) || fail 'Name one restore point.'
 	[[ -n ${created[${targets[0]}]} ]] || fail 'There is no restore point %s.' "${targets[0]}"
