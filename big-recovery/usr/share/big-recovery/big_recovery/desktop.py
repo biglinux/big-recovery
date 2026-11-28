@@ -47,9 +47,8 @@ GNOME = Desktop(
     files=(("nautilus",),),
     terminal=(("ptyxis",), ("kgx",), ("gnome-terminal",)),
     settings=((GNOME_SETTINGS, "gnome-control-center"),),
-    # Big GNOME Center applies a layout through its GNOME Shell extension,
-    # and the recovery session runs Mutter without the shell.
-    layouts=(),
+    # Without GNOME Shell, Big GNOME Center keeps the layout for the next login.
+    layouts=(("big-gnome-center",),),
 )
 BIGDESKTOP = Desktop(
     name="bigdesktop",
