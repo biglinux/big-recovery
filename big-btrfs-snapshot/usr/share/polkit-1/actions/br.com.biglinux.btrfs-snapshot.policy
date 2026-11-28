@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD polkit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/software/polkit/policyconfig-1.dtd">
+<policyconfig>
+  <vendor>BigLinux</vendor>
+  <vendor_url>https://www.biglinux.com.br</vendor_url>
+  <!-- One action for every command: a policy cannot tell the arguments apart,
+       so listing needs the same administrator password as restoring. polkit
+       keeps the answer five minutes for the window that ran pkexec. -->
+  <action id="br.com.biglinux.btrfs-snapshot">
+    <description>Manage restore points</description>
+    <description xml:lang="pt_BR">Gerenciar pontos de restauração</description>
+    <message>Restore points belong to the whole system, so an administrator password is needed.</message>
+    <message xml:lang="pt_BR">Os pontos de restauração são do sistema inteiro, por isso é preciso a senha de administrador.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/big-btrfs-snapshot</annotate>
+  </action>
+</policyconfig>

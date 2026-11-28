@@ -43,7 +43,7 @@ MIN_FREE=$((1024 * 1024 * 1024))
 # shellcheck disable=SC2059
 say() {
 	local format
-	format=$(gettext "$1")
+	format=$(gettext -- "$1")
 	shift
 	printf "$format\n" "$@"
 }
@@ -51,7 +51,7 @@ say() {
 # shellcheck disable=SC2059
 warn() {
 	local format
-	format=$(gettext "$1")
+	format=$(gettext -- "$1")
 	shift
 	printf "big-btrfs-snapshot: $format\n" "$@" >&2
 }
@@ -857,6 +857,9 @@ while (($#)); do
 	esac
 	shift
 done
+# A live system runs this as root; through pkexec, the window never asks for
+# another disk, and polkit's kept answer must not reach one.
+[[ -n $device && -n ${PKEXEC_UID:-} ]] && fail '--device is for a root shell on a live system.'
 # The schedule and its settings belong to the system they run on.
 [[ -n $device && $command == @(create|scheduled|prune) ]] &&
 	fail '--device is only for list, size, sizes, browse, delete and restore.'
