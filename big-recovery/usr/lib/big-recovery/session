@@ -55,7 +55,21 @@ run() {
 	return "$status"
 }
 
-case $(/usr/bin/big-recovery --desktop) in
+desktop=$(/usr/bin/big-recovery --desktop)
+# The login screen keeps this session for the next login; the desktop that
+# brought the person here is the one to return to. GDM reads it from
+# AccountsService, where an empty value is its default session.
+case $desktop in
+bigdesktop) next_login=biglinux ;;
+gnome) next_login=gnome ;;
+*) next_login=plasma ;;
+esac
+[[ -f /usr/share/wayland-sessions/$next_login.desktop ]] || next_login=
+busctl call org.freedesktop.Accounts "/org/freedesktop/Accounts/User$UID" \
+	org.freedesktop.Accounts.User SetSession s "$next_login" ||
+	echo "big-recovery: the next login keeps System Recovery" >&2
+
+case $desktop in
 bigdesktop)
 	# --greeter: no X11, no lock and nobody's settings.
 	export XDG_CURRENT_DESKTOP=big-compositor
