@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 23:18-0300\n"
+"POT-Creation-Date: 2026-11-27 23:37-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -42,13 +42,14 @@ msgstr "Bağlan"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back"
-msgstr ""
+msgstr "Geri"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
 msgstr "Telefon kamerası için özeti içeren kare kod"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: locale/big-recovery.desktop.in
 msgid "System Recovery"
 msgstr "Sistem Kurtarma"
 
@@ -74,11 +75,11 @@ msgstr "Ekran kartı"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "What is happening?"
-msgstr ""
+msgstr "Ne oluyor?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Screen problem"
-msgstr ""
+msgstr "Ekran sorunu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Black, too big or too small, rotated or zoomed in."
@@ -86,11 +87,11 @@ msgstr "Siyah, çok büyük veya çok küçük, döndürülmüş veya yakınlaş
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop problem"
-msgstr ""
+msgstr "Masaüstü sorunu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "It freezes, or the panel and the icons are gone or out of place."
-msgstr ""
+msgstr "Donuyor ya da panel ve simgeler kayboldu veya yerinde değil."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
@@ -134,7 +135,7 @@ msgstr "Başka bir şey mi oluyor?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
-msgstr ""
+msgstr "Denetimde sorun bulunmadı."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -603,23 +604,23 @@ msgstr "Önerilene döndür"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose a desktop layout"
-msgstr ""
+msgstr "Bir masaüstü düzeni seç"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "One click puts the panel, the menu and the icons in place."
-msgstr ""
+msgstr "Tek tıklamayla panel, menü ve simgeler yerine gelir."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop layouts are not installed."
-msgstr ""
+msgstr "Masaüstü düzenleri yüklü değil."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore a program's settings"
-msgstr ""
+msgstr "Bir programın ayarlarını sıfırla"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Returns the settings of the programs you choose to the original."
-msgstr ""
+msgstr "Seçtiğiniz programların ayarlarını ilk hâline döndürür."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux Config is not installed."
@@ -692,7 +693,7 @@ msgstr "Bilgisayar raporu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without serial numbers, MAC or IP addresses."
-msgstr ""
+msgstr "Seri numaraları, MAC ve IP adresleri olmadan."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Create the report link"
@@ -712,25 +713,27 @@ msgstr "Rapor gönderilemedi."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be made."
-msgstr ""
+msgstr "Rapor oluşturulamadı."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send the report to filebin.net?"
-msgstr ""
+msgstr "Rapor filebin.net'e gönderilsin mi?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "filebin.net is a public service on the internet: anyone with the link can "
 "open the report, and the service deletes it after 6 days."
 msgstr ""
+"filebin.net internette herkese açık bir hizmettir: bağlantıya sahip olan "
+"herkes raporu açabilir ve hizmet raporu 6 gün sonra siler."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only show it"
-msgstr ""
+msgstr "Yalnızca göster"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send"
-msgstr ""
+msgstr "Gönder"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Report saved."
@@ -774,11 +777,11 @@ msgstr "Bir geri yükleme noktası seç"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Opens the restore points of this computer."
-msgstr ""
+msgstr "Bu bilgisayarın geri yükleme noktalarını açar."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points are not installed."
-msgstr ""
+msgstr "Geri Yükleme Noktaları yüklü değil."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points also appear in the menu shown when the computer starts."
@@ -792,3 +795,7 @@ msgstr "Sistemi Sistem Kurtarma'dan onar"
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Authentication is required to repair the system"
 msgstr "Sistemi onarmak için kimlik doğrulaması gerekiyor"
+
+#: locale/big-recovery.desktop.in
+msgid "Fix a computer that does not start its desktop"
+msgstr "Masaüstünü başlatamayan bir bilgisayarı onar"

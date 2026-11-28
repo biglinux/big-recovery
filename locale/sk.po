@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 23:18-0300\n"
+"POT-Creation-Date: 2026-11-27 23:37-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -42,13 +42,14 @@ msgstr "Pripojiť"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back"
-msgstr ""
+msgstr "Späť"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
 msgstr "Štvorcový kód so súhrnom pre fotoaparát telefónu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: locale/big-recovery.desktop.in
 msgid "System Recovery"
 msgstr "Obnova systému"
 
@@ -74,11 +75,11 @@ msgstr "Grafická karta"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "What is happening?"
-msgstr ""
+msgstr "Čo sa deje?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Screen problem"
-msgstr ""
+msgstr "Problém s obrazovkou"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Black, too big or too small, rotated or zoomed in."
@@ -86,11 +87,11 @@ msgstr "Čierna, príliš veľká alebo malá, otočená alebo priblížená."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop problem"
-msgstr ""
+msgstr "Problém s pracovnou plochou"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "It freezes, or the panel and the icons are gone or out of place."
-msgstr ""
+msgstr "Zamŕza alebo panel a ikony zmizli či nie sú na svojom mieste."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
@@ -138,7 +139,7 @@ msgstr "Deje sa ešte niečo iné?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
-msgstr ""
+msgstr "Kontrola nenašla žiadne problémy."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -606,23 +607,23 @@ msgstr "Vrátiť na odporúčané"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose a desktop layout"
-msgstr ""
+msgstr "Vybrať rozloženie pracovnej plochy"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "One click puts the panel, the menu and the icons in place."
-msgstr ""
+msgstr "Jedným kliknutím dáte panel, ponuku a ikony na svoje miesto."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop layouts are not installed."
-msgstr ""
+msgstr "Rozloženia pracovnej plochy nie sú nainštalované."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore a program's settings"
-msgstr ""
+msgstr "Obnoviť nastavenia programu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Returns the settings of the programs you choose to the original."
-msgstr ""
+msgstr "Vráti nastavenia vybraných programov do pôvodného stavu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux Config is not installed."
@@ -696,7 +697,7 @@ msgstr "Správa o počítači"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without serial numbers, MAC or IP addresses."
-msgstr ""
+msgstr "Bez sériových čísel a adries MAC či IP."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Create the report link"
@@ -716,25 +717,27 @@ msgstr "Správu sa nepodarilo odoslať."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be made."
-msgstr ""
+msgstr "Správu sa nepodarilo vytvoriť."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send the report to filebin.net?"
-msgstr ""
+msgstr "Odoslať správu na filebin.net?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "filebin.net is a public service on the internet: anyone with the link can "
 "open the report, and the service deletes it after 6 days."
 msgstr ""
+"filebin.net je verejná služba na internete: správu môže otvoriť ktokoľvek, "
+"kto má odkaz, a služba ju po 6 dňoch vymaže."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only show it"
-msgstr ""
+msgstr "Len zobraziť"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send"
-msgstr ""
+msgstr "Odoslať"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Report saved."
@@ -778,11 +781,11 @@ msgstr "Vybrať bod obnovy"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Opens the restore points of this computer."
-msgstr ""
+msgstr "Otvorí body obnovy tohto počítača."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points are not installed."
-msgstr ""
+msgstr "Body obnovy nie sú nainštalované."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points also appear in the menu shown when the computer starts."
@@ -796,3 +799,7 @@ msgstr "Opraviť systém z Obnovy systému"
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Authentication is required to repair the system"
 msgstr "Na opravu systému sa vyžaduje overenie totožnosti"
+
+#: locale/big-recovery.desktop.in
+msgid "Fix a computer that does not start its desktop"
+msgstr "Opraviť počítač, ktorý nespustí pracovnú plochu"

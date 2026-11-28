@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 23:23-0300\n"
+"POT-Creation-Date: 2026-11-28 02:24-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -101,17 +101,23 @@ msgid_plural "%d removed"
 msgstr[0] ""
 msgstr[1] ""
 
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Undoes going back to %s"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Restore Points"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Create now"
+msgid "About"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Main menu"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -139,41 +145,79 @@ msgid "Bring the system back to a moment when it worked"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Create now"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How it works"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"A restore point is a copy of the system as it was at one moment. The btrfs "
-"file system makes it in an instant and, at first, it takes almost no space: "
-"it shares everything with the system and keeps only the old version of what "
-"changes afterwards. So the older a restore point, the more space it may take."
+msgid "A photo of the system"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
-"Restore points are made before every update and on the schedule you choose. "
-"If the system stops working, choose a moment when it worked and restart: the "
-"system and the programs go back to that moment."
+"A restore point saves the system as it was at one moment: the programs, the "
+"updates and the settings."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Takes little space"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
-"If the system does not start, the restore points also appear in the menu "
-"shown when the computer starts."
+"It is ready in a second, because btrfs keeps only what changes afterwards. "
+"For example, if an update replaces 500 MB of programs, the restore point "
+"keeps those old 500 MB, not a copy of the whole system. So the older it is, "
+"the more space it takes."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Made automatically"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
-"Your personal files (/home) go back only if the restore point includes them "
-"and you ask for it. The system as it is now is kept as a restore point, so "
-"going back can be undone."
+"One is made before every update and on the schedule you choose. You can also "
+"make one with “Create now”, for example before testing a new program."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "When something goes wrong"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
-"Restore points live on the same disk as the system: they do not replace a "
-"backup of your files on another disk."
+"If the computer stops working well, for example after an update, choose a "
+"moment when it worked, click “Restore” and restart. The system as it is now "
+"is kept as a new restore point, so you can undo it."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "If the system does not start"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The restore points also appear in the menu shown when the computer turns on."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Your files"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Your documents, photos and downloads (/home) stay as they are, unless the "
+"restore point includes them and you choose to bring them back too."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restore points are on the same disk as the system: if the disk breaks, they "
+"are lost with it. Keep copies of important files on another disk too."
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -185,7 +229,7 @@ msgid "Automatic points off"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Change"
+msgid "Configure"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -248,6 +292,7 @@ msgstr ""
 msgid "Now"
 msgstr ""
 
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Go back to %s?"
@@ -277,6 +322,7 @@ msgstr ""
 msgid "Go back"
 msgstr ""
 
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Remove the restore point of %s?"
@@ -313,6 +359,11 @@ msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Include my files (/home)"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+msgid "Bring the system back to how it was at an earlier moment"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
@@ -691,4 +742,18 @@ msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name the one restore point to bring back."
+msgstr ""
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Manage restore points"
+msgstr ""
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid ""
+"Restore points belong to the whole system, so an administrator password is "
+"needed."
+msgstr ""
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+msgid "snapshot;timeshift;backup;restore;btrfs;"
 msgstr ""

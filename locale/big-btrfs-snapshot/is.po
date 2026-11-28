@@ -1,0 +1,838 @@
+# Icelandic translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-btrfs-snapshot\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 02:21-0300\n"
+"PO-Revision-Date: 2026-11-27 23:23-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: is\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Today"
+msgstr "Í dag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Yesterday"
+msgstr "Í gær"
+
+#. TRANSLATORS: a day heading, strftime format, e.g. "Wednesday, November 25".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "%A, %B %-d"
+msgstr "%A %-d. %B"
+
+#. TRANSLATORS: %s is a time of day.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "today, %s"
+msgstr "í dag kl. %s"
+
+#. TRANSLATORS: %s is a time of day.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "yesterday, %s"
+msgstr "í gær kl. %s"
+
+#. TRANSLATORS: strftime format for a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "%B %-d, %H:%M"
+msgstr "%-d. %B %H:%M"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Before updating"
+msgstr "Fyrir uppfærslu"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Before restoring"
+msgstr "Fyrir endurheimt"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "At startup"
+msgstr "Við ræsingu"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Hourly"
+msgstr "Á klukkustundar fresti"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Daily"
+msgstr "Daglega"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Weekly"
+msgstr "Vikulega"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Monthly"
+msgstr "Mánaðarlega"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Created by you"
+msgstr "Búinn til af þér"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d upgraded"
+msgid_plural "%d upgraded"
+msgstr[0] "%d uppfærður"
+msgstr[1] "%d uppfærðir"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d installed"
+msgid_plural "%d installed"
+msgstr[0] "%d settur upp"
+msgstr[1] "%d settir upp"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d removed"
+msgid_plural "%d removed"
+msgstr[0] "%d fjarlægður"
+msgstr[1] "%d fjarlægðir"
+
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Undoes going back to %s"
+msgstr "Afturkallar endurheimt í stöðuna frá %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+msgid "Restore Points"
+msgstr "Endurheimtarpunktar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "About"
+msgstr "Um"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Main menu"
+msgstr "Aðalvalmynd"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restart now"
+msgstr "Endurræsa núna"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restore points are not available"
+msgstr "Endurheimtarpunktar eru ekki tiltækir"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restart to use the restored system."
+msgstr "Endurræstu til að nota endurheimta kerfið."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No restore points yet. Create the first one with “Create now”."
+msgstr ""
+"Engir endurheimtarpunktar enn. Búðu til þann fyrsta með „Búa til núna“."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Saved restore points"
+msgstr "Vistaðir endurheimtarpunktar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Bring the system back to a moment when it worked"
+msgstr "Færa kerfið aftur til tíma þegar það virkaði"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Create now"
+msgstr "Búa til núna"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "How it works"
+msgstr "Hvernig þetta virkar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "A photo of the system"
+msgstr "Skyndimynd af kerfinu"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"A restore point saves the system as it was at one moment: the programs, the "
+"updates and the settings."
+msgstr ""
+"Endurheimtarpunktur vistar kerfið eins og það var á tilteknu augnabliki: "
+"forritin, uppfærslurnar og stillingarnar."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Takes little space"
+msgstr "Tekur lítið pláss"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"It is ready in a second, because btrfs keeps only what changes afterwards. "
+"For example, if an update replaces 500 MB of programs, the restore point "
+"keeps those old 500 MB, not a copy of the whole system. So the older it is, "
+"the more space it takes."
+msgstr ""
+"Hann er tilbúinn á sekúndu, því btrfs geymir aðeins það sem breytist eftir "
+"á. Ef uppfærsla skiptir til dæmis út 500 MB af forritum geymir "
+"endurheimtarpunkturinn þessi gömlu 500 MB, ekki afrit af öllu kerfinu. Því "
+"eldri sem hann er, því meira pláss tekur hann."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Made automatically"
+msgstr "Búnir til sjálfkrafa"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"One is made before every update and on the schedule you choose. You can also "
+"make one with “Create now”, for example before testing a new program."
+msgstr ""
+"Endurheimtarpunktur er búinn til fyrir hverja uppfærslu og samkvæmt "
+"tímaáætluninni sem þú velur. Þú getur líka búið til einn með „Búa til núna“, "
+"til dæmis áður en þú prófar nýtt forrit."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "When something goes wrong"
+msgstr "Þegar eitthvað fer úrskeiðis"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"If the computer stops working well, for example after an update, choose a "
+"moment when it worked, click “Restore” and restart. The system as it is now "
+"is kept as a new restore point, so you can undo it."
+msgstr ""
+"Ef tölvan hættir að virka sem skyldi, til dæmis eftir uppfærslu, skaltu "
+"velja tíma þegar hún virkaði, smella á „Endurheimta“ og endurræsa. Kerfið "
+"eins og það er núna er geymt sem nýr endurheimtarpunktur, svo þú getur "
+"afturkallað þetta."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "If the system does not start"
+msgstr "Ef kerfið ræsist ekki"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The restore points also appear in the menu shown when the computer turns on."
+msgstr ""
+"Endurheimtarpunktarnir birtast líka í valmyndinni sem sést þegar kveikt er á "
+"tölvunni."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Your files"
+msgstr "Skrárnar þínar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Your documents, photos and downloads (/home) stay as they are, unless the "
+"restore point includes them and you choose to bring them back too."
+msgstr ""
+"Skjölin þín, myndirnar og niðurhalið (/home) haldast óbreytt, nema "
+"endurheimtarpunkturinn innihaldi þau og þú veljir að endurheimta þau líka."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restore points are on the same disk as the system: if the disk breaks, they "
+"are lost with it. Keep copies of important files on another disk too."
+msgstr ""
+"Endurheimtarpunktar eru á sama diski og kerfið: ef diskurinn bilar glatast "
+"þeir með honum. Geymdu líka afrit af mikilvægum skrám á öðrum diski."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "How restore points work"
+msgstr "Hvernig endurheimtarpunktar virka"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Automatic points off"
+msgstr "Slökkt á sjálfvirkum punktum"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Configure"
+msgstr "Stilla"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Before every update"
+msgstr "Fyrir hverja uppfærslu"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Keeps only what changed"
+msgstr "Geymir aðeins breytingar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "With /home"
+msgstr "Með /home"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "In use until restart"
+msgstr "Í notkun fram að endurræsingu"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The space only this restore point takes"
+msgstr "Plássið sem aðeins þessi endurheimtarpunktur tekur"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "See files"
+msgstr "Skoða skrár"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restore"
+msgstr "Endurheimta"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Remove"
+msgstr "Fjarlægja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "It did not work"
+msgstr "Það tókst ekki"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Close"
+msgstr "Loka"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Create a restore point now?"
+msgstr "Búa til endurheimtarpunkt núna?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Name (optional)"
+msgstr "Heiti (valfrjálst)"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Cancel"
+msgstr "Hætta við"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Create"
+msgstr "Búa til"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Now"
+msgstr "Núna"
+
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Go back to %s?"
+msgstr "Fara aftur í stöðuna frá %s?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "System and programs go back to that moment"
+msgstr "Kerfið og forritin fara aftur til þess tíma"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The system as it is now is kept"
+msgstr "Kerfið eins og það er núna er geymt"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "It takes effect after a restart"
+msgstr "Tekur gildi eftir endurræsingu"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Also bring back my files"
+msgstr "Endurheimta líka skrárnar mínar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "What changed since then is lost"
+msgstr "Það sem hefur breyst síðan glatast"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Go back"
+msgstr "Fara aftur"
+
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Remove the restore point of %s?"
+msgstr "Fjarlægja endurheimtarpunktinn frá %s?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Frees %s"
+msgstr "Losar %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "This cannot be undone."
+msgstr "Ekki er hægt að afturkalla þetta."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "This restore point does not include /home."
+msgstr "Þessi endurheimtarpunktur inniheldur ekki /home."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Automatic points"
+msgstr "Sjálfvirkir punktar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Each kind keeps only the most recent."
+msgstr "Hver tegund geymir aðeins þá nýjustu."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Recommended"
+msgstr "Ráðlagt"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Keep"
+msgstr "Geyma"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Include my files (/home)"
+msgstr "Taka skrárnar mínar með (/home)"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+msgid "Bring the system back to how it was at an earlier moment"
+msgstr "Færa kerfið aftur í það horf sem það var í áður"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Usage: big-btrfs-snapshot COMMAND\n"
+"\n"
+"  list [--json] [--device DEV]        the restore points\n"
+"  create [--comment TEXT]             take one now\n"
+"  delete NAME... [--device DEV]       remove these restore points\n"
+"  restore NAME [--home] [--device DEV]\n"
+"                                      bring the system back to NAME at the "
+"next\n"
+"                                      start; --home also brings back /home\n"
+"  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
+"  sizes [--json] [--device DEV]       the same for every restore point, from "
+"quotas\n"
+"  browse NAME [--device DEV]          open the files of NAME read-only; "
+"prints where\n"
+"  unbrowse                            close every restore point browse "
+"opened\n"
+"  set KIND=yes|no KIND-keep=N home=yes|no...\n"
+"                                      change the schedule; KIND is boot, "
+"hourly,\n"
+"                                      daily, weekly or monthly\n"
+"  scheduled                           take what the schedule asks for, then "
+"prune\n"
+"  prune                               remove what the schedule no longer "
+"keeps\n"
+"\n"
+"--device names the disk of an installed system, from a live system."
+msgstr ""
+"Notkun: big-btrfs-snapshot SKIPUN\n"
+"\n"
+"  list [--json] [--device DEV]        endurheimtarpunktarnir\n"
+"  create [--comment TEXTI]            búa til einn núna\n"
+"  delete HEITI... [--device DEV]      fjarlægja þessa endurheimtarpunkta\n"
+"  restore HEITI [--home] [--device DEV]\n"
+"                                      færa kerfið aftur í HEITI við næstu "
+"ræsingu;\n"
+"                                      --home endurheimtir líka /home\n"
+"  size HEITI [--json] [--device DEV]  plássið sem losnar ef HEITI er "
+"fjarlægt\n"
+"  sizes [--json] [--device DEV]       það sama fyrir alla punktana, út frá "
+"kvótum\n"
+"  browse HEITI [--device DEV]         opna HEITI aðeins til lestrar; sýnir "
+"hvar\n"
+"  unbrowse                            loka öllu sem browse opnaði\n"
+"  set TEGUND=yes|no TEGUND-keep=N home=yes|no...\n"
+"                                      breyta tímaáætluninni; TEGUND er boot, "
+"hourly,\n"
+"                                      daily, weekly eða monthly\n"
+"  scheduled                           búa til það sem áætlunin biður um, "
+"hreinsa svo\n"
+"  prune                               fjarlægja það sem áætlunin geymir ekki "
+"lengur\n"
+"\n"
+"--device tilgreinir disk uppsetts kerfis, úr live-kerfi."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not read %s."
+msgstr "Ekki tókst að lesa %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not turn off the schedule in %s."
+msgstr "Ekki tókst að slökkva á tímaáætluninni í %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not write %s."
+msgstr "Ekki tókst að skrifa %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s: this line is not understood: %s"
+msgstr "%s: þessi lína skilst ekki: %s"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "This system is not on btrfs, so it has no restore points of this kind."
+msgstr ""
+"Þetta kerfi er ekki á btrfs og hefur því enga endurheimtarpunkta af þessu "
+"tagi."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is not a disk partition."
+msgstr "%s er ekki disksneið."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not create a mount point under /run."
+msgstr "Ekki tókst að búa til tengipunkt undir /run."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not mount %s."
+msgstr "Ekki tókst að tengja %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "This btrfs has no @ subvolume, the layout restore points need."
+msgstr ""
+"Þetta btrfs-skráakerfi hefur ekki undirbindið @, sem endurheimtarpunktar "
+"þurfa."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is a link, which restore points never are; nothing was done."
+msgstr "%s er tengill, sem endurheimtarpunktur er aldrei; ekkert var gert."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not open %s."
+msgstr "Ekki tókst að opna %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
+"again later."
+msgstr ""
+"Annað eintak af big-btrfs-snapshot hefur verið að vinna í hálftíma; "
+"tímaáætlunin keyrir aftur síðar."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Another big-btrfs-snapshot is already working; try again when it ends."
+msgstr ""
+"Annað eintak af big-btrfs-snapshot er þegar að vinna; reyndu aftur þegar því "
+"lýkur."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Skipping %s: its info.json cannot be read."
+msgstr "Sleppi %s: ekki er hægt að lesa info.json-skrá þess."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not change the kinds of %s."
+msgstr "Ekki tókst að breyta tegundum %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "The boot menu was not updated."
+msgstr "Ræsivalmyndin var ekki uppfærð."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Less than 1 GB is free on the disk; a restore point needs at least that."
+msgstr ""
+"Minna en 1 GB er laust á diskinum; endurheimtarpunktur þarf að minnsta kosti "
+"það."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create a folder under %s."
+msgstr "Ekki tókst að búa til möppu undir %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not take the restore point of the system."
+msgstr "Ekki tókst að búa til endurheimtarpunkt kerfisins."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not take the restore point of /home; nothing was kept."
+msgstr "Ekki tókst að búa til endurheimtarpunkt fyrir /home; ekkert var geymt."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not write the record of the restore point; nothing was kept."
+msgstr ""
+"Ekki tókst að skrifa upplýsingar endurheimtarpunktsins; ekkert var geymt."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"%s is in use now (the running system, /home, or its files open in a file "
+"manager); it stays."
+msgstr ""
+"%s er í notkun núna (kerfið sem er í gangi, /home eða skrár hans opnar í "
+"skráastjóra); hann er ekki fjarlægður."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"%s holds a link where a restore point never has one; nothing was removed."
+msgstr ""
+"%s inniheldur tengil þar sem endurheimtarpunktur hefur aldrei slíkan; ekkert "
+"var fjarlægt."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not remove %s; it stays."
+msgstr "Ekki tókst að fjarlægja %s; hann er áfram til staðar."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s still holds other files; the folder stays."
+msgstr "%s inniheldur enn aðrar skrár; mappan er áfram til staðar."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removed %s."
+msgstr "Fjarlægði %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Restore point %s now also counts as: %s."
+msgstr "Endurheimtarpunkturinn %s telst nú einnig sem: %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Took restore point %s (%s)."
+msgstr "Bjó til endurheimtarpunktinn %s (%s)."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not keep %s, left by an earlier restore; nothing was done."
+msgstr ""
+"Ekki tókst að geyma %s, sem fyrri endurheimt skildi eftir; ekkert var gert."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not write the record of %s."
+msgstr "Ekki tókst að skrifa upplýsingar um %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"A restore that stopped midway left a system behind; it is kept as restore "
+"point %s."
+msgstr ""
+"Endurheimt sem stöðvaðist í miðjum klíðum skildi eftir kerfi; það er geymt "
+"sem endurheimtarpunkturinn %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"This system has no %s, so the boot loader was not prepared for the restored "
+"system; if it does not start, repair it with biglinux-grub-restore."
+msgstr ""
+"Þetta kerfi hefur ekki %s, svo ræsistjórinn var ekki undirbúinn fyrir "
+"endurheimta kerfið; ef það ræsist ekki skaltu gera við það með biglinux-grub-"
+"restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not copy %s from the restore point; nothing was changed."
+msgstr "Ekki tókst að afrita %s úr endurheimtarpunktinum; engu var breytt."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not put %s in place; nothing was changed."
+msgstr "Ekki tókst að setja %s á sinn stað; engu var breytt."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"The boot loader could not be prepared and putting the previous system back "
+"failed: @ holds the restored system and %s the previous one."
+msgstr ""
+"Ekki tókst að undirbúa ræsistjórann og ekki tókst heldur að setja fyrra "
+"kerfið aftur á sinn stað: @ inniheldur endurheimta kerfið og %s það fyrra."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The boot loader may not match the system; if it does not start, repair it "
+"with biglinux-grub-restore."
+msgstr ""
+"Ræsistjórinn passar hugsanlega ekki við kerfið; ef það ræsist ekki skaltu "
+"gera við það með biglinux-grub-restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The boot loader could not be prepared for the restored system, so the "
+"previous system was put back."
+msgstr ""
+"Ekki tókst að undirbúa ræsistjórann fyrir endurheimta kerfið, svo fyrra "
+"kerfið var sett aftur á sinn stað."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s has no system to restore."
+msgstr "%s hefur ekkert kerfi til að endurheimta."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s has no /home to restore."
+msgstr "%s hefur ekkert /home til að endurheimta."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Packages are being installed or removed; restore once that ends."
+msgstr ""
+"Verið er að setja upp eða fjarlægja pakka; endurheimtu þegar því er lokið."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create a folder under %s; nothing was changed."
+msgstr "Ekki tókst að búa til möppu undir %s; engu var breytt."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "/home stays as it is; the system was restored."
+msgstr "/home helst óbreytt; kerfið var endurheimt."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"Could not keep the replaced system; it is at %s and will be kept as a "
+"restore point by the next restore."
+msgstr ""
+"Ekki tókst að geyma kerfið sem skipt var út; það er í %s og næsta endurheimt "
+"geymir það sem endurheimtarpunkt."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "The system will be as it was on %s after the next start."
+msgstr "Eftir næstu ræsingu verður kerfið eins og það var %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "What it was until now is kept as restore point %s."
+msgstr ""
+"Kerfið eins og það var hingað til er geymt sem endurheimtarpunkturinn %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not measure %s."
+msgstr "Ekki tókst að mæla %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing %s frees about %s."
+msgstr "Ef %s er fjarlægður losna um það bil %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Ekki tókst að búa til %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not tell whether quotas are on; nothing was changed."
+msgstr "Ekki tókst að ákvarða hvort kvótar séu virkir; engu var breytt."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Ekki tókst að reikna pláss endurheimtarpunktanna."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not read the quota status."
+msgstr "Ekki tókst að lesa stöðu kvóta."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Quotas on this disk use simple accounting, which does not tell what removing "
+"a restore point frees."
+msgstr ""
+"Kvótar á þessum diski nota einfalda talningu, sem segir ekki hve mikið "
+"losnar við að fjarlægja endurheimtarpunkt."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "The count is not up to date yet; try again in a few minutes."
+msgstr "Talningin er ekki orðin uppfærð; reyndu aftur eftir nokkrar mínútur."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not turn quotas off again on %s; the next count will."
+msgstr "Ekki tókst að slökkva aftur á kvótum á %s; næsta talning gerir það."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is open from another disk; close it with unbrowse first."
+msgstr "%s er opinn af öðrum diski; lokaðu honum fyrst með unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not open the files of %s."
+msgstr "Ekki tókst að opna skrár %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not open /home of %s; the system files are open."
+msgstr "Ekki tókst að opna /home í %s; kerfisskrárnar eru opnar."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is still in use, so it stays open."
+msgstr "%s er enn í notkun og er því áfram opinn."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Say what to change, for example: daily=yes daily-keep=5"
+msgstr "Tilgreindu hverju á að breyta, til dæmis: daily=yes daily-keep=5"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is not a setting this understands."
+msgstr "%s er ekki stilling sem þetta forrit skilur."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Settings saved."
+msgstr "Stillingar vistaðar."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "This needs administrator rights; run it with sudo."
+msgstr "Þetta krefst kerfisstjóraréttinda; keyrðu það með sudo."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Unknown option %s."
+msgstr "Óþekktur rofi %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is not the name of a restore point."
+msgstr "%s er ekki heiti á endurheimtarpunkti."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "--device is for a root shell on a live system."
+msgstr "--device er fyrir rótarskel á live-kerfi."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "--device is only for list, size, sizes, browse, delete and restore."
+msgstr "--device á aðeins við list, size, sizes, browse, delete og restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Name one restore point."
+msgstr "Tilgreindu einn endurheimtarpunkt."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "There is no restore point %s."
+msgstr "Enginn endurheimtarpunktur heitir %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Took restore point %s."
+msgstr "Bjó til endurheimtarpunktinn %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Name the restore points to remove."
+msgstr "Tilgreindu endurheimtarpunktana sem á að fjarlægja."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Name the one restore point to bring back."
+msgstr "Tilgreindu þann eina endurheimtarpunkt sem á að endurheimta."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Manage restore points"
+msgstr "Stjórna endurheimtarpunktum"
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid ""
+"Restore points belong to the whole system, so an administrator password is "
+"needed."
+msgstr ""
+"Endurheimtarpunktar tilheyra öllu kerfinu og því þarf lykilorð kerfisstjóra."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+msgid "snapshot;timeshift;backup;restore;btrfs;"
+msgstr "snapshot;timeshift;backup;restore;btrfs;skyndimynd;öryggisafrit;endurheimt;endurheimtarpunktur;"

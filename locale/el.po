@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 23:18-0300\n"
+"POT-Creation-Date: 2026-11-27 23:37-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -42,13 +42,14 @@ msgstr "Σύνδεση"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back"
-msgstr ""
+msgstr "Πίσω"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
 msgstr "Τετράγωνος κωδικός με τη σύνοψη, για την κάμερα ενός κινητού"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: locale/big-recovery.desktop.in
 msgid "System Recovery"
 msgstr "Επαναφορά συστήματος"
 
@@ -74,11 +75,11 @@ msgstr "Κάρτα γραφικών"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "What is happening?"
-msgstr ""
+msgstr "Τι συμβαίνει;"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Screen problem"
-msgstr ""
+msgstr "Πρόβλημα οθόνης"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Black, too big or too small, rotated or zoomed in."
@@ -86,11 +87,12 @@ msgstr "Μαύρη, πολύ μεγάλη ή πολύ μικρή, γυρισμέ
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop problem"
-msgstr ""
+msgstr "Πρόβλημα επιφάνειας εργασίας"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "It freezes, or the panel and the icons are gone or out of place."
 msgstr ""
+"Κολλάει ή ο πίνακας και τα εικονίδια χάθηκαν ή δεν είναι στη θέση τους."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
@@ -137,7 +139,7 @@ msgstr "Συμβαίνει κάτι άλλο;"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
-msgstr ""
+msgstr "Ο έλεγχος δεν βρήκε προβλήματα."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -620,23 +622,25 @@ msgstr "Επιστροφή στις προτεινόμενες"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose a desktop layout"
-msgstr ""
+msgstr "Επιλογή διάταξης επιφάνειας εργασίας"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "One click puts the panel, the menu and the icons in place."
 msgstr ""
+"Με ένα κλικ, ο πίνακας, το μενού και τα εικονίδια μπαίνουν στη θέση τους."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop layouts are not installed."
-msgstr ""
+msgstr "Οι διατάξεις επιφάνειας εργασίας δεν είναι εγκατεστημένες."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore a program's settings"
-msgstr ""
+msgstr "Επαναφορά ρυθμίσεων προγράμματος"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Returns the settings of the programs you choose to the original."
 msgstr ""
+"Επαναφέρει στις αρχικές τους τις ρυθμίσεις των προγραμμάτων που επιλέγετε."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux Config is not installed."
@@ -715,7 +719,7 @@ msgstr "Αναφορά υπολογιστή"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without serial numbers, MAC or IP addresses."
-msgstr ""
+msgstr "Χωρίς σειριακούς αριθμούς ή διευθύνσεις MAC και IP."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Create the report link"
@@ -735,25 +739,27 @@ msgstr "Η αναφορά δεν ήταν δυνατό να σταλεί."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be made."
-msgstr ""
+msgstr "Η αναφορά δεν ήταν δυνατό να δημιουργηθεί."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send the report to filebin.net?"
-msgstr ""
+msgstr "Αποστολή της αναφοράς στο filebin.net;"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "filebin.net is a public service on the internet: anyone with the link can "
 "open the report, and the service deletes it after 6 days."
 msgstr ""
+"Το filebin.net είναι δημόσια υπηρεσία στο ίντερνετ: όποιος έχει τον σύνδεσμο "
+"μπορεί να ανοίξει την αναφορά, και η υπηρεσία τη διαγράφει μετά από 6 ημέρες."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only show it"
-msgstr ""
+msgstr "Μόνο προβολή"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send"
-msgstr ""
+msgstr "Αποστολή"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Report saved."
@@ -797,11 +803,11 @@ msgstr "Επιλογή σημείου επαναφοράς"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Opens the restore points of this computer."
-msgstr ""
+msgstr "Ανοίγει τα σημεία επαναφοράς αυτού του υπολογιστή."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points are not installed."
-msgstr ""
+msgstr "Το πρόγραμμα Σημεία επαναφοράς δεν είναι εγκατεστημένο."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points also appear in the menu shown when the computer starts."
@@ -816,3 +822,7 @@ msgstr "Επισκευή του συστήματος από την Επαναφ�
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Authentication is required to repair the system"
 msgstr "Απαιτείται ταυτοποίηση για την επισκευή του συστήματος"
+
+#: locale/big-recovery.desktop.in
+msgid "Fix a computer that does not start its desktop"
+msgstr "Επισκευή υπολογιστή που δεν ανοίγει την επιφάνεια εργασίας"

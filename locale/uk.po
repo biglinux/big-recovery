@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 23:18-0300\n"
+"POT-Creation-Date: 2026-11-27 23:37-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -43,13 +43,14 @@ msgstr "Під’єднатися"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back"
-msgstr ""
+msgstr "Назад"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
 msgstr "Квадратний код із зведенням для камери телефона"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: locale/big-recovery.desktop.in
 msgid "System Recovery"
 msgstr "Відновлення системи"
 
@@ -75,11 +76,11 @@ msgstr "Відеокарта"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "What is happening?"
-msgstr ""
+msgstr "Що відбувається?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Screen problem"
-msgstr ""
+msgstr "Проблема з екраном"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Black, too big or too small, rotated or zoomed in."
@@ -87,11 +88,11 @@ msgstr "Чорний, надто великий чи малий, поверну�
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop problem"
-msgstr ""
+msgstr "Проблема з робочим столом"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "It freezes, or the panel and the icons are gone or out of place."
-msgstr ""
+msgstr "Зависає, або панель і значки зникли чи стоять не на своїх місцях."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
@@ -140,7 +141,7 @@ msgstr "Відбувається щось інше?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
-msgstr ""
+msgstr "Перевірка не знайшла проблем."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -612,23 +613,23 @@ msgstr "Повернути рекомендований розмір"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose a desktop layout"
-msgstr ""
+msgstr "Вибрати макет робочого столу"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "One click puts the panel, the menu and the icons in place."
-msgstr ""
+msgstr "Одним клацанням панель, меню й значки стають на свої місця."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop layouts are not installed."
-msgstr ""
+msgstr "Макети робочого столу не встановлено."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore a program's settings"
-msgstr ""
+msgstr "Відновити налаштування програми"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Returns the settings of the programs you choose to the original."
-msgstr ""
+msgstr "Повертає вибраним програмам початкові налаштування."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux Config is not installed."
@@ -703,7 +704,7 @@ msgstr "Звіт про комп’ютер"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without serial numbers, MAC or IP addresses."
-msgstr ""
+msgstr "Без серійних номерів, MAC- та IP-адрес."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Create the report link"
@@ -723,25 +724,27 @@ msgstr "Не вдалося надіслати звіт."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be made."
-msgstr ""
+msgstr "Не вдалося створити звіт."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send the report to filebin.net?"
-msgstr ""
+msgstr "Надіслати звіт на filebin.net?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "filebin.net is a public service on the internet: anyone with the link can "
 "open the report, and the service deletes it after 6 days."
 msgstr ""
+"filebin.net — загальнодоступний сервіс в інтернеті: будь-хто, хто має "
+"посилання, зможе відкрити звіт, а через 6 днів сервіс його видалить."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only show it"
-msgstr ""
+msgstr "Лише показати"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send"
-msgstr ""
+msgstr "Надіслати"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Report saved."
@@ -785,11 +788,11 @@ msgstr "Вибрати точку відновлення"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Opens the restore points of this computer."
-msgstr ""
+msgstr "Відкриває точки відновлення цього комп’ютера."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points are not installed."
-msgstr ""
+msgstr "Точки відновлення не встановлено."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points also appear in the menu shown when the computer starts."
@@ -804,3 +807,7 @@ msgstr "Виправити систему у «Відновленні систе
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Authentication is required to repair the system"
 msgstr "Для виправлення системи потрібна автентифікація"
+
+#: locale/big-recovery.desktop.in
+msgid "Fix a computer that does not start its desktop"
+msgstr "Виправлення комп’ютера, на якому не запускається робочий стіл"

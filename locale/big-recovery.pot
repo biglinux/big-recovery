@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 23:23-0300\n"
+"POT-Creation-Date: 2026-11-28 02:24-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -50,6 +50,7 @@ msgid "Square code with the summary, for a phone camera"
 msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: locale/big-recovery.desktop.in
 msgid "System Recovery"
 msgstr ""
 
@@ -775,4 +776,8 @@ msgstr ""
 
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Authentication is required to repair the system"
+msgstr ""
+
+#: locale/big-recovery.desktop.in
+msgid "Fix a computer that does not start its desktop"
 msgstr ""

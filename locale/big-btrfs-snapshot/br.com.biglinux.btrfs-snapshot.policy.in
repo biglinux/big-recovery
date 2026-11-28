@@ -9,9 +9,7 @@
        keeps the answer five minutes for the window that ran pkexec. -->
   <action id="br.com.biglinux.btrfs-snapshot">
     <description>Manage restore points</description>
-    <description xml:lang="pt_BR">Gerenciar pontos de restauração</description>
     <message>Restore points belong to the whole system, so an administrator password is needed.</message>
-    <message xml:lang="pt_BR">Os pontos de restauração são do sistema inteiro, por isso é preciso a senha de administrador.</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>no</allow_inactive>

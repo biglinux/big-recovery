@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 23:18-0300\n"
+"POT-Creation-Date: 2026-11-27 23:37-0300\n"
 "PO-Revision-Date: 2026-11-27 01:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -50,6 +50,7 @@ msgid "Square code with the summary, for a phone camera"
 msgstr "Código quadrado com o resumo, para a câmera do celular"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: locale/big-recovery.desktop.in
 msgid "System Recovery"
 msgstr "Recuperação do sistema"
 
@@ -802,3 +803,7 @@ msgstr "Reparar o sistema pela Recuperação do sistema"
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Authentication is required to repair the system"
 msgstr "É preciso se autenticar para reparar o sistema"
+
+#: locale/big-recovery.desktop.in
+msgid "Fix a computer that does not start its desktop"
+msgstr "Conserte um computador que não abre a área de trabalho"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 23:18-0300\n"
+"POT-Creation-Date: 2026-11-27 23:37-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -15,7 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
 msgid "Password"
@@ -42,13 +42,14 @@ msgstr "Csatlakozás"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back"
-msgstr ""
+msgstr "Vissza"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
 msgstr "Négyzet alakú kód az összefoglalóval, telefonkamerához"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: locale/big-recovery.desktop.in
 msgid "System Recovery"
 msgstr "Rendszer-helyreállítás"
 
@@ -74,11 +75,11 @@ msgstr "Videokártya"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "What is happening?"
-msgstr ""
+msgstr "Mi történik?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Screen problem"
-msgstr ""
+msgstr "Képernyőprobléma"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Black, too big or too small, rotated or zoomed in."
@@ -86,11 +87,12 @@ msgstr "Fekete, túl nagy vagy túl kicsi, elforgatott vagy felnagyított."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop problem"
-msgstr ""
+msgstr "Asztalprobléma"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "It freezes, or the panel and the icons are gone or out of place."
 msgstr ""
+"Lefagy, vagy a panel és az ikonok eltűntek, illetve nincsenek a helyükön."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to an earlier day"
@@ -137,7 +139,7 @@ msgstr "Valami más történik?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
-msgstr ""
+msgstr "Az ellenőrzés nem talált problémát."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -608,23 +610,23 @@ msgstr "Visszaállítás az ajánlottra"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose a desktop layout"
-msgstr ""
+msgstr "Asztalelrendezés kiválasztása"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "One click puts the panel, the menu and the icons in place."
-msgstr ""
+msgstr "Egy kattintással a helyére kerül a panel, a menü és az ikonok."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop layouts are not installed."
-msgstr ""
+msgstr "Az asztalelrendezések nincsenek telepítve."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore a program's settings"
-msgstr ""
+msgstr "Egy program beállításainak visszaállítása"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Returns the settings of the programs you choose to the original."
-msgstr ""
+msgstr "Visszaállítja az eredetire a kiválasztott programok beállításait."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux Config is not installed."
@@ -700,7 +702,7 @@ msgstr "Számítógép-jelentés"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without serial numbers, MAC or IP addresses."
-msgstr ""
+msgstr "Sorozatszámok, MAC- és IP-címek nélkül."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Create the report link"
@@ -720,25 +722,27 @@ msgstr "A jelentést nem sikerült elküldeni."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be made."
-msgstr ""
+msgstr "A jelentést nem sikerült elkészíteni."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send the report to filebin.net?"
-msgstr ""
+msgstr "Elküldi a jelentést a filebin.net oldalra?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "filebin.net is a public service on the internet: anyone with the link can "
 "open the report, and the service deletes it after 6 days."
 msgstr ""
+"A filebin.net nyilvános internetes szolgáltatás: bárki, akinek megvan a "
+"link, megnyithatja a jelentést, és a szolgáltatás 6 nap után törli."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only show it"
-msgstr ""
+msgstr "Csak megjelenítés"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send"
-msgstr ""
+msgstr "Küldés"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Report saved."
@@ -782,11 +786,11 @@ msgstr "Visszaállítási pont kiválasztása"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Opens the restore points of this computer."
-msgstr ""
+msgstr "Megnyitja a számítógép visszaállítási pontjait."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points are not installed."
-msgstr ""
+msgstr "A Visszaállítási pontok program nincs telepítve."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points also appear in the menu shown when the computer starts."
@@ -801,3 +805,7 @@ msgstr "A rendszer javítása a Rendszer-helyreállításból"
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Authentication is required to repair the system"
 msgstr "A rendszer javításához hitelesítés szükséges"
+
+#: locale/big-recovery.desktop.in
+msgid "Fix a computer that does not start its desktop"
+msgstr "Olyan számítógép javítása, amely nem indítja el az asztalt"

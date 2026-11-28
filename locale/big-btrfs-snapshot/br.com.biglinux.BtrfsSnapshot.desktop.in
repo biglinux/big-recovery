@@ -1,12 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=Restore Points
-Name[pt_BR]=Pontos de restauração
 Comment=Bring the system back to how it was at an earlier moment
-Comment[pt_BR]=Volte o sistema a um momento em que funcionava
 Exec=big-btrfs-snapshot-gtk
 Icon=big-btrfs-snapshot
 Categories=System;
 Keywords=snapshot;timeshift;backup;restore;btrfs;
-Keywords[pt_BR]=snapshot;timeshift;backup;restaurar;ponto;btrfs;
 StartupNotify=true

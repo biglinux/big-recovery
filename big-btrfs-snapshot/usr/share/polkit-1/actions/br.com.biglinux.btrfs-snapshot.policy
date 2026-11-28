@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD polkit Policy Configuration 1.0//EN" "http://www.freedesktop.org/software/polkit/policyconfig-1.dtd">
+<policyconfig>
+  <vendor>BigLinux</vendor>
+  <vendor_url>https://www.biglinux.com.br</vendor_url>
+  <!-- One action for every command: a policy cannot tell the arguments apart,
+       so listing needs the same administrator password as restoring. polkit
+       keeps the answer five minutes for the window that ran pkexec. -->
+  <action id="br.com.biglinux.btrfs-snapshot">
+    <description>Manage restore points</description>
+    <description xml:lang="zh_TW">管理還原點</description>
+    <description xml:lang="zh_CN">管理还原点</description>
+    <description xml:lang="uk">Керування точками відновлення</description>
+    <description xml:lang="tr">Geri yükleme noktalarını yönet</description>
+    <description xml:lang="sv">Hantera återställningspunkter</description>
+    <description xml:lang="sk">Správa bodov obnovy</description>
+    <description xml:lang="ru">Управление точками восстановления</description>
+    <description xml:lang="ro">Gestionarea punctelor de restaurare</description>
+    <description xml:lang="pt_BR">Gerenciar pontos de restauração</description>
+    <description xml:lang="pt">Gerir pontos de restauro</description>
+    <description xml:lang="pl">Zarządzanie punktami przywracania</description>
+    <description xml:lang="nl">Herstelpunten beheren</description>
+    <description xml:lang="nb">Administrer gjenopprettingspunkter</description>
+    <description xml:lang="ko">복원 지점 관리</description>
+    <description xml:lang="ja">復元ポイントを管理</description>
+    <description xml:lang="it">Gestisci i punti di ripristino</description>
+    <description xml:lang="is">Stjórna endurheimtarpunktum</description>
+    <description xml:lang="hu">Visszaállítási pontok kezelése</description>
+    <description xml:lang="hr">Upravljanje točkama vraćanja</description>
+    <description xml:lang="he">ניהול נקודות שחזור</description>
+    <description xml:lang="fr">Gérer les points de restauration</description>
+    <description xml:lang="fi">Hallitse palautuspisteitä</description>
+    <description xml:lang="et">Halda taastepunkte</description>
+    <description xml:lang="es">Gestionar los puntos de restauración</description>
+    <description xml:lang="el">Διαχείριση σημείων επαναφοράς</description>
+    <description xml:lang="de">Wiederherstellungspunkte verwalten</description>
+    <description xml:lang="da">Administrer gendannelsespunkter</description>
+    <description xml:lang="cs">Správa bodů obnovení</description>
+    <description xml:lang="bg">Управление на точките за възстановяване</description>
+    <message>Restore points belong to the whole system, so an administrator password is needed.</message>
+    <message xml:lang="zh_TW">還原點屬於整個系統，因此需要系統管理員密碼。</message>
+    <message xml:lang="zh_CN">还原点属于整个系统，因此需要管理员密码。</message>
+    <message xml:lang="uk">Точки відновлення належать усій системі, тому потрібен пароль адміністратора.</message>
+    <message xml:lang="tr">Geri yükleme noktaları tüm sisteme aittir, bu yüzden bir yönetici parolası gerekir.</message>
+    <message xml:lang="sv">Återställningspunkter hör till hela systemet, så ett administratörslösenord krävs.</message>
+    <message xml:lang="sk">Body obnovy patria celému systému, preto je potrebné heslo správcu.</message>
+    <message xml:lang="ru">Точки восстановления относятся ко всей системе, поэтому нужен пароль администратора.</message>
+    <message xml:lang="ro">Punctele de restaurare aparțin întregului sistem, așa că este necesară parola unui administrator.</message>
+    <message xml:lang="pt_BR">Os pontos de restauração são do sistema inteiro, por isso é preciso a senha de administrador.</message>
+    <message xml:lang="pt">Os pontos de restauro pertencem a todo o sistema, por isso é necessária a palavra-passe de um administrador.</message>
+    <message xml:lang="pl">Punkty przywracania należą do całego systemu, więc potrzebne jest hasło administratora.</message>
+    <message xml:lang="nl">Herstelpunten horen bij het hele systeem, dus er is een beheerderswachtwoord nodig.</message>
+    <message xml:lang="nb">Gjenopprettingspunkter gjelder hele systemet, så det trengs et administratorpassord.</message>
+    <message xml:lang="ko">복원 지점은 시스템 전체에 속하므로 관리자 비밀번호가 필요합니다.</message>
+    <message xml:lang="ja">復元ポイントはシステム全体に関わるため、管理者のパスワードが必要です。</message>
+    <message xml:lang="it">I punti di ripristino riguardano l'intero sistema, quindi serve la password di un amministratore.</message>
+    <message xml:lang="is">Endurheimtarpunktar tilheyra öllu kerfinu og því þarf lykilorð kerfisstjóra.</message>
+    <message xml:lang="hu">A visszaállítási pontok az egész rendszerhez tartoznak, ezért rendszergazdai jelszó szükséges.</message>
+    <message xml:lang="hr">Točke vraćanja pripadaju cijelom sustavu pa je potrebna administratorska lozinka.</message>
+    <message xml:lang="he">נקודות השחזור שייכות לכל המערכת, ולכן נדרשת סיסמת מנהל.</message>
+    <message xml:lang="fr">Les points de restauration concernent tout le système, un mot de passe d'administrateur est donc nécessaire.</message>
+    <message xml:lang="fi">Palautuspisteet koskevat koko järjestelmää, joten tarvitaan ylläpitäjän salasana.</message>
+    <message xml:lang="et">Taastepunktid kuuluvad kogu süsteemile, seega on vaja administraatori parooli.</message>
+    <message xml:lang="es">Los puntos de restauración afectan a todo el sistema, por eso se necesita una contraseña de administrador.</message>
+    <message xml:lang="el">Τα σημεία επαναφοράς αφορούν όλο το σύστημα, γι' αυτό χρειάζεται ο κωδικός ενός διαχειριστή.</message>
+    <message xml:lang="de">Wiederherstellungspunkte gehören zum gesamten System, daher wird ein Administratorpasswort benötigt.</message>
+    <message xml:lang="da">Gendannelsespunkter hører til hele systemet, så der kræves en administratoradgangskode.</message>
+    <message xml:lang="cs">Body obnovení patří celému systému, proto je potřeba heslo správce.</message>
+    <message xml:lang="bg">Точките за възстановяване принадлежат на цялата система, затова е нужна парола на администратор.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/big-btrfs-snapshot</annotate>
+  </action>
+</policyconfig>

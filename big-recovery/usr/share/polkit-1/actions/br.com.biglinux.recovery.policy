@@ -5,15 +5,15 @@
   <vendor_url>https://www.biglinux.com.br</vendor_url>
   <action id="br.com.biglinux.recovery.root-helper">
     <description>Repair the system from System Recovery</description>
-    <description xml:lang="zh-Hant-TW">透過系統復原修復系統</description>
-    <description xml:lang="zh-Hans-CN">通过系统恢复修复系统</description>
+    <description xml:lang="zh_TW">透過系統復原修復系統</description>
+    <description xml:lang="zh_CN">通过系统恢复修复系统</description>
     <description xml:lang="uk">Виправити систему у «Відновленні системи»</description>
     <description xml:lang="tr">Sistemi Sistem Kurtarma'dan onar</description>
     <description xml:lang="sv">Reparera systemet från Systemåterställning</description>
     <description xml:lang="sk">Opraviť systém z Obnovy systému</description>
     <description xml:lang="ru">Исправить систему в «Восстановлении системы»</description>
     <description xml:lang="ro">Repararea sistemului din Recuperarea sistemului</description>
-    <description xml:lang="pt-BR">Reparar o sistema pela Recuperação do sistema</description>
+    <description xml:lang="pt_BR">Reparar o sistema pela Recuperação do sistema</description>
     <description xml:lang="pt">Reparar o sistema a partir da Recuperação do sistema</description>
     <description xml:lang="pl">Napraw system w Odzyskiwaniu systemu</description>
     <description xml:lang="nl">Het systeem repareren vanuit Systeemherstel</description>
@@ -35,15 +35,15 @@
     <description xml:lang="cs">Opravit systém z Obnovy systému</description>
     <description xml:lang="bg">Поправяне на системата чрез Възстановяване на системата</description>
     <message>Authentication is required to repair the system</message>
-    <message xml:lang="zh-Hant-TW">修復系統需要驗證身分</message>
-    <message xml:lang="zh-Hans-CN">修复系统需要身份验证</message>
+    <message xml:lang="zh_TW">修復系統需要驗證身分</message>
+    <message xml:lang="zh_CN">修复系统需要身份验证</message>
     <message xml:lang="uk">Для виправлення системи потрібна автентифікація</message>
     <message xml:lang="tr">Sistemi onarmak için kimlik doğrulaması gerekiyor</message>
     <message xml:lang="sv">Autentisering krävs för att reparera systemet</message>
     <message xml:lang="sk">Na opravu systému sa vyžaduje overenie totožnosti</message>
     <message xml:lang="ru">Для исправления системы требуется аутентификация</message>
     <message xml:lang="ro">Este necesară autentificarea pentru a repara sistemul</message>
-    <message xml:lang="pt-BR">É preciso se autenticar para reparar o sistema</message>
+    <message xml:lang="pt_BR">É preciso se autenticar para reparar o sistema</message>
     <message xml:lang="pt">É necessária autenticação para reparar o sistema</message>
     <message xml:lang="pl">Wymagane jest uwierzytelnienie, aby naprawić system</message>
     <message xml:lang="nl">Authenticatie is vereist om het systeem te repareren</message>
