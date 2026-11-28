@@ -74,6 +74,9 @@ usage() {
   sizes [--json] [--device DEV]       the same for every restore point, from quotas
   browse NAME [--device DEV]          open the files of NAME read-only; prints where
   unbrowse                            close every restore point browse opened
+  set KIND=yes|no KIND-keep=N home=yes|no...
+                                      change the schedule; KIND is boot, hourly,
+                                      daily, weekly or monthly
   scheduled                           take what the schedule asks for, then prune
   prune                               remove what the schedule no longer keeps
 
@@ -757,6 +760,37 @@ stop_browsing() {
 	return "$status"
 }
 
+# What the update Pamac took a snapshot before was going to do, from its record.
+pamac_counts() {
+	local record=$snapshots/$1/pamac.json
+	[[ -f $record && ! -L $record ]] &&
+		jq -c '{installed, upgraded, removed} | map_values(if type == "number" then . else 0 end)' \
+			"$record" 2>/dev/null || echo null
+}
+
+# Changes the settings from KIND=yes|no, KIND-keep=N and home=yes|no words.
+set_settings() {
+	local word key value level
+	(($#)) || fail 'Say what to change, for example: daily=yes daily-keep=5'
+	load_config
+	for word in "$@"; do
+		key=${word%%=*}
+		value=${word#*=}
+		level=${key%-keep}
+		if [[ $key == home && $value =~ ^(yes|no)$ ]]; then
+			include_home=$value
+		elif [[ " ${LEVELS[*]} " == *" $level "* && $key == *-keep && $value =~ ^[1-9][0-9]?$ ]]; then
+			keep[$level]=$value
+		elif [[ " ${LEVELS[*]} " == *" $key "* && $value =~ ^(yes|no)$ ]]; then
+			enabled[$key]=$value
+		else
+			fail '%s is not a setting this understands.' "$word"
+		fi
+	done
+	write_config
+	say 'Settings saved.'
+}
+
 list() {
 	local name json=$1 comment kinds
 	if [[ $json == yes ]]; then
@@ -765,9 +799,11 @@ list() {
 				--arg tags "${tags[$name]}" --arg comment "${comments[$name]}" \
 				--argjson pamac "$([[ -n ${pamac[$name]} ]] && echo true || echo false)" \
 				--argjson home "$([[ -d $snapshots/$name/@home ]] && echo true || echo false)" \
-				--argjson in_use "$(in_use "$name" system && echo true || echo false)" '{
+				--argjson in_use "$(in_use "$name" system && echo true || echo false)" \
+				--argjson counts "$(pamac_counts "$name")" '{
 					name: $name, created: $created, tags: ($tags | split(" ")),
-					comment: $comment, pamac: $pamac, home: $home, in_use: $in_use
+					comment: $comment, pamac: $pamac, home: $home, in_use: $in_use,
+					counts: $counts
 				}'
 		done | jq -s .
 		return
@@ -784,12 +820,17 @@ list() {
 
 command=$1
 shift
-[[ $command == @(list|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse) ]] || {
+[[ $command == @(list|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse|set) ]] || {
 	usage
 	[[ $command == @(-h|--help|help) ]]
 	exit
 }
 ((EUID == 0)) || fail 'This needs administrator rights; run it with sudo.'
+if [[ $command == set ]]; then
+	exec 9>"$LOCK" && flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
+	set_settings "$@"
+	exit
+fi
 
 device=
 json=no
