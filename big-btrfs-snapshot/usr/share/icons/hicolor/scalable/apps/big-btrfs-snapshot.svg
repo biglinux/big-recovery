@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 -9 140 140">
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 -4 140 140">
 <defs>
 <filter id="drop" x="-30%" y="-30%" width="160%" height="170%">
 <feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/><feOffset dy="2.2"/>
@@ -23,8 +23,8 @@
 </g>
 <rect x="12" y="18" width="96" height="62" rx="3" fill="url(#blue)"/>
 <path d="M12 70l25-20 15 11 22-18 34 27v6H12z" fill="#fff" opacity=".18"/><path d="M12 76l31-14 20 8 27-12 18 9v5H12z" fill="#fff" opacity=".16"/><circle cx="90" cy="32" r="6" fill="#fff" opacity=".45"/>
-<g filter="url(#drop)"><circle cx="108" cy="88" r="24" fill="url(#clockring)"/></g>
-<g filter="url(#contact)"><circle cx="108" cy="88" r="17" fill="url(#face)"/></g>
-<path d="M108 77.5v10.5l6.8 4.2" fill="none" stroke="#37414d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="108" cy="88" r="2" fill="#37414d"/>
+<g filter="url(#drop)"><circle cx="102" cy="94" r="34" fill="url(#clockring)"/></g>
+<g filter="url(#contact)"><circle cx="102" cy="94" r="25" fill="url(#face)"/></g>
+<path d="M102 78.5v15.5l10 6.2" fill="none" stroke="#37414d" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="102" cy="94" r="3.2" fill="#37414d"/>
 </svg>
