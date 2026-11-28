@@ -40,7 +40,9 @@ and such an update can break Python while bash, coreutils and btrfs-progs keep
 working, also on the live system (`--device`). Its settings,
 `/etc/big-btrfs-snapshot.conf`, are taken over from Timeshift's the first
 time; `big-btrfs-snapshot.timer` runs the schedule. Pamac's own snapshots
-(those with a `pamac.json`) and snapshots with a comment are never pruned.
+(those with a `pamac.json`) and snapshots with a comment are never pruned:
+Pamac keeps its own, and `set update=yes|no update-keep=N` changes that
+through `pamac config` where Pamac has the `SnapshotEnabled` setting.
 
 ## Checks
 

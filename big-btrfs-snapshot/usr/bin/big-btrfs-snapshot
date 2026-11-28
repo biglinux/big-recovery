@@ -26,6 +26,7 @@ CONFIG=/etc/big-btrfs-snapshot.conf
 TIMESHIFT_CONFIG=/etc/timeshift/timeshift.json
 TIMESHIFT_CRON=/etc/cron.d
 LOCK=/run/lock/big-btrfs-snapshot.lock
+SETTINGS_LOCK=/run/lock/big-btrfs-snapshot-settings.lock
 RESTORE_HOOKS=/etc/timeshift/restore-hooks.d
 GRUB_MENU_SCRIPT=/etc/grub.d/41_snapshots-btrfs
 GRUB_MENU=/boot/grub/grub-btrfs.cfg
@@ -76,7 +77,8 @@ usage() {
   unbrowse                            close every restore point browse opened
   set KIND=yes|no KIND-keep=N home=yes|no...
                                       change the schedule; KIND is boot, hourly,
-                                      daily, weekly or monthly
+                                      daily, weekly or monthly, or update for
+                                      the restore point Pamac takes before each update
   scheduled                           take what the schedule asks for, then prune
   prune                               remove what the schedule no longer keeps
 
@@ -769,8 +771,10 @@ pamac_counts() {
 }
 
 # Changes the settings from KIND=yes|no, KIND-keep=N and home=yes|no words.
+# update=yes|no and update-keep=N are Pamac's restore points before updating,
+# kept in its own configuration.
 set_settings() {
-	local word key value level
+	local word key value level pamac_settings=()
 	(($#)) || fail 'Say what to change, for example: daily=yes daily-keep=5'
 	load_config
 	for word in "$@"; do
@@ -779,6 +783,10 @@ set_settings() {
 		level=${key%-keep}
 		if [[ $key == home && $value =~ ^(yes|no)$ ]]; then
 			include_home=$value
+		elif [[ $key == update && $value =~ ^(yes|no)$ ]]; then
+			pamac_settings+=(SnapshotEnabled "$([[ $value == yes ]] && echo true || echo false)")
+		elif [[ $key == update-keep && $value =~ ^[1-9][0-9]?$ ]] && ((value <= 50)); then
+			pamac_settings+=(SnapshotMaxCount "$value")
 		elif [[ " ${LEVELS[*]} " == *" $level "* && $key == *-keep && $value =~ ^[1-9][0-9]?$ ]]; then
 			keep[$level]=$value
 		elif [[ " ${LEVELS[*]} " == *" $key "* && $value =~ ^(yes|no)$ ]]; then
@@ -788,6 +796,12 @@ set_settings() {
 		fi
 	done
 	write_config
+	while ((${#pamac_settings[@]})); do
+		# Pamac warns on stderr whenever root runs it; its failure is the status.
+		pamac config "${pamac_settings[0]}" "${pamac_settings[1]}" >/dev/null 2>&1 ||
+			fail 'Pamac did not save %s.' "${pamac_settings[0]}"
+		pamac_settings=("${pamac_settings[@]:2}")
+	done
 	say 'Settings saved.'
 }
 
@@ -827,7 +841,9 @@ shift
 }
 ((EUID == 0)) || fail 'This needs administrator rights; run it with sudo.'
 if [[ $command == set ]]; then
-	exec 9>"$LOCK" && flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
+	# The settings file is replaced whole, so restore points can be counted
+	# or taken meanwhile; only two changes to it wait for each other.
+	exec 9>"$SETTINGS_LOCK" && flock -w 30 9 || fail 'Another change to the settings did not end; try again.'
 	set_settings "$@"
 	exit
 fi
