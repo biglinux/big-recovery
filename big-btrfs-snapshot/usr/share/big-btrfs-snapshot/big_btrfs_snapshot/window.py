@@ -77,6 +77,12 @@ def when(moment: GLib.DateTime) -> str:
     if today.add_days(-1).get_ymd() == moment.get_ymd():
         # TRANSLATORS: %s is a time of day.
         return _("yesterday, %s") % moment.format("%H:%M")
+    return date_time(moment)
+
+
+def date_time(moment: GLib.DateTime) -> str:
+    """The date and time alone, for sentences: a translation can then put the
+    preposition its language needs before a date."""
     # TRANSLATORS: strftime format for a date and time, e.g. "November 25, 22:05".
     return moment.format(_("%B %-d, %H:%M"))
 
@@ -127,7 +133,10 @@ def detail(point: dict, kind_id: str) -> str:
         moment = GLib.DateTime.new_from_iso8601(
             restored.replace(" ", "T"), GLib.TimeZone.new_local()
         )
-        return _("Undoes going back to %s") % (when(moment) if moment else restored)
+        # TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+        return _("Undoes going back to %s") % (
+            date_time(moment) if moment else restored
+        )
     # A point made by hand that the schedule also tagged keeps its name.
     if point["comment"] and kind_id not in ("update", "before"):
         return f"“{point['comment']}”"
@@ -482,7 +491,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 row.append(line)
                 row.append(
                     label(
-                        title.upper(),
+                        title,
                         "day",
                         margin_top=8,
                         margin_bottom=4,
@@ -640,10 +649,21 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         picture.set_valign(Gtk.Align.START)
         picture.set_accessible_role(Gtk.AccessibleRole.PRESENTATION)
         names = Gtk.Box(homogeneous=True, valign=Gtk.Align.START, margin_top=120)
+        # The picture is not mirrored for right-to-left languages, so its names stay
+        # in the same order under it.
+        names.set_direction(Gtk.TextDirection.LTR)
+        # The first letter in capitals; str.capitalize would lower the others.
+        moment_text = when(moment)
+        moment_text = moment_text[:1].upper() + moment_text[1:]
+        # Translated dates can be longer than the picture's half: they wrap.
         names.append(
-            label(when(moment).capitalize(), "art-label", xalign=0.5, wrap=False)
+            label(
+                moment_text, "art-label", xalign=0.5, justify=Gtk.Justification.CENTER
+            )
         )
-        names.append(label(_("Now"), "art-label", xalign=0.5, wrap=False))
+        names.append(
+            label(_("Now"), "art-label", xalign=0.5, justify=Gtk.Justification.CENTER)
+        )
         overlay = Gtk.Overlay(child=picture)
         overlay.add_overlay(names)
         overlay.set_measure_overlay(names, True)
@@ -652,10 +672,11 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         )
         body.append(
             label(
-                _("Go back to %s?") % when(moment),
+                # TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+                _("Go back to %s?") % date_time(moment),
                 "dialog-title",
                 xalign=0.5,
-                wrap=False,
+                justify=Gtk.Justification.CENTER,
             )
         )
         facts = Gtk.Box(
@@ -668,7 +689,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         ):
             row = Gtk.Box(spacing=10, css_classes=["fact"])
             row.append(Gtk.Image(icon_name=icon))
-            row.append(label(text, wrap=False))
+            row.append(label(text))
             facts.append(row)
         body.append(facts)
         home = Gtk.Switch(valign=Gtk.Align.CENTER)
@@ -684,7 +705,6 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                     _("Also bring back my files"),
                     hexpand=True,
                     valign=Gtk.Align.CENTER,
-                    wrap=False,
                 )
             )
             top.append(home)
@@ -692,9 +712,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 [Gtk.AccessibleProperty.LABEL], [_("Also bring back my files")]
             )
             choice.append(top)
-            choice.append(
-                label(_("What changed since then is lost"), "home-warn", wrap=False)
-            )
+            choice.append(label(_("What changed since then is lost"), "home-warn"))
             body.append(choice)
         buttons = Gtk.Box(spacing=12, homogeneous=True, margin_top=8)
         cancel = Gtk.Button(label=_("Cancel"), css_classes=["pill"])
@@ -733,7 +751,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
     def delete_dialog(self, point: dict, moment: GLib.DateTime) -> None:
         dialog = Adw.AlertDialog(
-            heading=_("Remove the restore point of %s?") % when(moment)
+            # TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+            heading=_("Remove the restore point of %s?") % date_time(moment)
         )
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         frees = self.sizes.get(point["name"])
