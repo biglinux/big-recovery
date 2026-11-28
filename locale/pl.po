@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 23:37-0300\n"
+"POT-Creation-Date: 2026-11-28 15:51-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -363,6 +363,10 @@ msgstr "Pokaż szczegóły"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Do not turn off the computer."
 msgstr "Nie wyłączaj komputera."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery panel"
+msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

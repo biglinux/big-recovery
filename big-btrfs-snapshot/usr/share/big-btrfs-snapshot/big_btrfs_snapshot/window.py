@@ -37,11 +37,41 @@ def run(args: list[str], done: Callable[[bool, str, str], None]) -> None:
     process.communicate_utf8_async(None, None, finished)
 
 
+def read_pamac(done: Callable[[dict | None], None]) -> None:
+    """Pamac's restore point before each update, as its configuration says;
+    None where Pamac is missing or has no such setting."""
+    try:
+        process = Gio.Subprocess.new(
+            ["pamac", "config", "--json"],
+            Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE,
+        )
+    except GLib.Error:
+        done(None)
+        return
+
+    def finished(proc: Gio.Subprocess, result: Gio.AsyncResult) -> None:
+        _ok, out, _err = proc.communicate_utf8_finish(result)
+        try:
+            config = json.loads(out)["configuration"]
+            done(
+                {
+                    "enabled": config["SnapshotEnabled"] == "true",
+                    "keep": int(config["SnapshotMaxCount"]),
+                    "days": int(config["SnapshotMaxAgeDays"]),
+                }
+            )
+        except (ValueError, KeyError, TypeError):
+            done(None)
+
+    process.communicate_utf8_async(None, None, finished)
+
+
 def art(name: str, size: int) -> Gtk.Image:
-    image = Gtk.Image.new_from_file(str(ART / name))
-    image.set_pixel_size(size)
-    image.set_accessible_role(Gtk.AccessibleRole.PRESENTATION)
-    return image
+    return Gtk.Image(
+        file=str(ART / name),
+        pixel_size=size,
+        accessible_role=Gtk.AccessibleRole.PRESENTATION,
+    )
 
 
 def label(text: str, *classes: str, **props) -> Gtk.Label:
@@ -143,6 +173,100 @@ def detail(point: dict, kind_id: str) -> str:
     return ""
 
 
+# Hours between two restore points of each scheduled kind.
+EVERY = {"hourly": 1, "daily": 24, "weekly": 7 * 24, "monthly": 30 * 24}
+
+
+def keep_text(level: str, count: int) -> str:
+    """What keeping count restore points of a kind means."""
+    values = {"count": count}
+    if level == "hourly":
+        return (
+            ngettext(
+                "Keeps %(count)d: back up to %(count)d hour",
+                "Keeps %(count)d: back up to %(count)d hours",
+                count,
+            )
+            % values
+        )
+    if level == "daily":
+        return (
+            ngettext(
+                "Keeps %(count)d: back up to %(count)d day",
+                "Keeps %(count)d: back up to %(count)d days",
+                count,
+            )
+            % values
+        )
+    if level == "weekly":
+        return (
+            ngettext(
+                "Keeps %(count)d: back up to %(count)d week",
+                "Keeps %(count)d: back up to %(count)d weeks",
+                count,
+            )
+            % values
+        )
+    if level == "monthly":
+        return (
+            ngettext(
+                "Keeps %(count)d: back up to %(count)d month",
+                "Keeps %(count)d: back up to %(count)d months",
+                count,
+            )
+            % values
+        )
+    return (
+        ngettext("Keeps the last %d startup", "Keeps the last %d startups", count)
+        % count
+    )
+
+
+def reach_text(enabled: dict[str, bool], keep: dict[str, int]) -> str:
+    """How far back the schedule reaches, from the kind that reaches furthest."""
+    reaching = [level for level in EVERY if enabled[level]]
+    if not reaching:
+        if enabled["boot"]:
+            return (
+                ngettext(
+                    "You can go back up to %d startup",
+                    "You can go back up to %d startups",
+                    keep["boot"],
+                )
+                % keep["boot"]
+            )
+        return _("No restore points on a schedule")
+    level = max(reaching, key=lambda lv: EVERY[lv] * keep[lv])
+    count = keep[level]
+    if level == "hourly":
+        return (
+            ngettext(
+                "You can go back up to %d hour", "You can go back up to %d hours", count
+            )
+            % count
+        )
+    if level == "daily":
+        return (
+            ngettext(
+                "You can go back up to %d day", "You can go back up to %d days", count
+            )
+            % count
+        )
+    if level == "weekly":
+        return (
+            ngettext(
+                "You can go back up to %d week", "You can go back up to %d weeks", count
+            )
+            % count
+        )
+    return (
+        ngettext(
+            "You can go back up to %d month", "You can go back up to %d months", count
+        )
+        % count
+    )
+
+
 def read_settings() -> tuple[dict[str, bool], dict[str, int], bool]:
     """The schedule as the settings file says; Timeshift's defaults before the
     first run writes it."""
@@ -183,6 +307,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.follow_dark(manager)
         self.points: list[dict] = []
         self.sizes: dict[str, int | None] = {}
+        self.pamac: dict | None = None
+        # Settings changed on the settings page, saved when it closes.
+        self.changes: dict[str, str] = {}
         self.browsed = False
         self.toasts = Adw.ToastOverlay()
         self.view = Adw.ToolbarView(content=self.toasts)
@@ -203,7 +330,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.banner = Adw.Banner(button_label=_("Restart now"))
         self.banner.connect("button-clicked", lambda *_: self.restart())
         self.view.add_top_bar(self.banner)
-        self.set_content(self.view)
+        self.nav = Adw.NavigationView()
+        self.nav.add(Adw.NavigationPage(title=_("Restore Points"), child=self.view))
+        self.set_content(self.nav)
         self.connect("close-request", self.on_close)
         self.show_loading()
         # The password dialog opens once this window is on screen: opened
@@ -221,6 +350,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             self.remove_css_class("dark")
 
     def on_close(self, *_args) -> bool:
+        if self.changes:
+            self.save_settings(lambda: self.close())
+            return True
         # A restore point open in a file manager stays mounted until closed;
         # the window waits, since closing it would also stop the unbrowse.
         if not self.browsed:
@@ -244,6 +376,11 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         )
 
     def reload(self) -> None:
+        read_pamac(self.read_points)
+
+    def read_points(self, pamac: dict | None) -> None:
+        self.pamac = pamac
+
         def listed(ok: bool, out: str, err: str) -> None:
             if not ok:
                 self.toasts.set_child(
@@ -271,6 +408,18 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             if frees is not None:
                 size.set_label(GLib.format_size(frees))
                 size.set_visible(True)
+        if not self.points:
+            return
+        total = sum(frees for frees in self.sizes.values() if frees)
+        # TRANSLATORS: "5 restore points · 11.3 GB", the space they take together.
+        self.total_label.set_label(
+            _("%(points)s · %(size)s")
+            % {"points": self.count_text(), "size": GLib.format_size(total)}
+        )
+
+    def count_text(self) -> str:
+        count = len(self.points)
+        return ngettext("%d restore point", "%d restore points", count) % count
 
     def build(self) -> None:
         self.size_labels: dict[str, Gtk.Label] = {}
@@ -283,7 +432,6 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             margin_end=24,
         )
         column.append(self.hero())
-        column.append(self.strip())
         pending = next(
             (p for p in self.points if p["in_use"] and kind(p)[0] == "before"), None
         )
@@ -298,7 +446,13 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 )
             )
         else:
-            column.append(label(_("Saved restore points"), "section", margin_top=6))
+            heading = Gtk.Box(margin_top=10)
+            heading.append(label(_("Saved restore points"), "section", hexpand=True))
+            self.total_label = label(
+                self.count_text(), "section-meta", wrap=False, valign=Gtk.Align.CENTER
+            )
+            heading.append(self.total_label)
+            column.append(heading)
             column.append(self.timeline())
         self.toasts.set_child(
             Gtk.ScrolledWindow(
@@ -308,37 +462,63 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         )
 
     def hero(self) -> Gtk.Widget:
-        box = Gtk.Box(spacing=20, css_classes=["hero"])
-        box.append(art("hero.svg", 104))
+        box = Gtk.Box(spacing=22, css_classes=["hero"])
+        box.append(art("hero.svg", 96))
         texts = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
-            spacing=12,
+            spacing=8,
             valign=Gtk.Align.CENTER,
             hexpand=True,
         )
         texts.append(
             label(_("Bring the system back to a moment when it worked"), "hero-title")
         )
-        buttons = Gtk.Box(spacing=10)
-        create = Gtk.Button(
-            child=Adw.ButtonContent(
-                icon_name="list-add-symbolic", label=_("Create now")
-            ),
-            css_classes=["pill", "suggested-action"],
+        summary = Gtk.Box(spacing=8, css_classes=["hero-sub"])
+        summary.append(
+            Gtk.Image(
+                icon_name="emblem-synchronizing-symbolic",
+                accessible_role=Gtk.AccessibleRole.PRESENTATION,
+            )
         )
-        create.connect("clicked", lambda *_: self.create_dialog())
-        buttons.append(create)
-        explain = Gtk.Button(
-            child=Adw.ButtonContent(
-                icon_name="help-about-symbolic", label=_("How it works")
+        summary.append(label(self.schedule_text(), hexpand=True))
+        texts.append(summary)
+        buttons = Gtk.Box(spacing=10, margin_top=6)
+        for icon, text, css, action in (
+            (
+                "list-add-symbolic",
+                _("Create now"),
+                ["pill", "suggested-action"],
+                self.create_dialog,
             ),
-            css_classes=["pill"],
-        )
-        explain.connect("clicked", lambda *_: self.explain_dialog())
-        buttons.append(explain)
+            ("emblem-system-symbolic", _("Configure"), ["pill"], self.settings_page),
+            ("help-about-symbolic", _("How it works"), ["pill"], self.explain_dialog),
+        ):
+            button = Gtk.Button(
+                child=Adw.ButtonContent(icon_name=icon, label=text), css_classes=css
+            )
+            button.connect("clicked", lambda _b, act=action: act())
+            buttons.append(button)
         texts.append(buttons)
         box.append(texts)
         return box
+
+    def schedule_text(self) -> str:
+        """What makes restore points by itself, in one sentence."""
+        enabled, _keep, _home = read_settings()
+        names = {
+            "boot": _("at startup"),
+            "hourly": _("every hour"),
+            "daily": _("every day"),
+            "weekly": _("every week"),
+            "monthly": _("every month"),
+        }
+        parts = [names[level] for level in LEVELS if enabled[level]]
+        if self.pamac and self.pamac["enabled"]:
+            parts.append(_("before every update"))
+        if not parts:
+            return _("No restore points are made by themselves")
+        # TRANSLATORS: %s lists when, e.g. "every day, before every update".
+        return _("Automatic: %s") % ", ".join(parts)
 
     def explain_dialog(self) -> None:
         body = Gtk.Box(
@@ -346,84 +526,147 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             spacing=18,
             margin_start=28,
             margin_end=28,
-            margin_bottom=24,
+            margin_bottom=28,
         )
-        for icon, title, text in (
-            (
-                "hero.svg",
-                _("A photo of the system"),
+        top = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=8, halign=Gtk.Align.CENTER
+        )
+        top.append(art("hero.svg", 88))
+        top.append(
+            label(
+                _("How restore points work"),
+                "help-title",
+                xalign=0.5,
+                justify=Gtk.Justification.CENTER,
+            )
+        )
+        top.append(
+            label(
                 _(
-                    "A restore point saves the system as it was at one moment: "
-                    "the programs, the updates and the settings."
+                    "A restore point is a photo of the system: the programs, the "
+                    "updates and the settings of one moment."
+                ),
+                "help-lead",
+                xalign=0.5,
+                justify=Gtk.Justification.CENTER,
+                max_width_chars=58,
+            )
+        )
+        body.append(top)
+
+        body.append(label(_("How to use them"), "group-title", margin_top=4))
+        steps = Gtk.Box(spacing=12, homogeneous=True)
+        for number, icon, title, text in (
+            (
+                1,
+                "update.svg",
+                _("Made by themselves"),
+                _(
+                    "Before every update and at the times you choose. Or with "
+                    "“Create now”."
                 ),
             ),
+            (
+                2,
+                "problem.svg",
+                _("Something went wrong?"),
+                _(
+                    "For example after an update: choose a moment when the "
+                    "computer worked."
+                ),
+            ),
+            (
+                3,
+                "before.svg",
+                _("Restore and restart"),
+                _(
+                    "Click “Restore” and restart. The system as it is now becomes "
+                    "a restore point, so you can undo it."
+                ),
+            ),
+        ):
+            card = Gtk.Box(
+                orientation=Gtk.Orientation.VERTICAL, spacing=10, css_classes=["step"]
+            )
+            head = Gtk.Box()
+            head.append(art(icon, 40))
+            head.append(Gtk.Box(hexpand=True))
+            head.append(
+                Gtk.Label(
+                    label=str(number),
+                    css_classes=["step-number"],
+                    valign=Gtk.Align.START,
+                )
+            )
+            card.append(head)
+            card.append(label(title, "step-title"))
+            card.append(label(text, "step-text"))
+            steps.append(card)
+        body.append(steps)
+
+        body.append(label(_("Good to know"), "group-title", margin_top=4))
+        facts = Gtk.ListBox(
+            css_classes=["boxed-list"], selection_mode=Gtk.SelectionMode.NONE
+        )
+        for icon, title, text in (
             (
                 "space.svg",
                 _("Takes little space"),
                 _(
-                    "It is ready in a second, because btrfs keeps only what "
-                    "changes afterwards. For example, if an update replaces 500 MB "
-                    "of programs, the restore point keeps those old 500 MB, not a "
-                    "copy of the whole system. So the older it is, the more space "
-                    "it takes."
-                ),
-            ),
-            (
-                "update.svg",
-                _("Made automatically"),
-                _(
-                    "One is made before every update and on the schedule you "
-                    "choose. You can also make one with “Create now”, for example "
-                    "before testing a new program."
-                ),
-            ),
-            (
-                "before.svg",
-                _("When something goes wrong"),
-                _(
-                    "If the computer stops working well, for example after an "
-                    "update, choose a moment when it worked, click “Restore” and "
-                    "restart. The system as it is now is kept as a new restore "
-                    "point, so you can undo it."
+                    "It is ready in a second, because it keeps only what changes "
+                    "afterwards. If an update replaces 500 MB of programs, the "
+                    "restore point keeps those old 500 MB, not the whole system."
                 ),
             ),
             (
                 "boot.svg",
                 _("If the system does not start"),
                 _(
-                    "The restore points also appear in the menu shown when the "
+                    "Restore points also appear in the menu shown when the "
                     "computer turns on."
                 ),
             ),
             (
                 "files.svg",
-                _("Your files"),
+                _("Your files stay as they are"),
                 _(
-                    "Your documents, photos and downloads (/home) stay as they "
-                    "are, unless the restore point includes them and you choose "
-                    "to bring them back too."
+                    "Documents, photos and downloads (/home) do not go back, unless "
+                    "the restore point includes them and you choose to bring them "
+                    "back."
                 ),
             ),
         ):
-            row = Gtk.Box(spacing=16)
-            image = art(icon, 40)
-            image.set_valign(Gtk.Align.START)
-            row.append(image)
-            texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-            texts.append(label(title, "heading"))
-            texts.append(label(text, hexpand=True))
-            row.append(texts)
-            body.append(row)
-        body.append(
+            row = Adw.ActionRow(title=title, subtitle=text, activatable=False)
+            image = art(icon, 36)
+            image.set_valign(Gtk.Align.CENTER)
+            row.add_prefix(image)
+            facts.append(row)
+        body.append(facts)
+
+        callout = Gtk.Box(spacing=14, css_classes=["callout"], margin_top=4)
+        callout.append(
+            Gtk.Image(
+                icon_name="dialog-warning-symbolic",
+                pixel_size=24,
+                valign=Gtk.Align.START,
+                accessible_role=Gtk.AccessibleRole.PRESENTATION,
+            )
+        )
+        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        texts.append(label(_("Not a copy on another disk"), "callout-title"))
+        texts.append(
             label(
                 _(
                     "Restore points are on the same disk as the system: if the "
                     "disk breaks, they are lost with it. Keep copies of important "
-                    "files on another disk too."
+                    "files on another disk."
                 ),
-                "point-text",
+                "callout-text",
             )
         )
+        callout.append(texts)
+        body.append(callout)
+
         view = Adw.ToolbarView(
             content=Gtk.ScrolledWindow(
                 child=body,
@@ -431,40 +674,11 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 hscrollbar_policy=Gtk.PolicyType.NEVER,
             )
         )
-        view.add_top_bar(Adw.HeaderBar())
+        view.add_top_bar(Adw.HeaderBar(show_title=False))
         dialog = Adw.Dialog(
-            title=_("How restore points work"), content_width=560, child=view
+            title=_("How restore points work"), content_width=700, child=view
         )
         dialog.present(self)
-
-    def strip(self) -> Gtk.Widget:
-        enabled, _keep, _home = read_settings()
-        names = {
-            "boot": _("At startup"),
-            "hourly": _("Hourly"),
-            "daily": _("Daily"),
-            "weekly": _("Weekly"),
-            "monthly": _("Monthly"),
-        }
-        on = [names[level] for level in LEVELS if enabled[level]]
-        schedule = ", ".join(on) if on else _("Automatic points off")
-        change = Gtk.Button(label=_("Configure"), valign=Gtk.Align.CENTER)
-        change.connect("clicked", lambda *_: self.settings_dialog())
-        box = Gtk.Box(css_classes=["strip"], homogeneous=True)
-        for icon, text, action in (
-            ("scheduled.svg", schedule, change),
-            ("update.svg", _("Before every update"), None),
-            ("space.svg", _("Keeps only what changed"), None),
-        ):
-            item = Gtk.Box(spacing=10, css_classes=["strip-item"])
-            item.append(art(icon, 32))
-            item.append(
-                label(text, "strip-text", valign=Gtk.Align.CENTER, hexpand=True)
-            )
-            if action:
-                item.append(action)
-            box.append(item)
-        return box
 
     def timeline(self) -> Gtk.Widget:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -797,69 +1011,284 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
         run(["browse", point["name"]], opened)
 
-    def settings_dialog(self) -> None:
+    def settings_page(self) -> None:
         enabled, keep, home = read_settings()
-        page = Adw.PreferencesPage()
-        group = Adw.PreferencesGroup(
-            title=_("Automatic points"),
-            description=_("Each kind keeps only the most recent."),
+        pamac = self.pamac
+        column = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=16,
+            margin_top=18,
+            margin_bottom=28,
+            margin_start=24,
+            margin_end=24,
         )
-        changes: dict[str, str] = {}
-        for level, title, icon in (
-            ("boot", _("At startup"), "boot.svg"),
-            ("hourly", _("Hourly"), "scheduled.svg"),
-            ("daily", _("Daily"), "scheduled.svg"),
-            ("weekly", _("Weekly"), "scheduled.svg"),
-            ("monthly", _("Monthly"), "scheduled.svg"),
+        intro = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=6, css_classes=["reach-card"]
+        )
+        reach = label("", "reach-title")
+        intro.append(reach)
+        intro.append(
+            label(
+                _(
+                    "Each restore point is a moment the system can go back to. More "
+                    "points reach further back and take more space; the oldest ones "
+                    "are removed by themselves."
+                ),
+                "reach-text",
+            )
+        )
+        column.append(intro)
+
+        def show_reach() -> None:
+            reach.set_label(reach_text(enabled, keep))
+
+        cards = Gtk.FlowBox(
+            homogeneous=True,
+            max_children_per_line=2,
+            selection_mode=Gtk.SelectionMode.NONE,
+            column_spacing=12,
+            row_spacing=12,
+        )
+        if pamac:
+
+            def update_hint(count: int) -> str:
+                keeps = (
+                    ngettext(
+                        "Keeps the last %d update", "Keeps the last %d updates", count
+                    )
+                    % count
+                )
+                # Pamac keeps them without an age limit when it says 0 days.
+                if not pamac["days"]:
+                    return keeps
+                age = (
+                    ngettext("for up to %d day", "for up to %d days", pamac["days"])
+                    % pamac["days"]
+                )
+                # TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
+                return _("%(keeps)s, %(age)s") % {"keeps": keeps, "age": age}
+
+            cards.append(
+                self.kind_card(
+                    "update",
+                    _("Before updating"),
+                    _(
+                        "The program manager saves the system right before it "
+                        "installs or updates programs."
+                    ),
+                    "update.svg",
+                    pamac["enabled"],
+                    pamac["keep"],
+                    50,
+                    update_hint,
+                    lambda _on, _count: None,
+                )
+            )
+        for level, title, text, icon in (
+            (
+                "boot",
+                _("At startup"),
+                _("One each time the computer starts."),
+                "boot.svg",
+            ),
+            (
+                "hourly",
+                _("Every hour"),
+                _("For those who change the system all day. Takes more space."),
+                "scheduled.svg",
+            ),
+            (
+                "daily",
+                _("Every day"),
+                _("One a day. This is what we recommend."),
+                "scheduled.svg",
+            ),
+            (
+                "weekly",
+                _("Every week"),
+                _("Keeps the system as it was weeks ago."),
+                "scheduled.svg",
+            ),
+            (
+                "monthly",
+                _("Every month"),
+                _("Keeps the system as it was months ago."),
+                "scheduled.svg",
+            ),
         ):
-            row = Adw.ExpanderRow(
-                title=title,
-                subtitle=_("Recommended") if level == "daily" else "",
-                show_enable_switch=True,
-                enable_expansion=enabled[level],
-                expanded=enabled[level],
+
+            def toggled(on: bool, count: int, lv: str = level) -> None:
+                enabled[lv] = on
+                keep[lv] = count
+                show_reach()
+
+            cards.append(
+                self.kind_card(
+                    level,
+                    title,
+                    text,
+                    icon,
+                    enabled[level],
+                    keep[level],
+                    99,
+                    lambda count, lv=level: keep_text(lv, count),
+                    toggled,
+                )
             )
-            row.add_prefix(art(icon, 32))
-            spin = Adw.SpinRow.new_with_range(1, 99, 1)
-            spin.set_title(_("Keep"))
-            spin.set_value(keep[level])
-            row.connect(
-                "notify::enable-expansion",
-                lambda r, _p, lv=level: changes.__setitem__(
-                    lv, "yes" if r.get_enable_expansion() else "no"
+
+        column.append(label(_("Your files"), "section", margin_top=8))
+        files = Gtk.Box(spacing=14, css_classes=["kind-card"])
+        files.append(art("files.svg", 40))
+        texts = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=2,
+            hexpand=True,
+            valign=Gtk.Align.CENTER,
+        )
+        title = label(_("Include my files (/home)"), "kind-title")
+        texts.append(title)
+        texts.append(
+            label(
+                _(
+                    "Restore points also keep documents, photos and downloads, and "
+                    "take much more space. When restoring, you choose whether they "
+                    "come back."
                 ),
+                "kind-text",
             )
-            spin.connect(
-                "notify::value",
-                lambda s, _p, lv=level: changes.__setitem__(
-                    f"{lv}-keep", str(int(s.get_value()))
-                ),
-            )
-            row.add_row(spin)
-            group.add(row)
-        page.add(group)
-        home_group = Adw.PreferencesGroup()
-        home_row = Adw.SwitchRow(title=_("Include my files (/home)"), active=home)
-        home_row.connect(
+        )
+        files.append(texts)
+        switch = Gtk.Switch(active=home, valign=Gtk.Align.CENTER)
+        switch.update_property([Gtk.AccessibleProperty.LABEL], [title.get_label()])
+        switch.connect(
             "notify::active",
-            lambda r, _p: changes.__setitem__(
-                "home", "yes" if r.get_active() else "no"
+            lambda sw, _p: self.changes.__setitem__(
+                "home", "yes" if sw.get_active() else "no"
             ),
         )
-        home_group.add(home_row)
-        page.add(home_group)
-        dialog = Adw.PreferencesDialog(title=_("Automatic points"))
-        dialog.add(page)
+        files.append(switch)
+        column.append(files)
 
-        def closed(*_args) -> None:
-            if changes:
-                run(
-                    ["set", *(f"{key}={value}" for key, value in changes.items())],
-                    self.done_reload,
-                )
+        column.append(label(_("Automatic restore points"), "section", margin_top=8))
+        column.append(cards)
+        show_reach()
 
-        dialog.connect("closed", closed)
-        dialog.present(self)
+        view = Adw.ToolbarView(
+            content=Gtk.ScrolledWindow(
+                hscrollbar_policy=Gtk.PolicyType.NEVER,
+                child=Adw.Clamp(maximum_size=920, child=column),
+            )
+        )
+        header = Adw.HeaderBar(show_back_button=False)
+        header.pack_start(
+            Gtk.Button(
+                child=Adw.ButtonContent(
+                    icon_name="go-previous-symbolic", label=_("Back")
+                ),
+                action_name="navigation.pop",
+            )
+        )
+        view.add_top_bar(header)
+        page = Adw.NavigationPage(title=_("Configure"), child=view)
+        page.connect("hidden", lambda *_: self.save_settings(None))
+        self.nav.push(page)
+
+    def kind_card(
+        self,
+        kind_id: str,
+        title: str,
+        text: str,
+        icon: str,
+        on: bool,
+        count: int,
+        most: int,
+        hint: Callable[[int], str],
+        changed: Callable[[bool, int], None],
+    ) -> Gtk.Widget:
+        """One kind of automatic restore point: on or off, and how many to keep."""
+        card = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=10, css_classes=["kind-card"]
+        )
+        head = Gtk.Box(spacing=12)
+        head.append(art(icon, 40))
+        titles = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=2,
+            hexpand=True,
+            valign=Gtk.Align.CENTER,
+        )
+        heading = label(title, "kind-title", max_width_chars=24)
+        titles.append(heading)
+        titles.append(label(text, "kind-text", max_width_chars=24))
+        head.append(titles)
+        switch = Gtk.Switch(active=on, valign=Gtk.Align.START)
+        switch.update_property([Gtk.AccessibleProperty.LABEL], [title])
+        head.append(switch)
+        card.append(head)
+
+        foot = Gtk.Box(spacing=8, css_classes=["kind-foot"], sensitive=on)
+        meaning = label(hint(count), "kind-hint", hexpand=True, max_width_chars=20)
+        meaning.set_valign(Gtk.Align.CENTER)
+        foot.append(meaning)
+        number = Gtk.Label(
+            label=str(count), width_chars=2, css_classes=["numeric", "heading"]
+        )
+        fewer = Gtk.Button(
+            icon_name="list-remove-symbolic",
+            css_classes=["circular", "flat"],
+            valign=Gtk.Align.CENTER,
+            tooltip_text=_("Keep fewer"),
+        )
+        more = Gtk.Button(
+            icon_name="list-add-symbolic",
+            css_classes=["circular", "flat"],
+            valign=Gtk.Align.CENTER,
+            tooltip_text=_("Keep more"),
+        )
+
+        def save() -> None:
+            current = int(number.get_label())
+            self.changes[kind_id] = "yes" if switch.get_active() else "no"
+            self.changes[f"{kind_id}-keep"] = str(current)
+            changed(switch.get_active(), current)
+
+        def step(delta: int) -> None:
+            current = min(most, max(1, int(number.get_label()) + delta))
+            number.set_label(str(current))
+            meaning.set_label(hint(current))
+            fewer.set_sensitive(current > 1)
+            more.set_sensitive(current < most)
+            save()
+
+        def toggled(*_args) -> None:
+            foot.set_sensitive(switch.get_active())
+            save()
+
+        fewer.set_sensitive(count > 1)
+        more.set_sensitive(count < most)
+        fewer.connect("clicked", lambda *_: step(-1))
+        more.connect("clicked", lambda *_: step(1))
+        switch.connect("notify::active", toggled)
+        for widget in (fewer, number, more):
+            foot.append(widget)
+        card.append(foot)
+        return card
+
+    def save_settings(self, then: Callable[[], None] | None) -> None:
+        if not self.changes:
+            return
+        words = [f"{key}={value}" for key, value in self.changes.items()]
+        self.changes = {}
+
+        def saved(ok: bool, out: str, err: str) -> None:
+            if then is None:
+                self.done_reload(ok, out, err)
+            elif ok:
+                then()
+            else:
+                self.fail(err)
+
+        run(["set", *words], saved)
 
     def about_dialog(self) -> None:
         dialog = Adw.AboutDialog(
