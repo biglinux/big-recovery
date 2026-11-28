@@ -482,7 +482,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         )
         summary.append(label(self.schedule_text(), hexpand=True))
         texts.append(summary)
-        buttons = Gtk.Box(spacing=10, margin_top=6)
+        buttons = Gtk.Box(spacing=10, margin_top=6, homogeneous=True)
         for icon, text, css, action in (
             (
                 "list-add-symbolic",
@@ -491,7 +491,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 self.create_dialog,
             ),
             ("emblem-system-symbolic", _("Configure"), ["pill"], self.settings_page),
-            ("help-about-symbolic", _("How it works"), ["pill"], self.explain_dialog),
+            ("help-about-symbolic", _("How it works"), ["pill"], self.explain_page),
         ):
             button = Gtk.Button(
                 child=Adw.ButtonContent(icon_name=icon, label=text), css_classes=css
@@ -520,26 +520,12 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         # TRANSLATORS: %s lists when, e.g. "every day, before every update".
         return _("Automatic: %s") % ", ".join(parts)
 
-    def explain_dialog(self) -> None:
-        body = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=18,
-            margin_start=28,
-            margin_end=28,
-            margin_bottom=28,
-        )
+    def explain_page(self) -> None:
+        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
         top = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL, spacing=8, halign=Gtk.Align.CENTER
         )
         top.append(art("hero.svg", 88))
-        top.append(
-            label(
-                _("How restore points work"),
-                "help-title",
-                xalign=0.5,
-                justify=Gtk.Justification.CENTER,
-            )
-        )
         top.append(
             label(
                 _(
@@ -666,19 +652,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         )
         callout.append(texts)
         body.append(callout)
-
-        view = Adw.ToolbarView(
-            content=Gtk.ScrolledWindow(
-                child=body,
-                propagate_natural_height=True,
-                hscrollbar_policy=Gtk.PolicyType.NEVER,
-            )
-        )
-        view.add_top_bar(Adw.HeaderBar(show_title=False))
-        dialog = Adw.Dialog(
-            title=_("How restore points work"), content_width=700, child=view
-        )
-        dialog.present(self)
+        self.push_page(_("How restore points work"), body, 760)
 
     def timeline(self) -> Gtk.Widget:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -805,7 +779,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         restore.connect("clicked", lambda *_: self.restore_dialog(point, moment))
         card.append(restore)
         remove = Gtk.Button(
-            label=_("Remove"), css_classes=["flat"], valign=Gtk.Align.CENTER
+            label=_("Remove"),
+            css_classes=["destructive-action", "remove"],
+            valign=Gtk.Align.CENTER,
         )
         remove.set_sensitive(not point["in_use"])
         remove.connect("clicked", lambda *_: self.delete_dialog(point, moment))
@@ -1014,14 +990,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
     def settings_page(self) -> None:
         enabled, keep, home = read_settings()
         pamac = self.pamac
-        column = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=16,
-            margin_top=18,
-            margin_bottom=28,
-            margin_start=24,
-            margin_end=24,
-        )
+        column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         intro = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL, spacing=6, css_classes=["reach-card"]
         )
@@ -1172,11 +1141,21 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         column.append(label(_("Automatic restore points"), "section", margin_top=8))
         column.append(cards)
         show_reach()
+        page = self.push_page(_("Configure"), column, 920)
+        page.connect("hidden", lambda *_: self.save_settings(None))
 
+    def push_page(
+        self, title: str, content: Gtk.Widget, width: int
+    ) -> Adw.NavigationPage:
+        """Opens a page over the restore points, with a labelled way back."""
+        content.set_margin_top(18)
+        content.set_margin_bottom(28)
+        content.set_margin_start(24)
+        content.set_margin_end(24)
         view = Adw.ToolbarView(
             content=Gtk.ScrolledWindow(
                 hscrollbar_policy=Gtk.PolicyType.NEVER,
-                child=Adw.Clamp(maximum_size=920, child=column),
+                child=Adw.Clamp(maximum_size=width, child=content),
             )
         )
         header = Adw.HeaderBar(show_back_button=False)
@@ -1189,9 +1168,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             )
         )
         view.add_top_bar(header)
-        page = Adw.NavigationPage(title=_("Configure"), child=view)
-        page.connect("hidden", lambda *_: self.save_settings(None))
+        page = Adw.NavigationPage(title=title, child=view)
         self.nav.push(page)
+        return page
 
     def kind_card(
         self,
