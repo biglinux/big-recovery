@@ -1,0 +1,16 @@
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = usr/share/wayland-sessions/labwc.desktop
+
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = big-recovery
+
+[Action]
+Description = Hiding labwc from the login screen's sessions
+When = PostTransaction
+Exec = /usr/share/libalpm/scripts/big-recovery-hide-labwc-session
