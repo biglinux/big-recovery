@@ -1226,7 +1226,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         head.append(switch)
         card.append(head)
 
-        foot = Gtk.Box(spacing=8, css_classes=["kind-foot"], sensitive=on)
+        # The row takes the height the tallest card in the row leaves, its
+        # contents centered in it.
+        foot = Gtk.Box(spacing=8, css_classes=["kind-foot"], sensitive=on, vexpand=True)
         meaning = label(hint(count), "kind-hint", hexpand=True, max_width_chars=20)
         meaning.set_valign(Gtk.Align.CENTER)
         foot.append(meaning)
