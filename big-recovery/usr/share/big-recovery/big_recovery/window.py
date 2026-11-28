@@ -9,6 +9,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
+from gi.repository import Gtk4LayerShell as LayerShell
 
 from big_recovery import actions, checks, desktop, wifi_agent, windows
 
@@ -272,14 +273,17 @@ class RecoveryWindow(Adw.ApplicationWindow):
         root.append(self.toasts)
         self.busy = False
         self.dock_box = self.dock()
-        root.append(self.dock_box)
+        # A panel of its own keeps maximized windows above it; Mutter offers
+        # no such panels, and there the dock stays at the bottom of the window.
+        self.panel = self.panel_window(app) if LayerShell.is_supported() else None
+        if self.panel is None:
+            root.append(self.dock_box)
         narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 700sp"))
         for text in self.session_labels:
             narrow.add_setter(text, "visible", False)
         self.add_breakpoint(narrow)
         self.set_content(root)
-        # Leaving now would end the session in the middle of a change.
-        self.connect("close-request", lambda *_: self.busy)
+        self.connect("close-request", self.on_close_request)
         self.refresh()
         # The home page and the dock show the connection, so they follow
         # NetworkManager: the person may connect from the network window.
@@ -663,7 +667,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
             box.append(icon)
             box.append(text if isinstance(text, Gtk.Label) else Gtk.Label(label=text))
             widget = Gtk.Button(child=box, css_classes=["flat", *classes])
-            widget.connect("clicked", lambda *_: on_click())
+
+            def clicked(*_args) -> None:
+                # Its dialogs open on the window, which needs the keyboard back.
+                self.leave_panel()
+                on_click()
+
+            widget.connect("clicked", clicked)
             return widget
 
         def session_button(
@@ -736,7 +746,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
         widget = Gtk.Button(
             child=box, css_classes=["flat", "running"], tooltip_text=name
         )
-        widget.connect("clicked", lambda *_: windows.raise_kwin(pid))
+
+        def clicked(*_args) -> None:
+            # Only KWin raises windows for us, and KWin always gives the panel.
+            LayerShell.set_keyboard_mode(self.panel, LayerShell.KeyboardMode.ON_DEMAND)
+            windows.raise_kwin(pid)
+
+        widget.connect("clicked", clicked)
         self.running_buttons[pid] = widget
         self.running.append(widget)
 
@@ -908,6 +924,70 @@ class RecoveryWindow(Adw.ApplicationWindow):
             steps[index](lambda result: run(index + 1, result), add)
 
         run(0, True)
+
+    def panel_window(self, app: Adw.Application) -> Gtk.Window:
+        """The dock as a panel along the bottom edge that windows leave free.
+        F6 moves the keyboard to it and back, as on the desktop's own panel."""
+        panel = Gtk.Window(application=app, title=_("Recovery panel"))
+        panel.set_child(self.dock_box)
+        LayerShell.init_for_window(panel)
+        LayerShell.set_namespace(panel, "big-recovery-panel")
+        LayerShell.set_layer(panel, LayerShell.Layer.TOP)
+        for edge in (
+            LayerShell.Edge.BOTTOM,
+            LayerShell.Edge.LEFT,
+            LayerShell.Edge.RIGHT,
+        ):
+            LayerShell.set_anchor(panel, edge, True)
+        LayerShell.auto_exclusive_zone_enable(panel)
+        LayerShell.set_keyboard_mode(panel, LayerShell.KeyboardMode.ON_DEMAND)
+        keys = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
+        keys.add_shortcut(
+            Gtk.Shortcut(
+                trigger=Gtk.ShortcutTrigger.parse_string("F6"),
+                action=Gtk.CallbackAction.new(self.focus_panel),
+            )
+        )
+        self.add_controller(keys)
+        panel_keys = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
+        panel_keys.add_shortcut(
+            Gtk.Shortcut(
+                trigger=Gtk.ShortcutTrigger.parse_string("F6|Escape"),
+                action=Gtk.CallbackAction.new(self.leave_panel),
+            )
+        )
+        panel.add_controller(panel_keys)
+        panel.present()
+        return panel
+
+    def on_close_request(self, *_args) -> bool:
+        # Leaving now would end the session in the middle of a change.
+        if self.busy:
+            return True
+        # The application, and with it the session, ends with its last window.
+        if self.panel is not None:
+            self.panel.destroy()
+        return False
+
+    def focus_panel(self, *_args) -> bool:
+        # Exclusive until the person leaves it. KWin and big-compositor read a
+        # panel's keyboard mode when it maps, so the panel maps again.
+        LayerShell.set_keyboard_mode(self.panel, LayerShell.KeyboardMode.EXCLUSIVE)
+        self.panel.set_visible(False)
+        self.panel.set_visible(True)
+        self.dock_box.child_focus(Gtk.DirectionType.TAB_FORWARD)
+        return True
+
+    def leave_panel(self, *_args) -> bool:
+        """Give the keyboard back to the window and bring the window up."""
+        if self.panel is not None:
+            # The token is asked for while the panel still holds the keyboard,
+            # so the compositor hands the keyboard to the window.
+            context = self.panel.get_display().get_app_launch_context()
+            self.set_startup_id(context.get_startup_notify_id(None, []))
+            LayerShell.set_keyboard_mode(self.panel, LayerShell.KeyboardMode.ON_DEMAND)
+            self.present()
+        return True
 
     def set_busy(self, busy: bool) -> None:
         self.busy = busy

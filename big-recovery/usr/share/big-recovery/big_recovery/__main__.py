@@ -2,9 +2,13 @@
 
 import gettext
 import sys
+from ctypes import CDLL
 
 import gi
 
+# gtk4-layer-shell has to be loaded before GTK opens the Wayland display.
+CDLL("libgtk4-layer-shell.so.0")
+gi.require_version("Gtk4LayerShell", "1.0")
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 gi.require_version("Gdk", "4.0")
@@ -26,8 +30,15 @@ def main() -> int:
     app = Adw.Application(application_id="br.com.biglinux.Recovery")
 
     def activate(application: Adw.Application) -> None:
-        window = application.get_active_window() or RecoveryWindow(application)
-        window.fullscreen()
+        window = next(
+            (w for w in application.get_windows() if isinstance(w, RecoveryWindow)),
+            None,
+        ) or RecoveryWindow(application)
+        # Fullscreen would cover the panel; without one the window fills the screen.
+        if window.panel is None:
+            window.fullscreen()
+        else:
+            window.maximize()
         window.present()
 
     app.connect("activate", activate)

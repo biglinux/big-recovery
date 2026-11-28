@@ -12,7 +12,11 @@ terminal) are those of the desktop the person logged in to last.
 - `big-recovery/usr/lib/big-recovery/session`: the login session
   (`usr/share/wayland-sessions/big-recovery.desktop`). It starts the last
   desktop's compositor (KWin, Mutter or big-compositor) from a clean
-  configuration with big-recovery alone; closing big-recovery ends it.
+  configuration with big-recovery alone; closing big-recovery ends it. A
+  compositor that fails at once is tried again drawn in software, then
+  replaced by labwc drawn in software. Where the compositor offers layer
+  shell panels (all but Mutter), the bottom bar is one, so maximized windows
+  leave it free.
 - `big-recovery/usr/share/big-recovery/big_recovery/`: the GTK 4 and
   libadwaita program. `checks.py` reads what is wrong without changing
   anything, `desktop.py` finds the last desktop and its tools, `actions.py`

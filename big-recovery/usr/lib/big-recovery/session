@@ -36,12 +36,20 @@ software=(LIBGL_ALWAYS_SOFTWARE=1 __GLX_VENDOR_LIBRARY_NAME=mesa GBM_BACKEND=dri
 
 # A compositor failing within seconds is the video driver failing after login,
 # which the boot-time check does not see: once more, drawn in software.
+# Failing that too, or missing, labwc runs the recovery: a small compositor of
+# its own, drawn by the processor alone, that the desktop's breakage leaves alone.
 run() {
 	local started=$SECONDS status
 	"$@"
 	status=$?
 	if ((status != 0 && SECONDS - started < 10)) && [[ ${LIBGL_ALWAYS_SOFTWARE-} != 1 ]]; then
+		started=$SECONDS
 		env "${software[@]}" "$@"
+		status=$?
+	fi
+	if ((status != 0 && SECONDS - started < 10)); then
+		env "${software[@]}" WLR_RENDERER=pixman XDG_CURRENT_DESKTOP=labwc \
+			labwc --session "$0 --inner"
 		status=$?
 	fi
 	return "$status"
