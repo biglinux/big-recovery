@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:44-0300\n"
+"POT-Creation-Date: 2026-11-27 23:23-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -139,15 +139,45 @@ msgid "Bring the system back to a moment when it worked"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "System and programs go back"
+msgid "How it works"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Your files stay"
+msgid ""
+"A restore point is a copy of the system as it was at one moment. The btrfs "
+"file system makes it in an instant and, at first, it takes almost no space: "
+"it shares everything with the system and keeps only the old version of what "
+"changes afterwards. So the older a restore point, the more space it may take."
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "You can undo it"
+msgid ""
+"Restore points are made before every update and on the schedule you choose. "
+"If the system stops working, choose a moment when it worked and restart: the "
+"system and the programs go back to that moment."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"If the system does not start, the restore points also appear in the menu "
+"shown when the computer starts."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Your personal files (/home) go back only if the restore point includes them "
+"and you ask for it. The system as it is now is kept as a restore point, so "
+"going back can be undone."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restore points live on the same disk as the system: they do not replace a "
+"backup of your files on another disk."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "How restore points work"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -187,7 +217,7 @@ msgid "Restore"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Delete"
+msgid "Remove"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -249,7 +279,7 @@ msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
-msgid "Delete the restore point of %s?"
+msgid "Remove the restore point of %s?"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py

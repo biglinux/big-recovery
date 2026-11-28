@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:44-0300\n"
+"POT-Creation-Date: 2026-11-27 23:23-0300\n"
 "PO-Revision-Date: 2026-11-27 22:20-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -139,16 +139,62 @@ msgid "Bring the system back to a moment when it worked"
 msgstr "Volte o sistema a um momento em que funcionava"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "System and programs go back"
-msgstr "Sistema e programas voltam"
+msgid "How it works"
+msgstr "Como funciona"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Your files stay"
-msgstr "Seus arquivos ficam"
+msgid ""
+"A restore point is a copy of the system as it was at one moment. The btrfs "
+"file system makes it in an instant and, at first, it takes almost no space: "
+"it shares everything with the system and keeps only the old version of what "
+"changes afterwards. So the older a restore point, the more space it may take."
+msgstr ""
+"Um ponto de restauração é uma cópia do sistema como ele estava em um "
+"momento. O sistema de arquivos btrfs faz essa cópia em um instante e, no "
+"começo, ela quase não ocupa espaço: compartilha tudo com o sistema e guarda "
+"só a versão antiga do que muda depois. Por isso, quanto mais antigo o ponto, "
+"mais espaço ele pode ocupar."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "You can undo it"
-msgstr "Dá para desfazer"
+msgid ""
+"Restore points are made before every update and on the schedule you choose. "
+"If the system stops working, choose a moment when it worked and restart: the "
+"system and the programs go back to that moment."
+msgstr ""
+"Os pontos de restauração são feitos antes de cada atualização e nos horários "
+"que você escolher. Se o sistema parar de funcionar, escolha um momento em "
+"que ele funcionava e reinicie: o sistema e os programas voltam àquele "
+"momento."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"If the system does not start, the restore points also appear in the menu "
+"shown when the computer starts."
+msgstr ""
+"Se o sistema não iniciar, os pontos de restauração também aparecem no menu "
+"mostrado quando o computador liga."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Your personal files (/home) go back only if the restore point includes them "
+"and you ask for it. The system as it is now is kept as a restore point, so "
+"going back can be undone."
+msgstr ""
+"Seus arquivos pessoais (/home) só voltam se o ponto de restauração incluir "
+"esses arquivos e você pedir. O sistema como está agora fica guardado como um "
+"ponto de restauração, então dá para desfazer a volta."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restore points live on the same disk as the system: they do not replace a "
+"backup of your files on another disk."
+msgstr ""
+"Os pontos de restauração ficam no mesmo disco do sistema: não substituem uma "
+"cópia de segurança dos seus arquivos em outro disco."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "How restore points work"
+msgstr "Como funcionam os pontos de restauração"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Automatic points off"
@@ -187,8 +233,8 @@ msgid "Restore"
 msgstr "Restaurar"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Delete"
-msgstr "Apagar"
+msgid "Remove"
+msgstr "Remover"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "It did not work"
@@ -249,8 +295,8 @@ msgstr "Voltar"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
-msgid "Delete the restore point of %s?"
-msgstr "Apagar o ponto de %s?"
+msgid "Remove the restore point of %s?"
+msgstr "Remover o ponto de restauração de %s?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format

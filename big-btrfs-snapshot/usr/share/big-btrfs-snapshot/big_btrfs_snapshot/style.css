@@ -21,7 +21,7 @@
 .rail-node.before { border-color: #ffa000; }
 .rail-node.boot { border-color: #26a69a; }
 
-.point { border-radius: 14px; padding: 12px 14px; background: @card_bg_color;
+.point { border-radius: 14px; padding: 8px 14px; background: @card_bg_color;
   border: 1px solid alpha(@card_fg_color, 0.08); }
 .point:hover { border-color: alpha(@accent_color, 0.4); }
 .point-time { font-size: 16px; font-weight: 700; font-feature-settings: "tnum"; }
@@ -44,9 +44,6 @@ button.restore { border-radius: 999px; padding: 6px 16px; font-weight: 600; }
 
 .dialog-title { font-size: 19px; font-weight: 700; }
 .big-number { font-size: 22px; font-weight: 800; }
-.pill-fact { border-radius: 999px; padding: 5px 12px; background: alpha(@card_fg_color, 0.06); font-size: 13px; font-weight: 600; }
-.pill-fact image { color: @accent_color; }
-.pill-fact.ok image { color: @success_color; }
 .strip { border-radius: 16px; background: @card_bg_color; border: 1px solid alpha(@card_fg_color, 0.08); }
 .strip-item { padding: 12px 16px; }
 .strip-item + .strip-item { border-left: 1px solid alpha(@card_fg_color, 0.08); }
@@ -57,4 +54,3 @@ button.restore { border-radius: 999px; padding: 6px 16px; font-weight: 600; }
 .home-warn { font-size: 13px; color: #9c6e03; }
 
 .size { font-size: 13px; font-weight: 600; opacity: 0.7; font-feature-settings: "tnum"; }
-.fact image { color: @accent_color; }

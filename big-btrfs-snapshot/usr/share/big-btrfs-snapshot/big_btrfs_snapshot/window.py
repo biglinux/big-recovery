@@ -302,21 +302,88 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         texts.append(
             label(_("Bring the system back to a moment when it worked"), "hero-title")
         )
-        facts = Adw.WrapBox(child_spacing=8, line_spacing=8)
-        for icon, text, css in (
-            ("object-select-symbolic", _("System and programs go back"), "ok"),
-            ("user-home-symbolic", _("Your files stay"), ""),
-            ("edit-undo-symbolic", _("You can undo it"), ""),
-        ):
-            pill = Gtk.Box(
-                spacing=6, css_classes=["pill-fact", css] if css else ["pill-fact"]
-            )
-            pill.append(Gtk.Image(icon_name=icon))
-            pill.append(Gtk.Label(label=text))
-            facts.append(pill)
-        texts.append(facts)
+        explain = Gtk.Button(
+            child=Adw.ButtonContent(
+                icon_name="help-about-symbolic", label=_("How it works")
+            ),
+            css_classes=["pill"],
+            halign=Gtk.Align.START,
+        )
+        explain.connect("clicked", lambda *_: self.explain_dialog())
+        texts.append(explain)
         box.append(texts)
         return box
+
+    def explain_dialog(self) -> None:
+        body = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=18,
+            margin_start=28,
+            margin_end=28,
+            margin_bottom=24,
+        )
+        for icon, text in (
+            (
+                "space.svg",
+                _(
+                    "A restore point is a copy of the system as it was at one "
+                    "moment. The btrfs file system makes it in an instant and, at "
+                    "first, it takes almost no space: it shares everything with "
+                    "the system and keeps only the old version of what changes "
+                    "afterwards. So the older a restore point, the more space it "
+                    "may take."
+                ),
+            ),
+            (
+                "update.svg",
+                _(
+                    "Restore points are made before every update and on the "
+                    "schedule you choose. If the system stops working, choose a "
+                    "moment when it worked and restart: the system and the "
+                    "programs go back to that moment."
+                ),
+            ),
+            (
+                "boot.svg",
+                _(
+                    "If the system does not start, the restore points also appear "
+                    "in the menu shown when the computer starts."
+                ),
+            ),
+            (
+                "before.svg",
+                _(
+                    "Your personal files (/home) go back only if the restore point "
+                    "includes them and you ask for it. The system as it is now is "
+                    "kept as a restore point, so going back can be undone."
+                ),
+            ),
+        ):
+            row = Gtk.Box(spacing=16)
+            row.append(art(icon, 40))
+            row.append(label(text, hexpand=True))
+            body.append(row)
+        body.append(
+            label(
+                _(
+                    "Restore points live on the same disk as the system: they do "
+                    "not replace a backup of your files on another disk."
+                ),
+                "point-text",
+            )
+        )
+        view = Adw.ToolbarView(
+            content=Gtk.ScrolledWindow(
+                child=body,
+                propagate_natural_height=True,
+                hscrollbar_policy=Gtk.PolicyType.NEVER,
+            )
+        )
+        view.add_top_bar(Adw.HeaderBar())
+        dialog = Adw.Dialog(
+            title=_("How restore points work"), content_width=560, child=view
+        )
+        dialog.present(self)
 
     def strip(self) -> Gtk.Widget:
         enabled, _keep, _home = read_settings()
@@ -329,9 +396,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         }
         on = [names[level] for level in LEVELS if enabled[level]]
         schedule = ", ".join(on) if on else _("Automatic points off")
-        change = Gtk.Button(
-            label=_("Change"), css_classes=["flat"], valign=Gtk.Align.CENTER
-        )
+        change = Gtk.Button(label=_("Change"), valign=Gtk.Align.CENTER)
         change.connect("clicked", lambda *_: self.settings_dialog())
         box = Gtk.Box(css_classes=["strip"], homogeneous=True)
         for icon, text, action in (
@@ -359,8 +424,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             if title != heading:
                 heading = title
                 row = Gtk.Box(spacing=12)
-                # Not expanding: the heading takes the width, the rail keeps 24 px.
-                line = Gtk.Box(width_request=24, hexpand=False)
+                # Not expanding: the heading takes the width, the rail keeps 24 px,
+                # and the window's spare height stays below the list.
+                line = Gtk.Box(width_request=24, hexpand=False, vexpand=False)
                 if index:
                     line.append(
                         Gtk.Box(
@@ -375,8 +441,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                     label(
                         title.upper(),
                         "day",
-                        margin_top=10,
-                        margin_bottom=8,
+                        margin_top=8,
+                        margin_bottom=4,
                         hexpand=True,
                     )
                 )
@@ -390,11 +456,15 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self, point: dict, moment: GLib.DateTime, first: bool, last: bool
     ) -> Gtk.Widget:
         kind_id, kind_name = kind(point)
-        rail = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, width_request=24)
+        # Both segments expand, so the node stays level with the card's middle;
+        # the rail itself does not, or the rows would share the spare height.
+        rail = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, width_request=24, vexpand=False
+        )
         rail.append(
             Gtk.Box(
                 css_classes=[] if first else ["rail-line"],
-                height_request=28,
+                vexpand=True,
                 halign=Gtk.Align.CENTER,
             )
         )
@@ -409,7 +479,11 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             )
         )
         card = Gtk.Box(
-            spacing=14, css_classes=["point"], hexpand=True, margin_bottom=12
+            spacing=14,
+            css_classes=["point"],
+            hexpand=True,
+            margin_top=3,
+            margin_bottom=3,
         )
         card.append(art(f"{kind_id}.svg", 40))
         texts = Gtk.Box(
@@ -465,12 +539,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         restore.connect("clicked", lambda *_: self.restore_dialog(point, moment))
         card.append(restore)
         remove = Gtk.Button(
-            icon_name="user-trash-symbolic",
-            css_classes=["flat", "circular"],
-            valign=Gtk.Align.CENTER,
-            tooltip_text=_("Delete"),
+            label=_("Remove"), css_classes=["flat"], valign=Gtk.Align.CENTER
         )
-        remove.update_property([Gtk.AccessibleProperty.LABEL], [_("Delete")])
         remove.set_sensitive(not point["in_use"])
         remove.connect("clicked", lambda *_: self.delete_dialog(point, moment))
         card.append(remove)
@@ -620,7 +690,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
     def delete_dialog(self, point: dict, moment: GLib.DateTime) -> None:
         dialog = Adw.AlertDialog(
-            heading=_("Delete the restore point of %s?") % when(moment)
+            heading=_("Remove the restore point of %s?") % when(moment)
         )
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         frees = self.sizes.get(point["name"])
@@ -639,7 +709,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         box.append(label(_("This cannot be undone."), "point-text", xalign=0.5))
         dialog.set_extra_child(box)
         dialog.add_response("cancel", _("Cancel"))
-        dialog.add_response("delete", _("Delete"))
+        dialog.add_response("delete", _("Remove"))
         dialog.set_response_appearance("delete", Adw.ResponseAppearance.DESTRUCTIVE)
 
         def answered(_dialog: Adw.AlertDialog, response: str) -> None:
