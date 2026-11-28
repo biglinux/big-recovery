@@ -3,6 +3,7 @@ big-btrfs-snapshot, run as root by pkexec; this file only draws and asks."""
 
 import gettext
 import json
+import subprocess
 from collections.abc import Callable
 from pathlib import Path
 
@@ -127,7 +128,8 @@ def detail(point: dict, kind_id: str) -> str:
             restored.replace(" ", "T"), GLib.TimeZone.new_local()
         )
         return _("Undoes going back to %s") % (when(moment) if moment else restored)
-    if kind_id == "manual" and point["comment"]:
+    # A point made by hand that the schedule also tagged keeps its name.
+    if point["comment"] and kind_id not in ("update", "before"):
         return f"“{point['comment']}”"
     return ""
 
@@ -176,12 +178,18 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.toasts = Adw.ToastOverlay()
         self.view = Adw.ToolbarView(content=self.toasts)
         header = Adw.HeaderBar()
-        create = Gtk.Button(css_classes=["suggested-action"])
-        create.set_child(
-            Adw.ButtonContent(icon_name="list-add-symbolic", label=_("Create now"))
+        menu = Gio.Menu()
+        menu.append(_("About"), "win.about")
+        header.pack_end(
+            Gtk.MenuButton(
+                icon_name="open-menu-symbolic",
+                menu_model=menu,
+                tooltip_text=_("Main menu"),
+            )
         )
-        create.connect("clicked", lambda *_: self.create_dialog())
-        header.pack_start(create)
+        about = Gio.SimpleAction.new("about", None)
+        about.connect("activate", lambda *_: self.about_dialog())
+        self.add_action(about)
         self.view.add_top_bar(header)
         self.banner = Adw.Banner(button_label=_("Restart now"))
         self.banner.connect("button-clicked", lambda *_: self.restart())
@@ -302,15 +310,24 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         texts.append(
             label(_("Bring the system back to a moment when it worked"), "hero-title")
         )
+        buttons = Gtk.Box(spacing=10)
+        create = Gtk.Button(
+            child=Adw.ButtonContent(
+                icon_name="list-add-symbolic", label=_("Create now")
+            ),
+            css_classes=["pill", "suggested-action"],
+        )
+        create.connect("clicked", lambda *_: self.create_dialog())
+        buttons.append(create)
         explain = Gtk.Button(
             child=Adw.ButtonContent(
                 icon_name="help-about-symbolic", label=_("How it works")
             ),
             css_classes=["pill"],
-            halign=Gtk.Align.START,
         )
         explain.connect("clicked", lambda *_: self.explain_dialog())
-        texts.append(explain)
+        buttons.append(explain)
+        texts.append(buttons)
         box.append(texts)
         return box
 
@@ -322,52 +339,78 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             margin_end=28,
             margin_bottom=24,
         )
-        for icon, text in (
+        for icon, title, text in (
+            (
+                "hero.svg",
+                _("A photo of the system"),
+                _(
+                    "A restore point saves the system as it was at one moment: "
+                    "the programs, the updates and the settings."
+                ),
+            ),
             (
                 "space.svg",
+                _("Takes little space"),
                 _(
-                    "A restore point is a copy of the system as it was at one "
-                    "moment. The btrfs file system makes it in an instant and, at "
-                    "first, it takes almost no space: it shares everything with "
-                    "the system and keeps only the old version of what changes "
-                    "afterwards. So the older a restore point, the more space it "
-                    "may take."
+                    "It is ready in a second, because btrfs keeps only what "
+                    "changes afterwards. For example, if an update replaces 500 MB "
+                    "of programs, the restore point keeps those old 500 MB, not a "
+                    "copy of the whole system. So the older it is, the more space "
+                    "it takes."
                 ),
             ),
             (
                 "update.svg",
+                _("Made automatically"),
                 _(
-                    "Restore points are made before every update and on the "
-                    "schedule you choose. If the system stops working, choose a "
-                    "moment when it worked and restart: the system and the "
-                    "programs go back to that moment."
-                ),
-            ),
-            (
-                "boot.svg",
-                _(
-                    "If the system does not start, the restore points also appear "
-                    "in the menu shown when the computer starts."
+                    "One is made before every update and on the schedule you "
+                    "choose. You can also make one with “Create now”, for example "
+                    "before testing a new program."
                 ),
             ),
             (
                 "before.svg",
+                _("When something goes wrong"),
                 _(
-                    "Your personal files (/home) go back only if the restore point "
-                    "includes them and you ask for it. The system as it is now is "
-                    "kept as a restore point, so going back can be undone."
+                    "If the computer stops working well, for example after an "
+                    "update, choose a moment when it worked, click “Restore” and "
+                    "restart. The system as it is now is kept as a new restore "
+                    "point, so you can undo it."
+                ),
+            ),
+            (
+                "boot.svg",
+                _("If the system does not start"),
+                _(
+                    "The restore points also appear in the menu shown when the "
+                    "computer turns on."
+                ),
+            ),
+            (
+                "files.svg",
+                _("Your files"),
+                _(
+                    "Your documents, photos and downloads (/home) stay as they "
+                    "are, unless the restore point includes them and you choose "
+                    "to bring them back too."
                 ),
             ),
         ):
             row = Gtk.Box(spacing=16)
-            row.append(art(icon, 40))
-            row.append(label(text, hexpand=True))
+            image = art(icon, 40)
+            image.set_valign(Gtk.Align.START)
+            row.append(image)
+            texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            texts.append(label(title, "heading"))
+            texts.append(label(text, hexpand=True))
+            row.append(texts)
             body.append(row)
         body.append(
             label(
                 _(
-                    "Restore points live on the same disk as the system: they do "
-                    "not replace a backup of your files on another disk."
+                    "Restore points are on the same disk as the system: if the "
+                    "disk breaks, they are lost with it. Keep copies of important "
+                    "files on another disk too."
                 ),
                 "point-text",
             )
@@ -396,7 +439,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         }
         on = [names[level] for level in LEVELS if enabled[level]]
         schedule = ", ".join(on) if on else _("Automatic points off")
-        change = Gtk.Button(label=_("Change"), valign=Gtk.Align.CENTER)
+        change = Gtk.Button(label=_("Configure"), valign=Gtk.Align.CENTER)
         change.connect("clicked", lambda *_: self.settings_dialog())
         box = Gtk.Box(css_classes=["strip"], homogeneous=True)
         for icon, text, action in (
@@ -797,6 +840,29 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 )
 
         dialog.connect("closed", closed)
+        dialog.present(self)
+
+    def about_dialog(self) -> None:
+        dialog = Adw.AboutDialog(
+            application_name=_("Restore Points"),
+            application_icon="big-btrfs-snapshot",
+            developer_name="BigLinux",
+            website="https://www.biglinux.com.br",
+            issue_url="https://github.com/biglinux/big-recovery/issues",
+            license_type=Gtk.License.GPL_3_0,
+            comments=_("Bring the system back to how it was at an earlier moment"),
+        )
+        # The package's version is the build date; running from a checkout
+        # there is no package and the dialog shows none.
+        result = subprocess.run(
+            ["pacman", "-Q", "big-recovery"],
+            capture_output=True,
+            check=False,
+            encoding="utf-8",
+            timeout=5,
+        )
+        if result.returncode == 0:
+            dialog.set_version(result.stdout.split()[-1])
         dialog.present(self)
 
     def restart(self) -> None:
