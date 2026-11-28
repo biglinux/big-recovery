@@ -204,10 +204,22 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             self.remove_css_class("dark")
 
     def on_close(self, *_args) -> bool:
-        # A restore point open in a file manager stays mounted until closed.
-        if self.browsed:
-            run(["unbrowse"], lambda *_: None)
-        return False
+        # A restore point open in a file manager stays mounted until closed;
+        # the window waits, since closing it would also stop the unbrowse.
+        if not self.browsed:
+            return False
+        self.browsed = False
+
+        def closed(ok: bool, _out: str, err: str) -> None:
+            if not ok:
+                # Still open, in use: the next close tries again.
+                self.browsed = True
+                self.fail(err)
+                return
+            self.close()
+
+        run(["unbrowse"], closed)
+        return True
 
     def show_loading(self) -> None:
         self.toasts.set_child(

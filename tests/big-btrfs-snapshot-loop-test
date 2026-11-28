@@ -7,6 +7,8 @@
 # Timeshift, when installed, is the oracle that it still lists what we write.
 
 script=$(dirname "$(readlink -f "$0")")/../big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+# The tool speaks the system's language; the checks read its English messages.
+export LANG=C.UTF-8 LANGUAGE=
 ((EUID == 0)) || {
 	echo "run as root" >&2
 	exit 2
