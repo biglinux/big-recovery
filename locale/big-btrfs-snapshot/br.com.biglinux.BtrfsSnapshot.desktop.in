@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Restore Points
+Name=Restore Points (Snapshots)
 Comment=Bring the system back to how it was at an earlier moment
 Exec=big-btrfs-snapshot-gtk
 Icon=big-btrfs-snapshot

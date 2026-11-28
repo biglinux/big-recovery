@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:57-0300\n"
+"POT-Creation-Date: 2026-11-28 17:01-0300\n"
 "PO-Revision-Date: 2026-11-27 22:20-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -183,8 +183,8 @@ msgstr[1] "Dá para voltar até %d meses atrás"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
-msgid "Restore Points"
-msgstr "Pontos de restauração"
+msgid "Restore Points (Snapshots)"
+msgstr "Pontos de restauração (Snapshots)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
@@ -275,10 +275,6 @@ msgstr "Nenhum ponto é feito sozinho"
 #, python-format
 msgid "Automatic: %s"
 msgstr "Automático: %s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "How restore points work"
-msgstr "Como funcionam os pontos de restauração"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
@@ -374,6 +370,10 @@ msgid ""
 msgstr ""
 "Os pontos ficam no mesmo disco do sistema: se o disco estragar, eles se "
 "perdem junto. Guarde cópias dos arquivos importantes em outro disco."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "How restore points work"
+msgstr "Como funcionam os pontos de restauração"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "With /home"

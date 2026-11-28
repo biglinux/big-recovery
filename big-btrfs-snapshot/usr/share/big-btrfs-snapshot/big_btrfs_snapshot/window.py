@@ -293,7 +293,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
     def __init__(self, app: Adw.Application) -> None:
         super().__init__(
             application=app,
-            title=_("Restore Points"),
+            title=_("Restore Points (Snapshots)"),
             default_width=920,
             default_height=820,
         )
@@ -331,7 +331,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.banner.connect("button-clicked", lambda *_: self.restart())
         self.view.add_top_bar(self.banner)
         self.nav = Adw.NavigationView()
-        self.nav.add(Adw.NavigationPage(title=_("Restore Points"), child=self.view))
+        self.nav.add(
+            Adw.NavigationPage(title=_("Restore Points (Snapshots)"), child=self.view)
+        )
         self.set_content(self.nav)
         self.connect("close-request", self.on_close)
         self.show_loading()
@@ -1273,7 +1275,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
     def about_dialog(self) -> None:
         dialog = Adw.AboutDialog(
-            application_name=_("Restore Points"),
+            application_name=_("Restore Points (Snapshots)"),
             application_icon="big-btrfs-snapshot",
             developer_name="BigLinux",
             website="https://www.biglinux.com.br",
