@@ -69,7 +69,7 @@ printf 'PRETTY_NAME="Test Linux"\n' >"$mnt/@/etc/os-release"
 echo 1 >"$mnt/@/marker"
 echo 1 >"$mnt/@home/marker"
 untop
-printf '{"schedule_daily":"true","count_daily":"2","schedule_weekly":"false","count_weekly":"3","include_btrfs_home_for_backup":"true"}' >"$work/timeshift.json"
+printf '{"btrfs_mode":"true","schedule_daily":"true","count_daily":"2","schedule_weekly":"false","count_weekly":"3","include_btrfs_home_for_backup":"true"}' >"$work/timeshift.json"
 
 # Settings come from Timeshift's file the first time a command uses them, and
 # Timeshift's own schedule is turned off.
@@ -80,6 +80,9 @@ check "Timeshift's schedule turned off" test "$(jq -r .schedule_daily "$work/tim
 check "Timeshift's cron entry removed" test ! -e "$work/cron/timeshift-hourly"
 check "settings imported from Timeshift" grep -qx 'DAILY_KEEP=2' "$work/big-btrfs-snapshot.conf"
 check "home setting imported" grep -qx 'HOME=yes' "$work/big-btrfs-snapshot.conf"
+check "the lock opens to root only" test "$(stat -c %a "$work/lock")" = 600
+leftover_top() { ! compgen -G '/run/big-btrfs-snapshot.*' >/dev/null; }
+check "the top of the btrfs is unmounted and its folder removed" leftover_top
 
 first=$(run create --comment 'first "quoted" ação')
 first=${first##* }
@@ -150,6 +153,17 @@ no_setuid() { [[ ,$(findmnt -no OPTIONS "$opened"), == *,nosuid,* ]]; }
 check "browse mounts without setuid" no_setuid
 run unbrowse
 check "unbrowse closes it" test ! -e "$opened"
+# Through pkexec the folder stays root's and opens to the caller by an ACL,
+# so the caller cannot put a link where root mounts.
+opened=$(PKEXEC_UID=65534 run browse "$first")
+check "the caller's browse folder is root's" test "$(stat -c %U "${opened%/*}")" = root
+caller_acl() {
+	local acl
+	acl=$(getfacl -cpn "${opened%/*}")
+	grep -qx 'user:65534:r-x' <<<"$acl" && grep -qx 'other::---' <<<"$acl"
+}
+check "only the caller enters it, through an ACL" caller_acl
+PKEXEC_UID=65534 run unbrowse
 
 # Open in a file manager, a restore point is in use: prune keeps it, a busy
 # one is not deleted, and delete closes an idle one first.
@@ -191,6 +205,16 @@ outside_untouched() { ! findmnt -rn --mountpoint "$work/outside" >/dev/null; }
 check "a link at home is not followed by browse" outside_untouched
 run unbrowse
 run delete 2002-02-02_00-00-00 >/dev/null
+
+# --home on a restore point without /home is refused, not a system-only restore.
+top
+mkdir "$mnt/timeshift-btrfs/snapshots/2003-03-03_00-00-00"
+btrfs subvolume snapshot "$mnt/@" "$mnt/timeshift-btrfs/snapshots/2003-03-03_00-00-00/@" >/dev/null
+printf '{"tags":"ondemand"}' >"$mnt/timeshift-btrfs/snapshots/2003-03-03_00-00-00/info.json"
+untop
+home_refused() { ! run restore 2003-03-03_00-00-00 --home >/dev/null 2>&1; }
+check "restore --home without /home is refused" home_refused
+run delete 2003-03-03_00-00-00 >/dev/null
 
 # A restore swaps @, runs the restore hooks and keeps what was there as a
 # pre-restore snapshot.
@@ -320,6 +344,14 @@ check "and no second one is taken" test "$(names | wc -l)" = 1
 
 path_refused() { ! "$copy" delete ../x 2>/dev/null; }
 check "rejects a path as a name" path_refused
+
+# Timeshift copying to another disk (rsync mode) keeps its schedule.
+rm "$work/big-btrfs-snapshot.conf"
+printf '{"btrfs_mode":"false","schedule_daily":"true"}' >"$work/timeshift.json"
+touch "$work/cron/timeshift-hourly"
+run prune >/dev/null
+check "Timeshift in rsync mode keeps its schedule" test "$(jq -r .schedule_daily "$work/timeshift.json")" = true
+check "and its cron entry" test -e "$work/cron/timeshift-hourly"
 
 printf '%s failure(s)\n' "$failures"
 exit $((failures > 0))

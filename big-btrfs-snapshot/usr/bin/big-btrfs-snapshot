@@ -95,7 +95,9 @@ import_timeshift_config() {
 	local level on count settings
 	enabled=([daily]=yes)
 	keep=([boot]=5 [hourly]=6 [daily]=5 [weekly]=3 [monthly]=2)
-	if [[ -f $TIMESHIFT_CONFIG ]]; then
+	# Timeshift in rsync mode copies the system to another disk: a schedule
+	# taken from it would stop those copies for restore points on this one.
+	if [[ -f $TIMESHIFT_CONFIG && $(jq -r '.btrfs_mode' "$TIMESHIFT_CONFIG" 2>/dev/null) == true ]]; then
 		settings=$(jq -r '
 			def on(key): if .[key] == "true" then "yes" else "no" end;
 			"boot \(on("schedule_boot")) \(.count_boot)",
@@ -168,6 +170,7 @@ load_config() {
 # The filesystem ---------------------------------------------------------------
 
 top=
+top_parent=
 snapshots=
 fs_uuid=
 fs_device=
@@ -175,9 +178,12 @@ fs_source=
 running_system=no
 
 unmount_top() {
-	[[ -n $top ]] || return
-	umount "$top" 2>/dev/null
-	rmdir "$top" 2>/dev/null
+	[[ -n $top_parent ]] || return
+	if mountpoint -q "$top" && ! umount "$top"; then
+		warn '%s stays mounted until the next start.' "$top"
+		return
+	fi
+	rmdir "$top" "$top_parent" 2>/dev/null
 }
 
 # Mounts the top of the btrfs, where @ and the snapshots sit side by side.
@@ -191,12 +197,20 @@ mount_top() {
 		device=$(findmnt -nvo SOURCE /)
 	fi
 	[[ -b $device ]] || fail '%s is not a disk partition.' "$device"
-	top=$(mktemp -d /run/big-btrfs-snapshot.XXXXXX) || fail 'Could not create a mount point under /run.'
+	# The mount takes the mode of the btrfs root, usually open to everyone; its
+	# 0700 parent keeps other accounts away from every restore point, and from
+	# the setuid programs in them, while it is mounted.
+	top_parent=$(mktemp -d /run/big-btrfs-snapshot.XXXXXX) || fail 'Could not create a mount point under /run.'
 	trap unmount_top EXIT
+	top=$top_parent/top
+	mkdir "$top" || fail 'Could not create a mount point under /run.'
 	mount -o subvolid=5 "$device" "$top" || fail 'Could not mount %s.' "$device"
 	fs_source=$device
-	[[ -d $top/@ && ! -L $top/@ ]] ||
+	if [[ ! -d $top/@ || -L $top/@ ]]; then
+		# Another layout has no schedule to keep; the timer is not a failure.
+		[[ $command == scheduled ]] && exit 0
 		fail 'This btrfs has no @ subvolume, the layout restore points need.'
+	fi
 	fs_uuid=$(findmnt -no UUID "$top")
 	# One superblock, one device number: what tells this system from a clone.
 	# Raw output: the aligned one pads the value, and in_use compares it with
@@ -211,8 +225,20 @@ mount_top() {
 	done
 }
 
+# Opens a lock file on descriptor 9. Only root may open it: flock needs no
+# write access, so a file others can read lets any account hold every
+# restore point up.
+open_lock() {
+	local file=$1 umask_before
+	umask_before=$(umask)
+	umask 077
+	exec 9>>"$file" || fail 'Could not open %s.' "$file"
+	umask "$umask_before"
+	chmod 600 "$file" || fail 'Could not open %s.' "$file"
+}
+
 take_lock() {
-	exec 9>"$LOCK" || fail 'Could not open %s.' "$LOCK"
+	open_lock "$LOCK"
 	# The schedule waits its turn; a person is told at once.
 	if [[ $command == scheduled ]]; then
 		flock -w 1800 9 || fail 'Another big-btrfs-snapshot kept working for half an hour; the schedule runs again later.'
@@ -580,7 +606,7 @@ swap_in() {
 restore() {
 	local name=$1 with_home=$2 source=$snapshots/$1 before part when
 	[[ -d $source/@ && ! -L $source/@ ]] || fail '%s has no system to restore.' "$name"
-	[[ $with_home == no || ! -L $source/@home ]] || fail '%s has no /home to restore.' "$name"
+	[[ $with_home == no || (-d $source/@home && ! -L $source/@home) ]] || fail '%s has no /home to restore.' "$name"
 	# On the running system a lock taken since this start may belong to an
 	# update still running; an older one was left by an interrupted update,
 	# which is what a restore undoes.
@@ -730,10 +756,13 @@ browse() {
 			mount -t tmpfs -o mode=0755,nosuid,nodev,noexec,size=1M big-btrfs-snapshot "$BROWSE" &&
 			mount --make-private "$BROWSE" || fail 'Could not create %s.' "$BROWSE"
 	fi
-	if [[ ! -d $BROWSE/$owner ]]; then
-		mkdir -m 0700 "$BROWSE/$owner" && chown "$owner" "$BROWSE/$owner" ||
-			fail 'Could not create %s.' "$BROWSE/$owner"
+	# Root's, entered by the account through an ACL: an account that owned it
+	# could put a link where root is about to mount or unmount.
+	if [[ ! -d $BROWSE/$owner || -L $BROWSE/$owner ]]; then
+		mkdir -m 0700 "$BROWSE/$owner" || fail 'Could not create %s.' "$BROWSE/$owner"
 	fi
+	chown root:root "$BROWSE/$owner" && chmod 0700 "$BROWSE/$owner" &&
+		setfacl -m "u:$owner:rx" "$BROWSE/$owner" || fail 'Could not create %s.' "$BROWSE/$owner"
 	mkdir -m 0755 "$target" || fail 'Could not create %s.' "$target"
 	mount -o "$options,subvol=timeshift-btrfs/snapshots/$name/@" "$fs_source" "$target" || {
 		rmdir "$target"
@@ -843,7 +872,8 @@ shift
 if [[ $command == set ]]; then
 	# The settings file is replaced whole, so restore points can be counted
 	# or taken meanwhile; only two changes to it wait for each other.
-	exec 9>"$SETTINGS_LOCK" && flock -w 30 9 || fail 'Another change to the settings did not end; try again.'
+	open_lock "$SETTINGS_LOCK"
+	flock -w 30 9 || fail 'Another change to the settings did not end; try again.'
 	set_settings "$@"
 	exit
 fi
