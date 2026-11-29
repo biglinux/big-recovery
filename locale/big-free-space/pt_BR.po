@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-free-space\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 19:23-0300\n"
+"POT-Creation-Date: 2026-11-28 22:08-0300\n"
 "PO-Revision-Date: 2026-11-28 19:06-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -139,8 +139,8 @@ msgstr "Também a de outros discos"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #, python-format
-msgid "You can free %s"
-msgstr "Você pode liberar %s"
+msgid "You can free up to %s"
+msgstr "Você pode liberar até %s"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 msgid "Nothing to remove now"
@@ -152,8 +152,8 @@ msgstr "A lixeira está vazia"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #, python-format
-msgid "Free %s"
-msgstr "Liberar %s"
+msgid "Free up to %s"
+msgstr "Liberar até %s"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 msgid "Free space"
@@ -169,8 +169,8 @@ msgstr "O que será removido"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #, python-format
-msgid "Free %s?"
-msgstr "Liberar %s?"
+msgid "Free up to %s?"
+msgstr "Liberar até %s?"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 msgid ""

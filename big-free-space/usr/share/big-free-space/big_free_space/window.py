@@ -328,11 +328,15 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
             self.trash_arrow.set_opacity(0)
         else:
             if total:
-                self.title.set_label(_("You can free %s") % GLib.format_size(total))
+                self.title.set_label(
+                    _("You can free up to %s") % GLib.format_size(total)
+                )
             else:
                 self.title.set_label(_("Nothing to remove now"))
             self.action.set_visible_child_name("free")
-            self.trash_size.set_label(GLib.format_size(cleanup.trash))
+            self.trash_size.set_label(
+                GLib.format_size(cleanup.trash) if cleanup.trash else ""
+            )
             self.trash_row.set_subtitle(
                 _("Also the trash of other drives")
                 if cleanup.trash
@@ -345,7 +349,9 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
                 continue
             button.set_sensitive(bool(total))
             button.set_label(
-                _("Free %s") % GLib.format_size(total) if total else _("Free space")
+                _("Free up to %s") % GLib.format_size(total)
+                if total
+                else _("Free space")
             )
         for part, size in self.page_sizes.items():
             size.set_label(
@@ -396,7 +402,8 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
         parts = self.chosen_parts()
         total = sum(self.part_size(p) for p in parts)
         dialog = Adw.AlertDialog(
-            heading=_("Free %s?") % GLib.format_size(total), prefer_wide_layout=True
+            heading=_("Free up to %s?") % GLib.format_size(total),
+            prefer_wide_layout=True,
         )
         listed = Gtk.Grid(column_spacing=24, row_spacing=6, halign=Gtk.Align.CENTER)
         for index, part in enumerate(parts):
@@ -424,7 +431,7 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
         )
         dialog.set_extra_child(box)
         dialog.add_response("cancel", _("Cancel"))
-        dialog.add_response("free", _("Free %s") % GLib.format_size(total))
+        dialog.add_response("free", _("Free up to %s") % GLib.format_size(total))
         dialog.set_response_appearance("free", Adw.ResponseAppearance.SUGGESTED)
 
         def answered(_dialog: Adw.AlertDialog, response: str) -> None:

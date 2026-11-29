@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 19:24-0300\n"
+"POT-Creation-Date: 2026-11-28 22:08-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -131,7 +131,7 @@ msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #, python-format
-msgid "You can free %s"
+msgid "You can free up to %s"
 msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
@@ -144,7 +144,7 @@ msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #, python-format
-msgid "Free %s"
+msgid "Free up to %s"
 msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
@@ -161,7 +161,7 @@ msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #, python-format
-msgid "Free %s?"
+msgid "Free up to %s?"
 msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
