@@ -9,11 +9,12 @@ makedepends=('git')
 license=('GPL-3.0-or-later')
 url="https://github.com/biglinux/big-recovery"
 depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit' 'polkit-gnome' 'pacman'
-         'python-qrcode' 'inxi' 'btrfs-progs' 'jq' 'gtk4-layer-shell' 'labwc')
+         'python-qrcode' 'btrfs-progs' 'jq' 'gtk4-layer-shell' 'labwc')
 optdepends=(
     'big-driver-manager-cli: the Safe graphics start and video driver repair'
     'biglinux-driver-manager>=1:26.11.27: the Driver Manager on its video page'
     'biglinux-config: restore desktop settings'
+    'big-hardware-info: the computer report sent to whoever helps'
     'grub-btrfs-timeshift: reinstall GRUB after a restore and list restore points in the boot menu'
     'grub: start once with another kernel or without the video driver'
     'orca: screen reader'

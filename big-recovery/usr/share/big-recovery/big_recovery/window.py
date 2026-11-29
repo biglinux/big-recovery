@@ -1472,23 +1472,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
         )
         process.communicate_utf8_async(None, None, done)
 
-    def save_text(self, name: str, text: str) -> None:
-        def chosen(dialog: Gtk.FileDialog, result: Gio.AsyncResult) -> None:
-            try:
-                file = dialog.save_finish(result)
-            except GLib.Error:
-                return  # the person cancelled the dialog
-            file.replace_contents(
-                text.encode("utf-8"),
-                None,
-                False,
-                Gio.FileCreateFlags.REPLACE_DESTINATION,
-                None,
-            )
-            self.toast(_("Summary saved."))
-
-        Gtk.FileDialog(initial_name=name).save(self, None, chosen)
-
     def restore_page(self) -> Adw.NavigationPage:
         children = [
             label(

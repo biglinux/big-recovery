@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import os
-import secrets
 import shutil
 import subprocess
 from collections.abc import Callable
@@ -11,7 +10,6 @@ from pathlib import Path
 
 from gi.repository import Gio, GLib
 
-from big_recovery import checks
 from big_recovery.desktop import BIGDESKTOP, GNOME, KDE, Desktop
 
 ROOT_HELPER = "/usr/lib/big-recovery/root-helper"
@@ -157,39 +155,3 @@ def reset_display(desktop: Desktop) -> list[Path]:
             timeout=10,
         )
     return removed
-
-
-def help_code() -> str:
-    alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
-    return "BR-" + "".join(secrets.choice(alphabet) for _ in range(5))
-
-
-def _first_line(argv: list[str]) -> str:
-    try:
-        result = subprocess.run(
-            argv, capture_output=True, check=False, encoding="utf-8", timeout=15
-        )
-    except (OSError, subprocess.TimeoutExpired):
-        return ""
-    return result.stdout.strip()
-
-
-def report(code: str, desktop: Desktop, findings: list[checks.Finding]) -> str:
-    """A summary someone helping can read on a phone: what the checks found,
-    the graphics hardware and the last boot's errors. The person sees all of
-    it before it leaves the screen."""
-    release = _first_line(["sh", "-c", '. /etc/os-release && echo "$PRETTY_NAME"'])
-    lines = [
-        f"Big Recovery {code}",
-        f"{release} | kernel {os.uname().release} | {desktop.name}",
-        "Problemas: " + (", ".join(f.kind for f in findings) or "nenhum detectado"),
-    ]
-    graphics = _first_line(["inxi", "-G", "-z", "-c0", "--tty"])
-    if graphics:
-        lines.append(graphics)
-    errors = _first_line(
-        ["journalctl", "-b", "-1", "-p", "err", "-n", "15", "-o", "cat", "--no-pager"]
-    )
-    if errors:
-        lines += ["Erros do último início:", errors]
-    return "\n".join(lines)
