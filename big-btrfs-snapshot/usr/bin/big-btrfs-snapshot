@@ -239,12 +239,21 @@ open_lock() {
 
 take_lock() {
 	open_lock "$LOCK"
-	# The schedule waits its turn; a person is told at once.
-	if [[ $command == scheduled ]]; then
+	case $command in
+	scheduled)
 		flock -w 1800 9 || fail 'Another big-btrfs-snapshot kept working for half an hour; the schedule runs again later.'
-	else
+		;;
+	sizes)
+		# The window counts again after each change; a count already running
+		# answers for this one.
 		flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
-	fi
+		;;
+	*)
+		# A count of sizes holds the lock for as long as a quota rescan takes;
+		# what a person starts meanwhile waits for it.
+		flock -w 600 9 || fail 'Another big-btrfs-snapshot kept working for ten minutes; try again when it ends.'
+		;;
+	esac
 }
 
 boot_time() {
@@ -759,10 +768,15 @@ browse() {
 	# Root's, entered by the account through an ACL: an account that owned it
 	# could put a link where root is about to mount or unmount.
 	if [[ ! -d $BROWSE/$owner || -L $BROWSE/$owner ]]; then
-		mkdir -m 0700 "$BROWSE/$owner" || fail 'Could not create %s.' "$BROWSE/$owner"
+		mkdir -m 0700 "$BROWSE/$owner" && setfacl -m "u:$owner:rx" "$BROWSE/$owner" ||
+			fail 'Could not create %s.' "$BROWSE/$owner"
+	elif [[ $(stat -c %u "$BROWSE/$owner") != 0 ]]; then
+		# Left by an older version, which gave it to the account. Only then:
+		# chmod on a folder with the ACL would close it to the account for a
+		# moment, under a restore point already open.
+		chown root:root "$BROWSE/$owner" && chmod 0700 "$BROWSE/$owner" &&
+			setfacl -m "u:$owner:rx" "$BROWSE/$owner" || fail 'Could not create %s.' "$BROWSE/$owner"
 	fi
-	chown root:root "$BROWSE/$owner" && chmod 0700 "$BROWSE/$owner" &&
-		setfacl -m "u:$owner:rx" "$BROWSE/$owner" || fail 'Could not create %s.' "$BROWSE/$owner"
 	mkdir -m 0755 "$target" || fail 'Could not create %s.' "$target"
 	mount -o "$options,subvol=timeshift-btrfs/snapshots/$name/@" "$fs_source" "$target" || {
 		rmdir "$target"

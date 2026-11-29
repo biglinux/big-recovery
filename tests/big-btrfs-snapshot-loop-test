@@ -345,6 +345,16 @@ check "and no second one is taken" test "$(names | wc -l)" = 1
 path_refused() { ! "$copy" delete ../x 2>/dev/null; }
 check "rejects a path as a name" path_refused
 
+# A count of sizes holding the lock: another count gives way at once, what a
+# person starts waits for it.
+flock "$work/lock" sleep 3 &
+holder=$!
+timeout 1 tail -f /dev/null
+count_gives_way() { ! run sizes >/dev/null 2>&1; }
+check "a second count gives way at once" count_gives_way
+check "a person's command waits for the lock" run create
+wait "$holder"
+
 # Timeshift copying to another disk (rsync mode) keeps its schedule.
 rm "$work/big-btrfs-snapshot.conf"
 printf '{"btrfs_mode":"false","schedule_daily":"true"}' >"$work/timeshift.json"
