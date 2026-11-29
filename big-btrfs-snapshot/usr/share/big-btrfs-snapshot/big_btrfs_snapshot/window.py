@@ -375,7 +375,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 % err,
             )
             dialog.add_response("cancel", _("Cancel"))
-            dialog.add_response("close", _("Close Anyway"))
+            dialog.add_response("close", _("Close anyway"))
 
             def answered(_dialog: Adw.AlertDialog, response: str) -> None:
                 if response == "close":

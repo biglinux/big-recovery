@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 19:06-0300\n"
+"POT-Creation-Date: 2026-11-29 15:44-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -724,10 +724,6 @@ msgstr "Στρέψτε την κάμερα του κινητού ή πληκτρ
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open in this computer's browser"
 msgstr "Άνοιγμα στον περιηγητή αυτού του υπολογιστή"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Summary saved."
-msgstr "Η σύνοψη αποθηκεύτηκε."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""

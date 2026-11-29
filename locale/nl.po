@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 19:06-0300\n"
+"POT-Creation-Date: 2026-11-29 15:44-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -716,10 +716,6 @@ msgstr "Richt de camera van de telefoon hierop, of typ:"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open in this computer's browser"
 msgstr "Openen in de browser van deze computer"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Summary saved."
-msgstr "Samenvatting opgeslagen."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""

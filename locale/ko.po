@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 19:06-0300\n"
+"POT-Creation-Date: 2026-11-29 15:44-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -698,10 +698,6 @@ msgstr "휴대폰 카메라를 비추거나 다음 주소를 입력하십시오:
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open in this computer's browser"
 msgstr "이 컴퓨터의 브라우저에서 열기"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Summary saved."
-msgstr "요약을 저장했습니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
