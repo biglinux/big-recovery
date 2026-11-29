@@ -180,7 +180,7 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
     def review_group(self) -> Adw.PreferencesGroup:
         review = Adw.PreferencesGroup(title=_("Review before deleting"))
         try:
-            snapshots = Gio.DesktopAppInfo.new(SNAPSHOTS_APP)
+            snapshots = GioUnix.DesktopAppInfo.new(SNAPSHOTS_APP)
         except TypeError:  # PyGObject's answer when it is not installed
             snapshots = None
         root_entry, _time = GioUnix.MountEntry.for_(str(ROOT))
@@ -448,7 +448,7 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
         dialog.connect("response", answered)
         dialog.present(self)
 
-    def open_snapshots(self, app: Gio.DesktopAppInfo) -> None:
+    def open_snapshots(self, app: GioUnix.DesktopAppInfo) -> None:
         try:
             app.launch([], self.get_display().get_app_launch_context())
         except GLib.Error as error:
