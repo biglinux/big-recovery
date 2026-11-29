@@ -58,7 +58,7 @@ class TestRootHelper(unittest.TestCase):
     def tearDown(self):
         self.dir.cleanup()
 
-    def run_helper(self, *args, hold_lock=False):
+    def run_helper(self, *args, hold_lock=False, before=""):
         active = 0 if self.keyring_state == "active" else 3
         systemctl = (
             f"{STUB}"
@@ -70,9 +70,10 @@ class TestRootHelper(unittest.TestCase):
         command = f'"{HELPER}" "$@"'
         if hold_lock:
             command = f"exec 3< /var/lib/pacman/db.lck; {command}"
+        command = before + command
         result = subprocess.run(
             ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
-             "--tmpfs", "/tmp", "--bind", self.boot, "/boot",
+             "--tmpfs", "/tmp", "--tmpfs", "/run/lock", "--bind", self.boot, "/boot",
              "--bind", self.modules, "/usr/lib/modules",
              "--bind", self.pacman, "/var/lib/pacman",
              "--bind", self.dir.name, self.dir.name,
@@ -145,6 +146,17 @@ class TestRootHelper(unittest.TestCase):
         self.keyring_state = "activating"
         status, _calls = self.run_helper("finish-update")
         self.assertEqual(status, 3)
+        self.assertTrue((self.pacman / "db.lck").exists())
+
+    def test_concurrent_run_keeps_lock(self):
+        (self.pacman / "db.lck").touch()
+        # big-free-space's command holds the shared guard meanwhile.
+        status, _calls = self.run_helper(
+            "finish-update",
+            before="exec 7>/run/lock/big-recovery-pacman-unlock.lock; flock 7; "
+            "exec timeout 2 ",
+        )
+        self.assertEqual(status, 124)
         self.assertTrue((self.pacman / "db.lck").exists())
 
 

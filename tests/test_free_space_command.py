@@ -20,7 +20,8 @@ class TestFreeSpaceCommand(unittest.TestCase):
     def setUp(self):
         self.dir = Path(self.enterContext(TemporaryDirectory()))
         self.pacman, self.stubs = self.dir / "pacman", self.dir / "stubs"
-        for d in (self.pacman, self.stubs):
+        self.run_lock = self.dir / "run-lock"
+        for d in (self.pacman, self.stubs, self.run_lock):
             d.mkdir()
         self.calls = self.dir / "calls"
         for name in ("pacman", "journalctl"):
@@ -28,20 +29,24 @@ class TestFreeSpaceCommand(unittest.TestCase):
             (self.stubs / name).chmod(0o755)
         # The state systemctl reports for auto-unlock-pacman.service.
         self.keyring_state = "inactive"
+        # Its queued start job, empty when none.
+        self.keyring_job = ""
 
-    def run_command(self, *args, hold_lock=False, pkexec_uid="1000"):
+    def run_command(self, *args, hold_lock=False, pkexec_uid="1000", before=""):
         """The status, the stub calls other than systemctl, and stderr."""
         (self.stubs / "systemctl").write_text(
-            f'{STUB}case "$*" in *ActiveState*) echo {self.keyring_state} ;; esac\n'
+            f'{STUB}case "$*" in *ActiveState*) echo {self.keyring_state} ;;'
+            f" *Job*) echo {self.keyring_job} ;; esac\n"
         )
         (self.stubs / "systemctl").chmod(0o755)
         command = f'"{COMMAND}" "$@"'
         if hold_lock:
             command = f"exec 3< /var/lib/pacman/db.lck; {command}"
+        command = before + command
         uid = ["--setenv", "PKEXEC_UID", pkexec_uid] if pkexec_uid else []
         result = subprocess.run(
             ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
-             "--tmpfs", "/tmp", "--bind", self.pacman, "/var/lib/pacman",
+             "--tmpfs", "/tmp", "--bind", self.run_lock, "/run/lock", "--bind", self.pacman, "/var/lib/pacman",
              "--bind", self.dir, self.dir,
              "--unsetenv", "PKEXEC_UID", *uid,
              "--setenv", "PATH", f"{self.stubs}:/usr/bin",
@@ -107,6 +112,34 @@ class TestFreeSpaceCommand(unittest.TestCase):
     def test_lock_in_use_kept(self):
         (self.pacman / "db.lck").touch()
         status, calls, _err = self.run_command("packages", hold_lock=True)
+        self.assertEqual(status, 3)
+        self.assertTrue((self.pacman / "db.lck").exists())
+        self.assertEqual(calls, [])
+
+    def test_concurrent_run_keeps_lock(self):
+        (self.pacman / "db.lck").touch()
+        # Another run holds the guard between its check and the pacman it
+        # starts, so this one waits instead of taking that lock for stale.
+        status, calls, _err = self.run_command(
+            "packages",
+            before="exec 7>/run/lock/big-recovery-pacman-unlock.lock; flock 7; "
+            "exec timeout 2 ",
+        )
+        self.assertEqual(status, 124)
+        self.assertTrue((self.pacman / "db.lck").exists())
+        self.assertEqual(calls, [])
+
+    def test_guard_only_root_opens(self):
+        status, _calls, _err = self.run_command("packages", before="umask 000; ")
+        self.assertEqual(status, 0)
+        guard = self.run_lock / "big-recovery-pacman-unlock.lock"
+        self.assertEqual(guard.stat().st_mode & 0o777, 0o600)
+
+    def test_queued_keyring_rebuild_keeps_lock(self):
+        (self.pacman / "db.lck").touch()
+        # A start job still waiting in the queue: the unit reads "inactive".
+        self.keyring_job = "1234"
+        status, calls, _err = self.run_command("packages")
         self.assertEqual(status, 3)
         self.assertTrue((self.pacman / "db.lck").exists())
         self.assertEqual(calls, [])

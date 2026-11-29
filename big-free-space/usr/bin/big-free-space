@@ -7,6 +7,8 @@
 set -euo pipefail
 export LC_ALL=C
 lock=/var/lib/pacman/db.lck
+# Shared by big-recovery's root-helper and big-free-space's command.
+unlock_guard=/run/lock/big-recovery-pacman-unlock.lock
 
 # kept: the same function as big-recovery's root-helper; each privileged
 # command stays one file, the one its polkit action names.
@@ -15,10 +17,29 @@ lock=/var/lib/pacman/db.lck
 # file while it rebuilds the keyring. Otherwise a lock left behind by an
 # interrupted update goes: it stops every later pacman.
 release_stale_lock() {
+	local umask_before state job
+	# Held until this command exits, so a second run waits for the pacman
+	# this one starts instead of failing on its lock. Only root may open the
+	# guard: flock needs no write access, so a readable file lets any
+	# account hold it.
+	umask_before=$(umask)
+	umask 077
+	exec 8>>"$unlock_guard" || {
+		echo "cannot open $unlock_guard" >&2
+		exit 1
+	}
+	umask "$umask_before"
+	flock -w 60 8 || {
+		echo "another program is changing the system" >&2
+		exit 3
+	}
 	[[ -e $lock ]] || return 0
-	# A oneshot unit reads "activating" while it works, never "active".
-	case $(systemctl show --property=ActiveState --value auto-unlock-pacman.service 2>/dev/null) in
-	"" | inactive | failed) ;;
+	# A oneshot unit reads "activating" while it works, never "active", and
+	# "inactive" with a Job while its start still waits in the queue.
+	state=$(systemctl show --property=ActiveState --value auto-unlock-pacman.service 2>/dev/null)
+	job=$(systemctl show --property=Job --value auto-unlock-pacman.service 2>/dev/null)
+	case $job:$state in
+	: | :inactive | :failed) ;;
 	*)
 		echo "another program is changing the system" >&2
 		exit 3
