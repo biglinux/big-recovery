@@ -362,12 +362,29 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.browsed = False
 
         def closed(ok: bool, _out: str, err: str) -> None:
-            if not ok:
-                # Still open, in use: the next close tries again.
-                self.browsed = True
-                self.fail(err)
+            if ok:
+                self.close()
                 return
-            self.close()
+            # Still in use, or the password was refused: the read-only
+            # mounts under /run go at the next start anyway.
+            dialog = Adw.AlertDialog(
+                heading=_("Close anyway?"),
+                body=_(
+                    "%s\n\nThe restore point closes by itself when the computer restarts."
+                )
+                % err,
+            )
+            dialog.add_response("cancel", _("Cancel"))
+            dialog.add_response("close", _("Close Anyway"))
+
+            def answered(_dialog: Adw.AlertDialog, response: str) -> None:
+                if response == "close":
+                    self.close()
+                else:
+                    self.browsed = True
+
+            dialog.connect("response", answered)
+            dialog.present(self)
 
         run(["unbrowse"], closed)
         return True
