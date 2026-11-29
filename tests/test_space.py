@@ -185,6 +185,19 @@ class TestTrash(unittest.TestCase):
             ["files", "info"],
         )
 
+    def test_empty_trash_leaves_a_linked_folder_alone(self):
+        # A drive's trash whose files folder links elsewhere, crafted or
+        # left by a sync tool, must not empty the folder it points to.
+        elsewhere = self.root / "home"
+        elsewhere.mkdir()
+        (elsewhere / "document").write_text("x", encoding="utf-8")
+        folder = self.root / ".Trash-1000"
+        folder.mkdir()
+        (folder / "files").symlink_to(elsewhere)
+        (folder / "info").symlink_to(elsewhere)
+        space.empty_trash([folder])
+        self.assertTrue((elsewhere / "document").exists())
+
 
 class TestLowSpace(unittest.TestCase):
     def test_low_space_limits(self):

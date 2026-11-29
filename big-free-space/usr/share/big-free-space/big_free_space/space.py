@@ -262,7 +262,9 @@ def empty_dir(path: Path) -> None:
         ):
             raise error
 
-    if not path.is_dir():
+    # A trash folder on another drive can link anywhere; only its own
+    # directory is emptied.
+    if not path.is_dir(follow_symlinks=False):
         return
     for entry in path.iterdir():
         if entry.is_dir() and not entry.is_symlink():
