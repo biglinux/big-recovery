@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:26-0300\n"
+"POT-Creation-Date: 2026-11-30 09:41-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -575,9 +575,10 @@ msgid ""
 "next\n"
 "                                      start, and /home with --home, or when "
 "NAME\n"
-"                                      has it and the /home option is on here "
-"or\n"
-"                                      in Timeshift\n"
+"                                      has it and the /home option of that "
+"system\n"
+"                                      is on, in these settings or in "
+"Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
 "  sizes [--json] [--device DEV]       the same for every restore point, from "
 "quotas\n"
@@ -836,6 +837,11 @@ msgstr "패키지를 설치하거나 제거하는 중입니다. 끝난 후에 �
 #, sh-printf-format
 msgid "Could not create a folder under %s; nothing was changed."
 msgstr "%s 아래에 폴더를 만들지 못했습니다. 아무것도 바꾸지 않았습니다."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not write the record of %s; nothing was changed."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "/home stays as it is; the system was restored."

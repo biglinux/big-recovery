@@ -294,8 +294,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.points: list[dict] = []
         self.sizes: dict[str, int | None] = {}
         self.pamac: dict | None = None
-        # big-btrfs-snapshot settings: owner, enabled, keep and home; empty
-        # with settings_error saying why when they cannot be read.
+        # big-btrfs-snapshot settings: owner, enabled, keep, home and
+        # restore_home; empty with settings_error saying why when they cannot
+        # be read.
         self.settings: dict = {}
         self.settings_error = ""
         # Settings changed on the settings page, saved when it closes.
@@ -943,10 +944,31 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             cancel.set_sensitive(False)
             go.set_child(Adw.Spinner())
 
-            def restored(ok: bool, _out: str, err: str) -> None:
+            def restored(ok: bool, out: str, err: str) -> None:
                 dialog.close()
+                # The restore hooks print what they left to do on stdout, in
+                # lines named for their package; stderr is the tool's own.
+                notes = "\n\n".join(
+                    [
+                        *(
+                            line
+                            for line in out.splitlines()
+                            if line.startswith("grub-btrfs-timeshift: ")
+                        ),
+                        *(
+                            line.removeprefix("big-btrfs-snapshot: ")
+                            for line in err.splitlines()
+                        ),
+                    ]
+                )
                 if not ok:
-                    self.fail(err)
+                    self.fail(notes)
+                elif notes:
+                    left = Adw.AlertDialog(
+                        heading=_("Restart to use the restored system."), body=notes
+                    )
+                    left.add_response("close", _("Close"))
+                    left.present(self)
                 self.reload()
 
             home_option = []

@@ -35,6 +35,8 @@ GRUB_CONFIG=/boot/grub/grub.cfg
 BROWSE=/run/big-btrfs-snapshot-files
 NAME_PATTERN='^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}$'
 LEVELS=(boot hourly daily weekly monthly)
+# Timeshift's /home option, in jq; its older key wins where it is still set.
+TIMESHIFT_HOME='if has("include_btrfs_home") then .include_btrfs_home else .include_btrfs_home_for_backup end'
 # Timeshift's own tag names; a snapshot carries them space separated.
 TAGS=("${LEVELS[@]}" ondemand)
 # A snapshot pins the blocks it shares; below this a write during the
@@ -72,8 +74,8 @@ usage() {
   restore NAME [--home|--no-home] [--device DEV]
                                       bring the system back to NAME at the next
                                       start, and /home with --home, or when NAME
-                                      has it and the /home option is on here or
-                                      in Timeshift
+                                      has it and the /home option of that system
+                                      is on, in these settings or in Timeshift
   size NAME [--json] [--device DEV]   the disk space removing NAME frees
   sizes [--json] [--device DEV]       the same for every restore point, from quotas
   browse NAME [--device DEV]          open the files of NAME read-only; prints where
@@ -115,7 +117,7 @@ read_timeshift_config() {
 		"daily \(on("schedule_daily")) \(.count_daily)",
 		"weekly \(on("schedule_weekly")) \(.count_weekly)",
 		"monthly \(on("schedule_monthly")) \(.count_monthly)",
-		"home \(on("include_btrfs_home_for_backup")) 0"
+		"home \(if ('"$TIMESHIFT_HOME"') == "true" then "yes" else "no" end) 0"
 	' "$TIMESHIFT_CONFIG") || fail 'Could not read %s.' "$TIMESHIFT_CONFIG"
 	enabled=()
 	while read -r level on count; do
@@ -162,7 +164,7 @@ write_config() {
 		| .schedule_daily = ($daily | flag) | .count_daily = $daily_keep
 		| .schedule_weekly = ($weekly | flag) | .count_weekly = $weekly_keep
 		| .schedule_monthly = ($monthly | flag) | .count_monthly = $monthly_keep
-		| .include_btrfs_home_for_backup = ($home | flag)
+		| .include_btrfs_home_for_backup = ($home | flag) | del(.include_btrfs_home)
 	' "$TIMESHIFT_CONFIG" || fail 'Could not write %s.' "$TIMESHIFT_CONFIG"
 	# The hourly check adds the start entry within the hour; a removed one must
 	# not take another restore point at the next start.
@@ -203,17 +205,21 @@ load_config() {
 }
 
 # The /home option, on in these settings or in Timeshift's: a restore then
-# brings /home back too. Settings it cannot read leave /home as it is.
+# brings /home back too. ROOT is where the system's settings are, empty for
+# the running one. Settings it cannot read leave /home as it is.
 home_option() {
+	local root=$1
+	local CONFIG=$root$CONFIG TIMESHIFT=$root$TIMESHIFT TIMESHIFT_CONFIG=$root$TIMESHIFT_CONFIG
+	# A subshell, so a settings file load_config refuses does not end the restore.
 	(
 		load_config
 		[[ $include_home == yes ]]
-	) || jq -e '.include_btrfs_home_for_backup == "true"' "$TIMESHIFT_CONFIG" >/dev/null 2>&1
+	) || jq -e "($TIMESHIFT_HOME) == \"true\"" "$TIMESHIFT_CONFIG" >/dev/null 2>&1
 }
 
 settings() {
 	local level restore_home=no
-	home_option && restore_home=yes
+	home_option '' && restore_home=yes
 	for level in "${LEVELS[@]}"; do
 		printf '%s %s %s\n' "$level" "${enabled[$level]:-no}" "${keep[$level]}"
 	done | jq -Rn --arg owner "$schedule_owner" --arg home "$include_home" \
@@ -642,9 +648,11 @@ run_restore_hooks() {
 	for hook in "$RESTORE_HOOKS"/*; do
 		[[ -f $hook && -x $hook ]] || continue
 		# The hook can be stopped even while this script ignores the signals.
+		# Its notes and its tools' progress go to stdout, so stderr holds only
+		# this script's own messages.
 		(
 			trap - INT TERM HUP
-			TS_SNAPSHOT_PATH=$1 exec "$hook"
+			TS_SNAPSHOT_PATH=$1 exec "$hook" 2>&1
 		) 9>&- || return 1
 	done
 	return 0
@@ -698,10 +706,17 @@ restore() {
 	when=$(date -d "@${created[$name]}" '+%Y-%m-%d %H:%M:%S')
 	# Where the replaced system goes, claimed before anything changes.
 	before=$(reserve_name) || fail 'Could not create a folder under %s; nothing was changed.' "$snapshots"
-
-	# From the first swap until the replaced system is in its place, an
-	# interruption would leave it where nothing records it.
+	# From its record until the replaced system is in its place, an
+	# interruption would leave a restore point with nothing in it, or the
+	# replaced system where nothing records it.
 	trap '' INT TERM HUP
+	# Timeshift's cleanup removes a folder with no record, which this one would
+	# be while the boot loader is reinstalled; one with a comment it keeps.
+	if ! write_info "$snapshots/$before" "$(name_time "$before")" ondemand "Before restoring '$when'"; then
+		rm -f "$snapshots/$before/info.json.new"
+		rmdir "$snapshots/$before"
+		fail 'Could not write the record of %s; nothing was changed.' "$before"
+	fi
 	for part in @ @home; do
 		[[ $part == @ || ($with_home == yes && -d $source/@home) ]] || continue
 		if ! swap_in "$source" "$part"; then
@@ -709,6 +724,7 @@ restore() {
 				warn '/home stays as it is; the system was restored.'
 				break
 			}
+			rm -f "$snapshots/$before/info.json"
 			rmdir "$snapshots/$before"
 			exit 1
 		fi
@@ -719,6 +735,7 @@ restore() {
 	sync -f "$top"
 	trap - INT TERM HUP
 
+	# The record again, now listing the subvolumes the restore moved in.
 	write_info "$snapshots/$before" "$(name_time "$before")" ondemand "Before restoring '$when'" ||
 		warn 'Could not write the record of %s.' "$before"
 	load_snapshots
@@ -1066,11 +1083,15 @@ delete)
 restore)
 	((${#targets[@]} == 1)) || fail 'Name the one restore point to bring back.'
 	[[ -n ${created[${targets[0]}]} ]] || fail 'There is no restore point %s.' "${targets[0]}"
-	# The settings of a live system say nothing about the disk it repairs.
+	# Started from a restore point, or for another disk, the settings that
+	# count are the installed system's, in its @. The command line, not the
+	# root's path: a restore moves the running root under the restore points.
 	if [[ -z $with_home ]]; then
 		with_home=no
+		settings_root=
+		[[ -n $device || $(</proc/cmdline) == *timeshift-btrfs/snapshots/* ]] && settings_root=$top/@
 		home=$snapshots/${targets[0]}/@home
-		[[ -z $device && -d $home && ! -L $home ]] && home_option && with_home=yes
+		[[ -d $home && ! -L $home ]] && home_option "$settings_root" && with_home=yes
 	fi
 	restore "${targets[0]}" "$with_home"
 	;;
