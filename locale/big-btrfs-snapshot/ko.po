@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 10:21-0300\n"
+"POT-Creation-Date: 2026-11-30 10:44-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -107,70 +107,70 @@ msgstr "%s 시점으로 되돌린 작업을 취소합니다"
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d hour"
 msgid_plural "Keeps %(count)d: back up to %(count)d hours"
-msgstr[0] ""
+msgstr[0] "%(count)d개 보관: 최대 %(count)d시간 전까지 되돌릴 수 있음"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d day"
 msgid_plural "Keeps %(count)d: back up to %(count)d days"
-msgstr[0] ""
+msgstr[0] "%(count)d개 보관: 최대 %(count)d일 전까지 되돌릴 수 있음"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d week"
 msgid_plural "Keeps %(count)d: back up to %(count)d weeks"
-msgstr[0] ""
+msgstr[0] "%(count)d개 보관: 최대 %(count)d주 전까지 되돌릴 수 있음"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d month"
 msgid_plural "Keeps %(count)d: back up to %(count)d months"
-msgstr[0] ""
+msgstr[0] "%(count)d개 보관: 최대 %(count)d개월 전까지 되돌릴 수 있음"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d startup"
 msgid_plural "Keeps the last %d startups"
-msgstr[0] ""
+msgstr[0] "최근 %d회 시작분 보관"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d startup"
 msgid_plural "You can go back up to %d startups"
-msgstr[0] ""
+msgstr[0] "최대 %d회 전 시작 시점까지 되돌릴 수 있습니다"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points on a schedule"
-msgstr ""
+msgstr "예약된 복원 지점 없음"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d hour"
 msgid_plural "You can go back up to %d hours"
-msgstr[0] ""
+msgstr[0] "최대 %d시간 전까지 되돌릴 수 있습니다"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d day"
 msgid_plural "You can go back up to %d days"
-msgstr[0] ""
+msgstr[0] "최대 %d일 전까지 되돌릴 수 있습니다"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d week"
 msgid_plural "You can go back up to %d weeks"
-msgstr[0] ""
+msgstr[0] "최대 %d주 전까지 되돌릴 수 있습니다"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d month"
 msgid_plural "You can go back up to %d months"
-msgstr[0] ""
+msgstr[0] "최대 %d개월 전까지 되돌릴 수 있습니다"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Restore Points (Snapshots)"
-msgstr ""
+msgstr "복원 지점(스냅샷)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
@@ -186,7 +186,7 @@ msgstr "지금 다시 시작"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway?"
-msgstr ""
+msgstr "그래도 닫으시겠습니까?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -195,6 +195,9 @@ msgid ""
 "\n"
 "The restore point closes by itself when the computer restarts."
 msgstr ""
+"%s\n"
+"\n"
+"복원 지점은 컴퓨터를 다시 시작하면 저절로 닫힙니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Cancel"
@@ -202,7 +205,7 @@ msgstr "취소"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway"
-msgstr ""
+msgstr "그래도 닫기"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore points are not available"
@@ -211,13 +214,13 @@ msgstr "복원 지점을 사용할 수 없습니다"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(points)s · %(size)s"
-msgstr ""
+msgstr "%(points)s · %(size)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%d restore point"
 msgid_plural "%d restore points"
-msgstr[0] ""
+msgstr[0] "복원 지점 %d개"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -249,77 +252,83 @@ msgstr "작동 방식"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
-msgstr ""
+msgstr "시작할 때"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every hour"
-msgstr ""
+msgstr "매시간"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every day"
-msgstr ""
+msgstr "매일"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every week"
-msgstr ""
+msgstr "매주"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every month"
-msgstr ""
+msgstr "매월"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "before every update"
-msgstr ""
+msgstr "업데이트하기 전마다"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points are made by themselves"
-msgstr ""
+msgstr "자동으로 만들어지는 복원 지점 없음"
 
 #. TRANSLATORS: %s lists when, e.g. "every day, before every update".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Automatic: %s"
-msgstr ""
+msgstr "자동: %s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "A restore point is a photo of the system: the programs, the updates and the "
 "settings of one moment."
 msgstr ""
+"복원 지점은 시스템의 사진과 같습니다. 한 시점의 프로그램, 업데이트, 설정을 담"
+"습니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How to use them"
-msgstr ""
+msgstr "사용 방법"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Made by themselves"
-msgstr ""
+msgstr "자동으로 만들어짐"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Before every update and at the times you choose. Or with “Create now”."
 msgstr ""
+"업데이트하기 전마다, 그리고 선택한 시간에 만들어집니다. “지금 만들기”로도 만"
+"들 수 있습니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Something went wrong?"
-msgstr ""
+msgstr "문제가 생겼나요?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For example after an update: choose a moment when the computer worked."
-msgstr ""
+msgstr "예를 들어 업데이트 후라면, 컴퓨터가 잘 작동하던 시점을 선택하십시오."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore and restart"
-msgstr ""
+msgstr "복원하고 다시 시작"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Click “Restore” and restart. The system as it is now becomes a restore "
 "point, so you can undo it."
 msgstr ""
+"“복원”을 누르고 다시 시작하십시오. 현재 상태의 시스템이 복원 지점이 되므로 되"
+"돌린 작업을 취소할 수 있습니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Good to know"
-msgstr ""
+msgstr "알아 두면 좋은 점"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Takes little space"
@@ -331,6 +340,8 @@ msgid ""
 "an update replaces 500 MB of programs, the restore point keeps those old 500 "
 "MB, not the whole system."
 msgstr ""
+"이후에 바뀌는 부분만 보관하므로 1초 만에 준비됩니다. 업데이트가 프로그램 "
+"500MB를 교체하면, 복원 지점은 시스템 전체가 아니라 이전의 500MB만 보관합니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "If the system does not start"
@@ -339,7 +350,7 @@ msgstr "시스템이 시작되지 않을 때"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points also appear in the menu shown when the computer turns on."
-msgstr ""
+msgstr "복원 지점은 컴퓨터를 켤 때 나타나는 메뉴에도 표시됩니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Your files"
@@ -351,16 +362,21 @@ msgid ""
 "point includes them and “Include my files (/home)” is on. As they are now, "
 "they are kept in a restore point."
 msgstr ""
+"문서, 사진, 다운로드(/home)는 복원 지점에 포함되어 있고 “내 파일 포함(/"
+"home)”이 켜져 있을 때만 함께 되돌아갑니다. 현재 상태의 파일은 복원 지점에 보"
+"관됩니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Not a copy on another disk"
-msgstr ""
+msgstr "다른 디스크의 사본이 아님"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points are on the same disk as the system: if the disk breaks, they "
 "are lost with it. Keep copies of important files on another disk."
 msgstr ""
+"복원 지점은 시스템과 같은 디스크에 있습니다. 디스크가 고장 나면 복원 지점도 "
+"함께 사라집니다. 중요한 파일은 다른 디스크에 사본을 보관하십시오."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How restore points work"
@@ -438,7 +454,7 @@ msgstr "내 파일도 되돌리기"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The files as they are now are kept in a restore point"
-msgstr ""
+msgstr "현재 상태의 파일은 복원 지점에 보관됩니다"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
@@ -468,66 +484,71 @@ msgid ""
 "Each restore point is a moment the system can go back to. More points reach "
 "further back and take more space; the oldest ones are removed by themselves."
 msgstr ""
+"각 복원 지점은 시스템을 되돌릴 수 있는 시점입니다. 지점이 많을수록 더 이전까"
+"지 되돌릴 수 있지만 공간을 더 차지합니다. 가장 오래된 지점은 자동으로 제거됩"
+"니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d update"
 msgid_plural "Keeps the last %d updates"
-msgstr[0] ""
+msgstr[0] "최근 업데이트 %d회분 보관"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "for up to %d day"
 msgid_plural "for up to %d days"
-msgstr[0] ""
+msgstr[0] "최대 %d일 동안"
 
 #. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(keeps)s, %(age)s"
-msgstr ""
+msgstr "%(keeps)s, %(age)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "The program manager saves the system right before it installs or updates "
 "programs."
 msgstr ""
+"프로그램 관리자가 프로그램을 설치하거나 업데이트하기 직전에 시스템을 저장합니"
+"다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One each time the computer starts."
-msgstr ""
+msgstr "컴퓨터를 시작할 때마다 하나씩 만듭니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every hour"
-msgstr ""
+msgstr "매시간"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For those who change the system all day. Takes more space."
-msgstr ""
+msgstr "시스템을 하루 종일 바꾸는 사용자에게 적합합니다. 공간을 더 차지합니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every day"
-msgstr ""
+msgstr "매일"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One a day. This is what we recommend."
-msgstr ""
+msgstr "하루에 하나. 권장하는 설정입니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every week"
-msgstr ""
+msgstr "매주"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was weeks ago."
-msgstr ""
+msgstr "몇 주 전 상태의 시스템을 보관합니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every month"
-msgstr ""
+msgstr "매월"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was months ago."
-msgstr ""
+msgstr "몇 달 전 상태의 시스템을 보관합니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Include my files (/home)"
@@ -539,22 +560,25 @@ msgid ""
 "space. Going back then brings them back too; you can turn that off when "
 "restoring."
 msgstr ""
+"복원 지점에 문서, 사진, 다운로드도 보관되어 공간을 훨씬 더 많이 차지합니다. "
+"이 경우 되돌리면 이 파일들도 함께 되돌아갑니다. 복원할 때 이 옵션을 끌 수 있"
+"습니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Automatic restore points"
-msgstr ""
+msgstr "자동 복원 지점"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Back"
-msgstr ""
+msgstr "뒤로"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep fewer"
-msgstr ""
+msgstr "더 적게 보관"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep more"
-msgstr ""
+msgstr "더 많이 보관"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
@@ -600,6 +624,35 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
+"사용법: big-btrfs-snapshot 명령\n"
+"\n"
+"  list [--json] [--device DEV]        복원 지점 목록\n"
+"  create [--comment 텍스트]           지금 하나 만들기\n"
+"  delete 이름... [--device DEV]       지정한 복원 지점 제거\n"
+"  restore 이름 [--home|--no-home] [--device DEV]\n"
+"                                      다음 시작 때 시스템을 이름 시점으로\n"
+"                                      되돌림. --home을 주거나, 이름에 /home"
+"이\n"
+"                                      있고 그 시스템의 /home 옵션이 이 설정\n"
+"                                      또는 Timeshift에서 켜져 있으면 /home"
+"도\n"
+"                                      되돌림\n"
+"  size 이름 [--json] [--device DEV]   이름을 제거하면 확보되는 디스크 공간\n"
+"  sizes [--json] [--device DEV]       모든 복원 지점의 같은 값, 쿼터 기준\n"
+"  browse 이름 [--device DEV]          이름의 파일을 읽기 전용으로 열고\n"
+"                                      위치를 출력\n"
+"  unbrowse                            browse로 연 복원 지점을 모두 닫기\n"
+"  set 종류=yes|no 종류-keep=N home=yes|no...\n"
+"                                      일정 변경. 종류는 boot, hourly, "
+"daily,\n"
+"                                      weekly, monthly 또는 Pamac이 업데이트\n"
+"                                      전마다 만드는 복원 지점인 update\n"
+"  settings                            일정과 만드는 주체를 JSON으로 출력\n"
+"  scheduled                           일정에 따라 만든 뒤 오래된 것 정리\n"
+"  prune                               일정에서 더 이상 보관하지 않는 것 제"
+"거\n"
+"\n"
+"--device는 라이브 시스템에서 설치된 시스템의 디스크를 지정합니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -619,7 +672,7 @@ msgstr "%s: 이해할 수 없는 줄입니다: %s"
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "%s stays mounted until the next start."
-msgstr ""
+msgstr "%s은(는) 다음에 시작할 때까지 마운트된 상태로 남습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "This system is not on btrfs, so it has no restore points of this kind."
@@ -672,6 +725,8 @@ msgid ""
 "Another big-btrfs-snapshot kept working for ten minutes; try again when it "
 "ends."
 msgstr ""
+"다른 big-btrfs-snapshot이 10분 동안 계속 작업 중이었습니다. 끝나면 다시 시도"
+"하십시오."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -839,7 +894,7 @@ msgstr "%s 아래에 폴더를 만들지 못했습니다. 아무것도 바꾸지
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not write the record of %s; nothing was changed."
-msgstr ""
+msgstr "%s의 기록을 쓰지 못했습니다. 아무것도 바꾸지 않았습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "/home stays as it is; the system was restored."
@@ -870,6 +925,8 @@ msgid ""
 "/home also goes back to that moment at the next start; its files as they are "
 "now stay in restore point %s."
 msgstr ""
+"다음에 시작하면 /home도 그 시점으로 돌아갑니다. 현재 상태의 파일은 복원 지점 "
+"%s에 남습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -947,7 +1004,7 @@ msgstr "%s은(는) 알 수 없는 설정입니다."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Pamac did not save %s."
-msgstr ""
+msgstr "Pamac이 %s을(를) 저장하지 않았습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Settings saved."
@@ -959,7 +1016,7 @@ msgstr "관리자 권한이 필요합니다. sudo로 실행하십시오."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another change to the settings did not end; try again."
-msgstr ""
+msgstr "다른 설정 변경이 끝나지 않았습니다. 다시 시도하십시오."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

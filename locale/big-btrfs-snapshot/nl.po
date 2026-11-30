@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 10:21-0300\n"
+"POT-Creation-Date: 2026-11-30 10:44-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -110,80 +110,80 @@ msgstr "Maakt het teruggaan naar %s ongedaan"
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d hour"
 msgid_plural "Keeps %(count)d: back up to %(count)d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Bewaart %(count)d: tot %(count)d uur terug"
+msgstr[1] "Bewaart %(count)d: tot %(count)d uur terug"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d day"
 msgid_plural "Keeps %(count)d: back up to %(count)d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Bewaart %(count)d: tot %(count)d dag terug"
+msgstr[1] "Bewaart %(count)d: tot %(count)d dagen terug"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d week"
 msgid_plural "Keeps %(count)d: back up to %(count)d weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Bewaart %(count)d: tot %(count)d week terug"
+msgstr[1] "Bewaart %(count)d: tot %(count)d weken terug"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d month"
 msgid_plural "Keeps %(count)d: back up to %(count)d months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Bewaart %(count)d: tot %(count)d maand terug"
+msgstr[1] "Bewaart %(count)d: tot %(count)d maanden terug"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d startup"
 msgid_plural "Keeps the last %d startups"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Bewaart de laatste %d opstart"
+msgstr[1] "Bewaart de laatste %d opstarts"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d startup"
 msgid_plural "You can go back up to %d startups"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "U kunt tot %d opstart teruggaan"
+msgstr[1] "U kunt tot %d opstarts teruggaan"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points on a schedule"
-msgstr ""
+msgstr "Geen herstelpunten volgens schema"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d hour"
 msgid_plural "You can go back up to %d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "U kunt tot %d uur teruggaan"
+msgstr[1] "U kunt tot %d uur teruggaan"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d day"
 msgid_plural "You can go back up to %d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "U kunt tot %d dag teruggaan"
+msgstr[1] "U kunt tot %d dagen teruggaan"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d week"
 msgid_plural "You can go back up to %d weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "U kunt tot %d week teruggaan"
+msgstr[1] "U kunt tot %d weken teruggaan"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d month"
 msgid_plural "You can go back up to %d months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "U kunt tot %d maand teruggaan"
+msgstr[1] "U kunt tot %d maanden teruggaan"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Restore Points (Snapshots)"
-msgstr ""
+msgstr "Herstelpunten (snapshots)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
@@ -199,7 +199,7 @@ msgstr "Nu herstarten"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway?"
-msgstr ""
+msgstr "Toch sluiten?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -208,6 +208,9 @@ msgid ""
 "\n"
 "The restore point closes by itself when the computer restarts."
 msgstr ""
+"%s\n"
+"\n"
+"Het herstelpunt sluit vanzelf wanneer de computer herstart."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Cancel"
@@ -215,7 +218,7 @@ msgstr "Annuleren"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway"
-msgstr ""
+msgstr "Toch sluiten"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore points are not available"
@@ -224,14 +227,14 @@ msgstr "Herstelpunten zijn niet beschikbaar"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(points)s · %(size)s"
-msgstr ""
+msgstr "%(points)s · %(size)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%d restore point"
 msgid_plural "%d restore points"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d herstelpunt"
+msgstr[1] "%d herstelpunten"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -263,77 +266,81 @@ msgstr "Hoe het werkt"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
-msgstr ""
+msgstr "bij het opstarten"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every hour"
-msgstr ""
+msgstr "elk uur"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every day"
-msgstr ""
+msgstr "elke dag"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every week"
-msgstr ""
+msgstr "elke week"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every month"
-msgstr ""
+msgstr "elke maand"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "before every update"
-msgstr ""
+msgstr "vóór elke update"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points are made by themselves"
-msgstr ""
+msgstr "Er worden geen herstelpunten vanzelf gemaakt"
 
 #. TRANSLATORS: %s lists when, e.g. "every day, before every update".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Automatic: %s"
-msgstr ""
+msgstr "Automatisch: %s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "A restore point is a photo of the system: the programs, the updates and the "
 "settings of one moment."
 msgstr ""
+"Een herstelpunt is een foto van het systeem: de programma's, de updates en "
+"de instellingen van één moment."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How to use them"
-msgstr ""
+msgstr "Zo gebruikt u ze"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Made by themselves"
-msgstr ""
+msgstr "Vanzelf gemaakt"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Before every update and at the times you choose. Or with “Create now”."
-msgstr ""
+msgstr "Vóór elke update en op de momenten die u kiest. Of met ‘Nu maken’."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Something went wrong?"
-msgstr ""
+msgstr "Ging er iets mis?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For example after an update: choose a moment when the computer worked."
-msgstr ""
+msgstr "Bijvoorbeeld na een update: kies een moment waarop de computer werkte."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore and restart"
-msgstr ""
+msgstr "Herstellen en herstarten"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Click “Restore” and restart. The system as it is now becomes a restore "
 "point, so you can undo it."
 msgstr ""
+"Klik op ‘Herstellen’ en herstart. Het huidige systeem wordt een herstelpunt, "
+"zodat u dit ongedaan kunt maken."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Good to know"
-msgstr ""
+msgstr "Goed om te weten"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Takes little space"
@@ -345,6 +352,9 @@ msgid ""
 "an update replaces 500 MB of programs, the restore point keeps those old 500 "
 "MB, not the whole system."
 msgstr ""
+"Een herstelpunt is in een seconde klaar, omdat het alleen bewaart wat daarna "
+"verandert. Als een update 500 MB aan programma's vervangt, bewaart het "
+"herstelpunt die oude 500 MB, niet het hele systeem."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "If the system does not start"
@@ -354,6 +364,8 @@ msgstr "Als het systeem niet start"
 msgid ""
 "Restore points also appear in the menu shown when the computer turns on."
 msgstr ""
+"Herstelpunten verschijnen ook in het menu dat te zien is wanneer de computer "
+"aangaat."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Your files"
@@ -365,16 +377,22 @@ msgid ""
 "point includes them and “Include my files (/home)” is on. As they are now, "
 "they are kept in a restore point."
 msgstr ""
+"Documenten, foto's en downloads (/home) gaan alleen mee terug als het "
+"herstelpunt ze bevat en ‘Mijn bestanden meenemen (/home)’ aan staat. Zoals "
+"ze nu zijn, worden ze in een herstelpunt bewaard."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Not a copy on another disk"
-msgstr ""
+msgstr "Geen kopie op een andere schijf"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points are on the same disk as the system: if the disk breaks, they "
 "are lost with it. Keep copies of important files on another disk."
 msgstr ""
+"Herstelpunten staan op dezelfde schijf als het systeem: als de schijf "
+"kapotgaat, gaan ze mee verloren. Bewaar kopieën van belangrijke bestanden op "
+"een andere schijf."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How restore points work"
@@ -452,7 +470,7 @@ msgstr "Ook mijn bestanden terugzetten"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The files as they are now are kept in a restore point"
-msgstr ""
+msgstr "De bestanden zoals ze nu zijn, worden in een herstelpunt bewaard"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
@@ -482,68 +500,73 @@ msgid ""
 "Each restore point is a moment the system can go back to. More points reach "
 "further back and take more space; the oldest ones are removed by themselves."
 msgstr ""
+"Elk herstelpunt is een moment waarnaar het systeem kan teruggaan. Meer "
+"punten gaan verder terug en nemen meer ruimte in; de oudste worden vanzelf "
+"verwijderd."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d update"
 msgid_plural "Keeps the last %d updates"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Bewaart de laatste %d update"
+msgstr[1] "Bewaart de laatste %d updates"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "for up to %d day"
 msgid_plural "for up to %d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "maximaal %d dag"
+msgstr[1] "maximaal %d dagen"
 
 #. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(keeps)s, %(age)s"
-msgstr ""
+msgstr "%(keeps)s, %(age)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "The program manager saves the system right before it installs or updates "
 "programs."
 msgstr ""
+"Het programmabeheer legt het systeem vast vlak voordat het programma's "
+"installeert of bijwerkt."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One each time the computer starts."
-msgstr ""
+msgstr "Eén bij elke start van de computer."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every hour"
-msgstr ""
+msgstr "Elk uur"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For those who change the system all day. Takes more space."
-msgstr ""
+msgstr "Voor wie het systeem de hele dag verandert. Neemt meer ruimte in."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every day"
-msgstr ""
+msgstr "Elke dag"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One a day. This is what we recommend."
-msgstr ""
+msgstr "Eén per dag. Dit raden we aan."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every week"
-msgstr ""
+msgstr "Elke week"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was weeks ago."
-msgstr ""
+msgstr "Bewaart het systeem zoals het weken geleden was."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every month"
-msgstr ""
+msgstr "Elke maand"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was months ago."
-msgstr ""
+msgstr "Bewaart het systeem zoals het maanden geleden was."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Include my files (/home)"
@@ -555,22 +578,25 @@ msgid ""
 "space. Going back then brings them back too; you can turn that off when "
 "restoring."
 msgstr ""
+"Herstelpunten bewaren dan ook documenten, foto's en downloads, en nemen veel "
+"meer ruimte in. Teruggaan zet die dan ook terug; u kunt dat bij het "
+"herstellen uitzetten."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Automatic restore points"
-msgstr ""
+msgstr "Automatische herstelpunten"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Back"
-msgstr ""
+msgstr "Terug"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep fewer"
-msgstr ""
+msgstr "Minder bewaren"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep more"
-msgstr ""
+msgstr "Meer bewaren"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
@@ -616,6 +642,49 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
+"Gebruik: big-btrfs-snapshot OPDRACHT\n"
+"\n"
+"  list [--json] [--device DEV]        de herstelpunten\n"
+"  create [--comment TEKST]            maak er nu een\n"
+"  delete NAAM... [--device DEV]       verwijder deze herstelpunten\n"
+"  restore NAAM [--home|--no-home] [--device DEV]\n"
+"                                      zet het systeem bij de volgende start\n"
+"                                      terug naar NAAM, en /home met --home, "
+"of\n"
+"                                      wanneer NAAM het bevat en de /home-"
+"optie\n"
+"                                      van dat systeem aan staat, in deze\n"
+"                                      instellingen of in Timeshift\n"
+"  size NAAM [--json] [--device DEV]   de schijfruimte die het verwijderen "
+"van\n"
+"                                      NAAM vrijmaakt\n"
+"  sizes [--json] [--device DEV]       hetzelfde voor elk herstelpunt, uit "
+"de\n"
+"                                      quota\n"
+"  browse NAAM [--device DEV]          open de bestanden van NAAM alleen-"
+"lezen;\n"
+"                                      toont waar\n"
+"  unbrowse                            sluit elk herstelpunt dat browse "
+"heeft\n"
+"                                      geopend\n"
+"  set SOORT=yes|no SOORT-keep=N home=yes|no...\n"
+"                                      wijzig het schema; SOORT is boot, "
+"hourly,\n"
+"                                      daily, weekly of monthly, of update "
+"voor\n"
+"                                      het herstelpunt dat Pamac vóór elke "
+"update\n"
+"                                      maakt\n"
+"  settings                            het schema en wie de punten maakt, "
+"als\n"
+"                                      JSON\n"
+"  scheduled                           maak wat het schema vraagt, ruim dan "
+"op\n"
+"  prune                               verwijder wat het schema niet meer "
+"bewaart\n"
+"\n"
+"--device geeft de schijf van een geïnstalleerd systeem aan, vanaf een\n"
+"live-systeem."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -635,7 +704,7 @@ msgstr "%s: deze regel wordt niet begrepen: %s"
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "%s stays mounted until the next start."
-msgstr ""
+msgstr "%s blijft gekoppeld tot de volgende start."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "This system is not on btrfs, so it has no restore points of this kind."
@@ -692,6 +761,8 @@ msgid ""
 "Another big-btrfs-snapshot kept working for ten minutes; try again when it "
 "ends."
 msgstr ""
+"Een andere big-btrfs-snapshot was tien minuten bezig; probeer het opnieuw "
+"wanneer die klaar is."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -864,7 +935,7 @@ msgstr "Kan geen map aanmaken onder %s; er is niets gewijzigd."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not write the record of %s; nothing was changed."
-msgstr ""
+msgstr "Kan de gegevens van %s niet schrijven; er is niets gewijzigd."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "/home stays as it is; the system was restored."
@@ -896,6 +967,8 @@ msgid ""
 "/home also goes back to that moment at the next start; its files as they are "
 "now stay in restore point %s."
 msgstr ""
+"/home gaat bij de volgende start ook terug naar dat moment; de bestanden "
+"zoals ze nu zijn, blijven in herstelpunt %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -975,7 +1048,7 @@ msgstr "%s is geen instelling die dit programma begrijpt."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Pamac did not save %s."
-msgstr ""
+msgstr "Pamac heeft %s niet opgeslagen."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Settings saved."
@@ -988,6 +1061,8 @@ msgstr "Hiervoor zijn beheerdersrechten nodig; voer het uit met sudo."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another change to the settings did not end; try again."
 msgstr ""
+"Een andere wijziging van de instellingen is niet voltooid; probeer het "
+"opnieuw."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

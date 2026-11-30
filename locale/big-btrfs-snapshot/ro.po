@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 10:21-0300\n"
+"POT-Creation-Date: 2026-11-30 10:44-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -114,90 +114,90 @@ msgstr "Anulează revenirea la starea din %s"
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d hour"
 msgid_plural "Keeps %(count)d: back up to %(count)d hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Păstrează %(count)d: până la %(count)d oră în urmă"
+msgstr[1] "Păstrează %(count)d: până la %(count)d ore în urmă"
+msgstr[2] "Păstrează %(count)d: până la %(count)d de ore în urmă"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d day"
 msgid_plural "Keeps %(count)d: back up to %(count)d days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Păstrează %(count)d: până la %(count)d zi în urmă"
+msgstr[1] "Păstrează %(count)d: până la %(count)d zile în urmă"
+msgstr[2] "Păstrează %(count)d: până la %(count)d de zile în urmă"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d week"
 msgid_plural "Keeps %(count)d: back up to %(count)d weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Păstrează %(count)d: până la %(count)d săptămână în urmă"
+msgstr[1] "Păstrează %(count)d: până la %(count)d săptămâni în urmă"
+msgstr[2] "Păstrează %(count)d: până la %(count)d de săptămâni în urmă"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d month"
 msgid_plural "Keeps %(count)d: back up to %(count)d months"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Păstrează %(count)d: până la %(count)d lună în urmă"
+msgstr[1] "Păstrează %(count)d: până la %(count)d luni în urmă"
+msgstr[2] "Păstrează %(count)d: până la %(count)d de luni în urmă"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d startup"
 msgid_plural "Keeps the last %d startups"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Păstrează %d pornire, cea mai recentă"
+msgstr[1] "Păstrează ultimele %d porniri"
+msgstr[2] "Păstrează ultimele %d de porniri"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d startup"
 msgid_plural "You can go back up to %d startups"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Puteți reveni cu până la %d pornire în urmă"
+msgstr[1] "Puteți reveni cu până la %d porniri în urmă"
+msgstr[2] "Puteți reveni cu până la %d de porniri în urmă"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points on a schedule"
-msgstr ""
+msgstr "Niciun punct de restaurare programat"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d hour"
 msgid_plural "You can go back up to %d hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Puteți reveni cu până la %d oră în urmă"
+msgstr[1] "Puteți reveni cu până la %d ore în urmă"
+msgstr[2] "Puteți reveni cu până la %d de ore în urmă"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d day"
 msgid_plural "You can go back up to %d days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Puteți reveni cu până la %d zi în urmă"
+msgstr[1] "Puteți reveni cu până la %d zile în urmă"
+msgstr[2] "Puteți reveni cu până la %d de zile în urmă"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d week"
 msgid_plural "You can go back up to %d weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Puteți reveni cu până la %d săptămână în urmă"
+msgstr[1] "Puteți reveni cu până la %d săptămâni în urmă"
+msgstr[2] "Puteți reveni cu până la %d de săptămâni în urmă"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d month"
 msgid_plural "You can go back up to %d months"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Puteți reveni cu până la %d lună în urmă"
+msgstr[1] "Puteți reveni cu până la %d luni în urmă"
+msgstr[2] "Puteți reveni cu până la %d de luni în urmă"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Restore Points (Snapshots)"
-msgstr ""
+msgstr "Puncte de restaurare (instantanee)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
@@ -213,7 +213,7 @@ msgstr "Repornește acum"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway?"
-msgstr ""
+msgstr "Închideți oricum?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -222,6 +222,9 @@ msgid ""
 "\n"
 "The restore point closes by itself when the computer restarts."
 msgstr ""
+"%s\n"
+"\n"
+"Punctul de restaurare se închide singur la repornirea calculatorului."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Cancel"
@@ -229,7 +232,7 @@ msgstr "Anulează"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway"
-msgstr ""
+msgstr "Închide oricum"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore points are not available"
@@ -238,15 +241,15 @@ msgstr "Punctele de restaurare nu sunt disponibile"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(points)s · %(size)s"
-msgstr ""
+msgstr "%(points)s · %(size)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%d restore point"
 msgid_plural "%d restore points"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d punct de restaurare"
+msgstr[1] "%d puncte de restaurare"
+msgstr[2] "%d de puncte de restaurare"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -279,77 +282,85 @@ msgstr "Cum funcționează"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
-msgstr ""
+msgstr "la pornire"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every hour"
-msgstr ""
+msgstr "la fiecare oră"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every day"
-msgstr ""
+msgstr "în fiecare zi"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every week"
-msgstr ""
+msgstr "în fiecare săptămână"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every month"
-msgstr ""
+msgstr "în fiecare lună"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "before every update"
-msgstr ""
+msgstr "înainte de fiecare actualizare"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points are made by themselves"
-msgstr ""
+msgstr "Nu se creează automat puncte de restaurare"
 
 #. TRANSLATORS: %s lists when, e.g. "every day, before every update".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Automatic: %s"
-msgstr ""
+msgstr "Automat: %s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "A restore point is a photo of the system: the programs, the updates and the "
 "settings of one moment."
 msgstr ""
+"Un punct de restaurare este o fotografie a sistemului: programele, "
+"actualizările și setările dintr-un anumit moment."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How to use them"
-msgstr ""
+msgstr "Cum le folosiți"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Made by themselves"
-msgstr ""
+msgstr "Se creează singure"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Before every update and at the times you choose. Or with “Create now”."
 msgstr ""
+"Înainte de fiecare actualizare și la momentele pe care le alegeți. Sau cu "
+"„Creează acum”."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Something went wrong?"
-msgstr ""
+msgstr "Ceva nu a mers bine?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For example after an update: choose a moment when the computer worked."
 msgstr ""
+"De exemplu, după o actualizare: alegeți un moment în care calculatorul "
+"funcționa."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore and restart"
-msgstr ""
+msgstr "Restaurați și reporniți"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Click “Restore” and restart. The system as it is now becomes a restore "
 "point, so you can undo it."
 msgstr ""
+"Faceți clic pe „Restaurează” și reporniți. Sistemul de acum devine un punct "
+"de restaurare, deci puteți anula operația."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Good to know"
-msgstr ""
+msgstr "Bine de știut"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Takes little space"
@@ -361,6 +372,9 @@ msgid ""
 "an update replaces 500 MB of programs, the restore point keeps those old 500 "
 "MB, not the whole system."
 msgstr ""
+"Este gata într-o secundă, pentru că păstrează doar ce se schimbă după aceea. "
+"Dacă o actualizare înlocuiește 500 MB de programe, punctul de restaurare "
+"păstrează acei 500 MB vechi, nu tot sistemul."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "If the system does not start"
@@ -370,6 +384,7 @@ msgstr "Dacă sistemul nu pornește"
 msgid ""
 "Restore points also appear in the menu shown when the computer turns on."
 msgstr ""
+"Punctele de restaurare apar și în meniul afișat la pornirea calculatorului."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Your files"
@@ -381,16 +396,23 @@ msgid ""
 "point includes them and “Include my files (/home)” is on. As they are now, "
 "they are kept in a restore point."
 msgstr ""
+"Documentele, fotografiile și descărcările (/home) revin și ele, dar numai "
+"dacă punctul de restaurare le include și opțiunea „Include fișierele mele (/"
+"home)” este activată. Așa cum sunt acum, se păstrează într-un punct de "
+"restaurare."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Not a copy on another disk"
-msgstr ""
+msgstr "Nu este o copie pe alt disc"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points are on the same disk as the system: if the disk breaks, they "
 "are lost with it. Keep copies of important files on another disk."
 msgstr ""
+"Punctele de restaurare se află pe același disc cu sistemul: dacă discul se "
+"strică, se pierd odată cu el. Păstrați copii ale fișierelor importante pe "
+"alt disc."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How restore points work"
@@ -468,7 +490,7 @@ msgstr "Readu și fișierele mele"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The files as they are now are kept in a restore point"
-msgstr ""
+msgstr "Fișierele de acum se păstrează într-un punct de restaurare"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
@@ -498,70 +520,75 @@ msgid ""
 "Each restore point is a moment the system can go back to. More points reach "
 "further back and take more space; the oldest ones are removed by themselves."
 msgstr ""
+"Fiecare punct de restaurare este un moment la care sistemul poate reveni. "
+"Mai multe puncte ajung mai departe în trecut și ocupă mai mult spațiu; cele "
+"mai vechi sunt eliminate automat."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d update"
 msgid_plural "Keeps the last %d updates"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Păstrează %d actualizare, cea mai recentă"
+msgstr[1] "Păstrează ultimele %d actualizări"
+msgstr[2] "Păstrează ultimele %d de actualizări"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "for up to %d day"
 msgid_plural "for up to %d days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "timp de cel mult %d zi"
+msgstr[1] "timp de cel mult %d zile"
+msgstr[2] "timp de cel mult %d de zile"
 
 #. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(keeps)s, %(age)s"
-msgstr ""
+msgstr "%(keeps)s, %(age)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "The program manager saves the system right before it installs or updates "
 "programs."
 msgstr ""
+"Managerul de programe salvează sistemul chiar înainte de a instala sau "
+"actualiza programe."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One each time the computer starts."
-msgstr ""
+msgstr "Unul la fiecare pornire a calculatorului."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every hour"
-msgstr ""
+msgstr "La fiecare oră"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For those who change the system all day. Takes more space."
-msgstr ""
+msgstr "Pentru cei care modifică sistemul toată ziua. Ocupă mai mult spațiu."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every day"
-msgstr ""
+msgstr "În fiecare zi"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One a day. This is what we recommend."
-msgstr ""
+msgstr "Unul pe zi. Aceasta este recomandarea noastră."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every week"
-msgstr ""
+msgstr "În fiecare săptămână"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was weeks ago."
-msgstr ""
+msgstr "Păstrează sistemul așa cum era acum câteva săptămâni."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every month"
-msgstr ""
+msgstr "În fiecare lună"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was months ago."
-msgstr ""
+msgstr "Păstrează sistemul așa cum era acum câteva luni."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Include my files (/home)"
@@ -573,22 +600,25 @@ msgid ""
 "space. Going back then brings them back too; you can turn that off when "
 "restoring."
 msgstr ""
+"Punctele de restaurare păstrează și documentele, fotografiile și "
+"descărcările și ocupă mult mai mult spațiu. La revenire, sunt readuse și "
+"ele; puteți dezactiva acest lucru la restaurare."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Automatic restore points"
-msgstr ""
+msgstr "Puncte de restaurare automate"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Back"
-msgstr ""
+msgstr "Înapoi"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep fewer"
-msgstr ""
+msgstr "Păstrează mai puține"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep more"
-msgstr ""
+msgstr "Păstrează mai multe"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
@@ -634,6 +664,47 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
+"Utilizare: big-btrfs-snapshot COMANDĂ\n"
+"\n"
+"  list [--json] [--device DEV]        punctele de restaurare\n"
+"  create [--comment TEXT]             creează unul acum\n"
+"  delete NUME... [--device DEV]       elimină aceste puncte de restaurare\n"
+"  restore NUME [--home|--no-home] [--device DEV]\n"
+"                                      readuce sistemul la NUME la "
+"următoarea\n"
+"                                      pornire, și /home cu --home, sau când "
+"NUME\n"
+"                                      îl conține și opțiunea /home a acelui\n"
+"                                      sistem este activată, în aceste setări "
+"sau\n"
+"                                      în Timeshift\n"
+"  size NUME [--json] [--device DEV]   spațiul de pe disc eliberat prin\n"
+"                                      eliminarea lui NUME\n"
+"  sizes [--json] [--device DEV]       la fel pentru fiecare punct de "
+"restaurare,\n"
+"                                      din cote\n"
+"  browse NUME [--device DEV]          deschide fișierele din NUME doar în\n"
+"                                      citire; afișează unde\n"
+"  unbrowse                            închide toate punctele de restaurare\n"
+"                                      deschise de browse\n"
+"  set TIP=yes|no TIP-keep=N home=yes|no...\n"
+"                                      schimbă programarea; TIP este boot,\n"
+"                                      hourly, daily, weekly sau monthly, "
+"sau\n"
+"                                      update pentru punctul de restaurare "
+"creat\n"
+"                                      de Pamac înainte de fiecare "
+"actualizare\n"
+"  settings                            programarea și cine creează punctele, "
+"ca\n"
+"                                      JSON\n"
+"  scheduled                           creează ce cere programarea, apoi "
+"face\n"
+"                                      curățenie\n"
+"  prune                               elimină ce programarea nu mai "
+"păstrează\n"
+"\n"
+"--device indică discul unui sistem instalat, de pe un sistem live."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -653,7 +724,7 @@ msgstr "%s: această linie nu poate fi interpretată: %s"
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "%s stays mounted until the next start."
-msgstr ""
+msgstr "%s rămâne montat până la următoarea pornire."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "This system is not on btrfs, so it has no restore points of this kind."
@@ -709,6 +780,8 @@ msgid ""
 "Another big-btrfs-snapshot kept working for ten minutes; try again when it "
 "ends."
 msgstr ""
+"Un alt big-btrfs-snapshot a lucrat timp de zece minute; încercați din nou "
+"după ce termină."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -882,7 +955,7 @@ msgstr "Nu s-a putut crea un dosar în %s; nu s-a schimbat nimic."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not write the record of %s; nothing was changed."
-msgstr ""
+msgstr "Nu s-a putut scrie înregistrarea pentru %s; nu s-a schimbat nimic."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "/home stays as it is; the system was restored."
@@ -913,6 +986,8 @@ msgid ""
 "/home also goes back to that moment at the next start; its files as they are "
 "now stay in restore point %s."
 msgstr ""
+"Și /home revine la acel moment la următoarea pornire; fișierele sale de acum "
+"rămân în punctul de restaurare %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -994,7 +1069,7 @@ msgstr "%s nu este o setare pe care acest program o înțelege."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Pamac did not save %s."
-msgstr ""
+msgstr "Pamac nu a salvat %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Settings saved."
@@ -1006,7 +1081,7 @@ msgstr "Este nevoie de drepturi de administrator; rulați cu sudo."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another change to the settings did not end; try again."
-msgstr ""
+msgstr "O altă modificare a setărilor nu s-a încheiat; încercați din nou."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

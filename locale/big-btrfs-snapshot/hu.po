@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 10:21-0300\n"
+"POT-Creation-Date: 2026-11-30 10:44-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -110,80 +110,80 @@ msgstr "Visszavonja a visszatérést erre az időpontra: %s"
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d hour"
 msgid_plural "Keeps %(count)d: back up to %(count)d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d marad meg: legfeljebb %(count)d órára visszamenőleg"
+msgstr[1] "%(count)d marad meg: legfeljebb %(count)d órára visszamenőleg"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d day"
 msgid_plural "Keeps %(count)d: back up to %(count)d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d marad meg: legfeljebb %(count)d napra visszamenőleg"
+msgstr[1] "%(count)d marad meg: legfeljebb %(count)d napra visszamenőleg"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d week"
 msgid_plural "Keeps %(count)d: back up to %(count)d weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d marad meg: legfeljebb %(count)d hétre visszamenőleg"
+msgstr[1] "%(count)d marad meg: legfeljebb %(count)d hétre visszamenőleg"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d month"
 msgid_plural "Keeps %(count)d: back up to %(count)d months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d marad meg: legfeljebb %(count)d hónapra visszamenőleg"
+msgstr[1] "%(count)d marad meg: legfeljebb %(count)d hónapra visszamenőleg"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d startup"
 msgid_plural "Keeps the last %d startups"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Az utolsó %d indítást őrzi meg"
+msgstr[1] "Az utolsó %d indítást őrzi meg"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d startup"
 msgid_plural "You can go back up to %d startups"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Legfeljebb %d indítással korábbra térhet vissza"
+msgstr[1] "Legfeljebb %d indítással korábbra térhet vissza"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points on a schedule"
-msgstr ""
+msgstr "Nincsenek ütemezett visszaállítási pontok"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d hour"
 msgid_plural "You can go back up to %d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Legfeljebb %d órával korábbra térhet vissza"
+msgstr[1] "Legfeljebb %d órával korábbra térhet vissza"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d day"
 msgid_plural "You can go back up to %d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Legfeljebb %d nappal korábbra térhet vissza"
+msgstr[1] "Legfeljebb %d nappal korábbra térhet vissza"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d week"
 msgid_plural "You can go back up to %d weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Legfeljebb %d héttel korábbra térhet vissza"
+msgstr[1] "Legfeljebb %d héttel korábbra térhet vissza"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d month"
 msgid_plural "You can go back up to %d months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Legfeljebb %d hónappal korábbra térhet vissza"
+msgstr[1] "Legfeljebb %d hónappal korábbra térhet vissza"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Restore Points (Snapshots)"
-msgstr ""
+msgstr "Visszaállítási pontok (pillanatképek)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
@@ -199,7 +199,7 @@ msgstr "Újraindítás most"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway?"
-msgstr ""
+msgstr "Mindenképp bezárja?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -208,6 +208,9 @@ msgid ""
 "\n"
 "The restore point closes by itself when the computer restarts."
 msgstr ""
+"%s\n"
+"\n"
+"A visszaállítási pont magától bezárul, amikor a számítógép újraindul."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Cancel"
@@ -215,7 +218,7 @@ msgstr "Mégse"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway"
-msgstr ""
+msgstr "Bezárás mindenképp"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore points are not available"
@@ -224,14 +227,14 @@ msgstr "A visszaállítási pontok nem érhetők el"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(points)s · %(size)s"
-msgstr ""
+msgstr "%(points)s · %(size)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%d restore point"
 msgid_plural "%d restore points"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d visszaállítási pont"
+msgstr[1] "%d visszaállítási pont"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -265,77 +268,86 @@ msgstr "Hogyan működik"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
-msgstr ""
+msgstr "indításkor"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every hour"
-msgstr ""
+msgstr "óránként"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every day"
-msgstr ""
+msgstr "naponta"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every week"
-msgstr ""
+msgstr "hetente"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every month"
-msgstr ""
+msgstr "havonta"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "before every update"
-msgstr ""
+msgstr "minden frissítés előtt"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points are made by themselves"
-msgstr ""
+msgstr "Nem készülnek automatikusan visszaállítási pontok"
 
 #. TRANSLATORS: %s lists when, e.g. "every day, before every update".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Automatic: %s"
-msgstr ""
+msgstr "Automatikusan: %s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "A restore point is a photo of the system: the programs, the updates and the "
 "settings of one moment."
 msgstr ""
+"A visszaállítási pont olyan, mint egy fénykép a rendszerről: a programok, a "
+"frissítések és a beállítások egy adott pillanatban."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How to use them"
-msgstr ""
+msgstr "Hogyan használja őket"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Made by themselves"
-msgstr ""
+msgstr "Maguktól készülnek"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Before every update and at the times you choose. Or with “Create now”."
 msgstr ""
+"Minden frissítés előtt és az Ön által választott időpontokban. Vagy a "
+"„Létrehozás most” gombbal."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Something went wrong?"
-msgstr ""
+msgstr "Valami elromlott?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For example after an update: choose a moment when the computer worked."
 msgstr ""
+"Például egy frissítés után: válasszon egy olyan időpontot, amikor a "
+"számítógép még működött."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore and restart"
-msgstr ""
+msgstr "Visszaállítás és újraindítás"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Click “Restore” and restart. The system as it is now becomes a restore "
 "point, so you can undo it."
 msgstr ""
+"Kattintson a „Visszaállítás” gombra, és indítsa újra a számítógépet. A "
+"rendszer jelenlegi állapota visszaállítási ponttá válik, így ezt is "
+"visszavonhatja."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Good to know"
-msgstr ""
+msgstr "Jó tudni"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Takes little space"
@@ -347,6 +359,9 @@ msgid ""
 "an update replaces 500 MB of programs, the restore point keeps those old 500 "
 "MB, not the whole system."
 msgstr ""
+"Egy pillanat alatt elkészül, mert csak azt őrzi meg, ami utána megváltozik. "
+"Ha egy frissítés 500 MB programot lecserél, a visszaállítási pont ezt a régi "
+"500 MB-ot őrzi meg, nem az egész rendszert."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "If the system does not start"
@@ -356,6 +371,8 @@ msgstr "Ha a rendszer nem indul el"
 msgid ""
 "Restore points also appear in the menu shown when the computer turns on."
 msgstr ""
+"A visszaállítási pontok a számítógép bekapcsolásakor megjelenő menüben is "
+"láthatók."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Your files"
@@ -367,16 +384,23 @@ msgid ""
 "point includes them and “Include my files (/home)” is on. As they are now, "
 "they are kept in a restore point."
 msgstr ""
+"A dokumentumok, fényképek és letöltések (/home) csak akkor állnak vissza, ha "
+"a visszaállítási pont tartalmazza őket, és a „Fájljaim belefoglalása (/"
+"home)” be van kapcsolva. Jelenlegi állapotuk egy visszaállítási pontban "
+"megmarad."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Not a copy on another disk"
-msgstr ""
+msgstr "Nem másolat egy másik lemezen"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points are on the same disk as the system: if the disk breaks, they "
 "are lost with it. Keep copies of important files on another disk."
 msgstr ""
+"A visszaállítási pontok ugyanazon a lemezen vannak, mint a rendszer: ha a "
+"lemez tönkremegy, velük együtt elvesznek. A fontos fájlokról tartson "
+"másolatot egy másik lemezen."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How restore points work"
@@ -454,7 +478,7 @@ msgstr "A fájljaim visszaállítása is"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The files as they are now are kept in a restore point"
-msgstr ""
+msgstr "A fájlok jelenlegi állapota egy visszaállítási pontban megmarad"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
@@ -484,68 +508,73 @@ msgid ""
 "Each restore point is a moment the system can go back to. More points reach "
 "further back and take more space; the oldest ones are removed by themselves."
 msgstr ""
+"Minden visszaállítási pont egy pillanat, amelyre a rendszer visszatérhet. "
+"Több pont messzebbre nyúlik vissza, és több helyet foglal; a legrégebbiek "
+"maguktól törlődnek."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d update"
 msgid_plural "Keeps the last %d updates"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Az utolsó %d frissítést őrzi meg"
+msgstr[1] "Az utolsó %d frissítést őrzi meg"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "for up to %d day"
 msgid_plural "for up to %d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "legfeljebb %d napig"
+msgstr[1] "legfeljebb %d napig"
 
 #. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(keeps)s, %(age)s"
-msgstr ""
+msgstr "%(keeps)s, %(age)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "The program manager saves the system right before it installs or updates "
 "programs."
 msgstr ""
+"A programkezelő közvetlenül a programok telepítése vagy frissítése előtt "
+"menti a rendszert."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One each time the computer starts."
-msgstr ""
+msgstr "A számítógép minden indításakor egy."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every hour"
-msgstr ""
+msgstr "Óránként"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For those who change the system all day. Takes more space."
-msgstr ""
+msgstr "Azoknak, akik egész nap módosítják a rendszert. Több helyet foglal."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every day"
-msgstr ""
+msgstr "Naponta"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One a day. This is what we recommend."
-msgstr ""
+msgstr "Naponta egy. Ezt javasoljuk."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every week"
-msgstr ""
+msgstr "Hetente"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was weeks ago."
-msgstr ""
+msgstr "Megőrzi a rendszert olyannak, amilyen hetekkel ezelőtt volt."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every month"
-msgstr ""
+msgstr "Havonta"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was months ago."
-msgstr ""
+msgstr "Megőrzi a rendszert olyannak, amilyen hónapokkal ezelőtt volt."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Include my files (/home)"
@@ -557,22 +586,25 @@ msgid ""
 "space. Going back then brings them back too; you can turn that off when "
 "restoring."
 msgstr ""
+"A visszaállítási pontok ekkor a dokumentumokat, fényképeket és letöltéseket "
+"is megőrzik, és sokkal több helyet foglalnak. Visszatéréskor ezek is "
+"visszaállnak; ezt visszaállításkor kikapcsolhatja."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Automatic restore points"
-msgstr ""
+msgstr "Automatikus visszaállítási pontok"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Back"
-msgstr ""
+msgstr "Vissza"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep fewer"
-msgstr ""
+msgstr "Kevesebb pont megőrzése"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep more"
-msgstr ""
+msgstr "Több pont megőrzése"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
@@ -618,6 +650,51 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
+"Használat: big-btrfs-snapshot PARANCS\n"
+"\n"
+"  list [--json] [--device DEV]        a visszaállítási pontok listája\n"
+"  create [--comment SZÖVEG]           egy pont létrehozása most\n"
+"  delete NÉV... [--device DEV]        ezen visszaállítási pontok "
+"eltávolítása\n"
+"  restore NÉV [--home|--no-home] [--device DEV]\n"
+"                                      a rendszer visszaállítása NÉV "
+"állapotára a\n"
+"                                      következő indításkor, a /home-é pedig\n"
+"                                      --home esetén, vagy ha NÉV "
+"tartalmazza, és\n"
+"                                      annak a rendszernek a /home beállítása "
+"be\n"
+"                                      van kapcsolva, ezekben a "
+"beállításokban\n"
+"                                      vagy a Timeshiftben\n"
+"  size NÉV [--json] [--device DEV]    a NÉV eltávolításával felszabaduló\n"
+"                                      lemezterület\n"
+"  sizes [--json] [--device DEV]       ugyanez minden visszaállítási pontra, "
+"a\n"
+"                                      kvóták alapján\n"
+"  browse NÉV [--device DEV]           NÉV fájljainak megnyitása csak "
+"olvasásra;\n"
+"                                      kiírja, hol\n"
+"  unbrowse                            a browse által megnyitott összes\n"
+"                                      visszaállítási pont bezárása\n"
+"  set TÍPUS=yes|no TÍPUS-keep=N home=yes|no...\n"
+"                                      az ütemezés módosítása; a TÍPUS lehet\n"
+"                                      boot, hourly, daily, weekly vagy "
+"monthly,\n"
+"                                      illetve update a Pamac által minden\n"
+"                                      frissítés előtt készített "
+"visszaállítási\n"
+"                                      ponthoz\n"
+"  settings                            az ütemezés és az, hogy ki készíti a\n"
+"                                      pontokat, JSON formátumban\n"
+"  scheduled                           az ütemezés szerinti pontok "
+"elkészítése,\n"
+"                                      majd a felesleg törlése\n"
+"  prune                               annak eltávolítása, amit az ütemezés "
+"már\n"
+"                                      nem őriz meg\n"
+"\n"
+"A --device egy telepített rendszer lemezét adja meg, live rendszerből."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -637,7 +714,7 @@ msgstr "%s: ez a sor nem értelmezhető: %s"
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "%s stays mounted until the next start."
-msgstr ""
+msgstr "A(z) %s a következő indításig csatolva marad."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "This system is not on btrfs, so it has no restore points of this kind."
@@ -693,6 +770,8 @@ msgid ""
 "Another big-btrfs-snapshot kept working for ten minutes; try again when it "
 "ends."
 msgstr ""
+"Egy másik big-btrfs-snapshot tíz percig futott; próbálja újra, ha "
+"befejeződött."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -870,7 +949,7 @@ msgstr "Nem sikerült mappát létrehozni itt: %s; semmi sem változott."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not write the record of %s; nothing was changed."
-msgstr ""
+msgstr "Nem sikerült megírni a(z) %s adatait; semmi sem változott."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "/home stays as it is; the system was restored."
@@ -901,6 +980,8 @@ msgid ""
 "/home also goes back to that moment at the next start; its files as they are "
 "now stay in restore point %s."
 msgstr ""
+"A /home is visszaáll arra a pillanatra a következő indításkor; jelenlegi "
+"fájljai a(z) %s visszaállítási pontban maradnak."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -986,7 +1067,7 @@ msgstr "A(z) %s nem olyan beállítás, amelyet ez a program ismer."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Pamac did not save %s."
-msgstr ""
+msgstr "A Pamac nem mentette el a(z) %s beállítást."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Settings saved."
@@ -998,7 +1079,7 @@ msgstr "Ehhez rendszergazdai jogok kellenek; futtassa a sudo használatával."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another change to the settings did not end; try again."
-msgstr ""
+msgstr "A beállítások egy másik módosítása nem fejeződött be; próbálja újra."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

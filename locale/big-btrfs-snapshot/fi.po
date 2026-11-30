@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 10:21-0300\n"
+"POT-Creation-Date: 2026-11-30 10:44-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -110,80 +110,80 @@ msgstr "Kumoaa palautuksen ajankohtaan %s"
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d hour"
 msgid_plural "Keeps %(count)d: back up to %(count)d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Säilyttää %(count)d: enintään %(count)d tunti taaksepäin"
+msgstr[1] "Säilyttää %(count)d: enintään %(count)d tuntia taaksepäin"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d day"
 msgid_plural "Keeps %(count)d: back up to %(count)d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Säilyttää %(count)d: enintään %(count)d päivä taaksepäin"
+msgstr[1] "Säilyttää %(count)d: enintään %(count)d päivää taaksepäin"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d week"
 msgid_plural "Keeps %(count)d: back up to %(count)d weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Säilyttää %(count)d: enintään %(count)d viikko taaksepäin"
+msgstr[1] "Säilyttää %(count)d: enintään %(count)d viikkoa taaksepäin"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d month"
 msgid_plural "Keeps %(count)d: back up to %(count)d months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Säilyttää %(count)d: enintään %(count)d kuukausi taaksepäin"
+msgstr[1] "Säilyttää %(count)d: enintään %(count)d kuukautta taaksepäin"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d startup"
 msgid_plural "Keeps the last %d startups"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Säilyttää viimeisimmän %d käynnistyksen"
+msgstr[1] "Säilyttää %d viimeisintä käynnistystä"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d startup"
 msgid_plural "You can go back up to %d startups"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Voit palata enintään %d käynnistys taaksepäin"
+msgstr[1] "Voit palata enintään %d käynnistystä taaksepäin"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points on a schedule"
-msgstr ""
+msgstr "Ei ajastettuja palautuspisteitä"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d hour"
 msgid_plural "You can go back up to %d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Voit palata enintään %d tunti taaksepäin"
+msgstr[1] "Voit palata enintään %d tuntia taaksepäin"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d day"
 msgid_plural "You can go back up to %d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Voit palata enintään %d päivä taaksepäin"
+msgstr[1] "Voit palata enintään %d päivää taaksepäin"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d week"
 msgid_plural "You can go back up to %d weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Voit palata enintään %d viikko taaksepäin"
+msgstr[1] "Voit palata enintään %d viikkoa taaksepäin"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d month"
 msgid_plural "You can go back up to %d months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Voit palata enintään %d kuukausi taaksepäin"
+msgstr[1] "Voit palata enintään %d kuukautta taaksepäin"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Restore Points (Snapshots)"
-msgstr ""
+msgstr "Palautuspisteet (tilannevedokset)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
@@ -199,7 +199,7 @@ msgstr "Käynnistä uudelleen nyt"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway?"
-msgstr ""
+msgstr "Suljetaanko silti?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -208,6 +208,9 @@ msgid ""
 "\n"
 "The restore point closes by itself when the computer restarts."
 msgstr ""
+"%s\n"
+"\n"
+"Palautuspiste sulkeutuu itsestään, kun tietokone käynnistetään uudelleen."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Cancel"
@@ -215,7 +218,7 @@ msgstr "Peru"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway"
-msgstr ""
+msgstr "Sulje silti"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore points are not available"
@@ -224,14 +227,14 @@ msgstr "Palautuspisteet eivät ole käytettävissä"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(points)s · %(size)s"
-msgstr ""
+msgstr "%(points)s · %(size)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%d restore point"
 msgid_plural "%d restore points"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d palautuspiste"
+msgstr[1] "%d palautuspistettä"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -263,77 +266,84 @@ msgstr "Miten se toimii"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
-msgstr ""
+msgstr "käynnistyksessä"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every hour"
-msgstr ""
+msgstr "joka tunti"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every day"
-msgstr ""
+msgstr "joka päivä"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every week"
-msgstr ""
+msgstr "joka viikko"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every month"
-msgstr ""
+msgstr "joka kuukausi"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "before every update"
-msgstr ""
+msgstr "ennen jokaista päivitystä"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points are made by themselves"
-msgstr ""
+msgstr "Palautuspisteitä ei luoda automaattisesti"
 
 #. TRANSLATORS: %s lists when, e.g. "every day, before every update".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Automatic: %s"
-msgstr ""
+msgstr "Automaattisesti: %s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "A restore point is a photo of the system: the programs, the updates and the "
 "settings of one moment."
 msgstr ""
+"Palautuspiste on valokuva järjestelmästä: ohjelmat, päivitykset ja asetukset "
+"yhdeltä hetkeltä."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How to use them"
-msgstr ""
+msgstr "Näin käytät niitä"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Made by themselves"
-msgstr ""
+msgstr "Syntyvät itsestään"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Before every update and at the times you choose. Or with “Create now”."
 msgstr ""
+"Ennen jokaista päivitystä ja valitsemiisi aikoihin. Tai valitsemalla ”Luo "
+"nyt”."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Something went wrong?"
-msgstr ""
+msgstr "Menikö jokin pieleen?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For example after an update: choose a moment when the computer worked."
 msgstr ""
+"Esimerkiksi päivityksen jälkeen: valitse hetki, jolloin tietokone toimi."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore and restart"
-msgstr ""
+msgstr "Palauta ja käynnistä uudelleen"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Click “Restore” and restart. The system as it is now becomes a restore "
 "point, so you can undo it."
 msgstr ""
+"Napsauta ”Palauta” ja käynnistä uudelleen. Nykyisestä järjestelmästä tulee "
+"palautuspiste, joten voit kumota palautuksen."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Good to know"
-msgstr ""
+msgstr "Hyvä tietää"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Takes little space"
@@ -345,6 +355,9 @@ msgid ""
 "an update replaces 500 MB of programs, the restore point keeps those old 500 "
 "MB, not the whole system."
 msgstr ""
+"Palautuspiste on valmis sekunnissa, koska se säilyttää vain sen, mikä "
+"muuttuu jälkeenpäin. Jos päivitys korvaa 500 Mt ohjelmia, palautuspiste "
+"säilyttää nuo vanhat 500 Mt, ei koko järjestelmää."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "If the system does not start"
@@ -354,6 +367,8 @@ msgstr "Jos järjestelmä ei käynnisty"
 msgid ""
 "Restore points also appear in the menu shown when the computer turns on."
 msgstr ""
+"Palautuspisteet näkyvät myös valikossa, joka näytetään, kun tietokone "
+"käynnistyy."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Your files"
@@ -365,16 +380,21 @@ msgid ""
 "point includes them and “Include my files (/home)” is on. As they are now, "
 "they are kept in a restore point."
 msgstr ""
+"Asiakirjat, valokuvat ja lataukset (/home) palautuvat myös vain, jos "
+"palautuspiste sisältää ne ja ”Sisällytä tiedostoni (/home)” on päällä. "
+"Nykyisessä tilassaan ne säilytetään palautuspisteessä."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Not a copy on another disk"
-msgstr ""
+msgstr "Ei kopio toisella levyllä"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points are on the same disk as the system: if the disk breaks, they "
 "are lost with it. Keep copies of important files on another disk."
 msgstr ""
+"Palautuspisteet ovat samalla levyllä kuin järjestelmä: jos levy hajoaa, ne "
+"menetetään sen mukana. Pidä tärkeistä tiedostoista kopiot toisella levyllä."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How restore points work"
@@ -452,7 +472,7 @@ msgstr "Palauta myös tiedostoni"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The files as they are now are kept in a restore point"
-msgstr ""
+msgstr "Tiedostot säilytetään nykyisessä tilassaan palautuspisteessä"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
@@ -482,68 +502,73 @@ msgid ""
 "Each restore point is a moment the system can go back to. More points reach "
 "further back and take more space; the oldest ones are removed by themselves."
 msgstr ""
+"Jokainen palautuspiste on hetki, johon järjestelmä voi palata. Useampi piste "
+"ulottuu kauemmas taaksepäin ja vie enemmän tilaa; vanhimmat poistuvat "
+"itsestään."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d update"
 msgid_plural "Keeps the last %d updates"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Säilyttää viimeisimmän %d päivityksen"
+msgstr[1] "Säilyttää %d viimeisintä päivitystä"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "for up to %d day"
 msgid_plural "for up to %d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "enintään %d päivän ajan"
+msgstr[1] "enintään %d päivän ajan"
 
 #. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(keeps)s, %(age)s"
-msgstr ""
+msgstr "%(keeps)s, %(age)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "The program manager saves the system right before it installs or updates "
 "programs."
 msgstr ""
+"Ohjelmien hallinta tallentaa järjestelmän juuri ennen kuin se asentaa tai "
+"päivittää ohjelmia."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One each time the computer starts."
-msgstr ""
+msgstr "Yksi aina, kun tietokone käynnistyy."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every hour"
-msgstr ""
+msgstr "Joka tunti"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For those who change the system all day. Takes more space."
-msgstr ""
+msgstr "Niille, jotka muuttavat järjestelmää koko päivän. Vie enemmän tilaa."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every day"
-msgstr ""
+msgstr "Joka päivä"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One a day. This is what we recommend."
-msgstr ""
+msgstr "Yksi päivässä. Tätä suosittelemme."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every week"
-msgstr ""
+msgstr "Joka viikko"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was weeks ago."
-msgstr ""
+msgstr "Säilyttää järjestelmän sellaisena kuin se oli viikkoja sitten."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every month"
-msgstr ""
+msgstr "Joka kuukausi"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was months ago."
-msgstr ""
+msgstr "Säilyttää järjestelmän sellaisena kuin se oli kuukausia sitten."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Include my files (/home)"
@@ -555,22 +580,25 @@ msgid ""
 "space. Going back then brings them back too; you can turn that off when "
 "restoring."
 msgstr ""
+"Palautuspisteet säilyttävät silloin myös asiakirjat, valokuvat ja lataukset "
+"ja vievät paljon enemmän tilaa. Palaaminen tuo silloin nekin takaisin; voit "
+"ottaa tämän pois päältä palauttaessasi."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Automatic restore points"
-msgstr ""
+msgstr "Automaattiset palautuspisteet"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Back"
-msgstr ""
+msgstr "Takaisin"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep fewer"
-msgstr ""
+msgstr "Säilytä vähemmän"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep more"
-msgstr ""
+msgstr "Säilytä enemmän"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
@@ -616,6 +644,46 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
+"Käyttö: big-btrfs-snapshot KOMENTO\n"
+"\n"
+"  list [--json] [--device DEV]        palautuspisteet\n"
+"  create [--comment TEKSTI]           luo palautuspiste nyt\n"
+"  delete NIMI... [--device DEV]       poista nämä palautuspisteet\n"
+"  restore NIMI [--home|--no-home] [--device DEV]\n"
+"                                      palauta järjestelmä pisteeseen NIMI\n"
+"                                      seuraavassa käynnistyksessä, ja /home\n"
+"                                      valitsimella --home tai kun NIMI "
+"sisältää\n"
+"                                      sen ja kyseisen järjestelmän /home-"
+"asetus\n"
+"                                      on päällä näissä asetuksissa tai\n"
+"                                      Timeshiftissä\n"
+"  size NIMI [--json] [--device DEV]   levytila, jonka pisteen NIMI "
+"poistaminen\n"
+"                                      vapauttaa\n"
+"  sizes [--json] [--device DEV]       sama jokaiselle palautuspisteelle\n"
+"                                      kiintiöiden perusteella\n"
+"  browse NIMI [--device DEV]          avaa pisteen NIMI tiedostot\n"
+"                                      kirjoitussuojattuina; tulostaa "
+"sijainnin\n"
+"  unbrowse                            sulje kaikki browse-komennon avaamat\n"
+"                                      palautuspisteet\n"
+"  set TYYPPI=yes|no TYYPPI-keep=N home=yes|no...\n"
+"                                      muuta aikataulua; TYYPPI on boot, "
+"hourly,\n"
+"                                      daily, weekly tai monthly, tai update\n"
+"                                      palautuspisteelle, jonka Pamac luo "
+"ennen\n"
+"                                      jokaista päivitystä\n"
+"  settings                            aikataulu ja pisteiden luoja JSON-"
+"muodossa\n"
+"  scheduled                           luo aikataulun vaatimat pisteet ja "
+"karsi\n"
+"                                      sitten\n"
+"  prune                               poista se, mitä aikataulu ei enää "
+"säilytä\n"
+"\n"
+"--device nimeää asennetun järjestelmän levyn live-järjestelmästä käsin."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -635,7 +703,7 @@ msgstr "%s: tätä riviä ei ymmärretä: %s"
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "%s stays mounted until the next start."
-msgstr ""
+msgstr "%s pysyy liitettynä seuraavaan käynnistykseen asti."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "This system is not on btrfs, so it has no restore points of this kind."
@@ -692,6 +760,8 @@ msgid ""
 "Another big-btrfs-snapshot kept working for ten minutes; try again when it "
 "ends."
 msgstr ""
+"Toinen big-btrfs-snapshot-prosessi oli käynnissä kymmenen minuuttia; yritä "
+"uudelleen, kun se on valmis."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -859,7 +929,7 @@ msgstr "Kansiota ei voitu luoda kohteeseen %s; mitään ei muutettu."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not write the record of %s; nothing was changed."
-msgstr ""
+msgstr "Kohteen %s tietoja ei voitu kirjoittaa; mitään ei muutettu."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "/home stays as it is; the system was restored."
@@ -891,6 +961,8 @@ msgid ""
 "/home also goes back to that moment at the next start; its files as they are "
 "now stay in restore point %s."
 msgstr ""
+"Myös /home palaa siihen hetkeen seuraavassa käynnistyksessä; sen nykyiset "
+"tiedostot jäävät palautuspisteeseen %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -973,7 +1045,7 @@ msgstr "%s ei ole asetus, jonka tämä ohjelma tuntee."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Pamac did not save %s."
-msgstr ""
+msgstr "Pamac ei tallentanut asetusta %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Settings saved."
@@ -985,7 +1057,7 @@ msgstr "Tämä vaatii ylläpitäjän oikeudet; suorita se sudo-komennolla."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another change to the settings did not end; try again."
-msgstr ""
+msgstr "Toinen asetusten muutos ei päättynyt; yritä uudelleen."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

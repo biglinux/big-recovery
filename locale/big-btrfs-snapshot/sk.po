@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 10:21-0300\n"
+"POT-Creation-Date: 2026-11-30 10:44-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -113,90 +113,90 @@ msgstr "Zruší návrat k stavu z %s"
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d hour"
 msgid_plural "Keeps %(count)d: back up to %(count)d hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Uchováva %(count)d: až %(count)d hodín dozadu"
+msgstr[1] "Uchováva %(count)d: až %(count)d hodinu dozadu"
+msgstr[2] "Uchováva %(count)d: až %(count)d hodiny dozadu"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d day"
 msgid_plural "Keeps %(count)d: back up to %(count)d days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Uchováva %(count)d: až %(count)d dní dozadu"
+msgstr[1] "Uchováva %(count)d: až %(count)d deň dozadu"
+msgstr[2] "Uchováva %(count)d: až %(count)d dni dozadu"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d week"
 msgid_plural "Keeps %(count)d: back up to %(count)d weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Uchováva %(count)d: až %(count)d týždňov dozadu"
+msgstr[1] "Uchováva %(count)d: až %(count)d týždeň dozadu"
+msgstr[2] "Uchováva %(count)d: až %(count)d týždne dozadu"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d month"
 msgid_plural "Keeps %(count)d: back up to %(count)d months"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Uchováva %(count)d: až %(count)d mesiacov dozadu"
+msgstr[1] "Uchováva %(count)d: až %(count)d mesiac dozadu"
+msgstr[2] "Uchováva %(count)d: až %(count)d mesiace dozadu"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d startup"
 msgid_plural "Keeps the last %d startups"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Uchováva posledných %d spustení"
+msgstr[1] "Uchováva posledné %d spustenie"
+msgstr[2] "Uchováva posledné %d spustenia"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d startup"
 msgid_plural "You can go back up to %d startups"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Vrátiť sa dá až o %d spustení dozadu"
+msgstr[1] "Vrátiť sa dá až o %d spustenie dozadu"
+msgstr[2] "Vrátiť sa dá až o %d spustenia dozadu"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points on a schedule"
-msgstr ""
+msgstr "Žiadne body obnovy podľa plánu"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d hour"
 msgid_plural "You can go back up to %d hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Vrátiť sa dá až o %d hodín dozadu"
+msgstr[1] "Vrátiť sa dá až o %d hodinu dozadu"
+msgstr[2] "Vrátiť sa dá až o %d hodiny dozadu"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d day"
 msgid_plural "You can go back up to %d days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Vrátiť sa dá až o %d dní dozadu"
+msgstr[1] "Vrátiť sa dá až o %d deň dozadu"
+msgstr[2] "Vrátiť sa dá až o %d dni dozadu"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d week"
 msgid_plural "You can go back up to %d weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Vrátiť sa dá až o %d týždňov dozadu"
+msgstr[1] "Vrátiť sa dá až o %d týždeň dozadu"
+msgstr[2] "Vrátiť sa dá až o %d týždne dozadu"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d month"
 msgid_plural "You can go back up to %d months"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Vrátiť sa dá až o %d mesiacov dozadu"
+msgstr[1] "Vrátiť sa dá až o %d mesiac dozadu"
+msgstr[2] "Vrátiť sa dá až o %d mesiace dozadu"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Restore Points (Snapshots)"
-msgstr ""
+msgstr "Body obnovy (snímky)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
@@ -212,7 +212,7 @@ msgstr "Reštartovať teraz"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway?"
-msgstr ""
+msgstr "Napriek tomu zavrieť?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -221,6 +221,9 @@ msgid ""
 "\n"
 "The restore point closes by itself when the computer restarts."
 msgstr ""
+"%s\n"
+"\n"
+"Bod obnovy sa sám zatvorí pri reštarte počítača."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Cancel"
@@ -228,7 +231,7 @@ msgstr "Zrušiť"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway"
-msgstr ""
+msgstr "Napriek tomu zavrieť"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore points are not available"
@@ -237,15 +240,15 @@ msgstr "Body obnovy nie sú k dispozícii"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(points)s · %(size)s"
-msgstr ""
+msgstr "%(points)s · %(size)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%d restore point"
 msgid_plural "%d restore points"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d bodov obnovy"
+msgstr[1] "%d bod obnovy"
+msgstr[2] "%d body obnovy"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -279,77 +282,83 @@ msgstr "Ako to funguje"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
-msgstr ""
+msgstr "pri spustení"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every hour"
-msgstr ""
+msgstr "každú hodinu"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every day"
-msgstr ""
+msgstr "každý deň"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every week"
-msgstr ""
+msgstr "každý týždeň"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every month"
-msgstr ""
+msgstr "každý mesiac"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "before every update"
-msgstr ""
+msgstr "pred každou aktualizáciou"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points are made by themselves"
-msgstr ""
+msgstr "Body obnovy sa nevytvárajú automaticky"
 
 #. TRANSLATORS: %s lists when, e.g. "every day, before every update".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Automatic: %s"
-msgstr ""
+msgstr "Automaticky: %s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "A restore point is a photo of the system: the programs, the updates and the "
 "settings of one moment."
 msgstr ""
+"Bod obnovy je ako fotografia systému: programy, aktualizácie a nastavenia z "
+"jedného okamihu."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How to use them"
-msgstr ""
+msgstr "Ako ich používať"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Made by themselves"
-msgstr ""
+msgstr "Vytvárajú sa samy"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Before every update and at the times you choose. Or with “Create now”."
 msgstr ""
+"Pred každou aktualizáciou a v časoch, ktoré si zvolíte. Alebo tlačidlom "
+"„Vytvoriť teraz“."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Something went wrong?"
-msgstr ""
+msgstr "Niečo sa pokazilo?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For example after an update: choose a moment when the computer worked."
-msgstr ""
+msgstr "Napríklad po aktualizácii: vyberte okamih, keď počítač fungoval."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore and restart"
-msgstr ""
+msgstr "Obnovte a reštartujte"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Click “Restore” and restart. The system as it is now becomes a restore "
 "point, so you can undo it."
 msgstr ""
+"Kliknite na „Obnoviť“ a reštartujte. Súčasný systém sa stane bodom obnovy, "
+"takže to môžete vrátiť späť."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Good to know"
-msgstr ""
+msgstr "Dobré vedieť"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Takes little space"
@@ -361,6 +370,9 @@ msgid ""
 "an update replaces 500 MB of programs, the restore point keeps those old 500 "
 "MB, not the whole system."
 msgstr ""
+"Je hotový za sekundu, pretože uchováva len to, čo sa potom zmení. Ak "
+"aktualizácia nahradí 500 MB programov, bod obnovy uchová tých starých 500 "
+"MB, nie celý systém."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "If the system does not start"
@@ -370,6 +382,7 @@ msgstr "Ak sa systém nespustí"
 msgid ""
 "Restore points also appear in the menu shown when the computer turns on."
 msgstr ""
+"Body obnovy sa zobrazujú aj v ponuke, ktorá sa ukáže po zapnutí počítača."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Your files"
@@ -381,16 +394,21 @@ msgid ""
 "point includes them and “Include my files (/home)” is on. As they are now, "
 "they are kept in a restore point."
 msgstr ""
+"Dokumenty, fotky a stiahnuté súbory (/home) sa vrátia tiež iba vtedy, keď "
+"ich bod obnovy obsahuje a voľba „Zahrnúť moje súbory (/home)“ je zapnutá. V "
+"súčasnom stave sa uchovajú v bode obnovy."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Not a copy on another disk"
-msgstr ""
+msgstr "Nie je to kópia na inom disku"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points are on the same disk as the system: if the disk breaks, they "
 "are lost with it. Keep copies of important files on another disk."
 msgstr ""
+"Body obnovy sú na tom istom disku ako systém: ak sa disk pokazí, prídete o "
+"ne spolu s ním. Kópie dôležitých súborov uchovávajte na inom disku."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How restore points work"
@@ -468,7 +486,7 @@ msgstr "Vrátiť aj moje súbory"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The files as they are now are kept in a restore point"
-msgstr ""
+msgstr "Súbory v súčasnom stave sa uchovajú v bode obnovy"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
@@ -498,70 +516,74 @@ msgid ""
 "Each restore point is a moment the system can go back to. More points reach "
 "further back and take more space; the oldest ones are removed by themselves."
 msgstr ""
+"Každý bod obnovy je okamih, do ktorého sa systém môže vrátiť. Viac bodov "
+"siaha ďalej do minulosti a zaberá viac miesta; najstaršie sa odstraňujú samy."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d update"
 msgid_plural "Keeps the last %d updates"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Uchováva posledných %d aktualizácií"
+msgstr[1] "Uchováva poslednú %d aktualizáciu"
+msgstr[2] "Uchováva posledné %d aktualizácie"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "for up to %d day"
 msgid_plural "for up to %d days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "najdlhšie %d dní"
+msgstr[1] "najdlhšie %d deň"
+msgstr[2] "najdlhšie %d dni"
 
 #. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(keeps)s, %(age)s"
-msgstr ""
+msgstr "%(keeps)s, %(age)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "The program manager saves the system right before it installs or updates "
 "programs."
 msgstr ""
+"Správca programov uloží systém tesne predtým, ako nainštaluje alebo "
+"aktualizuje programy."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One each time the computer starts."
-msgstr ""
+msgstr "Jeden pri každom spustení počítača."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every hour"
-msgstr ""
+msgstr "Každú hodinu"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For those who change the system all day. Takes more space."
-msgstr ""
+msgstr "Pre tých, ktorí menia systém celý deň. Zaberá viac miesta."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every day"
-msgstr ""
+msgstr "Každý deň"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One a day. This is what we recommend."
-msgstr ""
+msgstr "Jeden denne. Túto možnosť odporúčame."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every week"
-msgstr ""
+msgstr "Každý týždeň"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was weeks ago."
-msgstr ""
+msgstr "Uchová systém taký, aký bol pred niekoľkými týždňami."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every month"
-msgstr ""
+msgstr "Každý mesiac"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was months ago."
-msgstr ""
+msgstr "Uchová systém taký, aký bol pred niekoľkými mesiacmi."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Include my files (/home)"
@@ -573,22 +595,25 @@ msgid ""
 "space. Going back then brings them back too; you can turn that off when "
 "restoring."
 msgstr ""
+"Body obnovy potom uchovávajú aj dokumenty, fotky a stiahnuté súbory a "
+"zaberajú oveľa viac miesta. Pri návrate sa vrátia aj ony; pri obnovení to "
+"môžete vypnúť."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Automatic restore points"
-msgstr ""
+msgstr "Automatické body obnovy"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Back"
-msgstr ""
+msgstr "Späť"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep fewer"
-msgstr ""
+msgstr "Uchovávať menej"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep more"
-msgstr ""
+msgstr "Uchovávať viac"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
@@ -634,6 +659,42 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
+"Použitie: big-btrfs-snapshot PRÍKAZ\n"
+"\n"
+"  list [--json] [--device DEV]        zoznam bodov obnovy\n"
+"  create [--comment TEXT]             vytvoriť jeden teraz\n"
+"  delete NÁZOV... [--device DEV]      odstrániť tieto body obnovy\n"
+"  restore NÁZOV [--home|--no-home] [--device DEV]\n"
+"                                      vrátiť systém do NÁZOV pri ďalšom\n"
+"                                      spustení, a /home s --home, alebo keď "
+"ho\n"
+"                                      NÁZOV obsahuje a voľba /home daného\n"
+"                                      systému je zapnutá, v týchto "
+"nastaveniach\n"
+"                                      alebo v Timeshifte\n"
+"  size NÁZOV [--json] [--device DEV]  miesto na disku, ktoré uvoľní "
+"odstránenie\n"
+"                                      NÁZOV\n"
+"  sizes [--json] [--device DEV]       to isté pre každý bod obnovy, podľa "
+"kvót\n"
+"  browse NÁZOV [--device DEV]         otvoriť súbory NÁZOV len na čítanie;\n"
+"                                      vypíše kde\n"
+"  unbrowse                            zavrieť všetky body obnovy otvorené\n"
+"                                      príkazom browse\n"
+"  set DRUH=yes|no DRUH-keep=N home=yes|no...\n"
+"                                      zmeniť plán; DRUH je boot, hourly, "
+"daily,\n"
+"                                      weekly alebo monthly, alebo update pre "
+"bod\n"
+"                                      obnovy, ktorý Pamac vytvára pred "
+"každou\n"
+"                                      aktualizáciou\n"
+"  settings                            plán a kto body vytvára, ako JSON\n"
+"  scheduled                           vytvoriť, čo plán vyžaduje, a potom\n"
+"                                      prečistiť\n"
+"  prune                               odstrániť, čo už plán neuchováva\n"
+"\n"
+"--device určuje disk nainštalovaného systému pri práci z live systému."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -653,7 +714,7 @@ msgstr "%s: tomuto riadku nemožno porozumieť: %s"
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "%s stays mounted until the next start."
-msgstr ""
+msgstr "%s zostane pripojený až do ďalšieho spustenia."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "This system is not on btrfs, so it has no restore points of this kind."
@@ -703,6 +764,7 @@ msgid ""
 "Another big-btrfs-snapshot kept working for ten minutes; try again when it "
 "ends."
 msgstr ""
+"Iný big-btrfs-snapshot pracoval desať minút; skúste to znova, keď skončí."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -868,7 +930,7 @@ msgstr "Nepodarilo sa vytvoriť priečinok v %s; nič sa nezmenilo."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not write the record of %s; nothing was changed."
-msgstr ""
+msgstr "Nepodarilo sa zapísať záznam %s; nič sa nezmenilo."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "/home stays as it is; the system was restored."
@@ -899,6 +961,8 @@ msgid ""
 "/home also goes back to that moment at the next start; its files as they are "
 "now stay in restore point %s."
 msgstr ""
+"/home sa pri ďalšom spustení tiež vráti do toho okamihu; jeho súbory v "
+"súčasnom stave zostanú v bode obnovy %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -976,7 +1040,7 @@ msgstr "%s nie je nastavenie, ktorému tento program rozumie."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Pamac did not save %s."
-msgstr ""
+msgstr "Pamac neuložil %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Settings saved."
@@ -988,7 +1052,7 @@ msgstr "Na toto treba oprávnenia správcu; spustite to pomocou sudo."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another change to the settings did not end; try again."
-msgstr ""
+msgstr "Iná zmena nastavení neskončila; skúste to znova."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

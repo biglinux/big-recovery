@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 10:21-0300\n"
+"POT-Creation-Date: 2026-11-30 10:44-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -110,80 +110,80 @@ msgstr "Αναιρεί την επιστροφή στις %s"
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d hour"
 msgid_plural "Keeps %(count)d: back up to %(count)d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Διατηρεί %(count)d: έως %(count)d ώρα πίσω"
+msgstr[1] "Διατηρεί %(count)d: έως %(count)d ώρες πίσω"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d day"
 msgid_plural "Keeps %(count)d: back up to %(count)d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Διατηρεί %(count)d: έως %(count)d ημέρα πίσω"
+msgstr[1] "Διατηρεί %(count)d: έως %(count)d ημέρες πίσω"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d week"
 msgid_plural "Keeps %(count)d: back up to %(count)d weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Διατηρεί %(count)d: έως %(count)d εβδομάδα πίσω"
+msgstr[1] "Διατηρεί %(count)d: έως %(count)d εβδομάδες πίσω"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d month"
 msgid_plural "Keeps %(count)d: back up to %(count)d months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Διατηρεί %(count)d: έως %(count)d μήνα πίσω"
+msgstr[1] "Διατηρεί %(count)d: έως %(count)d μήνες πίσω"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d startup"
 msgid_plural "Keeps the last %d startups"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Διατηρεί %d εκκίνηση, την πιο πρόσφατη"
+msgstr[1] "Διατηρεί τις τελευταίες %d εκκινήσεις"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d startup"
 msgid_plural "You can go back up to %d startups"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Μπορείτε να γυρίσετε έως %d εκκίνηση πίσω"
+msgstr[1] "Μπορείτε να γυρίσετε έως %d εκκινήσεις πίσω"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points on a schedule"
-msgstr ""
+msgstr "Κανένα προγραμματισμένο σημείο επαναφοράς"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d hour"
 msgid_plural "You can go back up to %d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Μπορείτε να γυρίσετε έως %d ώρα πίσω"
+msgstr[1] "Μπορείτε να γυρίσετε έως %d ώρες πίσω"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d day"
 msgid_plural "You can go back up to %d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Μπορείτε να γυρίσετε έως %d ημέρα πίσω"
+msgstr[1] "Μπορείτε να γυρίσετε έως %d ημέρες πίσω"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d week"
 msgid_plural "You can go back up to %d weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Μπορείτε να γυρίσετε έως %d εβδομάδα πίσω"
+msgstr[1] "Μπορείτε να γυρίσετε έως %d εβδομάδες πίσω"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "You can go back up to %d month"
 msgid_plural "You can go back up to %d months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Μπορείτε να γυρίσετε έως %d μήνα πίσω"
+msgstr[1] "Μπορείτε να γυρίσετε έως %d μήνες πίσω"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Restore Points (Snapshots)"
-msgstr ""
+msgstr "Σημεία επαναφοράς (στιγμιότυπα)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
@@ -199,7 +199,7 @@ msgstr "Επανεκκίνηση τώρα"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway?"
-msgstr ""
+msgstr "Κλείσιμο παρ' όλα αυτά;"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -208,6 +208,9 @@ msgid ""
 "\n"
 "The restore point closes by itself when the computer restarts."
 msgstr ""
+"%s\n"
+"\n"
+"Το σημείο επαναφοράς κλείνει μόνο του όταν γίνει επανεκκίνηση του υπολογιστή."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Cancel"
@@ -215,7 +218,7 @@ msgstr "Ακύρωση"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway"
-msgstr ""
+msgstr "Κλείσιμο παρ' όλα αυτά"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore points are not available"
@@ -224,14 +227,14 @@ msgstr "Τα σημεία επαναφοράς δεν είναι διαθέσι�
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(points)s · %(size)s"
-msgstr ""
+msgstr "%(points)s · %(size)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%d restore point"
 msgid_plural "%d restore points"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d σημείο επαναφοράς"
+msgstr[1] "%d σημεία επαναφοράς"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -265,77 +268,85 @@ msgstr "Πώς λειτουργεί"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
-msgstr ""
+msgstr "κατά την εκκίνηση"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every hour"
-msgstr ""
+msgstr "κάθε ώρα"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every day"
-msgstr ""
+msgstr "κάθε μέρα"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every week"
-msgstr ""
+msgstr "κάθε εβδομάδα"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "every month"
-msgstr ""
+msgstr "κάθε μήνα"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "before every update"
-msgstr ""
+msgstr "πριν από κάθε ενημέρωση"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No restore points are made by themselves"
-msgstr ""
+msgstr "Δεν δημιουργούνται αυτόματα σημεία επαναφοράς"
 
 #. TRANSLATORS: %s lists when, e.g. "every day, before every update".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Automatic: %s"
-msgstr ""
+msgstr "Αυτόματα: %s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "A restore point is a photo of the system: the programs, the updates and the "
 "settings of one moment."
 msgstr ""
+"Ένα σημείο επαναφοράς είναι μια φωτογραφία του συστήματος: τα προγράμματα, "
+"οι ενημερώσεις και οι ρυθμίσεις μιας στιγμής."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How to use them"
-msgstr ""
+msgstr "Πώς τα χρησιμοποιείτε"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Made by themselves"
-msgstr ""
+msgstr "Δημιουργούνται μόνα τους"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Before every update and at the times you choose. Or with “Create now”."
 msgstr ""
+"Πριν από κάθε ενημέρωση και τις ώρες που επιλέγετε. Ή με το «Δημιουργία "
+"τώρα»."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Something went wrong?"
-msgstr ""
+msgstr "Κάτι πήγε στραβά;"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For example after an update: choose a moment when the computer worked."
 msgstr ""
+"Για παράδειγμα μετά από μια ενημέρωση: επιλέξτε μια στιγμή που ο υπολογιστής "
+"λειτουργούσε."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore and restart"
-msgstr ""
+msgstr "Επαναφορά και επανεκκίνηση"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Click “Restore” and restart. The system as it is now becomes a restore "
 "point, so you can undo it."
 msgstr ""
+"Πατήστε «Επαναφορά» και κάντε επανεκκίνηση. Το σύστημα όπως είναι τώρα "
+"γίνεται σημείο επαναφοράς, ώστε να μπορείτε να το αναιρέσετε."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Good to know"
-msgstr ""
+msgstr "Καλό να ξέρετε"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Takes little space"
@@ -347,6 +358,9 @@ msgid ""
 "an update replaces 500 MB of programs, the restore point keeps those old 500 "
 "MB, not the whole system."
 msgstr ""
+"Είναι έτοιμο σε ένα δευτερόλεπτο, γιατί κρατά μόνο ό,τι αλλάζει μετά. Αν μια "
+"ενημέρωση αντικαταστήσει 500 MB προγραμμάτων, το σημείο επαναφοράς κρατά "
+"εκείνα τα παλιά 500 MB, όχι ολόκληρο το σύστημα."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "If the system does not start"
@@ -356,6 +370,8 @@ msgstr "Αν το σύστημα δεν ξεκινά"
 msgid ""
 "Restore points also appear in the menu shown when the computer turns on."
 msgstr ""
+"Τα σημεία επαναφοράς εμφανίζονται επίσης στο μενού που βλέπετε όταν ανοίγει "
+"ο υπολογιστής."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Your files"
@@ -367,16 +383,23 @@ msgid ""
 "point includes them and “Include my files (/home)” is on. As they are now, "
 "they are kept in a restore point."
 msgstr ""
+"Τα έγγραφα, οι φωτογραφίες και οι λήψεις (/home) επιστρέφουν κι αυτά, αλλά "
+"μόνο όταν το σημείο επαναφοράς τα περιλαμβάνει και η επιλογή «Συμπερίληψη "
+"των αρχείων μου (/home)» είναι ενεργή. Όπως είναι τώρα, διατηρούνται σε ένα "
+"σημείο επαναφοράς."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Not a copy on another disk"
-msgstr ""
+msgstr "Δεν είναι αντίγραφο σε άλλον δίσκο"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points are on the same disk as the system: if the disk breaks, they "
 "are lost with it. Keep copies of important files on another disk."
 msgstr ""
+"Τα σημεία επαναφοράς βρίσκονται στον ίδιο δίσκο με το σύστημα: αν ο δίσκος "
+"χαλάσει, χάνονται μαζί του. Κρατήστε αντίγραφα των σημαντικών αρχείων σε "
+"άλλον δίσκο."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How restore points work"
@@ -454,7 +477,7 @@ msgstr "Επαναφορά και των αρχείων μου"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The files as they are now are kept in a restore point"
-msgstr ""
+msgstr "Τα αρχεία όπως είναι τώρα διατηρούνται σε ένα σημείο επαναφοράς"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
@@ -484,68 +507,73 @@ msgid ""
 "Each restore point is a moment the system can go back to. More points reach "
 "further back and take more space; the oldest ones are removed by themselves."
 msgstr ""
+"Κάθε σημείο επαναφοράς είναι μια στιγμή στην οποία μπορεί να επιστρέψει το "
+"σύστημα. Περισσότερα σημεία φτάνουν πιο πίσω και καταλαμβάνουν περισσότερο "
+"χώρο· τα παλαιότερα αφαιρούνται αυτόματα."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keeps the last %d update"
 msgid_plural "Keeps the last %d updates"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Διατηρεί %d ενημέρωση, την πιο πρόσφατη"
+msgstr[1] "Διατηρεί τις τελευταίες %d ενημερώσεις"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "for up to %d day"
 msgid_plural "for up to %d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "για έως %d ημέρα"
+msgstr[1] "για έως %d ημέρες"
 
 #. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(keeps)s, %(age)s"
-msgstr ""
+msgstr "%(keeps)s, %(age)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "The program manager saves the system right before it installs or updates "
 "programs."
 msgstr ""
+"Ο διαχειριστής προγραμμάτων αποθηκεύει το σύστημα αμέσως πριν εγκαταστήσει ή "
+"ενημερώσει προγράμματα."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One each time the computer starts."
-msgstr ""
+msgstr "Ένα κάθε φορά που ξεκινά ο υπολογιστής."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every hour"
-msgstr ""
+msgstr "Κάθε ώρα"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "For those who change the system all day. Takes more space."
-msgstr ""
+msgstr "Για όσους αλλάζουν το σύστημα όλη μέρα. Καταλαμβάνει περισσότερο χώρο."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every day"
-msgstr ""
+msgstr "Κάθε μέρα"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "One a day. This is what we recommend."
-msgstr ""
+msgstr "Ένα την ημέρα. Αυτό προτείνουμε."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every week"
-msgstr ""
+msgstr "Κάθε εβδομάδα"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was weeks ago."
-msgstr ""
+msgstr "Διατηρεί το σύστημα όπως ήταν πριν από εβδομάδες."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Every month"
-msgstr ""
+msgstr "Κάθε μήνα"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keeps the system as it was months ago."
-msgstr ""
+msgstr "Διατηρεί το σύστημα όπως ήταν πριν από μήνες."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Include my files (/home)"
@@ -557,22 +585,25 @@ msgid ""
 "space. Going back then brings them back too; you can turn that off when "
 "restoring."
 msgstr ""
+"Τα σημεία επαναφοράς κρατούν επίσης έγγραφα, φωτογραφίες και λήψεις, και "
+"καταλαμβάνουν πολύ περισσότερο χώρο. Τότε η επιστροφή τα επαναφέρει κι αυτά· "
+"μπορείτε να το απενεργοποιήσετε κατά την επαναφορά."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Automatic restore points"
-msgstr ""
+msgstr "Αυτόματα σημεία επαναφοράς"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Back"
-msgstr ""
+msgstr "Πίσω"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep fewer"
-msgstr ""
+msgstr "Διατήρηση λιγότερων"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep more"
-msgstr ""
+msgstr "Διατήρηση περισσότερων"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
@@ -618,6 +649,52 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
+"Χρήση: big-btrfs-snapshot ΕΝΤΟΛΗ\n"
+"\n"
+"  list [--json] [--device DEV]        τα σημεία επαναφοράς\n"
+"  create [--comment ΚΕΙΜΕΝΟ]          δημιουργία ενός τώρα\n"
+"  delete ΟΝΟΜΑ... [--device DEV]      αφαίρεση αυτών των σημείων επαναφοράς\n"
+"  restore ΟΝΟΜΑ [--home|--no-home] [--device DEV]\n"
+"                                      επαναφορά του συστήματος στο ΟΝΟΜΑ "
+"στην\n"
+"                                      επόμενη εκκίνηση, και του /home με --"
+"home\n"
+"                                      ή όταν το ΟΝΟΜΑ το περιέχει και η "
+"επιλογή\n"
+"                                      /home εκείνου του συστήματος είναι "
+"ενεργή,\n"
+"                                      σε αυτές τις ρυθμίσεις ή στο "
+"Timeshift\n"
+"  size ΟΝΟΜΑ [--json] [--device DEV]  ο χώρος στον δίσκο που απελευθερώνει "
+"η\n"
+"                                      αφαίρεση του ΟΝΟΜΑ\n"
+"  sizes [--json] [--device DEV]       το ίδιο για κάθε σημείο επαναφοράς, "
+"από\n"
+"                                      τις ποσοστώσεις\n"
+"  browse ΟΝΟΜΑ [--device DEV]         άνοιγμα των αρχείων του ΟΝΟΜΑ μόνο "
+"για\n"
+"                                      ανάγνωση· εμφανίζει πού\n"
+"  unbrowse                            κλείσιμο κάθε σημείου επαναφοράς που\n"
+"                                      άνοιξε το browse\n"
+"  set ΕΙΔΟΣ=yes|no ΕΙΔΟΣ-keep=N home=yes|no...\n"
+"                                      αλλαγή του χρονοδιαγράμματος· το "
+"ΕΙΔΟΣ\n"
+"                                      είναι boot, hourly, daily, weekly ή\n"
+"                                      monthly, ή update για το σημείο "
+"επαναφοράς\n"
+"                                      που δημιουργεί το Pamac πριν από κάθε\n"
+"                                      ενημέρωση\n"
+"  settings                            το χρονοδιάγραμμα και ποιος δημιουργεί "
+"τα\n"
+"                                      σημεία, σε JSON\n"
+"  scheduled                           δημιουργία όσων ζητά το χρονοδιάγραμμα "
+"και\n"
+"                                      μετά εκκαθάριση\n"
+"  prune                               αφαίρεση όσων δεν διατηρεί πλέον το\n"
+"                                      χρονοδιάγραμμα\n"
+"\n"
+"Το --device ορίζει τον δίσκο ενός εγκατεστημένου συστήματος, από live "
+"σύστημα."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -637,7 +714,7 @@ msgstr "%s: αυτή η γραμμή δεν είναι κατανοητή: %s"
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "%s stays mounted until the next start."
-msgstr ""
+msgstr "Το %s παραμένει προσαρτημένο έως την επόμενη εκκίνηση."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "This system is not on btrfs, so it has no restore points of this kind."
@@ -695,6 +772,8 @@ msgid ""
 "Another big-btrfs-snapshot kept working for ten minutes; try again when it "
 "ends."
 msgstr ""
+"Ένα άλλο big-btrfs-snapshot λειτουργούσε επί δέκα λεπτά· δοκιμάστε ξανά όταν "
+"τελειώσει."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -872,7 +951,7 @@ msgstr "Δεν ήταν δυνατή η δημιουργία φακέλου στ
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not write the record of %s; nothing was changed."
-msgstr ""
+msgstr "Δεν ήταν δυνατή η εγγραφή των στοιχείων του %s· δεν άλλαξε τίποτα."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "/home stays as it is; the system was restored."
@@ -903,6 +982,8 @@ msgid ""
 "/home also goes back to that moment at the next start; its files as they are "
 "now stay in restore point %s."
 msgstr ""
+"Και το /home επιστρέφει σε εκείνη τη στιγμή στην επόμενη εκκίνηση· τα αρχεία "
+"του όπως είναι τώρα μένουν στο σημείο επαναφοράς %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -987,7 +1068,7 @@ msgstr "Το %s δεν είναι ρύθμιση που αναγνωρίζει �
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Pamac did not save %s."
-msgstr ""
+msgstr "Το Pamac δεν αποθήκευσε το %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Settings saved."
@@ -999,7 +1080,7 @@ msgstr "Χρειάζονται δικαιώματα διαχειριστή· ε�
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another change to the settings did not end; try again."
-msgstr ""
+msgstr "Μια άλλη αλλαγή στις ρυθμίσεις δεν ολοκληρώθηκε· δοκιμάστε ξανά."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
