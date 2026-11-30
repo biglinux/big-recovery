@@ -15,7 +15,7 @@ optdepends=(
     'biglinux-driver-manager>=1:26.11.27: the Driver Manager on its video page'
     'biglinux-config: restore desktop settings'
     'big-hardware-info: the computer report sent to whoever helps'
-    'grub-btrfs-timeshift: reinstall GRUB after a restore and list restore points in the boot menu'
+    'big-grub-config: reinstall GRUB after a restore and list restore points in the boot menu'
     'grub: start once with another kernel or without the video driver'
     'orca: screen reader'
 )
