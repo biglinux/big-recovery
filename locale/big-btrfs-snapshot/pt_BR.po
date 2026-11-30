@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:48-0300\n"
+"POT-Creation-Date: 2026-11-29 18:42-0300\n"
 "PO-Revision-Date: 2026-11-27 22:20-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -629,6 +629,8 @@ msgid ""
 "for\n"
 "                                      the restore point Pamac takes before "
 "each update\n"
+"  settings                            the schedule and who takes it, as "
+"JSON\n"
 "  scheduled                           take what the schedule asks for, then "
 "prune\n"
 "  prune                               remove what the schedule no longer "
@@ -658,6 +660,8 @@ msgstr ""
 "para\n"
 "                                      o ponto que o Pamac cria antes de cada "
 "atualização\n"
+"  settings                            o agendamento e quem cria os pontos, "
+"em JSON\n"
 "  scheduled                           cria o que o agendamento pede e limpa "
 "os antigos\n"
 "  prune                               apaga o que o agendamento não guarda "
@@ -669,11 +673,6 @@ msgstr ""
 #, sh-printf-format
 msgid "Could not read %s."
 msgstr "Não foi possível ler %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn off the schedule in %s."
-msgstr "Não foi possível desligar o agendamento em %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
