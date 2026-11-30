@@ -247,12 +247,12 @@ run delete 2003-03-03_00-00-00 >/dev/null
 # pre-restore snapshot.
 printf '#!/bin/sh\necho "$TS_SNAPSHOT_PATH" >%s/hook-ran\n' "$work" >"$hooks/50-record"
 chmod +x "$hooks/50-record"
-run restore "$first" >/dev/null
+run restore "$first" --no-home >/dev/null
 rm "$hooks/50-record"
 check "restore hook ran on the restore point" grep -q "/timeshift-btrfs/snapshots/$first$" "$work/hook-ran"
 top
 check "restored @" test "$(cat "$mnt/@/marker")" = 1
-check "/home left alone without --home" test "$(cat "$mnt/@home/marker")" = 2
+check "/home left alone with --no-home" test "$(cat "$mnt/@home/marker")" = 2
 for dir in "$mnt"/timeshift-btrfs/snapshots/*/; do
 	dir=${dir%/}
 	[[ ${dir##*/} == "$first" ]] || before=${dir##*/}
@@ -262,11 +262,28 @@ check "pre-restore record" test "$(jq -r .comments "$mnt/timeshift-btrfs/snapsho
 check "no staging left" test ! -e "$mnt/@.restoring"
 untop
 
-sleep 1
-run restore "$first" --home >/dev/null
-top
-check "restored /home with --home" test "$(cat "$mnt/@home/marker")" = 1
-untop
+# Without --home or --no-home, /home follows the /home option, on in our
+# settings or in Timeshift's.
+home_after_restore() {
+	top
+	echo 2 >"$mnt/@home/marker"
+	untop
+	sleep 1
+	run restore "$first" "$@" 2>"$work/restore.err" >/dev/null || return 1
+	top
+	cat "$mnt/@home/marker"
+	untop
+}
+check "the settings say a restore brings /home back" test "$(schedule .restore_home)" = true
+check "restored /home with our /home option on" test "$(home_after_restore)" = 1
+check "and said so" grep -q '^big-btrfs-snapshot: /home also goes back' "$work/restore.err"
+run set home=no >/dev/null
+check "Timeshift's /home option alone is enough" test "$(home_after_restore)" = 1
+jq '.include_btrfs_home_for_backup = "false"' "$work/timeshift.json" >"$work/timeshift.json.off"
+mv "$work/timeshift.json.off" "$work/timeshift.json"
+check "the settings say a restore leaves /home" test "$(schedule .restore_home)" = false
+check "/home left alone with both options off" test "$(home_after_restore)" = 2
+check "restored /home with --home" test "$(home_after_restore --home)" = 1
 
 # A failing restore hook undoes the swap.
 top

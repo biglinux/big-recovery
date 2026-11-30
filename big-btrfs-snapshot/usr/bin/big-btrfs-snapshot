@@ -69,9 +69,11 @@ usage() {
   list [--json] [--device DEV]        the restore points
   create [--comment TEXT]             take one now
   delete NAME... [--device DEV]       remove these restore points
-  restore NAME [--home] [--device DEV]
+  restore NAME [--home|--no-home] [--device DEV]
                                       bring the system back to NAME at the next
-                                      start; --home also brings back /home
+                                      start, and /home with --home, or when NAME
+                                      has it and the /home option is on here or
+                                      in Timeshift
   size NAME [--json] [--device DEV]   the disk space removing NAME frees
   sizes [--json] [--device DEV]       the same for every restore point, from quotas
   browse NAME [--device DEV]          open the files of NAME read-only; prints where
@@ -200,17 +202,29 @@ load_config() {
 	done <"$CONFIG"
 }
 
+# The /home option, on in these settings or in Timeshift's: a restore then
+# brings /home back too. Settings it cannot read leave /home as it is.
+home_option() {
+	(
+		load_config
+		[[ $include_home == yes ]]
+	) || jq -e '.include_btrfs_home_for_backup == "true"' "$TIMESHIFT_CONFIG" >/dev/null 2>&1
+}
+
 settings() {
-	local level
+	local level restore_home=no
+	home_option && restore_home=yes
 	for level in "${LEVELS[@]}"; do
 		printf '%s %s %s\n' "$level" "${enabled[$level]:-no}" "${keep[$level]}"
-	done | jq -Rn --arg owner "$schedule_owner" --arg home "$include_home" '
+	done | jq -Rn --arg owner "$schedule_owner" --arg home "$include_home" \
+		--arg restore_home "$restore_home" '
 		[inputs | split(" ")] as $rows
 		| {
 			owner: $owner,
 			enabled: ($rows | map({(.[0]): (.[1] == "yes")}) | add),
 			keep: ($rows | map({(.[0]): (.[2] | tonumber)}) | add),
-			home: ($home == "yes")
+			home: ($home == "yes"),
+			restore_home: ($restore_home == "yes")
 		}'
 }
 
@@ -670,7 +684,7 @@ swap_in() {
 }
 
 restore() {
-	local name=$1 with_home=$2 source=$snapshots/$1 before part when
+	local name=$1 with_home=$2 source=$snapshots/$1 before part when home_back=no
 	[[ -d $source/@ && ! -L $source/@ ]] || fail '%s has no system to restore.' "$name"
 	[[ $with_home == no || (-d $source/@home && ! -L $source/@home) ]] || fail '%s has no /home to restore.' "$name"
 	# On the running system a lock taken since this start may belong to an
@@ -700,6 +714,7 @@ restore() {
 		fi
 		mv -T "$top/$part.restoring" "$snapshots/$before/$part" ||
 			fail 'Could not keep the replaced system; it is at %s and will be kept as a restore point by the next restore.' "$top/$part.restoring"
+		[[ $part == @home ]] && home_back=yes
 	done
 	sync -f "$top"
 	trap - INT TERM HUP
@@ -710,6 +725,10 @@ restore() {
 	link_tags
 	say 'The system will be as it was on %s after the next start.' "$when"
 	say 'What it was until now is kept as restore point %s.' "$before"
+	# A line named for the tool, which the boot menu's restore window shows.
+	[[ $home_back == yes ]] &&
+		warn '/home also goes back to that moment at the next start; its files as they are now stay in restore point %s.' "$before"
+	return 0
 }
 
 # What removing a restore point frees: the data no other subvolume shares.
@@ -959,12 +978,13 @@ fi
 device=
 json=no
 comment=
-with_home=no
+with_home=
 targets=()
 while (($#)); do
 	case $1 in
 	--json) json=yes ;;
 	--home) with_home=yes ;;
+	--no-home) with_home=no ;;
 	--comment)
 		comment=$2
 		shift
@@ -1046,6 +1066,12 @@ delete)
 restore)
 	((${#targets[@]} == 1)) || fail 'Name the one restore point to bring back.'
 	[[ -n ${created[${targets[0]}]} ]] || fail 'There is no restore point %s.' "${targets[0]}"
+	# The settings of a live system say nothing about the disk it repairs.
+	if [[ -z $with_home ]]; then
+		with_home=no
+		home=$snapshots/${targets[0]}/@home
+		[[ -z $device && -d $home && ! -L $home ]] && home_option && with_home=yes
+	fi
 	restore "${targets[0]}" "$with_home"
 	;;
 scheduled | prune)

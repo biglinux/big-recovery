@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 18:42-0300\n"
+"POT-Creation-Date: 2026-11-30 09:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -619,10 +619,14 @@ msgid ""
 "  list [--json] [--device DEV]        the restore points\n"
 "  create [--comment TEXT]             take one now\n"
 "  delete NAME... [--device DEV]       remove these restore points\n"
-"  restore NAME [--home] [--device DEV]\n"
+"  restore NAME [--home|--no-home] [--device DEV]\n"
 "                                      bring the system back to NAME at the "
 "next\n"
-"                                      start; --home also brings back /home\n"
+"                                      start, and /home with --home, or when "
+"NAME\n"
+"                                      has it and the /home option is on here "
+"or\n"
+"                                      in Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
 "  sizes [--json] [--device DEV]       the same for every restore point, from "
 "quotas\n"
@@ -912,6 +916,13 @@ msgstr "Після наступного запуску система буде �
 #, sh-printf-format
 msgid "What it was until now is kept as restore point %s."
 msgstr "Попередній стан збережено як точку відновлення %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"/home also goes back to that moment at the next start; its files as they are "
+"now stay in restore point %s."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

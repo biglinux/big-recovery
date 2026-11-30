@@ -904,7 +904,11 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             row.append(label(text))
             facts.append(row)
         body.append(facts)
-        home = Gtk.Switch(valign=Gtk.Align.CENTER)
+        # On when the /home option is on, here or in Timeshift; off when the
+        # settings could not be read, as the tool does then.
+        home = Gtk.Switch(
+            valign=Gtk.Align.CENTER, active=self.settings.get("restore_home", False)
+        )
         if point["home"]:
             choice = Gtk.Box(
                 orientation=Gtk.Orientation.VERTICAL,
@@ -945,10 +949,10 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                     self.fail(err)
                 self.reload()
 
-            run(
-                ["restore", point["name"], *(["--home"] if home.get_active() else [])],
-                restored,
-            )
+            home_option = []
+            if point["home"]:
+                home_option = ["--home" if home.get_active() else "--no-home"]
+            run(["restore", point["name"], *home_option], restored)
 
         go.connect("clicked", start)
         view.set_content(
