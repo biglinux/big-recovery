@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:41-0300\n"
+"POT-Creation-Date: 2026-11-30 10:21-0300\n"
 "PO-Revision-Date: 2026-11-27 22:20-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -371,16 +371,18 @@ msgid ""
 msgstr "Os pontos também aparecem no menu que surge quando o computador liga."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Your files stay as they are"
-msgstr "Seus arquivos ficam como estão"
+msgid "Your files"
+msgstr "Seus arquivos"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
-"Documents, photos and downloads (/home) do not go back, unless the restore "
-"point includes them and you choose to bring them back."
+"Documents, photos and downloads (/home) go back too only when the restore "
+"point includes them and “Include my files (/home)” is on. As they are now, "
+"they are kept in a restore point."
 msgstr ""
-"Documentos, fotos e downloads (/home) não voltam junto, a não ser que o "
-"ponto os inclua e você escolha trazê-los."
+"Documentos, fotos e downloads (/home) também voltam só quando o ponto de "
+"restauração os inclui e “Incluir meus arquivos (/home)” está ligado. Como "
+"estão agora, eles ficam guardados num ponto de restauração."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Not a copy on another disk"
@@ -469,8 +471,8 @@ msgid "Also bring back my files"
 msgstr "Voltar também meus arquivos"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "What changed since then is lost"
-msgstr "Perde o que mudou depois"
+msgid "The files as they are now are kept in a restore point"
+msgstr "Os arquivos como estão agora ficam guardados num ponto de restauração"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
@@ -568,20 +570,18 @@ msgid "Keeps the system as it was months ago."
 msgstr "Guarda como o sistema estava meses atrás."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Your files"
-msgstr "Seus arquivos"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Include my files (/home)"
 msgstr "Incluir meus arquivos (/home)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points also keep documents, photos and downloads, and take much more "
-"space. When restoring, you choose whether they come back."
+"space. Going back then brings them back too; you can turn that off when "
+"restoring."
 msgstr ""
-"Os pontos guardam também documentos, fotos e downloads, e ocupam bem mais "
-"espaço. Ao restaurar, você escolhe se eles voltam."
+"Os pontos de restauração também guardam documentos, fotos e downloads, e "
+"ocupam bem mais espaço. Voltar a um ponto então os traz de volta também; dá "
+"para desligar isso na hora de restaurar."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Automatic restore points"
@@ -653,7 +653,8 @@ msgstr ""
 "início,\n"
 "                                      e o /home com --home, ou quando NOME o "
 "tem\n"
-"                                      e a opção de /home daquele sistema está\n"
+"                                      e a opção de /home daquele sistema "
+"está\n"
 "                                      ligada, nestas configurações ou no "
 "Timeshift\n"
 "  size NOME [--json] [--device DEV]   o espaço que apagar NOME libera\n"

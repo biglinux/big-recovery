@@ -637,11 +637,11 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             ),
             (
                 "files.svg",
-                _("Your files stay as they are"),
+                _("Your files"),
                 _(
-                    "Documents, photos and downloads (/home) do not go back, unless "
-                    "the restore point includes them and you choose to bring them "
-                    "back."
+                    "Documents, photos and downloads (/home) go back too only when "
+                    "the restore point includes them and “Include my files (/home)” "
+                    "is on. As they are now, they are kept in a restore point."
                 ),
             ),
         ):
@@ -929,7 +929,12 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 [Gtk.AccessibleProperty.LABEL], [_("Also bring back my files")]
             )
             choice.append(top)
-            choice.append(label(_("What changed since then is lost"), "home-warn"))
+            choice.append(
+                label(
+                    _("The files as they are now are kept in a restore point"),
+                    "home-warn",
+                )
+            )
             body.append(choice)
         buttons = Gtk.Box(spacing=12, homogeneous=True, margin_top=8)
         cancel = Gtk.Button(label=_("Cancel"), css_classes=["pill"])
@@ -1174,8 +1179,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             label(
                 _(
                     "Restore points also keep documents, photos and downloads, and "
-                    "take much more space. When restoring, you choose whether they "
-                    "come back."
+                    "take much more space. Going back then brings them back too; you "
+                    "can turn that off when restoring."
                 ),
                 "kind-text",
             )
