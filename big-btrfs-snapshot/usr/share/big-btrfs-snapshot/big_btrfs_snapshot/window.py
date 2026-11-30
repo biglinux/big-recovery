@@ -1,5 +1,6 @@
 """The restore points window. Everything it shows and does goes through
-big-btrfs-snapshot, run as root by pkexec; this file only draws and asks."""
+big-btrfs-snapshot, run as root by pkexec except to read the schedule; this
+file only draws and asks."""
 
 import gettext
 import json
@@ -13,24 +14,31 @@ _ = gettext.gettext
 ngettext = gettext.ngettext
 
 CLI = "/usr/bin/big-btrfs-snapshot"
-CONFIG = Path("/etc/big-btrfs-snapshot.conf")
 HERE = Path(__file__).parent
 ART = HERE.parent / "art"
 LEVELS = ("boot", "hourly", "daily", "weekly", "monthly")
-DEFAULT_KEEP = {"boot": 5, "hourly": 6, "daily": 5, "weekly": 3, "monthly": 2}
 # Timeshift's words for the replaced system a restore keeps.
 BEFORE_RESTORING = "Before restoring '"
 
 
-def run(args: list[str], done: Callable[[bool, str, str], None]) -> None:
-    """Runs big-btrfs-snapshot as root and hands done its success and output."""
+def run(
+    args: list[str], done: Callable[[bool, str, str], None], as_root: bool = True
+) -> None:
+    """Runs big-btrfs-snapshot, as root unless told otherwise, and hands done
+    its success and output."""
     process = Gio.Subprocess.new(
-        ["pkexec", CLI, *args],
+        ["pkexec", CLI, *args] if as_root else [CLI, *args],
         Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
     )
 
     def finished(proc: Gio.Subprocess, result: Gio.AsyncResult) -> None:
-        _ok, out, err = proc.communicate_utf8_finish(result)
+        try:
+            _ok, out, err = proc.communicate_utf8_finish(result)
+        except GLib.Error as error:
+            # Output that is not UTF-8, such as a damaged settings line quoted
+            # in a message.
+            done(False, "", error.message)
+            return
         message = err.strip().removeprefix("big-btrfs-snapshot: ")
         done(proc.get_successful(), out, message)
 
@@ -267,28 +275,6 @@ def reach_text(enabled: dict[str, bool], keep: dict[str, int]) -> str:
     )
 
 
-def read_settings() -> tuple[dict[str, bool], dict[str, int], bool]:
-    """The schedule as the settings file says; Timeshift's defaults before the
-    first run writes it."""
-    enabled = {level: level == "daily" for level in LEVELS}
-    keep = dict(DEFAULT_KEEP)
-    home = False
-    try:
-        lines = CONFIG.read_text(encoding="utf-8").splitlines()
-    except FileNotFoundError:
-        return enabled, keep, home
-    for line in lines:
-        key, _sep, value = line.partition("=")
-        name = key.removesuffix("_KEEP").lower()
-        if key == "HOME":
-            home = value == "yes"
-        elif name in LEVELS and key.endswith("_KEEP") and value.isdigit():
-            keep[name] = int(value)
-        elif name in LEVELS:
-            enabled[name] = value == "yes"
-    return enabled, keep, home
-
-
 class SnapshotsWindow(Adw.ApplicationWindow):
     def __init__(self, app: Adw.Application) -> None:
         super().__init__(
@@ -308,6 +294,10 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.points: list[dict] = []
         self.sizes: dict[str, int | None] = {}
         self.pamac: dict | None = None
+        # big-btrfs-snapshot settings: owner, enabled, keep and home; empty
+        # with settings_error saying why when they cannot be read.
+        self.settings: dict = {}
+        self.settings_error = ""
         # Settings changed on the settings page, saved when it closes.
         self.changes: dict[str, str] = {}
         self.browsed = False
@@ -396,20 +386,30 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         )
 
     def reload(self) -> None:
-        read_pamac(self.read_points)
+        # A settings file that cannot be read must not keep a person from the
+        # restore points themselves.
+        def read(ok: bool, out: str, err: str) -> None:
+            self.settings = json.loads(out) if ok else {}
+            self.settings_error = "" if ok else err
+            read_pamac(self.read_points)
+
+        run(["settings"], read, as_root=False)
+
+    def not_available(self, err: str) -> None:
+        self.toasts.set_child(
+            Adw.StatusPage(
+                icon_name="dialog-warning-symbolic",
+                title=_("Restore points are not available"),
+                description=err,
+            )
+        )
 
     def read_points(self, pamac: dict | None) -> None:
         self.pamac = pamac
 
         def listed(ok: bool, out: str, err: str) -> None:
             if not ok:
-                self.toasts.set_child(
-                    Adw.StatusPage(
-                        icon_name="dialog-warning-symbolic",
-                        title=_("Restore points are not available"),
-                        description=err,
-                    )
-                )
+                self.not_available(err)
                 return
             self.points = json.loads(out)
             self.sizes = {}
@@ -524,7 +524,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
     def schedule_text(self) -> str:
         """What makes restore points by itself, in one sentence."""
-        enabled, _keep, _home = read_settings()
+        if not self.settings:
+            return self.settings_error
+        enabled = self.settings["enabled"]
         names = {
             "boot": _("at startup"),
             "hourly": _("every hour"),
@@ -1008,7 +1010,12 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         run(["browse", point["name"]], opened)
 
     def settings_page(self) -> None:
-        enabled, keep, home = read_settings()
+        if not self.settings:
+            self.fail(self.settings_error)
+            return
+        enabled = dict(self.settings["enabled"])
+        keep = dict(self.settings["keep"])
+        home = self.settings["home"]
         pamac = self.pamac
         column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         intro = Gtk.Box(
@@ -1119,7 +1126,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                     icon,
                     enabled[level],
                     keep[level],
-                    99,
+                    # A larger count kept in Timeshift's settings stays reachable.
+                    max(99, keep[level]),
                     lambda count, lv=level: keep_text(lv, count),
                     toggled,
                 )

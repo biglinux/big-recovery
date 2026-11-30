@@ -24,12 +24,13 @@ mkdir "$mnt" "$hooks"
 truncate -s 3G "$image"
 loop=$(losetup --find --show "$image")
 sed -e "s|^CONFIG=.*|CONFIG=$work/big-btrfs-snapshot.conf|" \
+	-e "s|^TIMESHIFT=.*|TIMESHIFT=$work/timeshift|" \
 	-e "s|^TIMESHIFT_CONFIG=.*|TIMESHIFT_CONFIG=$work/timeshift.json|" \
+	-e "s|^TIMESHIFT_CRON=.*|TIMESHIFT_CRON=$work/cron|" \
 	-e "s|^LOCK=.*|LOCK=$work/lock|" \
 	-e "s|^SETTINGS_LOCK=.*|SETTINGS_LOCK=$work/settings.lock|" \
 	-e "s|^RESTORE_HOOKS=.*|RESTORE_HOOKS=$hooks|" \
 	-e "s|^BROWSE=.*|BROWSE=$work/browse|" \
-	-e "s|^TIMESHIFT_CRON=.*|TIMESHIFT_CRON=$work/cron|" \
 	-e "s|device=\$(findmnt -nvo SOURCE /)|device=$loop|" "$script" >"$copy"
 chmod +x "$copy"
 grep -q "device=$loop" "$copy" || {
@@ -70,16 +71,42 @@ echo 1 >"$mnt/@/marker"
 echo 1 >"$mnt/@home/marker"
 untop
 printf '{"btrfs_mode":"true","schedule_daily":"true","count_daily":"2","schedule_weekly":"false","count_weekly":"3","include_btrfs_home_for_backup":"true"}' >"$work/timeshift.json"
+cp "$work/timeshift.json" "$work/timeshift.json.before"
+schedule() { run settings | jq -c "$1"; }
 
-# Settings come from Timeshift's file the first time a command uses them, and
-# Timeshift's own schedule is turned off.
+# Where Timeshift takes restore points of this btrfs it keeps doing so, and a
+# change to the schedule goes to its settings.
+printf '#!/bin/sh\n' >"$work/timeshift"
+chmod +x "$work/timeshift"
+check "Timeshift's schedule is the one shown" test "$(schedule '[.owner, .enabled.daily, .keep.daily, .home]')" = '["timeshift",true,2,true]'
+run scheduled >/dev/null
+check "scheduled leaves the restore points to Timeshift" test -z "$(names)"
+check "and leaves Timeshift's settings as they were" cmp -s "$work/timeshift.json" "$work/timeshift.json.before"
 mkdir "$work/cron"
-touch "$work/cron/timeshift-hourly"
+touch "$work/cron/timeshift-boot"
+run set daily-keep=4 weekly=yes >/dev/null
+check "Timeshift's start entry goes with its start schedule" test ! -e "$work/cron/timeshift-boot"
+check "a change goes to Timeshift's settings" test "$(jq -c '[.count_daily, .schedule_weekly, .schedule_boot]' "$work/timeshift.json")" = '["4","true","false"]'
+check "in Timeshift's spacing" grep -q '^  "count_daily" : "4",$' "$work/timeshift.json"
+
+# Timeshift's own counts stay as they are when something else is saved; only
+# none of a kind reads as one.
+cp "$work/timeshift.json" "$work/timeshift.json.saved"
+jq '.count_daily = "150" | .count_weekly = "0"' "$work/timeshift.json.saved" >"$work/timeshift.json"
+check "Timeshift's counts as they are, at least one" test "$(schedule '[.keep.daily, .keep.weekly]')" = '[150,1]'
+run set home=yes >/dev/null
+check "a save keeps Timeshift's own count" test "$(jq -r .count_daily "$work/timeshift.json")" = 150
+mv "$work/timeshift.json.saved" "$work/timeshift.json"
+
+# With Timeshift's schedules all off, the schedule is ours, from our standard.
+jq '.schedule_daily = "false" | .schedule_weekly = "false"' "$work/timeshift.json" >"$work/timeshift.json.off"
+mv "$work/timeshift.json.off" "$work/timeshift.json"
+rm "$work/big-btrfs-snapshot.conf"
+check "the schedule is ours, one a day keeping five" test "$(schedule '[.owner, .enabled.daily, .keep.daily, .enabled.weekly]')" = '["big-btrfs-snapshot",true,5,false]'
+rm "$work/timeshift"
+run set daily-keep=2 home=yes >/dev/null
+check "a change stays out of Timeshift's settings" test "$(jq -r .count_daily "$work/timeshift.json")" = 4
 run prune >/dev/null
-check "Timeshift's schedule turned off" test "$(jq -r .schedule_daily "$work/timeshift.json")" = false
-check "Timeshift's cron entry removed" test ! -e "$work/cron/timeshift-hourly"
-check "settings imported from Timeshift" grep -qx 'DAILY_KEEP=2' "$work/big-btrfs-snapshot.conf"
-check "home setting imported" grep -qx 'HOME=yes' "$work/big-btrfs-snapshot.conf"
 check "the lock opens to root only" test "$(stat -c %a "$work/lock")" = 600
 leftover_top() { ! compgen -G '/run/big-btrfs-snapshot.*' >/dev/null; }
 check "the top of the btrfs is unmounted and its folder removed" leftover_top
@@ -342,6 +369,26 @@ run scheduled >/dev/null
 check "a fresh on-demand one also counts as daily" test "$(run list --json | jq -r '.[0].tags | join(" ")')" = "daily ondemand"
 check "and no second one is taken" test "$(names | wc -l)" = 1
 
+# The restore point the schedule takes counts at once: with two dailies older
+# than the two days kept, only the newer old one stays beside it.
+for name in $(names); do run delete "$name" >/dev/null; done
+run create >/dev/null
+sleep 1
+run create >/dev/null
+top
+days=3
+for dir in "$mnt"/timeshift-btrfs/snapshots/*/; do
+	jq --arg c "$(date -d "-$days days" +%s)" '.created = $c | .tags = "daily"' "${dir}info.json" >"$work/i" &&
+		mv "$work/i" "${dir}info.json"
+	days=$((days - 1))
+done
+untop
+mapfile -t before < <(names)
+run scheduled >/dev/null
+mapfile -t after < <(names)
+check "the new daily counts toward the count kept" test "${#after[@]}" = 2
+check "and the oldest daily goes" test "${after[0]}" = "${before[1]}"
+
 path_refused() { ! "$copy" delete ../x 2>/dev/null; }
 check "rejects a path as a name" path_refused
 
@@ -355,13 +402,15 @@ check "a second count gives way at once" count_gives_way
 check "a person's command waits for the lock" run create
 wait "$holder"
 
-# Timeshift copying to another disk (rsync mode) keeps its schedule.
+# Timeshift copying the system to another disk (rsync mode) leaves the restore
+# points of this btrfs to us, with the schedule of a new system.
 rm "$work/big-btrfs-snapshot.conf"
-printf '{"btrfs_mode":"false","schedule_daily":"true"}' >"$work/timeshift.json"
-touch "$work/cron/timeshift-hourly"
-run prune >/dev/null
-check "Timeshift in rsync mode keeps its schedule" test "$(jq -r .schedule_daily "$work/timeshift.json")" = true
-check "and its cron entry" test -e "$work/cron/timeshift-hourly"
+printf '#!/bin/sh\n' >"$work/timeshift"
+chmod +x "$work/timeshift"
+printf '{"btrfs_mode":"false","schedule_daily":"true","count_daily":"9"}' >"$work/timeshift.json"
+check "Timeshift in rsync mode leaves this btrfs to us" test "$(schedule '[.owner, .keep.daily]')" = '["big-btrfs-snapshot",5]'
+rm "$work/timeshift" "$work/timeshift.json"
+check "a new system takes one a day and keeps five" test "$(schedule '[.owner, .enabled, .keep.daily, .home]')" = '["big-btrfs-snapshot",{"boot":false,"hourly":false,"daily":true,"weekly":false,"monthly":false},5,false]'
 
 printf '%s failure(s)\n' "$failures"
 exit $((failures > 0))

@@ -23,13 +23,14 @@ if [[ -z ${LANG:-} && -r /etc/locale.conf ]]; then
 fi
 
 CONFIG=/etc/big-btrfs-snapshot.conf
+TIMESHIFT=/usr/bin/timeshift
 TIMESHIFT_CONFIG=/etc/timeshift/timeshift.json
 TIMESHIFT_CRON=/etc/cron.d
 LOCK=/run/lock/big-btrfs-snapshot.lock
 SETTINGS_LOCK=/run/lock/big-btrfs-snapshot-settings.lock
 RESTORE_HOOKS=/etc/timeshift/restore-hooks.d
 GRUB_MENU_SCRIPT=/etc/grub.d/41_snapshots-btrfs
-GRUB_MENU=/boot/grub/grub-btrfs.cfg
+GRUB_CONFIG=/boot/grub/grub.cfg
 # Where browse mounts restore points for a file manager to open.
 BROWSE=/run/big-btrfs-snapshot-files
 NAME_PATTERN='^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}$'
@@ -79,6 +80,7 @@ usage() {
                                       change the schedule; KIND is boot, hourly,
                                       daily, weekly or monthly, or update for
                                       the restore point Pamac takes before each update
+  settings                            the schedule and who takes it, as JSON
   scheduled                           take what the schedule asks for, then prune
   prune                               remove what the schedule no longer keeps
 
@@ -89,45 +91,47 @@ usage() {
 
 declare -A enabled keep
 include_home=no
+# Who takes the scheduled restore points: timeshift or big-btrfs-snapshot.
+schedule_owner=big-btrfs-snapshot
 
-# Taken over once from Timeshift, so each person keeps the schedule they had.
-import_timeshift_config() {
-	local level on count settings
-	enabled=([daily]=yes)
-	keep=([boot]=5 [hourly]=6 [daily]=5 [weekly]=3 [monthly]=2)
-	# Timeshift in rsync mode copies the system to another disk: a schedule
-	# taken from it would stop those copies for restore points on this one.
-	if [[ -f $TIMESHIFT_CONFIG && $(jq -r '.btrfs_mode' "$TIMESHIFT_CONFIG" 2>/dev/null) == true ]]; then
-		settings=$(jq -r '
-			def on(key): if .[key] == "true" then "yes" else "no" end;
-			"boot \(on("schedule_boot")) \(.count_boot)",
-			"hourly \(on("schedule_hourly")) \(.count_hourly)",
-			"daily \(on("schedule_daily")) \(.count_daily)",
-			"weekly \(on("schedule_weekly")) \(.count_weekly)",
-			"monthly \(on("schedule_monthly")) \(.count_monthly)",
-			"home \(on("include_btrfs_home_for_backup")) 0"
-		' "$TIMESHIFT_CONFIG") || fail 'Could not read %s.' "$TIMESHIFT_CONFIG"
-		enabled=()
-		while read -r level on count; do
-			if [[ $level == home ]]; then
-				include_home=$on
-				continue
-			fi
-			[[ $on == yes ]] && enabled[$level]=yes
-			[[ $count =~ ^[0-9]+$ ]] && keep[$level]=$count
-		done <<<"$settings"
-		write_config
-		# The schedule is ours from now on: Timeshift, still installed for
-		# systems not on btrfs, would take a second restore point each time.
-		write_record "$TIMESHIFT_CONFIG" '.schedule_boot = "false" | .schedule_hourly = "false"
-			| .schedule_daily = "false" | .schedule_weekly = "false" | .schedule_monthly = "false"' \
-			"$TIMESHIFT_CONFIG" || warn 'Could not turn off the schedule in %s.' "$TIMESHIFT_CONFIG"
-		rm -f "$TIMESHIFT_CRON/timeshift-hourly" "$TIMESHIFT_CRON/timeshift-boot"
-		return
-	fi
-	write_config
+# A system where Timeshift already takes restore points of this btrfs keeps it
+# doing so; its hourly cron job runs the schedule and removes the old ones. In
+# rsync mode Timeshift copies the system to another disk instead, which restore
+# points on this one do not replace.
+timeshift_schedules() {
+	[[ -x $TIMESHIFT && -f $TIMESHIFT_CONFIG ]] &&
+		jq -e '.btrfs_mode == "true" and ([.schedule_boot, .schedule_hourly, .schedule_daily,
+			.schedule_weekly, .schedule_monthly] | index("true"))' "$TIMESHIFT_CONFIG" >/dev/null 2>&1
 }
 
+read_timeshift_config() {
+	local level on count settings
+	settings=$(jq -r '
+		def on(key): if .[key] == "true" then "yes" else "no" end;
+		"boot \(on("schedule_boot")) \(.count_boot)",
+		"hourly \(on("schedule_hourly")) \(.count_hourly)",
+		"daily \(on("schedule_daily")) \(.count_daily)",
+		"weekly \(on("schedule_weekly")) \(.count_weekly)",
+		"monthly \(on("schedule_monthly")) \(.count_monthly)",
+		"home \(on("include_btrfs_home_for_backup")) 0"
+	' "$TIMESHIFT_CONFIG") || fail 'Could not read %s.' "$TIMESHIFT_CONFIG"
+	enabled=()
+	while read -r level on count; do
+		if [[ $level == home ]]; then
+			include_home=$on
+			continue
+		fi
+		[[ $on == yes ]] && enabled[$level]=yes
+		[[ $count =~ ^[0-9]+$ ]] || continue
+		# set and the window keep at least one of a kind.
+		count=$((10#$count))
+		((count < 1)) && count=1
+		keep[$level]=$count
+	done <<<"$settings"
+}
+
+# Writes the schedule to Timeshift's settings too while Timeshift takes the
+# restore points; its next hourly check turns them into its cron entries.
 write_config() {
 	local level key
 	{
@@ -142,13 +146,42 @@ write_config() {
 		printf 'HOME=%s\n' "$include_home"
 	} >"$CONFIG.new" || fail 'Could not write %s.' "$CONFIG"
 	mv -f "$CONFIG.new" "$CONFIG" || fail 'Could not write %s.' "$CONFIG"
+	[[ $schedule_owner == timeshift ]] || return 0
+	write_record "$TIMESHIFT_CONFIG" \
+		--arg boot "${enabled[boot]:-no}" --arg boot_keep "${keep[boot]}" \
+		--arg hourly "${enabled[hourly]:-no}" --arg hourly_keep "${keep[hourly]}" \
+		--arg daily "${enabled[daily]:-no}" --arg daily_keep "${keep[daily]}" \
+		--arg weekly "${enabled[weekly]:-no}" --arg weekly_keep "${keep[weekly]}" \
+		--arg monthly "${enabled[monthly]:-no}" --arg monthly_keep "${keep[monthly]}" \
+		--arg home "$include_home" '
+		def flag: if . == "yes" then "true" else "false" end;
+		.schedule_boot = ($boot | flag) | .count_boot = $boot_keep
+		| .schedule_hourly = ($hourly | flag) | .count_hourly = $hourly_keep
+		| .schedule_daily = ($daily | flag) | .count_daily = $daily_keep
+		| .schedule_weekly = ($weekly | flag) | .count_weekly = $weekly_keep
+		| .schedule_monthly = ($monthly | flag) | .count_monthly = $monthly_keep
+		| .include_btrfs_home_for_backup = ($home | flag)
+	' "$TIMESHIFT_CONFIG" || fail 'Could not write %s.' "$TIMESHIFT_CONFIG"
+	# The hourly check adds the start entry within the hour; a removed one must
+	# not take another restore point at the next start.
+	[[ ${enabled[boot]} == yes ]] || rm -f "$TIMESHIFT_CRON/timeshift-boot" ||
+		fail 'Could not write %s.' "$TIMESHIFT_CRON"
 }
 
+# Timeshift's schedule where Timeshift takes the restore points. Otherwise
+# ours, which until its first change is one a day, keeping five.
 load_config() {
-	[[ -f $CONFIG ]] || import_timeshift_config
 	local line key value level
-	enabled=()
+	enabled=([daily]=yes)
 	keep=([boot]=5 [hourly]=6 [daily]=5 [weekly]=3 [monthly]=2)
+	if timeshift_schedules; then
+		schedule_owner=timeshift
+		read_timeshift_config
+		return
+	fi
+	[[ -f $CONFIG ]] || return 0
+	[[ -r $CONFIG ]] || fail 'Could not read %s.' "$CONFIG"
+	enabled=()
 	while IFS= read -r line || [[ -n $line ]]; do
 		[[ -z $line || $line == '#'* ]] && continue
 		key=${line%%=*}
@@ -165,6 +198,20 @@ load_config() {
 			fail '%s: this line is not understood: %s' "$CONFIG" "$line"
 		fi
 	done <"$CONFIG"
+}
+
+settings() {
+	local level
+	for level in "${LEVELS[@]}"; do
+		printf '%s %s %s\n' "$level" "${enabled[$level]:-no}" "${keep[$level]}"
+	done | jq -Rn --arg owner "$schedule_owner" --arg home "$include_home" '
+		[inputs | split(" ")] as $rows
+		| {
+			owner: $owner,
+			enabled: ($rows | map({(.[0]): (.[1] == "yes")}) | add),
+			keep: ($rows | map({(.[0]): (.[2] | tonumber)}) | add),
+			home: ($home == "yes")
+		}'
 }
 
 # The filesystem ---------------------------------------------------------------
@@ -377,9 +424,12 @@ link_tags() {
 	done
 }
 
-# grub-btrfs's daemon follows only snapshots taken while Timeshift runs.
+# grub-btrfs's daemon follows only snapshots taken while Timeshift runs. Its
+# generator writes the list grub.cfg loads, which a system has no copy of
+# until its first restore point.
 refresh_boot_menu() {
-	[[ $running_system == yes && -x $GRUB_MENU_SCRIPT && -f $GRUB_MENU ]] || return 0
+	[[ $running_system == yes && -x $GRUB_MENU_SCRIPT ]] || return 0
+	grep -qs snapshots-btrfs "$GRUB_CONFIG" || return 0
 	[[ $(findmnt -no FSROOT /) == /timeshift-btrfs/* ]] && return 0
 	"$GRUB_MENU_SCRIPT" >/dev/null 2>&1 9>&- || warn 'The boot menu was not updated.'
 }
@@ -507,7 +557,7 @@ prune() {
 }
 
 scheduled() {
-	local level name latest now boot due=() reuse=
+	local level name latest now boot due=() reuse="" status=0
 	now=$(date +%s)
 	boot=$(boot_time)
 	for level in "${LEVELS[@]}"; do
@@ -537,11 +587,18 @@ scheduled() {
 			set_tags "$reuse" ${tags[$reuse]} "${due[@]}"
 			say 'Restore point %s now also counts as: %s.' "$reuse" "${due[*]}"
 		else
-			name=$(create_snapshot "${due[*]}" '') || exit 1
-			say 'Took restore point %s (%s).' "$name" "${due[*]}"
+			if name=$(create_snapshot "${due[*]}" ''); then
+				say 'Took restore point %s (%s).' "$name" "${due[*]}"
+				# The new one counts toward the kinds it was taken for.
+				load_snapshots
+			else
+				status=1
+			fi
 		fi
 	fi
+	# Also after a failure: what is past its count frees the space it needed.
 	prune
+	return "$status"
 }
 
 # A subvolume left at the top by a restore that stopped midway is a system
@@ -830,7 +887,7 @@ set_settings() {
 			pamac_settings+=(SnapshotEnabled "$([[ $value == yes ]] && echo true || echo false)")
 		elif [[ $key == update-keep && $value =~ ^[1-9][0-9]?$ ]] && ((value <= 50)); then
 			pamac_settings+=(SnapshotMaxCount "$value")
-		elif [[ " ${LEVELS[*]} " == *" $level "* && $key == *-keep && $value =~ ^[1-9][0-9]?$ ]]; then
+		elif [[ " ${LEVELS[*]} " == *" $level "* && $key == *-keep && $value =~ ^[1-9][0-9]{0,2}$ ]]; then
 			keep[$level]=$value
 		elif [[ " ${LEVELS[*]} " == *" $key "* && $value =~ ^(yes|no)$ ]]; then
 			enabled[$key]=$value
@@ -877,11 +934,18 @@ list() {
 
 command=$1
 shift
-[[ $command == @(list|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse|set) ]] || {
+[[ $command == @(list|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse|set|settings) ]] || {
 	usage
 	[[ $command == @(-h|--help|help) ]]
 	exit
 }
+# It reads only files every account can read, so the window asks for it
+# without a password.
+if [[ $command == settings ]]; then
+	load_config
+	settings
+	exit
+fi
 ((EUID == 0)) || fail 'This needs administrator rights; run it with sudo.'
 if [[ $command == set ]]; then
 	# The settings file is replaced whole, so restore points can be counted
@@ -926,6 +990,10 @@ done
 
 # The timer runs on every system the package is on; only btrfs has a schedule.
 [[ $command == scheduled && -z $device && $(findmnt -no FSTYPE /) != btrfs ]] && exit 0
+if [[ $command == scheduled ]]; then
+	load_config
+	[[ $schedule_owner == timeshift ]] && exit 0
+fi
 if [[ $command == unbrowse ]]; then
 	# A root shell closes every account's; anyone else only their own.
 	stop_browsing '' "$(caller_uid)"
@@ -934,6 +1002,8 @@ fi
 mount_top "$device"
 [[ $command == @(list|size) ]] || take_lock
 [[ $command == @(create|scheduled|prune) ]] && load_config
+# Timeshift may have taken the schedule over while this waited for the lock.
+[[ $command == scheduled && $schedule_owner == timeshift ]] && exit 0
 load_snapshots
 
 case $command in
@@ -979,10 +1049,15 @@ restore)
 	restore "${targets[0]}" "$with_home"
 	;;
 scheduled | prune)
-	[[ $command == scheduled ]] && scheduled
-	[[ $command == prune ]] && prune
+	status=0
+	if [[ $command == scheduled ]]; then
+		scheduled || status=1
+	else
+		prune
+	fi
 	load_snapshots
 	link_tags
 	refresh_boot_menu
+	exit "$status"
 	;;
 esac
