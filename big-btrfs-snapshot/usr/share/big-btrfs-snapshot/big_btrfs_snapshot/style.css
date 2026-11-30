@@ -48,7 +48,6 @@ button.restore, button.remove { border-radius: 999px; padding: 6px 16px; font-we
 .art-label { font-size: 13px; font-weight: 700; opacity: 0.75; }
 .home-choice { border-radius: 12px; padding: 12px 14px; background: alpha(#e5a50a, 0.1);
   border: 1px solid alpha(#e5a50a, 0.35); }
-.home-warn { font-size: 13px; color: #9c6e03; }
 
 .size { font-size: 13px; font-weight: 600; opacity: 0.7; font-feature-settings: "tnum"; }
 

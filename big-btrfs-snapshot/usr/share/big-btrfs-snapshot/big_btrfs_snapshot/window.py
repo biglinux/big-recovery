@@ -8,7 +8,7 @@ import subprocess
 from collections.abc import Callable
 from pathlib import Path
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
 
 _ = gettext.gettext
 ngettext = gettext.ngettext
@@ -639,9 +639,10 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 "files.svg",
                 _("Your files"),
                 _(
-                    "Documents, photos and downloads (/home) go back too only when "
-                    "the restore point includes them and “Include my files (/home)” "
-                    "is on. As they are now, they are kept in a restore point."
+                    "Documents, photos and downloads (/home) go back too when the "
+                    "restore point includes them and “Include my files (/home)” is "
+                    "on; the restore window lets you change that each time. If they "
+                    "go back, the files as they are now are kept in a restore point."
                 ),
             ),
         ):
@@ -929,12 +930,15 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 [Gtk.AccessibleProperty.LABEL], [_("Also bring back my files")]
             )
             choice.append(top)
-            choice.append(
-                label(
-                    _("The files as they are now are kept in a restore point"),
-                    "home-warn",
-                )
+            kept = label(
+                _("The files as they are now are kept in a restore point"),
+                "point-text",
             )
+            # True only while /home is going back.
+            home.bind_property(
+                "active", kept, "visible", GObject.BindingFlags.SYNC_CREATE
+            )
+            choice.append(kept)
             body.append(choice)
         buttons = Gtk.Box(spacing=12, homogeneous=True, margin_top=8)
         cancel = Gtk.Button(label=_("Cancel"), css_classes=["pill"])
