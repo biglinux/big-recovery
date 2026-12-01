@@ -25,8 +25,9 @@ SAFE_VIDEO = Path("/run/big-driver-manager/safe-video.env")
 NVIDIA_FALLBACK = Path("/run/big-driver-manager/nvidia-fallback")
 DRM = Path("/sys/class/drm")
 PROC = Path("/proc")
-# Programs that change packages without a process named pacman (libalpm).
-PACKAGE_MANAGERS = frozenset({"pacman", "pamac-daemon", "packagekitd"})
+# Programs that change packages without a process named pacman (libalpm):
+# pamac-broker is Pamac's root service; pamac-daemon is an older Pamac's.
+PACKAGE_MANAGERS = frozenset({"pacman", "pamac-broker", "pamac-daemon", "packagekitd"})
 # Drivers that only put the firmware's framebuffer on screen: no GPU driver.
 FIRMWARE_DRIVERS = frozenset(
     {"simple-framebuffer", "simpledrm", "efi-framebuffer", "vesa-framebuffer"}
