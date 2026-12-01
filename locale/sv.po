@@ -1,0 +1,745 @@
+# Swedish translations for big-recovery package.
+# Copyright (C) 2026 THE big-recovery'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the big-recovery package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-recovery\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 15:44-0300\n"
+"PO-Revision-Date: 2026-11-27 02:19-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+msgid "Password"
+msgstr "Lösenord"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+msgid "Wi-Fi password"
+msgstr "Wi-Fi-lösenord"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#, python-format
+msgid "Type the password of the network “%s”."
+msgstr "Skriv lösenordet för nätverket ”%s”."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect"
+msgstr "Anslut"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back"
+msgstr "Tillbaka"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Square code with the summary, for a phone camera"
+msgstr "Fyrkantig kod med sammanfattningen, för en mobilkamera"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: locale/big-recovery.desktop.in
+msgid "System Recovery"
+msgstr "Systemåterställning"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking the computer…"
+msgstr "Kontrollerar datorn…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Disk space"
+msgstr "Diskutrymme"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Update"
+msgstr "Uppdatering"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet"
+msgstr "Internet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video card"
+msgstr "Grafikkort"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "What is happening?"
+msgstr "Vad händer?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Screen problem"
+msgstr "Problem med skärmen"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Black, too big or too small, rotated or zoomed in."
+msgstr "Svart, för stor eller för liten, vriden eller inzoomad."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Desktop problem"
+msgstr "Problem med skrivbordet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "It freezes, or the panel and the icons are gone or out of place."
+msgstr "Det fryser, eller så är panelen och ikonerna borta eller på fel plats."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to an earlier day"
+msgstr "Gå tillbaka till en tidigare dag"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undoes changes made to the system after that day."
+msgstr "Ångrar ändringar i systemet efter den dagen."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Ask for help"
+msgstr "Be om hjälp"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Forum and Telegram, from your phone."
+msgstr "Forum och Telegram, från din mobil."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Tools"
+msgstr "Verktyg"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking…"
+msgstr "Kontrollerar…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%d problem found"
+msgid_plural "%d problems found"
+msgstr[0] "%d problem hittades"
+msgstr[1] "%d problem hittades"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Fix them in the order of the numbers: without free space, the update cannot "
+"finish."
+msgstr ""
+"Åtgärda dem i nummerordning: utan ledigt utrymme kan uppdateringen inte "
+"slutföras."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Is something else happening?"
+msgstr "Händer något annat?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The check found no problems."
+msgstr "Kontrollen hittade inga problem."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free space before continuing."
+msgstr "Frigör utrymme innan du fortsätter."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first."
+msgstr "Anslut till internet först."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%(free)s free of %(total)s"
+msgstr "%(free)s ledigt av %(total)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The last one finished"
+msgstr "Den senaste slutfördes"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected by cable"
+msgstr "Ansluten via kabel"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected to Wi-Fi"
+msgstr "Ansluten till Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected"
+msgstr "Ansluten"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Driver in use: %s"
+msgstr "Drivrutin som används: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No problem seen"
+msgstr "Inget problem sett"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Only %(free)s free of %(total)s"
+msgstr "Bara %(free)s ledigt av %(total)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free space"
+msgstr "Frigör utrymme"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free Up Space is not installed."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No connection"
+msgstr "Ingen anslutning"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Stopped halfway on %s"
+msgstr "Stannade halvvägs %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Stopped halfway"
+msgstr "Stannade halvvägs"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Continue the update"
+msgstr "Fortsätt uppdateringen"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drawn without the video card driver (safe mode)"
+msgstr "Visas utan grafikkortets drivrutin (felsäkert läge)"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The video card driver did not start"
+msgstr "Grafikkortets drivrutin startade inte"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See options"
+msgstr "Visa alternativ"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "My files"
+msgstr "Mina filer"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Copy, view or delete files."
+msgstr "Kopiera, visa eller ta bort filer."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See what takes the disk."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Programs"
+msgstr "Program"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install or remove programs."
+msgstr "Installera eller ta bort program."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Pamac is not installed."
+msgstr "Pamac är inte installerat."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drivers"
+msgstr "Drivrutiner"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video, Wi-Fi and printer."
+msgstr "Grafik, Wi-Fi och skrivare."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The Driver Manager is not installed."
+msgstr "Drivrutinsadministratör är inte installerad."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer information"
+msgstr "Datorinformation"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "To show whoever is helping."
+msgstr "För att visa den som hjälper till."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Big Hardware Info is not installed."
+msgstr "Big Hardware Info är inte installerat."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Control Center"
+msgstr "Kontrollcenter"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "All the settings."
+msgstr "Alla inställningar."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No settings program is installed."
+msgstr "Inget inställningsprogram är installerat."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "Terminal"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "For those who use commands."
+msgstr "För dig som använder kommandon."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No terminal is installed."
+msgstr "Ingen terminal är installerad."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery"
+msgstr "Återställning"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back to login"
+msgstr "Tillbaka till inloggningen"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to the login screen?"
+msgstr "Gå tillbaka till inloggningsskärmen?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart"
+msgstr "Starta om"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart the computer?"
+msgstr "Starta om datorn?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down"
+msgstr "Stäng av"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down the computer?"
+msgstr "Stäng av datorn?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet by cable"
+msgstr "Internet via kabel"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No internet"
+msgstr "Inget internet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The programs opened from this screen will be closed."
+msgstr "Program som öppnats från den här skärmen stängs."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No network settings program is installed."
+msgstr "Inget program för nätverksinställningar är installerat."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No file manager is installed."
+msgstr "Ingen filhanterare är installerad."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen reader (Orca) is not installed."
+msgstr "Skärmläsaren (Orca) är inte installerad."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "The screen reader did not stop: %s"
+msgstr "Skärmläsaren stoppade inte: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "The computer refused: %s"
+msgstr "Datorn vägrade: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Starting…"
+msgstr "Startar…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Show details"
+msgstr "Visa detaljer"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Do not turn off the computer."
+msgstr "Stäng inte av datorn."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery panel"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Done"
+msgstr "Klart"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart now"
+msgstr "Starta om nu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back to start"
+msgstr "Tillbaka till början"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "It did not work"
+msgstr "Det fungerade inte"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Show this screen to someone who can help, or try again."
+msgstr "Visa den här skärmen för någon som kan hjälpa till, eller försök igen."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "This needs the password of an administrator of this computer."
+msgstr "Det här kräver lösenordet för en administratör på den här datorn."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"When an update stops in the middle, some programs are left half replaced and "
+"the computer may not start the desktop."
+msgstr ""
+"När en uppdatering stannar mitt i blir vissa program bara halvvägs utbytta, "
+"och datorn kanske inte kan starta skrivbordet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first"
+msgstr "Anslut till internet först"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi, a network cable or a phone over USB."
+msgstr "Wi-Fi, en nätverkskabel eller en mobil via USB."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finish the update"
+msgstr "Slutför uppdateringen"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Downloads and installs what is missing. Takes several minutes and needs "
+"internet."
+msgstr ""
+"Hämtar och installerar det som saknas. Tar flera minuter och behöver "
+"internet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finish update"
+msgstr "Slutför uppdatering"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finishing the update"
+msgstr "Slutför uppdateringen"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update is finished. Restart the computer to use it."
+msgstr "Uppdateringen är klar. Starta om datorn för att använda den."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "Uppdateringen stannade halvvägs"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"The program that makes the video card show the image did not start. Choose "
+"one way, in this order."
+msgstr ""
+"Programmet som får grafikkortet att visa bilden startade inte. Välj ett "
+"sätt, i den här ordningen."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install the video card program again"
+msgstr "Installera programmet för grafikkortet igen"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Opens the Driver Manager, which installs the recommended driver. Needs "
+"internet."
+msgstr ""
+"Öppnar Drivrutinsadministratör, som installerar den rekommenderade "
+"drivrutinen. Behöver internet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open"
+msgstr "Öppna"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Start once without the video card"
+msgstr "Starta en gång utan grafikkortet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The image is slower, for this one start only. Restarts the computer."
+msgstr ""
+"Bilden blir långsammare, bara vid just den här starten. Startar om datorn."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Prepare"
+msgstr "Förbered"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preparing the next start"
+msgstr "Förbereder nästa start"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The next start uses the screen without the video card."
+msgstr "Nästa start använder skärmen utan grafikkortet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Start with an earlier version of the system"
+msgstr "Starta med en tidigare version av systemet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Uses the system core from before the update, for one start."
+msgstr "Använder systemkärnan från före uppdateringen, för en start."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose"
+msgstr "Välj"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "System core %s"
+msgstr "Systemkärna %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The version in use now."
+msgstr "Versionen som används nu."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Used for the next start only. Restarts the computer."
+msgstr "Används bara vid nästa start. Startar om datorn."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Use"
+msgstr "Använd"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The next start uses this version."
+msgstr "Nästa start använder den här versionen."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Earlier versions of the system"
+msgstr "Tidigare versioner av systemet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen returns to the recommended size at the next login."
+msgstr "Skärmen återgår till rekommenderad storlek vid nästa inloggning."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The image is too big, too small or turned"
+msgstr "Bilden är för stor, för liten eller vriden"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Return the screen to the recommended size"
+msgstr "Återställ skärmen till rekommenderad storlek"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Removes the saved resolution, scale, rotation and zoom of your desktop."
+msgstr ""
+"Tar bort sparad upplösning, skalning, rotation och zoom för ditt skrivbord."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Return to recommended"
+msgstr "Återgå till rekommenderat"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose a desktop layout"
+msgstr "Välj en skrivbordslayout"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "One click puts the panel, the menu and the icons in place."
+msgstr "Med ett klick hamnar panelen, menyn och ikonerna på plats."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop layouts are not installed."
+msgstr "Skrivbordslayouterna är inte installerade."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore a program's settings"
+msgstr "Återställ ett programs inställningar"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Returns the settings of the programs you choose to the original."
+msgstr ""
+"Återställer inställningarna för de program du väljer till de ursprungliga."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "BigLinux Config is not installed."
+msgstr "BigLinux Config är inte installerat."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop freezes or looks messy"
+msgstr "Skrivbordet fryser eller ser rörigt ut"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen looks wrong"
+msgstr "Skärmen ser fel ut"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen goes black"
+msgstr "Skärmen blir svart"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Options for the video card: a start without its driver, an earlier system "
+"core, the Driver Manager."
+msgstr ""
+"Alternativ för grafikkortet: en start utan dess drivrutin, en tidigare "
+"systemkärna, Drivrutinsadministratör."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Too big, too small, rotated or zoomed in"
+msgstr "För stor, för liten, vriden eller inzoomad"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Puts resolution, scale, zoom and rotation back to the defaults."
+msgstr "Återställer upplösning, skalning, zoom och rotation till standard."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "BigLinux forum"
+msgstr "BigLinux-forumet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create a topic telling what happened. The answers stay saved."
+msgstr "Skapa ett ämne och berätta vad som hände. Svaren sparas."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Telegram group"
+msgstr "Telegram-grupp"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Talk with the community in real time. Good for quick questions."
+msgstr "Prata med gemenskapen i realtid. Bra för snabba frågor."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "What to tell"
+msgstr "Vad du ska berätta"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"1. What you did before the problem (for example: updated and turned off)."
+msgstr ""
+"1. Vad du gjorde före problemet (till exempel: uppdaterade och stängde av)."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "2. What appears on the screen after you log in."
+msgstr "2. Vad som visas på skärmen när du har loggat in."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "3. The link to the computer's report."
+msgstr "3. Länken till datorns rapport."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer report"
+msgstr "Datorrapport"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Without serial numbers, MAC or IP addresses."
+msgstr "Utan serienummer, MAC- eller IP-adresser."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create the report link"
+msgstr "Skapa rapportlänken"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the report to a file"
+msgstr "Spara rapporten i en fil"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save to a file"
+msgstr "Spara i en fil"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be sent."
+msgstr "Rapporten kunde inte skickas."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be made."
+msgstr "Rapporten kunde inte skapas."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send the report to filebin.net?"
+msgstr "Skicka rapporten till filebin.net?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"filebin.net is a public service on the internet: anyone with the link can "
+"open the report, and the service deletes it after 6 days."
+msgstr ""
+"filebin.net är en offentlig tjänst på internet: alla som har länken kan "
+"öppna rapporten, och tjänsten tar bort den efter 6 dagar."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Only show it"
+msgstr "Visa bara"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send"
+msgstr "Skicka"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "Rapporten sparades."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be saved."
+msgstr "Rapporten kunde inte sparas."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Use your phone: it does not depend on this computer and works even if this "
+"one has no internet."
+msgstr ""
+"Använd din mobil: den är inte beroende av den här datorn och fungerar även "
+"om den här saknar internet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Point the phone's camera, or type:"
+msgstr "Rikta mobilens kamera hit, eller skriv:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open in this computer's browser"
+msgstr "Öppna i den här datorns webbläsare"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"A restore point brings the system back to how it was on that day. Programs "
+"and updates installed after it are undone."
+msgstr ""
+"En återställningspunkt tar tillbaka systemet till hur det var den dagen. "
+"Program och uppdateringar som installerats efter den ångras."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose a restore point"
+msgstr "Välj en återställningspunkt"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Opens the restore points of this computer."
+msgstr "Öppnar den här datorns återställningspunkter."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore points are not installed."
+msgstr "Återställningspunkter är inte installerade."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore points also appear in the menu shown when the computer starts."
+msgstr "Återställningspunkter visas också i menyn som syns när datorn startar."
+
+#: locale/br.com.biglinux.recovery.policy.in
+msgid "Repair the system from System Recovery"
+msgstr "Reparera systemet från Systemåterställning"
+
+#: locale/br.com.biglinux.recovery.policy.in
+msgid "Authentication is required to repair the system"
+msgstr "Autentisering krävs för att reparera systemet"
+
+#: locale/big-recovery.desktop.in
+msgid "Fix a computer that does not start its desktop"
+msgstr "Reparera en dator som inte startar skrivbordet"

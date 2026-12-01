@@ -1,0 +1,1126 @@
+# Portuguese translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-btrfs-snapshot\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 11:55-0300\n"
+"PO-Revision-Date: 2026-11-27 23:23-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Today"
+msgstr "Hoje"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Yesterday"
+msgstr "Ontem"
+
+#. TRANSLATORS: a day heading, strftime format, e.g. "Wednesday, November 25".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "%A, %B %-d"
+msgstr "%A, %-d de %B"
+
+#. TRANSLATORS: %s is a time of day.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "today, %s"
+msgstr "hoje, %s"
+
+#. TRANSLATORS: %s is a time of day.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "yesterday, %s"
+msgstr "ontem, %s"
+
+#. TRANSLATORS: strftime format for a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "%B %-d, %H:%M"
+msgstr "%-d de %B, %H:%M"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Before updating"
+msgstr "Antes de atualizar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Before restoring"
+msgstr "Antes de restaurar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "At startup"
+msgstr "Ao arrancar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Hourly"
+msgstr "De hora a hora"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Daily"
+msgstr "Diário"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Weekly"
+msgstr "Semanal"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Monthly"
+msgstr "Mensal"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Created by you"
+msgstr "Criado por si"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d upgraded"
+msgid_plural "%d upgraded"
+msgstr[0] "%d atualizado"
+msgstr[1] "%d atualizados"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d installed"
+msgid_plural "%d installed"
+msgstr[0] "%d instalado"
+msgstr[1] "%d instalados"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d removed"
+msgid_plural "%d removed"
+msgstr[0] "%d removido"
+msgstr[1] "%d removidos"
+
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Undoes going back to %s"
+msgstr "Desfaz o regresso a %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Keeps %(count)d: back up to %(count)d hour"
+msgid_plural "Keeps %(count)d: back up to %(count)d hours"
+msgstr[0] "Guarda %(count)d: recua até %(count)d hora"
+msgstr[1] "Guarda %(count)d: recua até %(count)d horas"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Keeps %(count)d: back up to %(count)d day"
+msgid_plural "Keeps %(count)d: back up to %(count)d days"
+msgstr[0] "Guarda %(count)d: recua até %(count)d dia"
+msgstr[1] "Guarda %(count)d: recua até %(count)d dias"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Keeps %(count)d: back up to %(count)d week"
+msgid_plural "Keeps %(count)d: back up to %(count)d weeks"
+msgstr[0] "Guarda %(count)d: recua até %(count)d semana"
+msgstr[1] "Guarda %(count)d: recua até %(count)d semanas"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Keeps %(count)d: back up to %(count)d month"
+msgid_plural "Keeps %(count)d: back up to %(count)d months"
+msgstr[0] "Guarda %(count)d: recua até %(count)d mês"
+msgstr[1] "Guarda %(count)d: recua até %(count)d meses"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Keeps the last %d startup"
+msgid_plural "Keeps the last %d startups"
+msgstr[0] "Guarda %d arranque, o mais recente"
+msgstr[1] "Guarda os últimos %d arranques"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "You can go back up to %d startup"
+msgid_plural "You can go back up to %d startups"
+msgstr[0] "Pode recuar até %d arranque"
+msgstr[1] "Pode recuar até %d arranques"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No restore points on a schedule"
+msgstr "Sem pontos de restauro agendados"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "You can go back up to %d hour"
+msgid_plural "You can go back up to %d hours"
+msgstr[0] "Pode recuar até %d hora"
+msgstr[1] "Pode recuar até %d horas"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "You can go back up to %d day"
+msgid_plural "You can go back up to %d days"
+msgstr[0] "Pode recuar até %d dia"
+msgstr[1] "Pode recuar até %d dias"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "You can go back up to %d week"
+msgid_plural "You can go back up to %d weeks"
+msgstr[0] "Pode recuar até %d semana"
+msgstr[1] "Pode recuar até %d semanas"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "You can go back up to %d month"
+msgid_plural "You can go back up to %d months"
+msgstr[0] "Pode recuar até %d mês"
+msgstr[1] "Pode recuar até %d meses"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+msgid "Restore Points (Snapshots)"
+msgstr "Pontos de restauro (instantâneos)"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "About"
+msgstr "Acerca de"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Main menu"
+msgstr "Menu principal"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restart now"
+msgstr "Reiniciar agora"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Close anyway?"
+msgstr "Fechar mesmo assim?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid ""
+"%s\n"
+"\n"
+"The restore point closes by itself when the computer restarts."
+msgstr ""
+"%s\n"
+"\n"
+"O ponto de restauro fecha-se sozinho quando o computador reiniciar."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Close anyway"
+msgstr "Fechar mesmo assim"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restore points are not available"
+msgstr "Os pontos de restauro não estão disponíveis"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(points)s · %(size)s"
+msgstr "%(points)s · %(size)s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "%d ponto de restauro"
+msgstr[1] "%d pontos de restauro"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restart to use the restored system."
+msgstr "Reinicie para usar o sistema restaurado."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No restore points yet. Create the first one with “Create now”."
+msgstr "Ainda não há pontos de restauro. Crie o primeiro com “Criar agora”."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Saved restore points"
+msgstr "Pontos de restauro guardados"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Bring the system back to a moment when it worked"
+msgstr "Devolva o sistema a um momento em que funcionava"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Create now"
+msgstr "Criar agora"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Configure"
+msgstr "Configurar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "How it works"
+msgstr "Como funciona"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "at startup"
+msgstr "ao arrancar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "every hour"
+msgstr "de hora a hora"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "every day"
+msgstr "todos os dias"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "every week"
+msgstr "todas as semanas"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "every month"
+msgstr "todos os meses"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "before every update"
+msgstr "antes de cada atualização"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No restore points are made by themselves"
+msgstr "Nenhum ponto de restauro é criado automaticamente"
+
+#. TRANSLATORS: %s lists when, e.g. "every day, before every update".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Automatic: %s"
+msgstr "Automático: %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"A restore point is a photo of the system: the programs, the updates and the "
+"settings of one moment."
+msgstr ""
+"Um ponto de restauro é uma fotografia do sistema: os programas, as "
+"atualizações e as definições de um momento."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "How to use them"
+msgstr "Como usá-los"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Made by themselves"
+msgstr "Criados automaticamente"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Before every update and at the times you choose. Or with “Create now”."
+msgstr ""
+"Antes de cada atualização e nos momentos que escolher. Ou com “Criar agora”."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Something went wrong?"
+msgstr "Algo correu mal?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "For example after an update: choose a moment when the computer worked."
+msgstr ""
+"Por exemplo, depois de uma atualização: escolha um momento em que o "
+"computador funcionava."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restore and restart"
+msgstr "Restaurar e reiniciar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Click “Restore” and restart. The system as it is now becomes a restore "
+"point, so you can undo it."
+msgstr ""
+"Clique em “Restaurar” e reinicie. O sistema tal como está agora passa a ser "
+"um ponto de restauro, por isso pode desfazer a operação."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Good to know"
+msgstr "Convém saber"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Takes little space"
+msgstr "Ocupa pouco espaço"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"It is ready in a second, because it keeps only what changes afterwards. If "
+"an update replaces 500 MB of programs, the restore point keeps those old 500 "
+"MB, not the whole system."
+msgstr ""
+"Fica pronto num segundo, porque só guarda o que muda depois. Se uma "
+"atualização substituir 500 MB de programas, o ponto de restauro guarda esses "
+"500 MB antigos, não o sistema inteiro."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "If the system does not start"
+msgstr "Se o sistema não arrancar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restore points also appear in the menu shown when the computer turns on."
+msgstr ""
+"Os pontos de restauro também aparecem no menu que surge quando o computador "
+"é ligado."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Your files"
+msgstr "Os seus ficheiros"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Documents, photos and downloads (/home) go back too when the restore point "
+"includes them and “Include my files (/home)” is on; the restore window lets "
+"you change that each time. If they go back, the files as they are now are "
+"kept in a restore point."
+msgstr ""
+"Os documentos, fotografias e transferências (/home) também voltam atrás "
+"quando o ponto de restauro os inclui e “Incluir os meus ficheiros (/home)” "
+"está ativo; na janela de restauro pode alterar esta escolha de cada vez. Se "
+"voltarem atrás, os ficheiros tal como estão agora ficam guardados num ponto "
+"de restauro."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Not a copy on another disk"
+msgstr "Não é uma cópia noutro disco"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restore points are on the same disk as the system: if the disk breaks, they "
+"are lost with it. Keep copies of important files on another disk."
+msgstr ""
+"Os pontos de restauro estão no mesmo disco que o sistema: se o disco "
+"avariar, perdem-se com ele. Guarde cópias dos ficheiros importantes noutro "
+"disco."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "How restore points work"
+msgstr "Como funcionam os pontos de restauro"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "With /home"
+msgstr "Com /home"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "In use until restart"
+msgstr "Em uso até reiniciar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The space only this restore point takes"
+msgstr "O espaço ocupado só por este ponto de restauro"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "See files"
+msgstr "Ver ficheiros"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restore"
+msgstr "Restaurar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Remove"
+msgstr "Remover"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "It did not work"
+msgstr "Não funcionou"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Close"
+msgstr "Fechar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Create a restore point now?"
+msgstr "Criar um ponto de restauro agora?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Name (optional)"
+msgstr "Nome (opcional)"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Create"
+msgstr "Criar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Now"
+msgstr "Agora"
+
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Go back to %s?"
+msgstr "Voltar a %s?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "System and programs go back to that moment"
+msgstr "O sistema e os programas voltam a esse momento"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The system as it is now is kept"
+msgstr "O sistema atual fica guardado"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "It takes effect after a restart"
+msgstr "Tem efeito depois de reiniciar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Also bring back my files"
+msgstr "Recuperar também os meus ficheiros"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The files as they are now are kept in a restore point"
+msgstr ""
+"Os ficheiros tal como estão agora ficam guardados num ponto de restauro"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Go back"
+msgstr "Voltar"
+
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Remove the restore point of %s?"
+msgstr "Remover o ponto de restauro de %s?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Frees %s"
+msgstr "Liberta %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "This cannot be undone."
+msgstr "Não é possível desfazer esta ação."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "This restore point does not include /home."
+msgstr "Este ponto de restauro não inclui /home."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Each restore point is a moment the system can go back to. More points reach "
+"further back and take more space; the oldest ones are removed by themselves."
+msgstr ""
+"Cada ponto de restauro é um momento ao qual o sistema pode voltar. Mais "
+"pontos recuam mais no tempo e ocupam mais espaço; os mais antigos são "
+"removidos automaticamente."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Keeps the last %d update"
+msgid_plural "Keeps the last %d updates"
+msgstr[0] "Guarda %d atualização, a mais recente"
+msgstr[1] "Guarda as últimas %d atualizações"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "for up to %d day"
+msgid_plural "for up to %d days"
+msgstr[0] "durante %d dia, no máximo"
+msgstr[1] "durante %d dias, no máximo"
+
+#. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(keeps)s, %(age)s"
+msgstr "%(keeps)s, %(age)s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The program manager saves the system right before it installs or updates "
+"programs."
+msgstr ""
+"O gestor de programas guarda o sistema imediatamente antes de instalar ou "
+"atualizar programas."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "One each time the computer starts."
+msgstr "Um sempre que o computador arranca."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Every hour"
+msgstr "De hora a hora"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "For those who change the system all day. Takes more space."
+msgstr "Para quem altera o sistema o dia todo. Ocupa mais espaço."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Every day"
+msgstr "Todos os dias"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "One a day. This is what we recommend."
+msgstr "Um por dia. É o que recomendamos."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Every week"
+msgstr "Todas as semanas"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Keeps the system as it was weeks ago."
+msgstr "Guarda o sistema como estava há semanas."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Every month"
+msgstr "Todos os meses"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Keeps the system as it was months ago."
+msgstr "Guarda o sistema como estava há meses."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Include my files (/home)"
+msgstr "Incluir os meus ficheiros (/home)"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restore points also keep documents, photos and downloads, and take much more "
+"space. Going back then brings them back too; you can turn that off when "
+"restoring."
+msgstr ""
+"Os pontos de restauro também guardam documentos, fotografias e "
+"transferências, e ocupam muito mais espaço. Ao voltar atrás, também são "
+"recuperados; pode desativar isso ao restaurar."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Automatic restore points"
+msgstr "Pontos de restauro automáticos"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Back"
+msgstr "Voltar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Keep fewer"
+msgstr "Guardar menos"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Keep more"
+msgstr "Guardar mais"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+msgid "Bring the system back to how it was at an earlier moment"
+msgstr "Devolver o sistema ao estado em que estava num momento anterior"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Usage: big-btrfs-snapshot COMMAND\n"
+"\n"
+"  list [--json] [--device DEV]        the restore points\n"
+"  create [--comment TEXT]             take one now\n"
+"  delete NAME... [--device DEV]       remove these restore points\n"
+"  restore NAME [--home|--no-home] [--device DEV]\n"
+"                                      bring the system back to NAME at the "
+"next\n"
+"                                      start, and /home with --home, or when "
+"NAME\n"
+"                                      has it and the /home option of that "
+"system\n"
+"                                      is on, in these settings or in "
+"Timeshift\n"
+"  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
+"  sizes [--json] [--device DEV]       the same for every restore point, from "
+"quotas\n"
+"  browse NAME [--device DEV]          open the files of NAME read-only; "
+"prints where\n"
+"  unbrowse                            close every restore point browse "
+"opened\n"
+"  set KIND=yes|no KIND-keep=N home=yes|no...\n"
+"                                      change the schedule; KIND is boot, "
+"hourly,\n"
+"                                      daily, weekly or monthly, or update "
+"for\n"
+"                                      the restore point Pamac takes before "
+"each update\n"
+"  settings                            the schedule and who takes it, as "
+"JSON\n"
+"  scheduled                           take what the schedule asks for, then "
+"prune\n"
+"  prune                               remove what the schedule no longer "
+"keeps\n"
+"\n"
+"--device names the disk of an installed system, from a live system."
+msgstr ""
+"Utilização: big-btrfs-snapshot COMANDO\n"
+"\n"
+"  list [--json] [--device DEV]        os pontos de restauro\n"
+"  create [--comment TEXTO]            criar um agora\n"
+"  delete NOME... [--device DEV]       remover estes pontos de restauro\n"
+"  restore NOME [--home|--no-home] [--device DEV]\n"
+"                                      devolver o sistema a NOME no próximo\n"
+"                                      arranque, e o /home com --home, ou "
+"quando\n"
+"                                      NOME o tem e a opção /home desse "
+"sistema\n"
+"                                      está ativa, nestas definições ou no\n"
+"                                      Timeshift\n"
+"  size NOME [--json] [--device DEV]   o espaço em disco que remover NOME "
+"liberta\n"
+"  sizes [--json] [--device DEV]       o mesmo para cada ponto de restauro, "
+"a\n"
+"                                      partir das quotas\n"
+"  browse NOME [--device DEV]          abrir os ficheiros de NOME só para\n"
+"                                      leitura; indica onde\n"
+"  unbrowse                            fechar todos os pontos de restauro "
+"abertos\n"
+"                                      pelo browse\n"
+"  set TIPO=yes|no TIPO-keep=N home=yes|no...\n"
+"                                      alterar o agendamento; TIPO é boot,\n"
+"                                      hourly, daily, weekly ou monthly, ou\n"
+"                                      update para o ponto de restauro que o\n"
+"                                      Pamac cria antes de cada atualização\n"
+"  settings                            o agendamento e quem cria os pontos, "
+"em\n"
+"                                      JSON\n"
+"  scheduled                           criar o que o agendamento pede e "
+"depois\n"
+"                                      limpar\n"
+"  prune                               remover o que o agendamento já não "
+"guarda\n"
+"\n"
+"--device indica o disco de um sistema instalado, a partir de um sistema live."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not read %s."
+msgstr "Não foi possível ler %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not write %s."
+msgstr "Não foi possível escrever %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s: this line is not understood: %s"
+msgstr "%s: linha não reconhecida: %s"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s stays mounted until the next start."
+msgstr "%s fica montado até ao próximo arranque."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "This system is not on btrfs, so it has no restore points of this kind."
+msgstr ""
+"Este sistema não está em btrfs, por isso não tem pontos de restauro deste "
+"tipo."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is not a disk partition."
+msgstr "%s não é uma partição de disco."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not create a mount point under /run."
+msgstr "Não foi possível criar um ponto de montagem em /run."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not mount %s."
+msgstr "Não foi possível montar %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "This btrfs has no @ subvolume, the layout restore points need."
+msgstr ""
+"Este btrfs não tem o subvolume @, a estrutura de que os pontos de restauro "
+"precisam."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is a link, which restore points never are; nothing was done."
+msgstr "%s é uma ligação, o que um ponto de restauro nunca é; nada foi feito."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not open %s."
+msgstr "Não foi possível abrir %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
+"again later."
+msgstr ""
+"Outro big-btrfs-snapshot esteve a trabalhar durante meia hora; o agendamento "
+"volta a correr mais tarde."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Another big-btrfs-snapshot is already working; try again when it ends."
+msgstr ""
+"Outro big-btrfs-snapshot já está a trabalhar; tente novamente quando "
+"terminar."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Another big-btrfs-snapshot kept working for ten minutes; try again when it "
+"ends."
+msgstr ""
+"Outro big-btrfs-snapshot esteve a trabalhar durante dez minutos; tente "
+"novamente quando terminar."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Skipping %s: its info.json cannot be read."
+msgstr "A ignorar %s: não é possível ler o seu info.json."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not change the kinds of %s."
+msgstr "Não foi possível alterar os tipos de %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "The boot menu was not updated."
+msgstr "O menu de arranque não foi atualizado."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Less than 1 GB is free on the disk; a restore point needs at least that."
+msgstr ""
+"Há menos de 1 GB livre no disco; um ponto de restauro precisa de pelo menos "
+"esse espaço."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create a folder under %s."
+msgstr "Não foi possível criar uma pasta em %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not take the restore point of the system."
+msgstr "Não foi possível criar o ponto de restauro do sistema."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not take the restore point of /home; nothing was kept."
+msgstr ""
+"Não foi possível criar o ponto de restauro de /home; nada foi guardado."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not write the record of the restore point; nothing was kept."
+msgstr ""
+"Não foi possível escrever o registo do ponto de restauro; nada foi guardado."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"%s is in use now (the running system, /home, or its files open in a file "
+"manager); it stays."
+msgstr ""
+"%s está em uso (o sistema em execução, /home ou os seus ficheiros abertos "
+"num gestor de ficheiros); é mantido."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"%s holds a link where a restore point never has one; nothing was removed."
+msgstr ""
+"%s contém uma ligação onde um ponto de restauro nunca a tem; nada foi "
+"removido."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not remove %s; it stays."
+msgstr "Não foi possível remover %s; é mantido."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s still holds other files; the folder stays."
+msgstr "%s ainda contém outros ficheiros; a pasta é mantida."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removed %s."
+msgstr "%s removido."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Restore point %s now also counts as: %s."
+msgstr "O ponto de restauro %s passa também a contar como: %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Took restore point %s (%s)."
+msgstr "Ponto de restauro %s criado (%s)."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not keep %s, left by an earlier restore; nothing was done."
+msgstr ""
+"Não foi possível guardar %s, deixado por um restauro anterior; nada foi "
+"feito."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not write the record of %s."
+msgstr "Não foi possível escrever o registo de %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"A restore that stopped midway left a system behind; it is kept as restore "
+"point %s."
+msgstr ""
+"Um restauro que parou a meio deixou um sistema para trás; foi guardado como "
+"ponto de restauro %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"This system has no %s, so the boot loader was not prepared for the restored "
+"system; if it does not start, repair it with biglinux-grub-restore."
+msgstr ""
+"Este sistema não tem %s, por isso o carregador de arranque não foi preparado "
+"para o sistema restaurado; se não arrancar, repare-o com o biglinux-grub-"
+"restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not copy %s from the restore point; nothing was changed."
+msgstr "Não foi possível copiar %s do ponto de restauro; nada foi alterado."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not put %s in place; nothing was changed."
+msgstr "Não foi possível colocar %s no lugar; nada foi alterado."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"The boot loader could not be prepared and putting the previous system back "
+"failed: @ holds the restored system and %s the previous one."
+msgstr ""
+"Não foi possível preparar o carregador de arranque e a reposição do sistema "
+"anterior falhou: @ contém o sistema restaurado e %s o anterior."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The boot loader may not match the system; if it does not start, repair it "
+"with biglinux-grub-restore."
+msgstr ""
+"O carregador de arranque pode não corresponder ao sistema; se não arrancar, "
+"repare-o com o biglinux-grub-restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The boot loader could not be prepared for the restored system, so the "
+"previous system was put back."
+msgstr ""
+"Não foi possível preparar o carregador de arranque para o sistema "
+"restaurado, por isso o sistema anterior foi reposto."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s has no system to restore."
+msgstr "%s não tem sistema para restaurar."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s has no /home to restore."
+msgstr "%s não tem /home para restaurar."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Packages are being installed or removed; restore once that ends."
+msgstr ""
+"Há pacotes a ser instalados ou removidos; restaure quando isso terminar."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create a folder under %s; nothing was changed."
+msgstr "Não foi possível criar uma pasta em %s; nada foi alterado."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not write the record of %s; nothing was changed."
+msgstr "Não foi possível escrever o registo de %s; nada foi alterado."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "/home stays as it is; the system was restored."
+msgstr "/home fica como está; o sistema foi restaurado."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"Could not keep the replaced system; it is at %s and will be kept as a "
+"restore point by the next restore."
+msgstr ""
+"Não foi possível guardar o sistema substituído; está em %s e o próximo "
+"restauro guarda-o como ponto de restauro."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "The system will be as it was on %s after the next start."
+msgstr "Depois do próximo arranque, o sistema vai estar como estava em %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "What it was until now is kept as restore point %s."
+msgstr ""
+"O sistema tal como estava até agora foi guardado como ponto de restauro %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"/home also goes back to that moment at the next start; its files as they are "
+"now stay in restore point %s."
+msgstr ""
+"/home também volta a esse momento no próximo arranque; os seus ficheiros tal "
+"como estão agora ficam no ponto de restauro %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not measure %s."
+msgstr "Não foi possível medir %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing %s frees about %s."
+msgstr "Remover %s liberta cerca de %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Não foi possível criar %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not tell whether quotas are on; nothing was changed."
+msgstr "Não foi possível saber se as quotas estão ativas; nada foi alterado."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Não foi possível contar o espaço dos pontos de restauro."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not read the quota status."
+msgstr "Não foi possível ler o estado das quotas."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Quotas on this disk use simple accounting, which does not tell what removing "
+"a restore point frees."
+msgstr ""
+"As quotas deste disco usam a contagem simples, que não indica quanto liberta "
+"a remoção de um ponto de restauro."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "The count is not up to date yet; try again in a few minutes."
+msgstr ""
+"A contagem ainda não está atualizada; tente novamente dentro de alguns "
+"minutos."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not turn quotas off again on %s; the next count will."
+msgstr ""
+"Não foi possível desativar novamente as quotas em %s; a próxima contagem "
+"desativa-as."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is open from another disk; close it with unbrowse first."
+msgstr "%s está aberto a partir de outro disco; feche-o primeiro com unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not open the files of %s."
+msgstr "Não foi possível abrir os ficheiros de %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not open /home of %s; the system files are open."
+msgstr ""
+"Não foi possível abrir /home de %s; os ficheiros do sistema estão abertos."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is still in use, so it stays open."
+msgstr "%s ainda está em uso, por isso continua aberto."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Say what to change, for example: daily=yes daily-keep=5"
+msgstr "Indique o que alterar, por exemplo: daily=yes daily-keep=5"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is not a setting this understands."
+msgstr "%s não é uma definição que este programa entenda."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Pamac did not save %s."
+msgstr "O Pamac não guardou %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Settings saved."
+msgstr "Definições guardadas."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "This needs administrator rights; run it with sudo."
+msgstr "Isto precisa de privilégios de administrador; execute-o com sudo."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Another change to the settings did not end; try again."
+msgstr "Outra alteração às definições não terminou; tente novamente."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Unknown option %s."
+msgstr "Opção desconhecida: %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is not the name of a restore point."
+msgstr "%s não é o nome de um ponto de restauro."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "--device is for a root shell on a live system."
+msgstr "--device é para uma shell de root num sistema live."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "--device is only for list, size, sizes, browse, delete and restore."
+msgstr "--device é só para list, size, sizes, browse, delete e restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Name one restore point."
+msgstr "Indique um ponto de restauro."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "There is no restore point %s."
+msgstr "Não existe o ponto de restauro %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Took restore point %s."
+msgstr "Ponto de restauro %s criado."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Name the restore points to remove."
+msgstr "Indique os pontos de restauro a remover."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Name the one restore point to bring back."
+msgstr "Indique um só ponto de restauro ao qual voltar."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Manage restore points"
+msgstr "Gerir pontos de restauro"
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid ""
+"Restore points belong to the whole system, so an administrator password is "
+"needed."
+msgstr ""
+"Os pontos de restauro pertencem a todo o sistema, por isso é necessária a "
+"palavra-passe de um administrador."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+msgid "snapshot;timeshift;backup;restore;btrfs;"
+msgstr ""
+"snapshot;timeshift;backup;restore;btrfs;restauro;restaurar;cópia de "
+"segurança;instantâneo;"

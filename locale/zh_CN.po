@@ -1,0 +1,726 @@
+# Chinese translations for big-recovery package
+# big-recovery 软件包的简体中文翻译.
+# Copyright (C) 2026 THE big-recovery'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the big-recovery package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-recovery\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 15:44-0300\n"
+"PO-Revision-Date: 2026-11-27 02:19-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+msgid "Password"
+msgstr "密码"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+msgid "Wi-Fi password"
+msgstr "Wi-Fi 密码"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#, python-format
+msgid "Type the password of the network “%s”."
+msgstr "请输入网络“%s”的密码。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Cancel"
+msgstr "取消"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect"
+msgstr "连接"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back"
+msgstr "返回"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Square code with the summary, for a phone camera"
+msgstr "带有摘要的方形二维码，供手机相机扫描"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: locale/big-recovery.desktop.in
+msgid "System Recovery"
+msgstr "系统恢复"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking the computer…"
+msgstr "正在检查计算机…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Disk space"
+msgstr "磁盘空间"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Update"
+msgstr "更新"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet"
+msgstr "网络"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video card"
+msgstr "显卡"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "What is happening?"
+msgstr "遇到了什么问题？"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Screen problem"
+msgstr "屏幕问题"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Black, too big or too small, rotated or zoomed in."
+msgstr "黑屏、太大或太小、被旋转或被放大。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Desktop problem"
+msgstr "桌面问题"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "It freezes, or the panel and the icons are gone or out of place."
+msgstr "卡住不动，或者面板和图标不见了、位置不对。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to an earlier day"
+msgstr "回到之前的某一天"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undoes changes made to the system after that day."
+msgstr "撤销那一天之后对系统所做的更改。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Ask for help"
+msgstr "寻求帮助"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Forum and Telegram, from your phone."
+msgstr "用手机访问论坛和 Telegram。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Tools"
+msgstr "工具"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking…"
+msgstr "正在检查…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%d problem found"
+msgid_plural "%d problems found"
+msgstr[0] "发现 %d 个问题"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Fix them in the order of the numbers: without free space, the update cannot "
+"finish."
+msgstr "请按编号顺序处理：没有可用空间，更新就无法完成。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Is something else happening?"
+msgstr "还有其他情况吗？"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The check found no problems."
+msgstr "检查未发现问题。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free space before continuing."
+msgstr "请先释放空间再继续。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first."
+msgstr "请先连接网络。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%(free)s free of %(total)s"
+msgstr "可用 %(free)s，共 %(total)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The last one finished"
+msgstr "上次更新已完成"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected by cable"
+msgstr "已通过网线连接"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected to Wi-Fi"
+msgstr "已连接 Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected"
+msgstr "已连接"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Driver in use: %s"
+msgstr "正在使用的驱动程序：%s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No problem seen"
+msgstr "未发现问题"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Only %(free)s free of %(total)s"
+msgstr "仅剩 %(free)s 可用，共 %(total)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free space"
+msgstr "释放空间"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free Up Space is not installed."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No connection"
+msgstr "未连接"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Stopped halfway on %s"
+msgstr "于 %s 中途停止"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Stopped halfway"
+msgstr "中途停止"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Continue the update"
+msgstr "继续更新"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drawn without the video card driver (safe mode)"
+msgstr "未使用显卡驱动程序显示（安全模式）"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The video card driver did not start"
+msgstr "显卡驱动程序没有启动"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See options"
+msgstr "查看方法"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "My files"
+msgstr "我的文件"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Copy, view or delete files."
+msgstr "复制、查看或删除文件。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See what takes the disk."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Programs"
+msgstr "程序"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install or remove programs."
+msgstr "安装或删除程序。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Pamac is not installed."
+msgstr "未安装 Pamac。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drivers"
+msgstr "驱动程序"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video, Wi-Fi and printer."
+msgstr "显卡、Wi-Fi 和打印机。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The Driver Manager is not installed."
+msgstr "未安装驱动程序管理器。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer information"
+msgstr "计算机信息"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "To show whoever is helping."
+msgstr "用于给帮助您的人查看。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Big Hardware Info is not installed."
+msgstr "未安装 Big Hardware Info。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Control Center"
+msgstr "控制中心"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "All the settings."
+msgstr "所有设置。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No settings program is installed."
+msgstr "未安装设置程序。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "终端"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "For those who use commands."
+msgstr "供使用命令的人使用。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No terminal is installed."
+msgstr "未安装终端。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery"
+msgstr "恢复"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back to login"
+msgstr "返回登录界面"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to the login screen?"
+msgstr "返回登录界面吗？"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart"
+msgstr "重新启动"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart the computer?"
+msgstr "重新启动计算机吗？"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down"
+msgstr "关机"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down the computer?"
+msgstr "关闭计算机吗？"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet by cable"
+msgstr "网线上网"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No internet"
+msgstr "无网络"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The programs opened from this screen will be closed."
+msgstr "从此屏幕打开的程序将被关闭。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No network settings program is installed."
+msgstr "未安装网络设置程序。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No file manager is installed."
+msgstr "未安装文件管理器。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen reader (Orca) is not installed."
+msgstr "未安装屏幕阅读器（Orca）。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "The screen reader did not stop: %s"
+msgstr "屏幕阅读器未能停止：%s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "The computer refused: %s"
+msgstr "计算机拒绝了：%s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Starting…"
+msgstr "正在开始…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Show details"
+msgstr "显示详细信息"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Do not turn off the computer."
+msgstr "请勿关闭计算机。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery panel"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Done"
+msgstr "完成"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart now"
+msgstr "立即重新启动"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back to start"
+msgstr "返回开始"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "It did not work"
+msgstr "没有成功"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Show this screen to someone who can help, or try again."
+msgstr "请把这个屏幕给能帮忙的人看，或者再试一次。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "This needs the password of an administrator of this computer."
+msgstr "需要这台计算机管理员的密码。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"When an update stops in the middle, some programs are left half replaced and "
+"the computer may not start the desktop."
+msgstr "如果更新中途停止，部分程序只被替换了一半，计算机可能无法启动桌面。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first"
+msgstr "请先连接网络"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi, a network cable or a phone over USB."
+msgstr "Wi-Fi、网线，或通过 USB 连接的手机。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finish the update"
+msgstr "完成更新"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Downloads and installs what is missing. Takes several minutes and needs "
+"internet."
+msgstr "下载并安装缺少的内容。需要几分钟，并且需要网络。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finish update"
+msgstr "完成更新"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finishing the update"
+msgstr "正在完成更新"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update is finished. Restart the computer to use it."
+msgstr "更新已完成。请重新启动计算机以使用它。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "更新中途停止了"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"The program that makes the video card show the image did not start. Choose "
+"one way, in this order."
+msgstr "让显卡显示画面的程序没有启动。请按以下顺序选择一种方法。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install the video card program again"
+msgstr "重新安装显卡程序"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Opens the Driver Manager, which installs the recommended driver. Needs "
+"internet."
+msgstr "打开驱动程序管理器，它会安装推荐的驱动程序。需要网络。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open"
+msgstr "打开"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Start once without the video card"
+msgstr "不使用显卡启动一次"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The image is slower, for this one start only. Restarts the computer."
+msgstr "仅本次启动时画面会较慢。将重新启动计算机。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Prepare"
+msgstr "准备"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preparing the next start"
+msgstr "正在准备下次启动"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The next start uses the screen without the video card."
+msgstr "下次启动时，屏幕不使用显卡。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Start with an earlier version of the system"
+msgstr "使用系统的早期版本启动"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Uses the system core from before the update, for one start."
+msgstr "在一次启动中使用更新前的系统内核。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose"
+msgstr "选择"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "System core %s"
+msgstr "系统内核 %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The version in use now."
+msgstr "当前正在使用的版本。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Used for the next start only. Restarts the computer."
+msgstr "仅用于下次启动。将重新启动计算机。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Use"
+msgstr "使用"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The next start uses this version."
+msgstr "下次启动将使用此版本。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Earlier versions of the system"
+msgstr "系统的早期版本"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen returns to the recommended size at the next login."
+msgstr "下次登录时，屏幕将恢复为推荐大小。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The image is too big, too small or turned"
+msgstr "画面太大、太小或被旋转"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Return the screen to the recommended size"
+msgstr "将屏幕恢复为推荐大小"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Removes the saved resolution, scale, rotation and zoom of your desktop."
+msgstr "移除桌面已保存的分辨率、缩放比例、旋转和放大设置。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Return to recommended"
+msgstr "恢复为推荐设置"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose a desktop layout"
+msgstr "选择桌面布局"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "One click puts the panel, the menu and the icons in place."
+msgstr "只需点击一下，就能让面板、菜单和图标回到正确位置。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop layouts are not installed."
+msgstr "未安装桌面布局。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore a program's settings"
+msgstr "恢复程序的设置"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Returns the settings of the programs you choose to the original."
+msgstr "将您选择的程序的设置恢复为原始状态。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "BigLinux Config is not installed."
+msgstr "未安装 BigLinux Config。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop freezes or looks messy"
+msgstr "桌面卡住或显示混乱"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen looks wrong"
+msgstr "屏幕显示不正常"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen goes black"
+msgstr "屏幕变黑"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Options for the video card: a start without its driver, an earlier system "
+"core, the Driver Manager."
+msgstr ""
+"显卡相关方法：不使用其驱动程序启动、使用早期的系统内核、驱动程序管理器。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Too big, too small, rotated or zoomed in"
+msgstr "太大、太小、被旋转或被放大"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Puts resolution, scale, zoom and rotation back to the defaults."
+msgstr "将分辨率、缩放比例、放大和旋转恢复为默认值。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "BigLinux forum"
+msgstr "BigLinux 论坛"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create a topic telling what happened. The answers stay saved."
+msgstr "发一个帖子说明发生了什么。回复会一直保存。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Telegram group"
+msgstr "Telegram 群组"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Talk with the community in real time. Good for quick questions."
+msgstr "与社区实时交流。适合简单的问题。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "What to tell"
+msgstr "要说明的内容"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"1. What you did before the problem (for example: updated and turned off)."
+msgstr "1. 出现问题前您做了什么（例如：更新后关机）。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "2. What appears on the screen after you log in."
+msgstr "2. 登录后屏幕上显示什么。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "3. The link to the computer's report."
+msgstr "3. 计算机报告的链接。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer report"
+msgstr "计算机报告"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Without serial numbers, MAC or IP addresses."
+msgstr "不包含序列号、MAC 地址或 IP 地址。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create the report link"
+msgstr "创建报告链接"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the report to a file"
+msgstr "将报告保存到文件"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save to a file"
+msgstr "保存到文件"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be sent."
+msgstr "无法发送报告。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be made."
+msgstr "无法生成报告。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send the report to filebin.net?"
+msgstr "要将报告发送到 filebin.net 吗？"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"filebin.net is a public service on the internet: anyone with the link can "
+"open the report, and the service deletes it after 6 days."
+msgstr ""
+"filebin.net 是互联网上的公共服务：任何拿到链接的人都能打开报告，该服务会在 6 "
+"天后将其删除。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Only show it"
+msgstr "仅显示"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send"
+msgstr "发送"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "报告已保存。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be saved."
+msgstr "无法保存报告。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Use your phone: it does not depend on this computer and works even if this "
+"one has no internet."
+msgstr "请使用手机：它不依赖这台计算机，即使这台计算机没有网络也能使用。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Point the phone's camera, or type:"
+msgstr "用手机相机扫描，或输入："
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open in this computer's browser"
+msgstr "在这台计算机的浏览器中打开"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"A restore point brings the system back to how it was on that day. Programs "
+"and updates installed after it are undone."
+msgstr "还原点会把系统恢复到那一天的状态。之后安装的程序和更新都会被撤销。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose a restore point"
+msgstr "选择还原点"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Opens the restore points of this computer."
+msgstr "打开这台计算机的还原点。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore points are not installed."
+msgstr "未安装还原点程序。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore points also appear in the menu shown when the computer starts."
+msgstr "还原点也会出现在计算机启动时显示的菜单中。"
+
+#: locale/br.com.biglinux.recovery.policy.in
+msgid "Repair the system from System Recovery"
+msgstr "通过系统恢复修复系统"
+
+#: locale/br.com.biglinux.recovery.policy.in
+msgid "Authentication is required to repair the system"
+msgstr "修复系统需要身份验证"
+
+#: locale/big-recovery.desktop.in
+msgid "Fix a computer that does not start its desktop"
+msgstr "修复无法启动桌面的计算机"

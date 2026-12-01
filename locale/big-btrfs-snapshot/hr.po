@@ -1,0 +1,1122 @@
+# Croatian translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-btrfs-snapshot\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 11:55-0300\n"
+"PO-Revision-Date: 2026-11-27 23:23-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Today"
+msgstr "Danas"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Yesterday"
+msgstr "Jučer"
+
+#. TRANSLATORS: a day heading, strftime format, e.g. "Wednesday, November 25".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "%A, %B %-d"
+msgstr "%A, %-d. %B"
+
+#. TRANSLATORS: %s is a time of day.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "today, %s"
+msgstr "danas u %s"
+
+#. TRANSLATORS: %s is a time of day.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "yesterday, %s"
+msgstr "jučer u %s"
+
+#. TRANSLATORS: strftime format for a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "%B %-d, %H:%M"
+msgstr "%-d. %B u %H:%M"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Before updating"
+msgstr "Prije ažuriranja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Before restoring"
+msgstr "Prije vraćanja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "At startup"
+msgstr "Pri pokretanju"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Hourly"
+msgstr "Svaki sat"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Daily"
+msgstr "Dnevno"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Weekly"
+msgstr "Tjedno"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Monthly"
+msgstr "Mjesečno"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Created by you"
+msgstr "Ručno izrađena"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d upgraded"
+msgid_plural "%d upgraded"
+msgstr[0] "%d ažuriran"
+msgstr[1] "%d ažurirana"
+msgstr[2] "%d ažurirano"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d installed"
+msgid_plural "%d installed"
+msgstr[0] "%d instaliran"
+msgstr[1] "%d instalirana"
+msgstr[2] "%d instalirano"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d removed"
+msgid_plural "%d removed"
+msgstr[0] "%d uklonjen"
+msgstr[1] "%d uklonjena"
+msgstr[2] "%d uklonjeno"
+
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Undoes going back to %s"
+msgstr "Poništava vraćanje na stanje od %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Keeps %(count)d: back up to %(count)d hour"
+msgid_plural "Keeps %(count)d: back up to %(count)d hours"
+msgstr[0] "Čuva %(count)d: do %(count)d sata unatrag"
+msgstr[1] "Čuva %(count)d: do %(count)d sata unatrag"
+msgstr[2] "Čuva %(count)d: do %(count)d sati unatrag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Keeps %(count)d: back up to %(count)d day"
+msgid_plural "Keeps %(count)d: back up to %(count)d days"
+msgstr[0] "Čuva %(count)d: do %(count)d dana unatrag"
+msgstr[1] "Čuva %(count)d: do %(count)d dana unatrag"
+msgstr[2] "Čuva %(count)d: do %(count)d dana unatrag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Keeps %(count)d: back up to %(count)d week"
+msgid_plural "Keeps %(count)d: back up to %(count)d weeks"
+msgstr[0] "Čuva %(count)d: do %(count)d tjedna unatrag"
+msgstr[1] "Čuva %(count)d: do %(count)d tjedna unatrag"
+msgstr[2] "Čuva %(count)d: do %(count)d tjedana unatrag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Keeps %(count)d: back up to %(count)d month"
+msgid_plural "Keeps %(count)d: back up to %(count)d months"
+msgstr[0] "Čuva %(count)d: do %(count)d mjeseca unatrag"
+msgstr[1] "Čuva %(count)d: do %(count)d mjeseca unatrag"
+msgstr[2] "Čuva %(count)d: do %(count)d mjeseci unatrag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Keeps the last %d startup"
+msgid_plural "Keeps the last %d startups"
+msgstr[0] "Čuva posljednje %d pokretanje"
+msgstr[1] "Čuva posljednja %d pokretanja"
+msgstr[2] "Čuva posljednjih %d pokretanja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "You can go back up to %d startup"
+msgid_plural "You can go back up to %d startups"
+msgstr[0] "Možete se vratiti do %d pokretanja unatrag"
+msgstr[1] "Možete se vratiti do %d pokretanja unatrag"
+msgstr[2] "Možete se vratiti do %d pokretanja unatrag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No restore points on a schedule"
+msgstr "Nema točaka vraćanja po rasporedu"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "You can go back up to %d hour"
+msgid_plural "You can go back up to %d hours"
+msgstr[0] "Možete se vratiti do %d sata unatrag"
+msgstr[1] "Možete se vratiti do %d sata unatrag"
+msgstr[2] "Možete se vratiti do %d sati unatrag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "You can go back up to %d day"
+msgid_plural "You can go back up to %d days"
+msgstr[0] "Možete se vratiti do %d dana unatrag"
+msgstr[1] "Možete se vratiti do %d dana unatrag"
+msgstr[2] "Možete se vratiti do %d dana unatrag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "You can go back up to %d week"
+msgid_plural "You can go back up to %d weeks"
+msgstr[0] "Možete se vratiti do %d tjedna unatrag"
+msgstr[1] "Možete se vratiti do %d tjedna unatrag"
+msgstr[2] "Možete se vratiti do %d tjedana unatrag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "You can go back up to %d month"
+msgid_plural "You can go back up to %d months"
+msgstr[0] "Možete se vratiti do %d mjeseca unatrag"
+msgstr[1] "Možete se vratiti do %d mjeseca unatrag"
+msgstr[2] "Možete se vratiti do %d mjeseci unatrag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+msgid "Restore Points (Snapshots)"
+msgstr "Točke vraćanja (snimke)"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "About"
+msgstr "O programu"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Main menu"
+msgstr "Glavni izbornik"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restart now"
+msgstr "Ponovno pokreni sada"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Close anyway?"
+msgstr "Ipak zatvoriti?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid ""
+"%s\n"
+"\n"
+"The restore point closes by itself when the computer restarts."
+msgstr ""
+"%s\n"
+"\n"
+"Točka vraćanja zatvorit će se sama kada se računalo ponovno pokrene."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Cancel"
+msgstr "Odustani"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Close anyway"
+msgstr "Ipak zatvori"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restore points are not available"
+msgstr "Točke vraćanja nisu dostupne"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(points)s · %(size)s"
+msgstr "%(points)s · %(size)s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "%d točka vraćanja"
+msgstr[1] "%d točke vraćanja"
+msgstr[2] "%d točaka vraćanja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restart to use the restored system."
+msgstr "Ponovno pokrenite računalo da biste koristili vraćeni sustav."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No restore points yet. Create the first one with “Create now”."
+msgstr "Još nema točaka vraćanja. Izradite prvu pomoću „Izradi sada”."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Saved restore points"
+msgstr "Spremljene točke vraćanja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Bring the system back to a moment when it worked"
+msgstr "Vratite sustav u trenutak kada je radio"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Create now"
+msgstr "Izradi sada"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Configure"
+msgstr "Podesi"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "How it works"
+msgstr "Kako funkcionira"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "at startup"
+msgstr "pri pokretanju"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "every hour"
+msgstr "svaki sat"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "every day"
+msgstr "svaki dan"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "every week"
+msgstr "svaki tjedan"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "every month"
+msgstr "svaki mjesec"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "before every update"
+msgstr "prije svakog ažuriranja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No restore points are made by themselves"
+msgstr "Točke vraćanja ne izrađuju se automatski"
+
+#. TRANSLATORS: %s lists when, e.g. "every day, before every update".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Automatic: %s"
+msgstr "Automatski: %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"A restore point is a photo of the system: the programs, the updates and the "
+"settings of one moment."
+msgstr ""
+"Točka vraćanja je poput fotografije sustava: programi, ažuriranja i postavke "
+"iz jednog trenutka."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "How to use them"
+msgstr "Kako ih koristiti"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Made by themselves"
+msgstr "Izrađuju se same"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Before every update and at the times you choose. Or with “Create now”."
+msgstr ""
+"Prije svakog ažuriranja i u vrijeme koje odaberete. Ili pomoću „Izradi sada”."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Something went wrong?"
+msgstr "Nešto je pošlo po zlu?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "For example after an update: choose a moment when the computer worked."
+msgstr ""
+"Na primjer nakon ažuriranja: odaberite trenutak kada je računalo radilo."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restore and restart"
+msgstr "Vratite i ponovno pokrenite"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Click “Restore” and restart. The system as it is now becomes a restore "
+"point, so you can undo it."
+msgstr ""
+"Kliknite „Vrati” i ponovno pokrenite računalo. Sustav kakav je sada postaje "
+"točka vraćanja, pa to možete poništiti."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Good to know"
+msgstr "Dobro je znati"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Takes little space"
+msgstr "Zauzima malo prostora"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"It is ready in a second, because it keeps only what changes afterwards. If "
+"an update replaces 500 MB of programs, the restore point keeps those old 500 "
+"MB, not the whole system."
+msgstr ""
+"Gotova je u sekundi jer čuva samo ono što se kasnije promijeni. Ako "
+"ažuriranje zamijeni 500 MB programa, točka vraćanja čuva tih starih 500 MB, "
+"a ne cijeli sustav."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "If the system does not start"
+msgstr "Ako se sustav ne pokrene"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restore points also appear in the menu shown when the computer turns on."
+msgstr ""
+"Točke vraćanja pojavljuju se i u izborniku koji se prikazuje pri "
+"uključivanju računala."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Your files"
+msgstr "Vaše datoteke"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Documents, photos and downloads (/home) go back too when the restore point "
+"includes them and “Include my files (/home)” is on; the restore window lets "
+"you change that each time. If they go back, the files as they are now are "
+"kept in a restore point."
+msgstr ""
+"Dokumenti, fotografije i preuzimanja (/home) također se vraćaju kada ih "
+"točka vraćanja sadrži i kada je uključeno „Uključi moje datoteke (/home)”; u "
+"prozoru za vraćanje to možete promijeniti svaki put. Ako se vrate, datoteke "
+"kakve su sada čuvaju se u točki vraćanja."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Not a copy on another disk"
+msgstr "Nije kopija na drugom disku"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restore points are on the same disk as the system: if the disk breaks, they "
+"are lost with it. Keep copies of important files on another disk."
+msgstr ""
+"Točke vraćanja nalaze se na istom disku kao i sustav: ako se disk pokvari, "
+"gube se zajedno s njim. Kopije važnih datoteka čuvajte na drugom disku."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "How restore points work"
+msgstr "Kako funkcioniraju točke vraćanja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "With /home"
+msgstr "S /home"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "In use until restart"
+msgstr "U upotrebi do ponovnog pokretanja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The space only this restore point takes"
+msgstr "Prostor koji zauzima samo ova točka vraćanja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "See files"
+msgstr "Pogledaj datoteke"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Restore"
+msgstr "Vrati"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Remove"
+msgstr "Ukloni"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "It did not work"
+msgstr "Nije uspjelo"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Close"
+msgstr "Zatvori"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Create a restore point now?"
+msgstr "Izraditi točku vraćanja sada?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Name (optional)"
+msgstr "Naziv (neobavezno)"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Create"
+msgstr "Izradi"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Now"
+msgstr "Sada"
+
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Go back to %s?"
+msgstr "Vratiti se na stanje od %s?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "System and programs go back to that moment"
+msgstr "Sustav i programi vraćaju se u taj trenutak"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The system as it is now is kept"
+msgstr "Sadašnje stanje sustava se čuva"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "It takes effect after a restart"
+msgstr "Primjenjuje se nakon ponovnog pokretanja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Also bring back my files"
+msgstr "Vrati i moje datoteke"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The files as they are now are kept in a restore point"
+msgstr "Datoteke kakve su sada čuvaju se u točki vraćanja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Go back"
+msgstr "Vrati"
+
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Remove the restore point of %s?"
+msgstr "Ukloniti točku vraćanja od %s?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Frees %s"
+msgstr "Oslobađa %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "This cannot be undone."
+msgstr "Ovo se ne može poništiti."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "This restore point does not include /home."
+msgstr "Ova točka vraćanja ne sadrži /home."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Each restore point is a moment the system can go back to. More points reach "
+"further back and take more space; the oldest ones are removed by themselves."
+msgstr ""
+"Svaka točka vraćanja trenutak je u koji se sustav može vratiti. Više točaka "
+"seže dalje unatrag i zauzima više prostora; najstarije se uklanjaju same."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Keeps the last %d update"
+msgid_plural "Keeps the last %d updates"
+msgstr[0] "Čuva posljednje %d ažuriranje"
+msgstr[1] "Čuva posljednja %d ažuriranja"
+msgstr[2] "Čuva posljednjih %d ažuriranja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "for up to %d day"
+msgid_plural "for up to %d days"
+msgstr[0] "najdulje %d dan"
+msgstr[1] "najdulje %d dana"
+msgstr[2] "najdulje %d dana"
+
+#. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(keeps)s, %(age)s"
+msgstr "%(keeps)s, %(age)s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The program manager saves the system right before it installs or updates "
+"programs."
+msgstr ""
+"Upravitelj programa sprema sustav neposredno prije nego što instalira ili "
+"ažurira programe."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "One each time the computer starts."
+msgstr "Jedna pri svakom pokretanju računala."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Every hour"
+msgstr "Svaki sat"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "For those who change the system all day. Takes more space."
+msgstr "Za one koji mijenjaju sustav cijeli dan. Zauzima više prostora."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Every day"
+msgstr "Svaki dan"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "One a day. This is what we recommend."
+msgstr "Jedna dnevno. To preporučujemo."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Every week"
+msgstr "Svaki tjedan"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Keeps the system as it was weeks ago."
+msgstr "Čuva sustav kakav je bio prije nekoliko tjedana."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Every month"
+msgstr "Svaki mjesec"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Keeps the system as it was months ago."
+msgstr "Čuva sustav kakav je bio prije nekoliko mjeseci."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Include my files (/home)"
+msgstr "Uključi moje datoteke (/home)"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restore points also keep documents, photos and downloads, and take much more "
+"space. Going back then brings them back too; you can turn that off when "
+"restoring."
+msgstr ""
+"Točke vraćanja tada čuvaju i dokumente, fotografije i preuzimanja te "
+"zauzimaju mnogo više prostora. Pri povratku vraćaju se i te datoteke; to "
+"možete isključiti pri vraćanju."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Automatic restore points"
+msgstr "Automatske točke vraćanja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Back"
+msgstr "Natrag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Keep fewer"
+msgstr "Čuvaj manje"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Keep more"
+msgstr "Čuvaj više"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+msgid "Bring the system back to how it was at an earlier moment"
+msgstr "Vraćanje sustava u stanje iz ranijeg trenutka"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Usage: big-btrfs-snapshot COMMAND\n"
+"\n"
+"  list [--json] [--device DEV]        the restore points\n"
+"  create [--comment TEXT]             take one now\n"
+"  delete NAME... [--device DEV]       remove these restore points\n"
+"  restore NAME [--home|--no-home] [--device DEV]\n"
+"                                      bring the system back to NAME at the "
+"next\n"
+"                                      start, and /home with --home, or when "
+"NAME\n"
+"                                      has it and the /home option of that "
+"system\n"
+"                                      is on, in these settings or in "
+"Timeshift\n"
+"  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
+"  sizes [--json] [--device DEV]       the same for every restore point, from "
+"quotas\n"
+"  browse NAME [--device DEV]          open the files of NAME read-only; "
+"prints where\n"
+"  unbrowse                            close every restore point browse "
+"opened\n"
+"  set KIND=yes|no KIND-keep=N home=yes|no...\n"
+"                                      change the schedule; KIND is boot, "
+"hourly,\n"
+"                                      daily, weekly or monthly, or update "
+"for\n"
+"                                      the restore point Pamac takes before "
+"each update\n"
+"  settings                            the schedule and who takes it, as "
+"JSON\n"
+"  scheduled                           take what the schedule asks for, then "
+"prune\n"
+"  prune                               remove what the schedule no longer "
+"keeps\n"
+"\n"
+"--device names the disk of an installed system, from a live system."
+msgstr ""
+"Uporaba: big-btrfs-snapshot NAREDBA\n"
+"\n"
+"  list [--json] [--device DEV]        popis točaka vraćanja\n"
+"  create [--comment TEKST]            izradi jednu sada\n"
+"  delete IME... [--device DEV]        ukloni ove točke vraćanja\n"
+"  restore IME [--home|--no-home] [--device DEV]\n"
+"                                      vrati sustav na IME pri sljedećem\n"
+"                                      pokretanju, a /home uz --home ili kada "
+"ga\n"
+"                                      IME sadrži i kada je opcija /home tog\n"
+"                                      sustava uključena, u ovim postavkama "
+"ili u\n"
+"                                      Timeshiftu\n"
+"  size IME [--json] [--device DEV]    prostor na disku koji oslobađa "
+"uklanjanje\n"
+"                                      IME\n"
+"  sizes [--json] [--device DEV]       isto za svaku točku vraćanja, prema\n"
+"                                      kvotama\n"
+"  browse IME [--device DEV]           otvori datoteke IME samo za čitanje;\n"
+"                                      ispisuje gdje\n"
+"  unbrowse                            zatvori sve točke vraćanja koje je "
+"otvorio\n"
+"                                      browse\n"
+"  set VRSTA=yes|no VRSTA-keep=N home=yes|no...\n"
+"                                      promijeni raspored; VRSTA je boot, "
+"hourly,\n"
+"                                      daily, weekly ili monthly, ili update "
+"za\n"
+"                                      točku vraćanja koju Pamac izrađuje "
+"prije\n"
+"                                      svakog ažuriranja\n"
+"  settings                            raspored i tko izrađuje točke, kao "
+"JSON\n"
+"  scheduled                           izradi ono što raspored traži, zatim\n"
+"                                      počisti\n"
+"  prune                               ukloni ono što raspored više ne čuva\n"
+"\n"
+"--device navodi disk instaliranog sustava, iz live sustava."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not read %s."
+msgstr "Nije moguće pročitati %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not write %s."
+msgstr "Nije moguće zapisati %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s: this line is not understood: %s"
+msgstr "%s: ovaj redak nije razumljiv: %s"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s stays mounted until the next start."
+msgstr "%s ostaje montiran do sljedećeg pokretanja."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "This system is not on btrfs, so it has no restore points of this kind."
+msgstr "Ovaj sustav nije na btrfs-u pa nema točke vraćanja ove vrste."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is not a disk partition."
+msgstr "%s nije particija diska."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not create a mount point under /run."
+msgstr "Nije moguće izraditi točku montiranja u /run."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not mount %s."
+msgstr "Nije moguće montirati %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "This btrfs has no @ subvolume, the layout restore points need."
+msgstr "Ovaj btrfs nema podvolumen @, a točke vraćanja trebaju takav raspored."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is a link, which restore points never are; nothing was done."
+msgstr "%s je poveznica, a točke vraćanja to nikad nisu; ništa nije učinjeno."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not open %s."
+msgstr "Nije moguće otvoriti %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
+"again later."
+msgstr ""
+"Drugi big-btrfs-snapshot radio je pola sata; raspored će se ponovno "
+"pokrenuti kasnije."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Another big-btrfs-snapshot is already working; try again when it ends."
+msgstr "Drugi big-btrfs-snapshot već radi; pokušajte ponovno kada završi."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Another big-btrfs-snapshot kept working for ten minutes; try again when it "
+"ends."
+msgstr ""
+"Drugi big-btrfs-snapshot radio je deset minuta; pokušajte ponovno kada "
+"završi."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Skipping %s: its info.json cannot be read."
+msgstr "Preskače se %s: njegov info.json nije moguće pročitati."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not change the kinds of %s."
+msgstr "Nije moguće promijeniti vrste za %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "The boot menu was not updated."
+msgstr "Izbornik pokretanja nije ažuriran."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Less than 1 GB is free on the disk; a restore point needs at least that."
+msgstr "Na disku je slobodno manje od 1 GB; točki vraćanja treba barem toliko."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create a folder under %s."
+msgstr "Nije moguće izraditi mapu u %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not take the restore point of the system."
+msgstr "Nije moguće izraditi točku vraćanja sustava."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not take the restore point of /home; nothing was kept."
+msgstr "Nije moguće izraditi točku vraćanja za /home; ništa nije zadržano."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not write the record of the restore point; nothing was kept."
+msgstr "Nije moguće spremiti zapis o točki vraćanja; ništa nije zadržano."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"%s is in use now (the running system, /home, or its files open in a file "
+"manager); it stays."
+msgstr ""
+"%s je trenutno u upotrebi (pokrenuti sustav, /home ili njegove datoteke "
+"otvorene u upravitelju datoteka); ostaje."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"%s holds a link where a restore point never has one; nothing was removed."
+msgstr ""
+"%s sadrži poveznicu ondje gdje je točka vraćanja nikad nema; ništa nije "
+"uklonjeno."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not remove %s; it stays."
+msgstr "Nije moguće ukloniti %s; ostaje."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s still holds other files; the folder stays."
+msgstr "%s još sadrži druge datoteke; mapa ostaje."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removed %s."
+msgstr "Uklonjeno: %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Restore point %s now also counts as: %s."
+msgstr "Točka vraćanja %s sada se računa i kao: %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Took restore point %s (%s)."
+msgstr "Izrađena je točka vraćanja %s (%s)."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not keep %s, left by an earlier restore; nothing was done."
+msgstr ""
+"Nije moguće zadržati %s, preostalo od ranijeg vraćanja; ništa nije učinjeno."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not write the record of %s."
+msgstr "Nije moguće spremiti zapis za %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"A restore that stopped midway left a system behind; it is kept as restore "
+"point %s."
+msgstr ""
+"Vraćanje koje je stalo na pola puta ostavilo je sustav; zadržan je kao točka "
+"vraćanja %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"This system has no %s, so the boot loader was not prepared for the restored "
+"system; if it does not start, repair it with biglinux-grub-restore."
+msgstr ""
+"Ovaj sustav nema %s pa program za pokretanje nije pripremljen za vraćeni "
+"sustav; ako se sustav ne pokrene, popravite ga pomoću biglinux-grub-restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not copy %s from the restore point; nothing was changed."
+msgstr "Nije moguće kopirati %s iz točke vraćanja; ništa nije promijenjeno."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not put %s in place; nothing was changed."
+msgstr "Nije moguće postaviti %s na mjesto; ništa nije promijenjeno."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"The boot loader could not be prepared and putting the previous system back "
+"failed: @ holds the restored system and %s the previous one."
+msgstr ""
+"Program za pokretanje nije moguće pripremiti, a vraćanje prethodnog sustava "
+"nije uspjelo: @ sadrži vraćeni sustav, a %s prethodni."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The boot loader may not match the system; if it does not start, repair it "
+"with biglinux-grub-restore."
+msgstr ""
+"Program za pokretanje možda ne odgovara sustavu; ako se sustav ne pokrene, "
+"popravite ga pomoću biglinux-grub-restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The boot loader could not be prepared for the restored system, so the "
+"previous system was put back."
+msgstr ""
+"Program za pokretanje nije moguće pripremiti za vraćeni sustav pa je vraćen "
+"prethodni sustav."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s has no system to restore."
+msgstr "%s nema sustav za vraćanje."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s has no /home to restore."
+msgstr "%s nema /home za vraćanje."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Packages are being installed or removed; restore once that ends."
+msgstr ""
+"Paketi se upravo instaliraju ili uklanjaju; pokrenite vraćanje kada to "
+"završi."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create a folder under %s; nothing was changed."
+msgstr "Nije moguće izraditi mapu u %s; ništa nije promijenjeno."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not write the record of %s; nothing was changed."
+msgstr "Nije moguće spremiti zapis za %s; ništa nije promijenjeno."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "/home stays as it is; the system was restored."
+msgstr "/home ostaje kakav jest; sustav je vraćen."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"Could not keep the replaced system; it is at %s and will be kept as a "
+"restore point by the next restore."
+msgstr ""
+"Nije moguće zadržati zamijenjeni sustav; nalazi se u %s i sljedeće vraćanje "
+"zadržat će ga kao točku vraćanja."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "The system will be as it was on %s after the next start."
+msgstr "Nakon sljedećeg pokretanja sustav će biti u stanju od %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "What it was until now is kept as restore point %s."
+msgstr "Dosadašnje stanje zadržano je kao točka vraćanja %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"/home also goes back to that moment at the next start; its files as they are "
+"now stay in restore point %s."
+msgstr ""
+"/home se pri sljedećem pokretanju također vraća u taj trenutak; njegove "
+"datoteke kakve su sada ostaju u točki vraćanja %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not measure %s."
+msgstr "Nije moguće izmjeriti %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing %s frees about %s."
+msgstr "Uklanjanje %s oslobađa oko %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Nije moguće izraditi %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not tell whether quotas are on; nothing was changed."
+msgstr "Nije moguće utvrditi jesu li kvote uključene; ništa nije promijenjeno."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Nije moguće izračunati prostor točaka vraćanja."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not read the quota status."
+msgstr "Nije moguće pročitati stanje kvota."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Quotas on this disk use simple accounting, which does not tell what removing "
+"a restore point frees."
+msgstr ""
+"Kvote na ovom disku koriste jednostavno brojanje, koje ne pokazuje koliko "
+"oslobađa uklanjanje točke vraćanja."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "The count is not up to date yet; try again in a few minutes."
+msgstr "Izračun još nije ažuran; pokušajte ponovno za nekoliko minuta."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not turn quotas off again on %s; the next count will."
+msgstr ""
+"Nije moguće ponovno isključiti kvote na %s; isključit će ih sljedeći izračun."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is open from another disk; close it with unbrowse first."
+msgstr "%s je otvoren s drugog diska; najprije ga zatvorite naredbom unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not open the files of %s."
+msgstr "Nije moguće otvoriti datoteke za %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not open /home of %s; the system files are open."
+msgstr "Nije moguće otvoriti /home za %s; datoteke sustava su otvorene."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is still in use, so it stays open."
+msgstr "%s je još u upotrebi pa ostaje otvoren."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Say what to change, for example: daily=yes daily-keep=5"
+msgstr "Navedite što treba promijeniti, na primjer: daily=yes daily-keep=5"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is not a setting this understands."
+msgstr "%s nije postavka koju ovaj program razumije."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Pamac did not save %s."
+msgstr "Pamac nije spremio %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Settings saved."
+msgstr "Postavke su spremljene."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "This needs administrator rights; run it with sudo."
+msgstr "Za ovo su potrebna administratorska prava; pokrenite naredbu sa sudo."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Another change to the settings did not end; try again."
+msgstr "Druga promjena postavki nije završila; pokušajte ponovno."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Unknown option %s."
+msgstr "Nepoznata mogućnost %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "%s is not the name of a restore point."
+msgstr "%s nije naziv točke vraćanja."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "--device is for a root shell on a live system."
+msgstr "--device je za root ljusku na live sustavu."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "--device is only for list, size, sizes, browse, delete and restore."
+msgstr "--device služi samo za list, size, sizes, browse, delete i restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Name one restore point."
+msgstr "Navedite jednu točku vraćanja."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "There is no restore point %s."
+msgstr "Ne postoji točka vraćanja %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Took restore point %s."
+msgstr "Izrađena je točka vraćanja %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Name the restore points to remove."
+msgstr "Navedite točke vraćanja koje treba ukloniti."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Name the one restore point to bring back."
+msgstr "Navedite jednu točku vraćanja koju treba vratiti."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Manage restore points"
+msgstr "Upravljanje točkama vraćanja"
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid ""
+"Restore points belong to the whole system, so an administrator password is "
+"needed."
+msgstr ""
+"Točke vraćanja pripadaju cijelom sustavu pa je potrebna administratorska "
+"lozinka."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+msgid "snapshot;timeshift;backup;restore;btrfs;"
+msgstr ""
+"snapshot;timeshift;backup;restore;btrfs;snimka;sigurnosna "
+"kopija;vraćanje;točka vraćanja;"

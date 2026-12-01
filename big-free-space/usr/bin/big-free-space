@@ -1,0 +1,84 @@
+#!/bin/bash
+# The system's part of Free Up Space, run as root through pkexec
+# (br.com.biglinux.free-space): "packages" removes the cached packages that
+# are not the installed version, "journal" the system records older than 7
+# days. No other word is taken, and every word is checked before any change.
+# Started without pkexec, it refuses: a root shell has pacman itself.
+set -euo pipefail
+export LC_ALL=C
+lock=/var/lib/pacman/db.lck
+# Shared by big-recovery's root-helper and big-free-space's command.
+unlock_guard=/run/lock/big-recovery-pacman-unlock.lock
+
+# kept: the same function as big-recovery's root-helper; each privileged
+# command stays one file, the one its polkit action names.
+# Stops when another program changes packages: pacman or pamac's libalpm keep
+# the lock open while they work, and auto-unlock-pacman holds it as a plain
+# file while it rebuilds the keyring. Otherwise a lock left behind by an
+# interrupted update goes: it stops every later pacman.
+release_stale_lock() {
+	local umask_before state job
+	# Held until this command exits, so a second run waits for the pacman
+	# this one starts instead of failing on its lock. Only root may open the
+	# guard: flock needs no write access, so a readable file lets any
+	# account hold it.
+	umask_before=$(umask)
+	umask 077
+	exec 8>>"$unlock_guard" || {
+		echo "cannot open $unlock_guard" >&2
+		exit 1
+	}
+	umask "$umask_before"
+	flock -w 60 8 || {
+		echo "another program is changing the system" >&2
+		exit 3
+	}
+	[[ -e $lock ]] || return 0
+	# A oneshot unit reads "activating" while it works, never "active", and
+	# "inactive" with a Job while its start still waits in the queue.
+	state=$(systemctl show --property=ActiveState --value auto-unlock-pacman.service 2>/dev/null)
+	job=$(systemctl show --property=Job --value auto-unlock-pacman.service 2>/dev/null)
+	case $job:$state in
+	: | :inactive | :failed) ;;
+	*)
+		echo "another program is changing the system" >&2
+		exit 3
+		;;
+	esac
+	# While the lock exists nobody else can take it (O_EXCL): only a holder
+	# found now matters.
+	if [[ -n $(find /proc/[0-9]*/fd -lname "$lock" -print -quit 2>/dev/null) ]]; then
+		echo "another program is changing the system" >&2
+		exit 3
+	fi
+	rm -f "$lock"
+}
+
+if [[ ! ${PKEXEC_UID-} =~ ^[0-9]+$ ]]; then
+	echo "${0##*/} runs through pkexec" >&2
+	exit 2
+fi
+if (($# == 0)); then
+	echo "usage: ${0##*/} packages|journal..." >&2
+	exit 2
+fi
+for part; do
+	case $part in
+	packages | journal) ;;
+	*)
+		printf 'unknown part: %q\n' "$part" >&2
+		exit 2
+		;;
+	esac
+done
+
+for part; do
+	case $part in
+	journal) journalctl --vacuum-time=7d ;;
+	packages)
+		release_stale_lock
+		# Keeps the installed version of each package (CleanMethod KeepInstalled).
+		pacman -Sc --noconfirm
+		;;
+	esac
+done

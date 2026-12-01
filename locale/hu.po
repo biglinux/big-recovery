@@ -1,0 +1,750 @@
+# Hungarian translations for big-recovery package.
+# Copyright (C) 2026 THE big-recovery'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the big-recovery package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-recovery\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 15:44-0300\n"
+"PO-Revision-Date: 2026-11-27 02:19-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+msgid "Password"
+msgstr "Jelszó"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+msgid "Wi-Fi password"
+msgstr "Wi-Fi-jelszó"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#, python-format
+msgid "Type the password of the network “%s”."
+msgstr "Írja be a(z) „%s” hálózat jelszavát."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Cancel"
+msgstr "Mégse"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect"
+msgstr "Csatlakozás"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back"
+msgstr "Vissza"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Square code with the summary, for a phone camera"
+msgstr "Négyzet alakú kód az összefoglalóval, telefonkamerához"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: locale/big-recovery.desktop.in
+msgid "System Recovery"
+msgstr "Rendszer-helyreállítás"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking the computer…"
+msgstr "A számítógép ellenőrzése…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Disk space"
+msgstr "Lemezterület"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Update"
+msgstr "Frissítés"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet"
+msgstr "Internet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video card"
+msgstr "Videokártya"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "What is happening?"
+msgstr "Mi történik?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Screen problem"
+msgstr "Képernyőprobléma"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Black, too big or too small, rotated or zoomed in."
+msgstr "Fekete, túl nagy vagy túl kicsi, elforgatott vagy felnagyított."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Desktop problem"
+msgstr "Asztalprobléma"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "It freezes, or the panel and the icons are gone or out of place."
+msgstr ""
+"Lefagy, vagy a panel és az ikonok eltűntek, illetve nincsenek a helyükön."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to an earlier day"
+msgstr "Visszatérés egy korábbi naphoz"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undoes changes made to the system after that day."
+msgstr "Visszavonja a rendszeren az adott nap után végzett módosításokat."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Ask for help"
+msgstr "Segítség kérése"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Forum and Telegram, from your phone."
+msgstr "Fórum és Telegram, a telefonjáról."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Tools"
+msgstr "Eszközök"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking…"
+msgstr "Ellenőrzés…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%d problem found"
+msgid_plural "%d problems found"
+msgstr[0] "%d probléma található"
+msgstr[1] "%d probléma található"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Fix them in the order of the numbers: without free space, the update cannot "
+"finish."
+msgstr ""
+"Javítsa ki őket a számok sorrendjében: szabad hely nélkül a frissítés nem "
+"tud befejeződni."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Is something else happening?"
+msgstr "Valami más történik?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The check found no problems."
+msgstr "Az ellenőrzés nem talált problémát."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free space before continuing."
+msgstr "A folytatás előtt szabadítson fel helyet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first."
+msgstr "Először csatlakozzon az internethez."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%(free)s free of %(total)s"
+msgstr "Szabad: %(free)s / %(total)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The last one finished"
+msgstr "Az utolsó befejeződött"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected by cable"
+msgstr "Kábellel csatlakozva"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected to Wi-Fi"
+msgstr "Wi-Fi-hez csatlakozva"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connected"
+msgstr "Csatlakozva"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Driver in use: %s"
+msgstr "Használt illesztőprogram: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No problem seen"
+msgstr "Nem látható probléma"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Only %(free)s free of %(total)s"
+msgstr "Szabad: csak %(free)s / %(total)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free space"
+msgstr "Hely felszabadítása"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free Up Space is not installed."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No connection"
+msgstr "Nincs kapcsolat"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Stopped halfway on %s"
+msgstr "Félbeszakadt: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Stopped halfway"
+msgstr "Félbeszakadt"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Continue the update"
+msgstr "Frissítés folytatása"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drawn without the video card driver (safe mode)"
+msgstr "Videokártya-illesztőprogram nélkül megjelenítve (biztonságos mód)"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The video card driver did not start"
+msgstr "A videokártya illesztőprogramja nem indult el"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See options"
+msgstr "Lehetőségek megtekintése"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "My files"
+msgstr "Saját fájlok"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Copy, view or delete files."
+msgstr "Fájlok másolása, megtekintése vagy törlése."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See what takes the disk."
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Programs"
+msgstr "Programok"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install or remove programs."
+msgstr "Programok telepítése vagy eltávolítása."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Pamac is not installed."
+msgstr "A Pamac nincs telepítve."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drivers"
+msgstr "Illesztőprogramok"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video, Wi-Fi and printer."
+msgstr "Videó, Wi-Fi és nyomtató."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The Driver Manager is not installed."
+msgstr "Az Illesztőprogram-kezelő nincs telepítve."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer information"
+msgstr "Számítógép-információk"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "To show whoever is helping."
+msgstr "Annak megmutatására, aki segít."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Big Hardware Info is not installed."
+msgstr "A Big Hardware Info nincs telepítve."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Control Center"
+msgstr "Vezérlőközpont"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "All the settings."
+msgstr "Minden beállítás."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No settings program is installed."
+msgstr "Nincs telepítve beállítóprogram."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "Terminál"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "For those who use commands."
+msgstr "Parancsokat használóknak."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No terminal is installed."
+msgstr "Nincs telepítve terminál."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery"
+msgstr "Helyreállítás"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back to login"
+msgstr "Vissza a bejelentkezéshez"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Go back to the login screen?"
+msgstr "Visszatér a bejelentkezési képernyőre?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart"
+msgstr "Újraindítás"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart the computer?"
+msgstr "Újraindítja a számítógépet?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down"
+msgstr "Leállítás"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Shut down the computer?"
+msgstr "Leállítja a számítógépet?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet by cable"
+msgstr "Internet kábelen"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No internet"
+msgstr "Nincs internet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The programs opened from this screen will be closed."
+msgstr "Az erről a képernyőről megnyitott programok bezáródnak."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No network settings program is installed."
+msgstr "Nincs telepítve hálózatbeállító program."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No file manager is installed."
+msgstr "Nincs telepítve fájlkezelő."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen reader (Orca) is not installed."
+msgstr "A képernyőolvasó (Orca) nincs telepítve."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "The screen reader did not stop: %s"
+msgstr "A képernyőolvasó nem állt le: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "The computer refused: %s"
+msgstr "A számítógép elutasította: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Starting…"
+msgstr "Indítás…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Show details"
+msgstr "Részletek megjelenítése"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Do not turn off the computer."
+msgstr "Ne kapcsolja ki a számítógépet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery panel"
+msgstr ""
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Done"
+msgstr "Kész"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart now"
+msgstr "Újraindítás most"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Back to start"
+msgstr "Vissza az elejére"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "It did not work"
+msgstr "Nem sikerült"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Show this screen to someone who can help, or try again."
+msgstr ""
+"Mutassa meg ezt a képernyőt valakinek, aki segíteni tud, vagy próbálja újra."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "This needs the password of an administrator of this computer."
+msgstr "Ehhez a számítógép egyik rendszergazdájának jelszava szükséges."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"When an update stops in the middle, some programs are left half replaced and "
+"the computer may not start the desktop."
+msgstr ""
+"Ha egy frissítés félúton leáll, egyes programok csak félig cserélődnek le, "
+"és előfordulhat, hogy a számítógép nem indítja el az asztalt."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first"
+msgstr "Először csatlakozzon az internethez"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi, a network cable or a phone over USB."
+msgstr "Wi-Fi, hálózati kábel vagy USB-n csatlakoztatott telefon."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finish the update"
+msgstr "A frissítés befejezése"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Downloads and installs what is missing. Takes several minutes and needs "
+"internet."
+msgstr ""
+"Letölti és telepíti, ami hiányzik. Több percig tart, és internet kell hozzá."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finish update"
+msgstr "Frissítés befejezése"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finishing the update"
+msgstr "A frissítés befejezése folyamatban"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update is finished. Restart the computer to use it."
+msgstr "A frissítés befejeződött. A használatához indítsa újra a számítógépet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "A frissítés félbeszakadt"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"The program that makes the video card show the image did not start. Choose "
+"one way, in this order."
+msgstr ""
+"Nem indult el a program, amellyel a videokártya megjeleníti a képet. "
+"Válasszon egy utat, ebben a sorrendben."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install the video card program again"
+msgstr "A videokártya programjának újratelepítése"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Opens the Driver Manager, which installs the recommended driver. Needs "
+"internet."
+msgstr ""
+"Megnyitja az Illesztőprogram-kezelőt, amely telepíti az ajánlott "
+"illesztőprogramot. Internet szükséges."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open"
+msgstr "Megnyitás"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Start once without the video card"
+msgstr "Egyszeri indítás videokártya nélkül"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The image is slower, for this one start only. Restarts the computer."
+msgstr ""
+"A kép lassabb, csak ennél az egy indításnál. Újraindítja a számítógépet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Prepare"
+msgstr "Előkészítés"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preparing the next start"
+msgstr "A következő indítás előkészítése"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The next start uses the screen without the video card."
+msgstr "A következő indítás a videokártya nélkül használja a képernyőt."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Start with an earlier version of the system"
+msgstr "Indítás a rendszer egy korábbi verziójával"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Uses the system core from before the update, for one start."
+msgstr "A frissítés előtti rendszermagot használja, egy indításra."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose"
+msgstr "Kiválasztás"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "System core %s"
+msgstr "Rendszermag: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The version in use now."
+msgstr "A most használt verzió."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Used for the next start only. Restarts the computer."
+msgstr "Csak a következő indításnál használja. Újraindítja a számítógépet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Use"
+msgstr "Használat"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The next start uses this version."
+msgstr "A következő indítás ezt a verziót használja."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Earlier versions of the system"
+msgstr "A rendszer korábbi verziói"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen returns to the recommended size at the next login."
+msgstr "A képernyő a következő bejelentkezéskor visszaáll az ajánlott méretre."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The image is too big, too small or turned"
+msgstr "A kép túl nagy, túl kicsi vagy el van forgatva"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Return the screen to the recommended size"
+msgstr "A képernyő visszaállítása az ajánlott méretre"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Removes the saved resolution, scale, rotation and zoom of your desktop."
+msgstr ""
+"Eltávolítja az asztal mentett felbontását, méretezését, elforgatását és "
+"nagyítását."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Return to recommended"
+msgstr "Visszaállítás az ajánlottra"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose a desktop layout"
+msgstr "Asztalelrendezés kiválasztása"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "One click puts the panel, the menu and the icons in place."
+msgstr "Egy kattintással a helyére kerül a panel, a menü és az ikonok."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop layouts are not installed."
+msgstr "Az asztalelrendezések nincsenek telepítve."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore a program's settings"
+msgstr "Egy program beállításainak visszaállítása"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Returns the settings of the programs you choose to the original."
+msgstr "Visszaállítja az eredetire a kiválasztott programok beállításait."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "BigLinux Config is not installed."
+msgstr "A BigLinux Config nincs telepítve."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop freezes or looks messy"
+msgstr "Az asztal lefagy vagy rendetlennek tűnik"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen looks wrong"
+msgstr "A képernyő nem jól jelenik meg"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen goes black"
+msgstr "A képernyő fekete lesz"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Options for the video card: a start without its driver, an earlier system "
+"core, the Driver Manager."
+msgstr ""
+"A videokártya lehetőségei: indítás az illesztőprogramja nélkül, korábbi "
+"rendszermag, Illesztőprogram-kezelő."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Too big, too small, rotated or zoomed in"
+msgstr "Túl nagy, túl kicsi, elforgatott vagy felnagyított"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Puts resolution, scale, zoom and rotation back to the defaults."
+msgstr ""
+"Visszaállítja a felbontást, a méretezést, a nagyítást és az elforgatást az "
+"alapértelmezésre."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "BigLinux forum"
+msgstr "BigLinux fórum"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create a topic telling what happened. The answers stay saved."
+msgstr ""
+"Hozzon létre egy témát, és írja le, mi történt. A válaszok megmaradnak."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Telegram group"
+msgstr "Telegram-csoport"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Talk with the community in real time. Good for quick questions."
+msgstr "Beszélgessen a közösséggel valós időben. Gyors kérdésekhez jó."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "What to tell"
+msgstr "Mit érdemes elmondani"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"1. What you did before the problem (for example: updated and turned off)."
+msgstr "1. Mit csinált a probléma előtt (például: frissített és kikapcsolta)."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "2. What appears on the screen after you log in."
+msgstr "2. Mi jelenik meg a képernyőn bejelentkezés után."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "3. The link to the computer's report."
+msgstr "3. A számítógép jelentésének linkje."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer report"
+msgstr "Számítógép-jelentés"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Without serial numbers, MAC or IP addresses."
+msgstr "Sorozatszámok, MAC- és IP-címek nélkül."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create the report link"
+msgstr "Jelentéslink létrehozása"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the report to a file"
+msgstr "A jelentés mentése fájlba"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save to a file"
+msgstr "Mentés fájlba"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be sent."
+msgstr "A jelentést nem sikerült elküldeni."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be made."
+msgstr "A jelentést nem sikerült elkészíteni."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send the report to filebin.net?"
+msgstr "Elküldi a jelentést a filebin.net oldalra?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"filebin.net is a public service on the internet: anyone with the link can "
+"open the report, and the service deletes it after 6 days."
+msgstr ""
+"A filebin.net nyilvános internetes szolgáltatás: bárki, akinek megvan a "
+"link, megnyithatja a jelentést, és a szolgáltatás 6 nap után törli."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Only show it"
+msgstr "Csak megjelenítés"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send"
+msgstr "Küldés"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "Jelentés mentve."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be saved."
+msgstr "A jelentést nem sikerült menteni."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Use your phone: it does not depend on this computer and works even if this "
+"one has no internet."
+msgstr ""
+"Használja a telefonját: nem függ ettől a számítógéptől, és akkor is működik, "
+"ha ezen nincs internet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Point the phone's camera, or type:"
+msgstr "Irányítsa rá a telefon kameráját, vagy írja be:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open in this computer's browser"
+msgstr "Megnyitás a számítógép böngészőjében"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"A restore point brings the system back to how it was on that day. Programs "
+"and updates installed after it are undone."
+msgstr ""
+"A visszaállítási pont olyan állapotba hozza vissza a rendszert, amilyen azon "
+"a napon volt. Az utána telepített programok és frissítések visszavonódnak."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose a restore point"
+msgstr "Visszaállítási pont kiválasztása"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Opens the restore points of this computer."
+msgstr "Megnyitja a számítógép visszaállítási pontjait."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore points are not installed."
+msgstr "A Visszaállítási pontok program nincs telepítve."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore points also appear in the menu shown when the computer starts."
+msgstr ""
+"A visszaállítási pontok a számítógép indításakor megjelenő menüben is "
+"láthatók."
+
+#: locale/br.com.biglinux.recovery.policy.in
+msgid "Repair the system from System Recovery"
+msgstr "A rendszer javítása a Rendszer-helyreállításból"
+
+#: locale/br.com.biglinux.recovery.policy.in
+msgid "Authentication is required to repair the system"
+msgstr "A rendszer javításához hitelesítés szükséges"
+
+#: locale/big-recovery.desktop.in
+msgid "Fix a computer that does not start its desktop"
+msgstr "Olyan számítógép javítása, amely nem indítja el az asztalt"

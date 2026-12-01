@@ -1,0 +1,10 @@
+#!/bin/sh
+# labwc is here only to run System Recovery when the desktop's compositor
+# cannot; on its own it is a bare compositor with no panel or menu, so login
+# screens (GDM, SDDM) do not offer it as a session.
+# kept: sddm-theme-biglinux, which also needs labwc, hides it the same way, so
+# each package does it on its own.
+
+session=/usr/share/wayland-sessions/labwc.desktop
+[ -f "$session" ] || exit 0
+grep -qx 'NoDisplay=true' "$session" || sed -i '/^\[Desktop Entry\]$/a NoDisplay=true' "$session"

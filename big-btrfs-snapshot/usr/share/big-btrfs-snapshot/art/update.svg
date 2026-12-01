@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs>
+<filter id="drop" x="-30%" y="-30%" width="160%" height="170%">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/><feOffset dy="2.2"/>
+<feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="contact" x="-30%" y="-30%" width="160%" height="170%">
+<feGaussianBlur in="SourceAlpha" stdDeviation=".8"/><feOffset dy=".9"/>
+<feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="arrow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb6ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+<linearGradient id="trayfront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eef5"/><stop offset="1" stop-color="#c8d2df"/></linearGradient>
+<linearGradient id="trayin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb0c4"/><stop offset="1" stop-color="#c9d4e1"/></linearGradient>
+</defs>
+<g filter="url(#drop)">
+<path d="M8 29h32v7a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="url(#trayfront)"/>
+</g>
+<path d="M12 29h24l-2.5 5h-19z" fill="url(#trayin)"/>
+<g filter="url(#contact)">
+<path d="M20 6h8a1.5 1.5 0 0 1 1.5 1.5V20h5.3a1 1 0 0 1 .72 1.7l-10.8 11a1 1 0 0 1-1.44 0l-10.8-11a1 1 0 0 1 .72-1.7h5.3V7.5A1.5 1.5 0 0 1 20 6z" fill="url(#arrow)"/>
+</g>
+<path d="M20 6h8a1.5 1.5 0 0 1 1.5 1.5V9a1.5 1.5 0 0 0-1.5-1.5h-8A1.5 1.5 0 0 0 18.5 9V7.5A1.5 1.5 0 0 1 20 6z" fill="#fff" opacity=".35"/>
+</svg>

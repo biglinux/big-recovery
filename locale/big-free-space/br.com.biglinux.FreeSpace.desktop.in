@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Free Up Space
+Comment=See what takes the disk and remove what programs create again
+Exec=big-free-space-gtk
+Icon=big-free-space
+Categories=System;
+Keywords=disk;space;storage;clean;cache;trash;
+StartupNotify=true

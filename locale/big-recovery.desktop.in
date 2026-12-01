@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=System Recovery
+Comment=Fix a computer that does not start its desktop
+Exec=/usr/lib/big-recovery/session
+TryExec=/usr/bin/big-recovery
+# The BigLinux greeter never remembers a session with this name as the next login.
+DesktopNames=BigRecovery

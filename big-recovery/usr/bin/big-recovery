@@ -1,0 +1,3 @@
+#!/bin/sh
+# -P keeps the working directory out of the module search path.
+PYTHONPATH=/usr/share/big-recovery exec /usr/bin/python3 -P -m big_recovery "$@"

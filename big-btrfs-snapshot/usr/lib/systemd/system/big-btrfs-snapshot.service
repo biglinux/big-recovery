@@ -1,0 +1,36 @@
+[Unit]
+Description=Take the restore points the schedule asks for and remove the ones past their count
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/big-btrfs-snapshot scheduled
+# Housekeeping: it waits for everything else on the machine.
+Nice=19
+IOSchedulingClass=idle
+# The top of the btrfs it mounts stays inside this unit and goes with it.
+PrivateMounts=yes
+PrivateTmp=yes
+UMask=0022
+
+# What it does: mount the btrfs (CAP_SYS_ADMIN, also for creating and deleting
+# subvolumes), read and write files owned by anyone in the snapshots, and run
+# grub-btrfs's menu generator, which reads the disks under /boot.
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_CHOWN
+NoNewPrivileges=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectHome=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectKernelTunables=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @mount

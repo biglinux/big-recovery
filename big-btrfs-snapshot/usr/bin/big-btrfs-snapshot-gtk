@@ -1,0 +1,4 @@
+#!/bin/sh
+# -P keeps the working directory and -s the user's site-packages out of the
+# module search path.
+PYTHONPATH=/usr/share/big-btrfs-snapshot exec /usr/bin/python3 -P -s -m big_btrfs_snapshot "$@"

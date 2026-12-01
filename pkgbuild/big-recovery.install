@@ -1,0 +1,33 @@
+# big-btrfs-snapshot's schedule is enabled once, on the first install or
+# upgrade that brings it; a person who turns it off later keeps it off.
+enable_schedule_once() {
+	marker=/var/lib/big-btrfs-snapshot/schedule-enabled
+	[ -e "$marker" ] && return 0
+	mkdir -p "${marker%/*}"
+	# There is no init to talk to inside a build chroot.
+	if [ -d /run/systemd/system ]; then
+		systemctl enable --now big-btrfs-snapshot.timer
+	else
+		systemctl enable big-btrfs-snapshot.timer
+	fi && : >"$marker"
+	return 0
+}
+
+post_install() {
+	enable_schedule_once
+}
+
+post_upgrade() {
+	enable_schedule_once
+}
+
+pre_remove() {
+	if [ -d /run/systemd/system ]; then
+		systemctl disable --now big-btrfs-snapshot.timer
+	fi
+	return 0
+}
+
+post_remove() {
+	rm -rf /var/lib/big-btrfs-snapshot
+}

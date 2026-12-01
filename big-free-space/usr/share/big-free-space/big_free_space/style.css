@@ -1,0 +1,12 @@
+.hero { padding: 24px; }
+.kind-tile { min-width: 36px; min-height: 36px; border-radius: 9px;
+  color: var(--accent-fg-color); background: var(--accent-bg-color); }
+.kind-tile.trash { color: var(--warning-fg-color); background: var(--warning-bg-color); }
+.kind-tile.points { color: var(--success-fg-color); background: var(--success-bg-color); }
+
+/* The ring's parts, read by ring.py; the trash matches its tile. */
+.ring-part.files { color: var(--accent-bg-color); }
+.ring-part.cache { color: color-mix(in srgb, var(--accent-bg-color) 55%, var(--window-fg-color)); }
+.ring-part.trash { color: var(--warning-bg-color); }
+.ring-part.system { color: color-mix(in srgb, var(--window-fg-color) 45%, transparent); }
+.ring-part.free { color: color-mix(in srgb, var(--window-fg-color) 10%, transparent); }

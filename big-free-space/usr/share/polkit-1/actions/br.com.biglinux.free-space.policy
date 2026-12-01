@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD polkit Policy Configuration 1.0//EN" "http://www.freedesktop.org/software/polkit/policyconfig-1.dtd">
+<policyconfig>
+  <vendor>BigLinux</vendor>
+  <vendor_url>https://www.biglinux.com.br</vendor_url>
+  <action id="br.com.biglinux.free-space">
+    <description>Free up space on the system</description>
+    <description xml:lang="pt_BR">Liberar espaço no sistema</description>
+    <message>Program installation copies and system records belong to the whole system, so an administrator password is needed.</message>
+    <message xml:lang="pt_BR">As cópias de instalação de programas e os registros do sistema são do sistema inteiro, por isso é preciso a senha de administrador.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/big-free-space</annotate>
+  </action>
+</policyconfig>
