@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 12:38-0300\n"
+"POT-Creation-Date: 2026-12-03 15:41-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1097,6 +1097,10 @@ msgstr "%s no es el nombre de un punto de restauración."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is for a root shell on a live system."
 msgstr "--device es para una shell de root en un sistema live."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "release-quotas is for the package, not for pkexec."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is only for list, size, sizes, browse, delete and restore."

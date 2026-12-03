@@ -316,6 +316,11 @@ take_lock() {
 		# answers for this one.
 		flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
 		;;
+	release-quotas)
+		# Run from a package upgrade, which must not wait on a count of sizes;
+		# the next upgrade tries again.
+		flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
+		;;
 	*)
 		# A count of sizes holds the lock for as long as a quota rescan takes;
 		# what a person starts meanwhile waits for it.
@@ -843,25 +848,29 @@ sizes() {
 # nobody its rights through this mount.
 # Older Timeshift turned quotas on by itself and on again after each restore
 # point. With them every write is counted, and deleting a snapshot stalls the
-# system for seconds. They go when nothing uses them: no snapper configuration,
-# no limit, no group above the one of each subvolume, and full accounting, not
-# the simple mode someone picks on purpose.
+# system for seconds. They go only on a btrfs Timeshift has taken restore
+# points of, and when nothing uses them: no snapper configuration, no limit, no
+# group above the one of each subvolume, and full accounting, not the simple
+# mode someone picks on purpose. An inspection that fails changes nothing and
+# returns an error, so the package tries again at its next upgrade.
 release_quotas() {
-	local status shown configs=("$SNAPPER_CONFIGS"/*)
-	btrfs quota status --is-enabled "$top"
-	case $? in
-	0) ;;
-	1) return 0 ;;
-	*) fail 'Could not tell whether quotas are on; nothing was changed.' ;;
-	esac
-	[[ -e ${configs[0]} ]] && return 0
+	local status shown configs
+	[[ -d $snapshots ]] || return 0
 	status=$(btrfs quota status "$top") || fail 'Could not read the quota status.'
+	[[ $status =~ Enabled:[[:space:]]+yes ]] || return 0
+	if [[ -e $SNAPPER_CONFIGS ]]; then
+		configs=$(find "$SNAPPER_CONFIGS" -mindepth 1 -maxdepth 1 -print -quit) ||
+			fail 'Could not read %s.' "$SNAPPER_CONFIGS"
+		[[ -n $configs ]] && return 0
+	fi
 	[[ $status == *"qgroup (full accounting)"* ]] || return 0
 	# Quotas just turned on warn that a rescan is due; the limits are read all the same.
 	shown=$(btrfs --format json qgroup show -re --raw "$top" 2>/dev/null) || fail 'Could not read the quota groups.'
 	jq -e '.["qgroup-show"] | all(.max_referenced == "none" and .max_exclusive == "none"
 		and (.qgroupid | startswith("0/")))' <<<"$shown" >/dev/null || return 0
 	btrfs quota disable "$top" || fail 'Could not turn quotas off on %s.' "$fs_source"
+	# A count of sizes stopped midway left this mark; the quotas it meant are gone.
+	rm -f "$top/timeshift-btrfs/.big-btrfs-snapshot-quotas"
 	say 'Turned off the btrfs quotas nothing used on %s.' "$fs_source"
 }
 
@@ -1046,6 +1055,8 @@ done
 # A live system runs this as root; through pkexec, the window never asks for
 # another disk, and polkit's kept answer must not reach one.
 [[ -n $device && -n ${PKEXEC_UID:-} ]] && fail '--device is for a root shell on a live system.'
+# Turning quotas off is the package's own step, not one the window asks for.
+[[ $command == release-quotas && -n ${PKEXEC_UID:-} ]] && fail 'release-quotas is for the package, not for pkexec.'
 # The schedule and its settings belong to the system they run on.
 [[ -n $device && $command == @(create|scheduled|prune|release-quotas) ]] &&
 	fail '--device is only for list, size, sizes, browse, delete and restore.'
