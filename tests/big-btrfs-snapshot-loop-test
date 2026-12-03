@@ -30,6 +30,7 @@ sed -e "s|^CONFIG=.*|CONFIG=$work/big-btrfs-snapshot.conf|" \
 	-e "s|^LOCK=.*|LOCK=$work/lock|" \
 	-e "s|^SETTINGS_LOCK=.*|SETTINGS_LOCK=$work/settings.lock|" \
 	-e "s|^RESTORE_HOOKS=.*|RESTORE_HOOKS=$hooks|" \
+	-e "s|^SNAPPER_CONFIGS=.*|SNAPPER_CONFIGS=$work/snapper|" \
 	-e "s|^BROWSE=.*|BROWSE=$work/browse|" \
 	-e "s|device=\$(findmnt -nvo SOURCE /)|device=$loop|" "$script" >"$copy"
 chmod +x "$copy"
@@ -168,6 +169,23 @@ no_mark() {
 	return "$gone"
 }
 check "and removes its mark" no_mark
+
+# Quotas older Timeshift left on go; quotas someone uses stay.
+top && btrfs quota enable "$mnt" && untop
+run release-quotas >/dev/null
+check "release-quotas turns off quotas nothing uses" quotas_off
+top && btrfs quota enable "$mnt" && btrfs qgroup limit 1G "$mnt/@" && untop
+run release-quotas >/dev/null
+check "release-quotas keeps quotas that hold a limit" quotas_on
+top && btrfs quota disable "$mnt" && btrfs quota enable "$mnt" && btrfs qgroup create 1/1 "$mnt" && untop
+run release-quotas >/dev/null
+check "release-quotas keeps quotas that have a group of groups" quotas_on
+top && btrfs quota disable "$mnt" && btrfs quota enable "$mnt" && untop
+mkdir -p "$work/snapper" && touch "$work/snapper/root"
+run release-quotas >/dev/null
+check "release-quotas keeps quotas snapper is configured for" quotas_on
+rm -r "$work/snapper"
+top && btrfs quota disable "$mnt" && untop
 run delete "$held" >/dev/null
 
 # browse: read-only, no setuid, /home inside, closed by unbrowse.

@@ -29,6 +29,7 @@ TIMESHIFT_CRON=/etc/cron.d
 LOCK=/run/lock/big-btrfs-snapshot.lock
 SETTINGS_LOCK=/run/lock/big-btrfs-snapshot-settings.lock
 RESTORE_HOOKS=/etc/timeshift/restore-hooks.d
+SNAPPER_CONFIGS=/etc/snapper/configs
 GRUB_MENU_SCRIPT=/etc/grub.d/41_snapshots-btrfs
 GRUB_CONFIG=/boot/grub/grub.cfg
 # Where browse mounts restore points for a file manager to open.
@@ -275,7 +276,7 @@ mount_top() {
 	fs_source=$device
 	if [[ ! -d $top/@ || -L $top/@ ]]; then
 		# Another layout has no schedule to keep; the timer is not a failure.
-		[[ $command == scheduled ]] && exit 0
+		[[ $command == @(scheduled|release-quotas) ]] && exit 0
 		fail 'This btrfs has no @ subvolume, the layout restore points need.'
 	fi
 	fs_uuid=$(findmnt -no UUID "$top")
@@ -840,6 +841,30 @@ sizes() {
 # files keep the permissions they had then, which may have been wider than
 # now. nosuid and noexec: a setuid program kept in an old snapshot gives
 # nobody its rights through this mount.
+# Older Timeshift turned quotas on by itself and on again after each restore
+# point. With them every write is counted, and deleting a snapshot stalls the
+# system for seconds. They go when nothing uses them: no snapper configuration,
+# no limit, no group above the one of each subvolume, and full accounting, not
+# the simple mode someone picks on purpose.
+release_quotas() {
+	local status shown configs=("$SNAPPER_CONFIGS"/*)
+	btrfs quota status --is-enabled "$top"
+	case $? in
+	0) ;;
+	1) return 0 ;;
+	*) fail 'Could not tell whether quotas are on; nothing was changed.' ;;
+	esac
+	[[ -e ${configs[0]} ]] && return 0
+	status=$(btrfs quota status "$top") || fail 'Could not read the quota status.'
+	[[ $status == *"qgroup (full accounting)"* ]] || return 0
+	# Quotas just turned on warn that a rescan is due; the limits are read all the same.
+	shown=$(btrfs --format json qgroup show -re --raw "$top" 2>/dev/null) || fail 'Could not read the quota groups.'
+	jq -e '.["qgroup-show"] | all(.max_referenced == "none" and .max_exclusive == "none"
+		and (.qgroupid | startswith("0/")))' <<<"$shown" >/dev/null || return 0
+	btrfs quota disable "$top" || fail 'Could not turn quotas off on %s.' "$fs_source"
+	say 'Turned off the btrfs quotas nothing used on %s.' "$fs_source"
+}
+
 browse() {
 	local name=$1 options=ro,nosuid,nodev,noexec uid owner target mounted
 	uid=$(caller_uid)
@@ -970,7 +995,7 @@ list() {
 
 command=$1
 shift
-[[ $command == @(list|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse|set|settings) ]] || {
+[[ $command == @(list|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse|set|settings|release-quotas) ]] || {
 	usage
 	[[ $command == @(-h|--help|help) ]]
 	exit
@@ -1022,11 +1047,11 @@ done
 # another disk, and polkit's kept answer must not reach one.
 [[ -n $device && -n ${PKEXEC_UID:-} ]] && fail '--device is for a root shell on a live system.'
 # The schedule and its settings belong to the system they run on.
-[[ -n $device && $command == @(create|scheduled|prune) ]] &&
+[[ -n $device && $command == @(create|scheduled|prune|release-quotas) ]] &&
 	fail '--device is only for list, size, sizes, browse, delete and restore.'
 
 # The timer runs on every system the package is on; only btrfs has a schedule.
-[[ $command == scheduled && -z $device && $(findmnt -no FSTYPE /) != btrfs ]] && exit 0
+[[ $command == @(scheduled|release-quotas) && -z $device && $(findmnt -no FSTYPE /) != btrfs ]] && exit 0
 if [[ $command == scheduled ]]; then
 	load_config
 	[[ $schedule_owner == timeshift ]] && exit 0
@@ -1045,6 +1070,7 @@ load_snapshots
 
 case $command in
 list) list "$json" ;;
+release-quotas) release_quotas ;;
 sizes) sizes "$json" ;;
 size | browse)
 	((${#targets[@]} == 1)) || fail 'Name one restore point.'
