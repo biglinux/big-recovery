@@ -311,14 +311,9 @@ take_lock() {
 	scheduled)
 		flock -w 1800 9 || fail 'Another big-btrfs-snapshot kept working for half an hour; the schedule runs again later.'
 		;;
-	sizes)
-		# The window counts again after each change; a count already running
-		# answers for this one.
-		flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
-		;;
-	release-quotas)
-		# Run from a package upgrade, which must not wait on a count of sizes;
-		# the next upgrade tries again.
+	sizes | release-quotas)
+		# The window counts again after each change, and a package upgrade tries
+		# again at the next one: neither waits on a count already running.
 		flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
 		;;
 	*)
@@ -841,11 +836,6 @@ sizes() {
 	done
 }
 
-# Mounts a restore point read-only for a file manager, /home inside it when
-# it has one, and prints where. It opens to the account that asked only: the
-# files keep the permissions they had then, which may have been wider than
-# now. nosuid and noexec: a setuid program kept in an old snapshot gives
-# nobody its rights through this mount.
 # Older Timeshift turned quotas on by itself and on again after each restore
 # point. With them every write is counted, and deleting a snapshot stalls the
 # system for seconds. They go only on a btrfs Timeshift has taken restore
@@ -874,6 +864,11 @@ release_quotas() {
 	say 'Turned off the btrfs quotas nothing used on %s.' "$fs_source"
 }
 
+# Mounts a restore point read-only for a file manager, /home inside it when
+# it has one, and prints where. It opens to the account that asked only: the
+# files keep the permissions they had then, which may have been wider than
+# now. nosuid and noexec: a setuid program kept in an old snapshot gives
+# nobody its rights through this mount.
 browse() {
 	local name=$1 options=ro,nosuid,nodev,noexec uid owner target mounted
 	uid=$(caller_uid)

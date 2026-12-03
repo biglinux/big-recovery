@@ -186,6 +186,11 @@ run release-quotas >/dev/null
 check "release-quotas keeps quotas snapper is configured for" quotas_on
 rm -r "$work/snapper"
 top && btrfs quota disable "$mnt" && untop
+top && btrfs quota enable "$mnt" && touch "$mnt/timeshift-btrfs/.big-btrfs-snapshot-quotas" && untop
+run release-quotas >/dev/null
+check "release-quotas also removes the mark of a stopped count" no_mark
+refuses_pkexec() { ! PKEXEC_UID=1000 run release-quotas >/dev/null 2>&1; }
+check "release-quotas refuses pkexec" refuses_pkexec
 run delete "$held" >/dev/null
 
 # browse: read-only, no setuid, /home inside, closed by unbrowse.
