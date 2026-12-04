@@ -184,7 +184,10 @@ top && btrfs quota disable "$mnt" && btrfs quota enable "$mnt" && untop
 mkdir -p "$work/snapper" && touch "$work/snapper/root"
 run release-quotas >/dev/null
 check "release-quotas keeps quotas snapper is configured for" quotas_on
-rm -r "$work/snapper"
+mv "$work/snapper" "$work/snapper.d" && ln -s snapper.d "$work/snapper"
+run release-quotas >/dev/null
+check "even when its configurations are behind a link" quotas_on
+rm -r "$work/snapper" "$work/snapper.d"
 top && btrfs quota disable "$mnt" && untop
 top && btrfs quota enable "$mnt" && touch "$mnt/timeshift-btrfs/.big-btrfs-snapshot-quotas" && untop
 run release-quotas >/dev/null
