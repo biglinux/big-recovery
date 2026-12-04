@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:55-0300\n"
+"POT-Creation-Date: 2026-12-03 15:41-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -974,6 +974,20 @@ msgid "Could not turn quotas off again on %s; the next count will."
 msgstr "%s의 쿼터를 다시 끄지 못했습니다. 다음 계산 때 꺼집니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not read the quota groups."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not turn quotas off on %s."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Turned off the btrfs quotas nothing used on %s."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s은(는) 다른 디스크에서 열려 있습니다. 먼저 unbrowse로 닫으십시오."
@@ -1032,6 +1046,10 @@ msgstr "%s은(는) 복원 지점의 이름이 아닙니다."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is for a root shell on a live system."
 msgstr "--device는 라이브 시스템의 root 셸에서 사용하는 옵션입니다."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "release-quotas is for the package, not for pkexec."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is only for list, size, sizes, browse, delete and restore."

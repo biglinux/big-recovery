@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:55-0300\n"
+"POT-Creation-Date: 2026-12-03 15:41-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -909,6 +909,20 @@ msgid "Could not turn quotas off again on %s; the next count will."
 msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not read the quota groups."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not turn quotas off on %s."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Turned off the btrfs quotas nothing used on %s."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr ""
@@ -966,6 +980,10 @@ msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is for a root shell on a live system."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "release-quotas is for the package, not for pkexec."
 msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot

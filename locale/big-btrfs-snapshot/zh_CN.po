@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:55-0300\n"
+"POT-Creation-Date: 2026-12-03 15:41-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -944,6 +944,20 @@ msgid "Could not turn quotas off again on %s; the next count will."
 msgstr "无法再次关闭 %s 上的配额；下次统计时会关闭。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not read the quota groups."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not turn quotas off on %s."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Turned off the btrfs quotas nothing used on %s."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s 已从另一块磁盘打开；请先用 unbrowse 关闭它。"
@@ -1002,6 +1016,10 @@ msgstr "%s 不是还原点的名称。"
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is for a root shell on a live system."
 msgstr "--device 用于 Live 系统上的 root shell。"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "release-quotas is for the package, not for pkexec."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is only for list, size, sizes, browse, delete and restore."

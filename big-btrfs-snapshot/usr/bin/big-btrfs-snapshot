@@ -29,6 +29,7 @@ TIMESHIFT_CRON=/etc/cron.d
 LOCK=/run/lock/big-btrfs-snapshot.lock
 SETTINGS_LOCK=/run/lock/big-btrfs-snapshot-settings.lock
 RESTORE_HOOKS=/etc/timeshift/restore-hooks.d
+SNAPPER_CONFIGS=/etc/snapper/configs
 GRUB_MENU_SCRIPT=/etc/grub.d/41_snapshots-btrfs
 GRUB_CONFIG=/boot/grub/grub.cfg
 # Where browse mounts restore points for a file manager to open.
@@ -275,7 +276,7 @@ mount_top() {
 	fs_source=$device
 	if [[ ! -d $top/@ || -L $top/@ ]]; then
 		# Another layout has no schedule to keep; the timer is not a failure.
-		[[ $command == scheduled ]] && exit 0
+		[[ $command == @(scheduled|release-quotas) ]] && exit 0
 		fail 'This btrfs has no @ subvolume, the layout restore points need.'
 	fi
 	fs_uuid=$(findmnt -no UUID "$top")
@@ -310,9 +311,9 @@ take_lock() {
 	scheduled)
 		flock -w 1800 9 || fail 'Another big-btrfs-snapshot kept working for half an hour; the schedule runs again later.'
 		;;
-	sizes)
-		# The window counts again after each change; a count already running
-		# answers for this one.
+	sizes | release-quotas)
+		# The window counts again after each change, and a package upgrade tries
+		# again at the next one: neither waits on a count already running.
 		flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
 		;;
 	*)
@@ -835,6 +836,36 @@ sizes() {
 	done
 }
 
+# Older Timeshift turned quotas on by itself and on again after each restore
+# point. With them every write is counted, and deleting a snapshot stalls the
+# system for seconds. They go only on a btrfs that holds restore points, and
+# when nothing uses them: no snapper configuration, no limit, no group above
+# the one of each subvolume, and full accounting, not the simple mode someone
+# picks on purpose. An inspection that fails changes nothing and returns an
+# error, so the package tries again at its next upgrade.
+release_quotas() {
+	local status shown configs
+	((${#names[@]})) || return 0
+	status=$(btrfs quota status "$top") || fail 'Could not read the quota status.'
+	[[ $status =~ Enabled:[[:space:]]+yes ]] || return 0
+	# A link that leads nowhere yet may lead to configurations later.
+	[[ -L $SNAPPER_CONFIGS && ! -e $SNAPPER_CONFIGS ]] && fail 'Could not read %s.' "$SNAPPER_CONFIGS"
+	if [[ -e $SNAPPER_CONFIGS ]]; then
+		configs=$(find -H "$SNAPPER_CONFIGS" -mindepth 1 -maxdepth 1 -print -quit) ||
+			fail 'Could not read %s.' "$SNAPPER_CONFIGS"
+		[[ -n $configs ]] && return 0
+	fi
+	[[ $status == *"qgroup (full accounting)"* ]] || return 0
+	# Quotas just turned on warn that a rescan is due; the limits are read all the same.
+	shown=$(btrfs --format json qgroup show -re --raw "$top" 2>/dev/null) || fail 'Could not read the quota groups.'
+	jq -e '.["qgroup-show"] | all(.max_referenced == "none" and .max_exclusive == "none"
+		and (.qgroupid | startswith("0/")))' <<<"$shown" >/dev/null || return 0
+	btrfs quota disable "$top" || fail 'Could not turn quotas off on %s.' "$fs_source"
+	# A count of sizes stopped midway left this mark; the quotas it meant are gone.
+	rm -f "$top/timeshift-btrfs/.big-btrfs-snapshot-quotas"
+	say 'Turned off the btrfs quotas nothing used on %s.' "$fs_source"
+}
+
 # Mounts a restore point read-only for a file manager, /home inside it when
 # it has one, and prints where. It opens to the account that asked only: the
 # files keep the permissions they had then, which may have been wider than
@@ -970,7 +1001,7 @@ list() {
 
 command=$1
 shift
-[[ $command == @(list|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse|set|settings) ]] || {
+[[ $command == @(list|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse|set|settings|release-quotas) ]] || {
 	usage
 	[[ $command == @(-h|--help|help) ]]
 	exit
@@ -1021,12 +1052,14 @@ done
 # A live system runs this as root; through pkexec, the window never asks for
 # another disk, and polkit's kept answer must not reach one.
 [[ -n $device && -n ${PKEXEC_UID:-} ]] && fail '--device is for a root shell on a live system.'
+# Turning quotas off is the package's own step, not one the window asks for.
+[[ $command == release-quotas && -n ${PKEXEC_UID:-} ]] && fail 'release-quotas is for the package, not for pkexec.'
 # The schedule and its settings belong to the system they run on.
-[[ -n $device && $command == @(create|scheduled|prune) ]] &&
+[[ -n $device && $command == @(create|scheduled|prune|release-quotas) ]] &&
 	fail '--device is only for list, size, sizes, browse, delete and restore.'
 
 # The timer runs on every system the package is on; only btrfs has a schedule.
-[[ $command == scheduled && -z $device && $(findmnt -no FSTYPE /) != btrfs ]] && exit 0
+[[ $command == @(scheduled|release-quotas) && -z $device && $(findmnt -no FSTYPE /) != btrfs ]] && exit 0
 if [[ $command == scheduled ]]; then
 	load_config
 	[[ $schedule_owner == timeshift ]] && exit 0
@@ -1045,6 +1078,7 @@ load_snapshots
 
 case $command in
 list) list "$json" ;;
+release-quotas) release_quotas ;;
 sizes) sizes "$json" ;;
 size | browse)
 	((${#targets[@]} == 1)) || fail 'Name one restore point.'
