@@ -848,6 +848,8 @@ release_quotas() {
 	((${#names[@]})) || return 0
 	status=$(btrfs quota status "$top") || fail 'Could not read the quota status.'
 	[[ $status =~ Enabled:[[:space:]]+yes ]] || return 0
+	# A link that leads nowhere yet may lead to configurations later.
+	[[ -L $SNAPPER_CONFIGS && ! -e $SNAPPER_CONFIGS ]] && fail 'Could not read %s.' "$SNAPPER_CONFIGS"
 	if [[ -e $SNAPPER_CONFIGS ]]; then
 		configs=$(find -H "$SNAPPER_CONFIGS" -mindepth 1 -maxdepth 1 -print -quit) ||
 			fail 'Could not read %s.' "$SNAPPER_CONFIGS"
