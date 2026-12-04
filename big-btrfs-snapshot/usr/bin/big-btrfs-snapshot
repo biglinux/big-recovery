@@ -838,14 +838,14 @@ sizes() {
 
 # Older Timeshift turned quotas on by itself and on again after each restore
 # point. With them every write is counted, and deleting a snapshot stalls the
-# system for seconds. They go only on a btrfs Timeshift has taken restore
-# points of, and when nothing uses them: no snapper configuration, no limit, no
-# group above the one of each subvolume, and full accounting, not the simple
-# mode someone picks on purpose. An inspection that fails changes nothing and
-# returns an error, so the package tries again at its next upgrade.
+# system for seconds. They go only on a btrfs that holds restore points, and
+# when nothing uses them: no snapper configuration, no limit, no group above
+# the one of each subvolume, and full accounting, not the simple mode someone
+# picks on purpose. An inspection that fails changes nothing and returns an
+# error, so the package tries again at its next upgrade.
 release_quotas() {
 	local status shown configs
-	[[ -d $snapshots ]] || return 0
+	((${#names[@]})) || return 0
 	status=$(btrfs quota status "$top") || fail 'Could not read the quota status.'
 	[[ $status =~ Enabled:[[:space:]]+yes ]] || return 0
 	if [[ -e $SNAPPER_CONFIGS ]]; then
