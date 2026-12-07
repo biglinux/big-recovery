@@ -49,6 +49,15 @@ schedule and who runs it. Pamac's own snapshots
 Pamac keeps its own, and `set update=yes|no update-keep=N` changes that
 through `pamac config` where Pamac has the `SnapshotEnabled` setting.
 
+`sizes` counts with btrfs quotas what removing each restore point frees, alone
+and with every older one: restore points share most of what they hold, so
+removing one frees little of it and the figures do not add up. The window's
+"Free up space" offers to keep the newest few, from those figures, and never
+removes the newest one. The scan takes minutes on a large disk, so the count of
+the running system is kept in `/var/cache/big-btrfs-snapshot/sizes.json`: the
+window shows it at once and counts again when it misses a restore point or is
+a day old.
+
 ## big-free-space
 
 Free Up Space (`big-free-space-gtk`) shows the system's disk as a ring, with

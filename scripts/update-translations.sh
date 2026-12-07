@@ -39,7 +39,7 @@ xgettext --language=Python --from-code=UTF-8 --add-location=file --sort-by-file 
 	--keyword=_ --keyword=ngettext:1,2 --add-comments=TRANSLATORS --package-name="$snapshot" \
 	--output="locale/$snapshot/$snapshot.pot" "$snapshot_tree"/big-btrfs-snapshot/big_btrfs_snapshot/*.py
 xgettext --language=Shell --from-code=UTF-8 --add-location=file --join-existing \
-	--keyword --keyword=say --keyword=warn --keyword=fail \
+	--keyword --keyword=say --keyword=warn --keyword=fail --keyword=progress:2 \
 	--output="locale/$snapshot/$snapshot.pot" big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 xgettext --from-code=UTF-8 --add-location=file --join-existing \
 	--output="locale/$snapshot/$snapshot.pot" "locale/$snapshot/br.com.biglinux.btrfs-snapshot.policy.in"
