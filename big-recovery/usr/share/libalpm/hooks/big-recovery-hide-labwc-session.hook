@@ -9,6 +9,7 @@ Type = Package
 Operation = Install
 Operation = Upgrade
 Target = big-recovery
+Target = plasma-login-manager
 
 [Action]
 Description = Hiding labwc from the login screen's sessions
