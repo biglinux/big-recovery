@@ -94,3 +94,4 @@ Keywords[zh_CN]=snapshot;timeshift;backup;restore;btrfs;快照;备份;还原;
 Keywords[zh_TW]=snapshot;timeshift;backup;restore;btrfs;快照;備份;還原;
 Keywords=snapshot;timeshift;backup;restore;btrfs;
 StartupNotify=true
+StartupWMClass=br.com.biglinux.BtrfsSnapshot
