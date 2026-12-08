@@ -175,6 +175,20 @@ with_older() {
 		| ($w[-1] == .together) and ([range(1; $w | length) | $w[.] >= $w[. - 1]] | all)' >/dev/null
 }
 check "sizes counts each point with all older ones" with_older
+# Names are local time: when daylight saving time ends, a later restore point
+# can take an earlier name. The order is the one they were made in.
+top
+info=$mnt/timeshift-btrfs/snapshots/$first/info.json
+cp "$info" "$work/info.json.before"
+jq --arg created "$((EPOCHSECONDS + 3600))" '.created = $created' "$work/info.json.before" >"$info"
+untop
+newest_last() { test "$(names | tail -n 1)" = "$first"; }
+check "restore points go in the order they were made" newest_last
+counted_last() { run sizes --json | jq -e --arg n "$first" '.points[-1].name == $n' >/dev/null; }
+check "and sizes counts them in it" counted_last
+top
+cp "$work/info.json.before" "$info"
+untop
 quotas_on() {
 	top && btrfs quota status --is-enabled "$mnt"
 	local on=$?

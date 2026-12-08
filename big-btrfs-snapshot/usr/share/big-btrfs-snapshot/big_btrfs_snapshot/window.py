@@ -560,10 +560,10 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         minutes."""
         try:
             count = json.loads(out) if ok else None
-            counted = {point["name"] for point in count["points"]} if count else set()
+            counted = [point["name"] for point in count["points"]] if count else []
             fresh = (
                 count is not None
-                and counted == {point["name"] for point in self.points}
+                and counted == [point["name"] for point in self.points]
                 # A count whose groups failed is tried again; under quotas
                 # someone else keeps they are never counted.
                 and (
@@ -631,9 +631,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             count = json.loads(out)
             # A restore point taken or removed during the count: the list is
             # read again, and with it the count just kept.
-            if {point["name"] for point in count["points"]} != {
+            if [point["name"] for point in count["points"]] != [
                 point["name"] for point in self.points
-            }:
+            ]:
                 self.reload()
                 return
             self.show_sizes(count)
@@ -650,9 +650,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.sizes = {point["name"]: point["frees"] for point in count["points"]}
         # Shared space is counted for the whole set: a count of other restore
         # points says nothing of it, only of each point alone, dimmed.
-        self.stale = {point["name"] for point in count["points"]} != {
+        self.stale = [point["name"] for point in count["points"]] != [
             point["name"] for point in self.points
-        }
+        ]
         self.with_older = (
             {}
             if self.stale
@@ -961,7 +961,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
     def timeline(self) -> Gtk.Widget:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        ordered = sorted(self.points, key=lambda p: p["created"], reverse=True)
+        ordered = self.points[::-1]  # newest first
         heading = None
         for index, point in enumerate(ordered):
             moment = local(point["created"])
@@ -1486,14 +1486,10 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         dialog.present(self)
         run_steps(["delete", *names], step, finished)
 
-    def cleanup_order_choices(self) -> tuple[list[dict], list[int]]:
-        # The order the count grouped them in; a clock moved back can set
-        # creation times in another.
-        order = sorted(self.points, key=lambda point: point["name"])
-        return order, cleanup_choices(order, self.with_older)
-
     def free_space_dialog(self) -> None:
-        order, choices = self.cleanup_order_choices()
+        # Oldest first, the order the count grouped them in.
+        order = self.points
+        choices = cleanup_choices(order, self.with_older)
         if not choices:
             if len(order) < 2:
                 body = _("Only the newest restore point is left, and it always stays.")

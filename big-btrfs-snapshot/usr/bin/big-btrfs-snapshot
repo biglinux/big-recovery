@@ -378,6 +378,13 @@ load_snapshots() {
 		[[ -f $dir/pamac.json ]] && pamac[$name]=yes
 		names+=("$name")
 	done
+	# Oldest first by creation: names are local time, which repeats an hour
+	# when daylight saving time ends.
+	mapfile -t names < <(
+		for name in "${names[@]}"; do
+			printf '%s %s\n' "${created[$name]}" "$name"
+		done | sort -k1,1n -k2,2 | cut -d' ' -f2
+	)
 }
 
 # The moment a name stands for, in seconds since the epoch.
