@@ -10,3 +10,4 @@ Categories=System;
 Keywords[pt_BR]=disco;espaço;armazenamento;limpar;limpeza;cache;lixeira;
 Keywords=disk;space;storage;clean;cache;trash;
 StartupNotify=true
+StartupWMClass=br.com.biglinux.FreeSpace

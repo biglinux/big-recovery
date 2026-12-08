@@ -32,6 +32,7 @@ sed -e "s|^CONFIG=.*|CONFIG=$work/big-btrfs-snapshot.conf|" \
 	-e "s|^RESTORE_HOOKS=.*|RESTORE_HOOKS=$hooks|" \
 	-e "s|^SNAPPER_CONFIGS=.*|SNAPPER_CONFIGS=$work/snapper|" \
 	-e "s|^BROWSE=.*|BROWSE=$work/browse|" \
+	-e "s|^SIZES_CACHE=.*|SIZES_CACHE=$work/sizes.json|" \
 	-e "s|device=\$(findmnt -nvo SOURCE /)|device=$loop|" "$script" >"$copy"
 chmod +x "$copy"
 grep -q "device=$loop" "$copy" || {
@@ -145,8 +146,49 @@ untop
 sync
 frees() { run size "$held" --json | jq -e '.frees >= 20 * 1024 * 1024' >/dev/null; }
 check "size counts what only the restore point holds" frees
-counted() { run sizes --json | jq -e --arg n "$held" '.[] | select(.name == $n) | .frees >= 20 * 1024 * 1024' >/dev/null; }
+counted() { run sizes --json | jq -e --arg n "$held" '.points[] | select(.name == $n) | .frees >= 20 * 1024 * 1024' >/dev/null; }
 check "sizes counts it from quotas" counted
+# A 30 MiB file two restore points share is freed by neither alone, only by
+# removing all of them.
+top
+dd if=/dev/urandom of="$mnt/@/in-two-snapshots" bs=1M count=30 status=none
+untop
+sync
+pair=$(run create)
+pair=${pair##* }
+pair=${pair%.}
+sleep 1
+run create >/dev/null
+top
+rm "$mnt/@/in-two-snapshots"
+untop
+sync
+shared() {
+	run sizes --json | jq -e --arg n "$pair" '(.points[] | select(.name == $n) | .frees < 30 * 1024 * 1024)
+		and .together >= 50 * 1024 * 1024' >/dev/null
+}
+check "sizes counts what restore points share only all together" shared
+# Removing a point with every older one frees at least what removing fewer of
+# them does, and with all of them, what they take together.
+with_older() {
+	run sizes --json | jq -e '(.points | map(.with_older)) as $w
+		| ($w[-1] == .together) and ([range(1; $w | length) | $w[.] >= $w[. - 1]] | all)' >/dev/null
+}
+check "sizes counts each point with all older ones" with_older
+# Names are local time: when daylight saving time ends, a later restore point
+# can take an earlier name. The order is the one they were made in.
+top
+info=$mnt/timeshift-btrfs/snapshots/$first/info.json
+cp "$info" "$work/info.json.before"
+jq --arg created "$((EPOCHSECONDS + 3600))" '.created = $created' "$work/info.json.before" >"$info"
+untop
+newest_last() { test "$(names | tail -n 1)" = "$first"; }
+check "restore points go in the order they were made" newest_last
+counted_last() { run sizes --json | jq -e --arg n "$first" '.points[-1].name == $n' >/dev/null; }
+check "and sizes counts them in it" counted_last
+top
+cp "$work/info.json.before" "$info"
+untop
 quotas_on() {
 	top && btrfs quota status --is-enabled "$mnt"
 	local on=$?
@@ -156,7 +198,8 @@ quotas_on() {
 quotas_off() { ! quotas_on; }
 check "sizes turns quotas off again" quotas_off
 top && btrfs quota enable "$mnt" && untop
-run sizes >/dev/null
+counts() { run sizes >/dev/null; }
+check "sizes counts under quotas kept by others" counts
 check "sizes leaves quotas on when they were on" quotas_on
 # Left on by a count that was stopped: the mark makes the next count finish it.
 top && touch "$mnt/timeshift-btrfs/.big-btrfs-snapshot-quotas" && untop
@@ -465,14 +508,23 @@ check "and the oldest daily goes" test "${after[0]}" = "${before[1]}"
 path_refused() { ! "$copy" delete ../x 2>/dev/null; }
 check "rejects a path as a name" path_refused
 
-# A count of sizes holding the lock: another count gives way at once, what a
-# person starts waits for it.
+# Something holding the lock: the package's release of quotas gives way at
+# once, what a person starts waits for it, and so does a second count.
 flock "$work/lock" sleep 3 &
 holder=$!
 timeout 1 tail -f /dev/null
-count_gives_way() { ! run sizes >/dev/null 2>&1; }
-check "a second count gives way at once" count_gives_way
+release_gives_way() { ! run release-quotas >/dev/null 2>&1; }
+check "release-quotas gives way at once" release_gives_way
 check "a person's command waits for the lock" run create
+wait "$holder"
+flock "$work/lock" sleep 3 &
+holder=$!
+timeout 1 tail -f /dev/null
+count_waits() {
+	local start=$SECONDS
+	run sizes >/dev/null 2>&1 && ((SECONDS - start >= 1))
+}
+check "a second count waits for the one running" count_waits
 wait "$holder"
 
 # Timeshift copying the system to another disk (rsync mode) leaves the restore

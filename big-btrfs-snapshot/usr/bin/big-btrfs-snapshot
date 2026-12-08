@@ -34,6 +34,8 @@ GRUB_MENU_SCRIPT=/etc/grub.d/41_snapshots-btrfs
 GRUB_CONFIG=/boot/grub/grub.cfg
 # Where browse mounts restore points for a file manager to open.
 BROWSE=/run/big-btrfs-snapshot-files
+# The last count of the running system's restore points, readable by everyone.
+SIZES_CACHE=/var/cache/big-btrfs-snapshot/sizes.json
 NAME_PATTERN='^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}$'
 LEVELS=(boot hourly daily weekly monthly)
 # Timeshift's /home option, in jq; its older key wins where it is still set.
@@ -64,6 +66,16 @@ warn() {
 fail() {
 	warn "$@"
 	exit 1
+}
+
+# A step of a long command: a line the window reads with --json, else a
+# sentence.
+progress() {
+	if [[ $json == yes ]]; then
+		jq -nc --arg step "$1" '{step: $step}'
+	else
+		say "$2"
+	fi
 }
 
 usage() {
@@ -311,9 +323,16 @@ take_lock() {
 	scheduled)
 		flock -w 1800 9 || fail 'Another big-btrfs-snapshot kept working for half an hour; the schedule runs again later.'
 		;;
-	sizes | release-quotas)
-		# The window counts again after each change, and a package upgrade tries
-		# again at the next one: neither waits on a count already running.
+	sizes)
+		# A count waits for the one running; what it found may already be the
+		# answer (sizes reads $waited_since).
+		if ! flock -n 9; then
+			waited_since=$EPOCHSECONDS
+			flock -w 1800 9 || fail 'Another big-btrfs-snapshot kept working for half an hour; try again when it ends.'
+		fi
+		;;
+	release-quotas)
+		# A package upgrade tries again at the next one.
 		flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
 		;;
 	*)
@@ -359,6 +378,13 @@ load_snapshots() {
 		[[ -f $dir/pamac.json ]] && pamac[$name]=yes
 		names+=("$name")
 	done
+	# Oldest first by creation: names are local time, which repeats an hour
+	# when daylight saving time ends.
+	mapfile -t names < <(
+		for name in "${names[@]}"; do
+			printf '%s %s\n' "${created[$name]}" "$name"
+		done | sort -k1,1n -k2,2 | cut -d' ' -f2
+	)
 }
 
 # The moment a name stands for, in seconds since the epoch.
@@ -775,13 +801,85 @@ caller_uid() {
 	[[ $uid =~ ^[0-9]+$ && $uid != 0 ]] && printf '%s\n' "$uid"
 }
 
-# What removing each restore point frees, from btrfs quotas: the space on disk,
-# compression and metadata included, for all of them in one scan. Quotas slow
-# down deleting snapshots, so when they are off they are on only for the count.
-# Quotas someone keeps (snapper, limits) are only read: turning them off would
-# erase their limits and groups.
+# The quota groups of a restore point: its @ and @home and any subvolume
+# created inside them, in jq over `btrfs qgroup show`, given $name.
+RESTORE_POINT_QGROUPS='"timeshift-btrfs/snapshots/\($name)/" as $dir
+	| .["qgroup-show"][] | select(.path as $p | $p == $dir + "@" or $p == $dir + "@home"
+		or ($p | startswith($dir + "@/")) or ($p | startswith($dir + "@home/")))'
+
+# Puts the K oldest restore points in quota group 1/K, for every K: its
+# exclusive data is what removing them frees, the blocks they share with each
+# other included, which the exclusive data of each one leaves out. 1/N holds
+# them all. A subvolume may belong to several groups, and the groups cost the
+# scan nothing; only their setup grows, by N(N+1)/2 assignments.
+group_restore_points() {
+	local shown name ids id k=0 members=()
+	# Its warning that the rescan `quota enable` starts is still running says
+	# nothing about the ids read here.
+	shown=$(btrfs --format json qgroup show --raw "$top" 2>/dev/null) || return 1
+	for name in "${names[@]}"; do
+		k=$((k + 1))
+		# A restore point without subvolumes holds nothing: its group has the
+		# members of the one before it.
+		ids=$(jq -r --arg name "$name" "$RESTORE_POINT_QGROUPS | .qgroupid" <<<"$shown") || return 1
+		# Ids are level/number pairs, never spaces.
+		# shellcheck disable=SC2206
+		members+=($ids)
+		btrfs qgroup create "1/$k" "$top" || return 1
+		for id in "${members[@]}"; do
+			btrfs qgroup assign --no-rescan "$id" "1/$k" "$top" 2>/dev/null || return 1
+		done
+	done
+	# Groups of no subvolume at all would count nothing as freed.
+	((${#members[@]}))
+}
+
+# Turns off the quotas a count turned on; its mark ($1) goes once they are off.
+end_count_quotas() {
+	btrfs quota disable "$top" 2>/dev/null
+	btrfs quota status --is-enabled "$top"
+	(($? == 1)) || return 1
+	rm -f "$1"
+}
+
+# What removing each restore point frees, alone and with all older ones, and
+# all of them together, from btrfs quotas: the space on disk, compression and
+# metadata included.
+# Quotas slow down deleting snapshots, so when they are off they are on only
+# for the count. Quotas someone keeps (snapper, limits) are only read: turning
+# them off would erase their limits and groups, and the figures with older
+# ones need groups of their own, so those figures are not counted there. The
+# count of the running system is kept in $SIZES_CACHE for `sizes --cached`,
+# since a scan of a large disk takes minutes.
 sizes() {
-	local json=$1 mark=$top/timeshift-btrfs/.big-btrfs-snapshot-quotas ours=no status counted
+	local json=$1 counted together
+	# A count that ended while this one waited for it, of these same restore
+	# points, is the answer.
+	if [[ -n $waited_since && $running_system == yes && -f $SIZES_CACHE ]] &&
+		jq -e --argjson since "$waited_since" '.counted >= $since and ([.points[].name] == $ARGS.positional)' \
+			--args "${names[@]}" <"$SIZES_CACHE" >/dev/null 2>&1; then
+		counted=$(<"$SIZES_CACHE")
+	else
+		count_sizes
+	fi
+	if [[ $json == yes ]]; then
+		printf '%s\n' "$counted"
+		return
+	fi
+	jq -r '.points[] | "\(.name) \(.frees // "unknown")"' <<<"$counted" | while read -r name frees; do
+		[[ $frees == unknown ]] || frees=$(numfmt --to=iec-i --suffix=B "$frees")
+		printf '%s  %s\n' "$name" "$frees"
+	done
+	together=$(jq -r '.together // empty' <<<"$counted")
+	if [[ -n $together ]]; then
+		say 'Removing all of them frees %s.' "$(numfmt --to=iec-i --suffix=B "$together")"
+	fi
+}
+
+# Counts with quotas into the caller's $counted, and keeps the count of the
+# running system.
+count_sizes() {
+	local mark=$top/timeshift-btrfs/.big-btrfs-snapshot-quotas ours=no status grouped=no
 	mkdir -p "$top/timeshift-btrfs" || fail 'Could not create %s.' "$top/timeshift-btrfs"
 	btrfs quota status --is-enabled "$top"
 	case $? in
@@ -793,10 +891,16 @@ sizes() {
 		# The mark goes only once quotas are off again: a count stopped before
 		# that is finished by the next one.
 		: >"$mark" || fail 'Could not write %s.' "$mark"
-		trap 'btrfs quota disable "$top" && rm -f "$mark"; unmount_top' EXIT
+		trap 'end_count_quotas "$mark"; unmount_top' EXIT
+		# A count that was stopped may have left its group: start from none.
+		btrfs quota disable "$top" 2>/dev/null
 		# A deleted subvolume still being cleaned stops the scan from running.
 		btrfs subvolume sync "$top" || fail 'Could not count the space of the restore points.'
 		btrfs quota enable "$top" || fail 'Could not count the space of the restore points.'
+		((${#names[@]})) && group_restore_points && grouped=yes
+		# The rescan `quota enable` starts began before the groups had their
+		# members, so the groups are counted by another, once that one ends.
+		btrfs quota rescan -W "$top" >/dev/null
 	else
 		status=$(btrfs quota status "$top") || fail 'Could not read the quota status.'
 		[[ $status == *"qgroup (full accounting)"* ]] ||
@@ -811,29 +915,29 @@ sizes() {
 		fail 'The count is not up to date yet; try again in a few minutes.'
 	counted=$(btrfs --format json qgroup show --raw "$top") || fail 'Could not count the space of the restore points.'
 	if [[ $ours == yes ]]; then
-		if btrfs quota disable "$top"; then
-			rm -f "$mark"
-		else
+		end_count_quotas "$mark" ||
 			warn 'Could not turn quotas off again on %s; the next count will.' "$fs_source"
-		fi
 		trap unmount_top EXIT
 	fi
-	# A restore point frees its @ and @home and any subvolume created inside them.
-	counted=$(jq -n --argjson shown "$counted" '[$ARGS.positional[] as $name
-		| "timeshift-btrfs/snapshots/\($name)/" as $dir
-		| [$shown["qgroup-show"][] | select(.path as $p
-			| $p == $dir + "@" or $p == $dir + "@home" or ($p | startswith($dir + "@/"))
-			or ($p | startswith($dir + "@home/"))) | .exclusive] as $mine
-		| {name: $name, frees: (if ($mine | length) > 0 then ($mine | add) else null end)}]' \
+	counted=$(jq -n --argjson shown "$counted" --arg grouped "$grouped" --arg ours "$ours" \
+		--argjson counted "$EPOCHSECONDS" '
+		def group($k): if $grouped == "yes"
+			then [$shown["qgroup-show"][] | select(.qgroupid == "1/\($k)") | .exclusive][0] else null end;
+		$ARGS.positional as $names | {
+		counted: $counted,
+		others_quotas: ($ours == "no"),
+		together: group($names | length),
+		points: [range($names | length) as $i | $names[$i] as $name
+			| [$shown | '"$RESTORE_POINT_QGROUPS"' | .exclusive] as $mine
+			| {name: $name, frees: (if ($mine | length) > 0 then ($mine | add) else null end),
+				with_older: group($i + 1)}]}' \
 		--args "${names[@]}") || fail 'Could not count the space of the restore points.'
-	if [[ $json == yes ]]; then
-		printf '%s\n' "$counted"
-		return
+	# Readable by every account: the window shows it without a password.
+	if [[ $running_system == yes ]] && ! { install -d -m 755 "${SIZES_CACHE%/*}" &&
+		(umask 022 && printf '%s\n' "$counted" >"$SIZES_CACHE.new") &&
+		mv -f "$SIZES_CACHE.new" "$SIZES_CACHE"; }; then
+		warn 'Could not write %s.' "$SIZES_CACHE"
 	fi
-	jq -r '.[] | "\(.name) \(.frees // "unknown")"' <<<"$counted" | while read -r name frees; do
-		[[ $frees == unknown ]] || frees=$(numfmt --to=iec-i --suffix=B "$frees")
-		printf '%s  %s\n' "$name" "$frees"
-	done
 }
 
 # Older Timeshift turned quotas on by itself and on again after each restore
@@ -1013,6 +1117,12 @@ if [[ $command == settings ]]; then
 	settings
 	exit
 fi
+if [[ $command == sizes && ${1-} == --cached ]]; then
+	(($# == 1)) || fail '--cached takes no other option.'
+	[[ -f $SIZES_CACHE ]] || fail 'Nothing was counted yet.'
+	jq . "$SIZES_CACHE" || fail 'Could not read %s.' "$SIZES_CACHE"
+	exit
+fi
 ((EUID == 0)) || fail 'This needs administrator rights; run it with sudo.'
 if [[ $command == set ]]; then
 	# The settings file is replaced whole, so restore points can be counted
@@ -1025,6 +1135,7 @@ fi
 
 device=
 json=no
+waited_since=
 comment=
 with_home=
 targets=()
@@ -1103,15 +1214,25 @@ delete)
 		}
 		# Open in a file manager it is in use; closing it lets it go.
 		stop_browsing "$name"
-		if remove_snapshot "$name"; then
-			say 'Removed %s.' "$name"
-		else
+		if ! remove_snapshot "$name"; then
 			status=1
+		elif [[ $json == yes ]]; then
+			jq -nc --arg name "$name" '{removed: $name}'
+		else
+			say 'Removed %s.' "$name"
 		fi
 	done
 	load_snapshots
 	link_tags
+	progress boot-menu 'Updating the boot menu…'
 	refresh_boot_menu
+	# btrfs frees the blocks after the command returns, and while it does
+	# the disk is busy; the space shows as free once a commit follows. The
+	# restore points are settled by then, so others need not wait.
+	exec 9>&-
+	progress freeing 'Freeing the space…'
+	{ btrfs subvolume sync "$top" >/dev/null && btrfs filesystem sync "$top"; } ||
+		warn 'Could not wait for the space to be freed.'
 	exit "$status"
 	;;
 restore)

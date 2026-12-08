@@ -48,5 +48,5 @@ pre_remove() {
 }
 
 post_remove() {
-	rm -rf /var/lib/big-btrfs-snapshot
+	rm -rf /var/lib/big-btrfs-snapshot /var/cache/big-btrfs-snapshot
 }

@@ -45,6 +45,77 @@ def run(
     process.communicate_utf8_async(None, None, finished)
 
 
+def run_steps(
+    args: list[str], step: Callable[[dict], None], done: Callable[[bool, str], None]
+) -> None:
+    """Runs big-btrfs-snapshot as root with --json, hands step each line it
+    prints as it comes, then done its success and error message."""
+    process = Gio.Subprocess.new(
+        ["pkexec", CLI, *args, "--json"],
+        Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
+    )
+    errors = Gio.MemoryOutputStream.new_resizable()
+    # Standard output, standard error and the exit, in any order.
+    pending = 3
+
+    def one_ended() -> None:
+        nonlocal pending
+        pending -= 1
+        if pending:
+            return
+        message = bytes(errors.steal_as_bytes().get_data()).decode(errors="replace")
+        done(
+            process.get_successful(),
+            message.strip().removeprefix("big-btrfs-snapshot: "),
+        )
+
+    def spliced(stream: Gio.MemoryOutputStream, result: Gio.AsyncResult) -> None:
+        try:
+            stream.splice_finish(result)
+        except GLib.Error:
+            pass  # the message is lost; the exit status still tells
+        one_ended()
+
+    def read(stream: Gio.DataInputStream, result: Gio.AsyncResult) -> None:
+        try:
+            line, _length = stream.read_line_finish_utf8(result)
+        except GLib.Error:
+            line = None
+        if line is None:
+            one_ended()
+            return
+        try:
+            parsed = json.loads(line)
+        except ValueError:
+            parsed = None  # a line meant for a person
+        if isinstance(parsed, dict):
+            step(parsed)
+        stream.read_line_async(GLib.PRIORITY_DEFAULT, None, read)
+
+    def exited(proc: Gio.Subprocess, result: Gio.AsyncResult) -> None:
+        proc.wait_finish(result)
+        one_ended()
+
+    errors.splice_async(
+        process.get_stderr_pipe(),
+        Gio.OutputStreamSpliceFlags.CLOSE_SOURCE
+        | Gio.OutputStreamSpliceFlags.CLOSE_TARGET,
+        GLib.PRIORITY_DEFAULT,
+        None,
+        spliced,
+    )
+    Gio.DataInputStream.new(process.get_stdout_pipe()).read_line_async(
+        GLib.PRIORITY_DEFAULT, None, read
+    )
+    process.wait_async(None, exited)
+
+
+def free_space() -> int:
+    """The free space of the running system's disk."""
+    info = Gio.File.new_for_path("/").query_filesystem_info("filesystem::free", None)
+    return info.get_attribute_uint64("filesystem::free")
+
+
 def read_pamac(done: Callable[[dict | None], None]) -> None:
     """Pamac's restore point before each update, as its configuration says;
     None where Pamac is missing or has no such setting."""
@@ -88,6 +159,19 @@ def label(text: str, *classes: str, **props) -> Gtk.Label:
     return Gtk.Label(label=text, css_classes=list(classes), **props)
 
 
+def note(text: str) -> Gtk.Box:
+    """A hidden information card above the restore points."""
+    card = Gtk.Box(spacing=10, css_classes=["note"], visible=False)
+    card.append(
+        Gtk.Image(
+            icon_name="dialog-information-symbolic",
+            accessible_role=Gtk.AccessibleRole.PRESENTATION,
+        )
+    )
+    card.append(label(text, "note-text", hexpand=True))
+    return card
+
+
 def local(created: int) -> GLib.DateTime:
     return GLib.DateTime.new_from_unix_local(created)
 
@@ -123,6 +207,40 @@ def date_time(moment: GLib.DateTime) -> str:
     preposition its language needs before a date."""
     # TRANSLATORS: strftime format for a date and time, e.g. "November 25, 22:05".
     return moment.format(_("%B %-d, %H:%M"))
+
+
+def date(moment: GLib.DateTime) -> str:
+    # TRANSLATORS: strftime format for a date alone, e.g. "November 25".
+    return moment.format(_("%B %-d"))
+
+
+# Below this, removing a restore point is said to free little: the rest of
+# what it holds is kept by other points too.
+LITTLE = 100 * 1000 * 1000
+
+
+def cleanup_choices(order: list[dict], with_older: dict[str, int]) -> list[int]:
+    """How many of the oldest restore points each cleanup choice removes:
+    keeping only the newest or the two newest, however little that frees,
+    and up to two keeping more, each freeing at least 1 GB and 10% more than
+    the one before it. Never the newest point, nor past one in use."""
+    reachable: list[int] = []
+    for point in order[:-1]:
+        frees = with_older.get(point["name"])
+        if point["in_use"] or frees is None:
+            break
+        reachable.append(frees)
+    choices: list[int] = []
+    freed = 0
+    for removed, frees in enumerate(reachable[: len(order) - 3], start=1):
+        if frees - freed >= 1000**3 and frees >= freed * 1.1:
+            choices.append(removed)
+            freed = frees
+    choices = choices[-2:]
+    for removed in (len(order) - 2, len(order) - 1):
+        if 0 < removed <= len(reachable):
+            choices.append(removed)
+    return choices
 
 
 def kind(point: dict) -> tuple[str, str]:
@@ -293,6 +411,16 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.follow_dark(manager)
         self.points: list[dict] = []
         self.sizes: dict[str, int | None] = {}
+        # What removing every restore point frees; None where it was not counted.
+        self.together: int | None = None
+        # A count runs as root for minutes and holds the tool's lock meanwhile.
+        self.counting = False
+        # The sizes shown come from a count of other restore points.
+        self.stale = False
+        # Quotas another program keeps: only each point alone is counted.
+        self.others_quotas = False
+        # What removing each restore point and all older ones frees.
+        self.with_older: dict[str, int] = {}
         self.pamac: dict | None = None
         # big-btrfs-snapshot settings: owner, enabled, keep, home and
         # restore_home; empty with settings_error saying why when they cannot
@@ -414,36 +542,163 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 return
             self.points = json.loads(out)
             self.sizes = {}
+            self.with_older = {}
+            self.together = None
+            self.stale = False
+            self.others_quotas = False
             self.build()
-            run(["sizes", "--json"], self.sized)
+            if self.counting:
+                self.show_counting()
+            elif self.points:
+                run(["sizes", "--cached"], self.cached, as_root=False)
 
         run(["list", "--json"], listed)
 
-    def sized(self, ok: bool, out: str, err: str) -> None:
-        if not ok:
+    def cached(self, ok: bool, out: str, _err: str) -> None:
+        """Shows the last count at once and counts again where it does not
+        match the restore points or is a day old: a scan of a large disk takes
+        minutes."""
+        try:
+            count = json.loads(out) if ok else None
+            counted = [point["name"] for point in count["points"]] if count else []
+            fresh = (
+                count is not None
+                and counted == [point["name"] for point in self.points]
+                # A count whose groups failed is tried again; under quotas
+                # someone else keeps they are never counted.
+                and (
+                    count.get("others_quotas")
+                    or all(
+                        point.get("with_older") is not None for point in count["points"]
+                    )
+                )
+                and GLib.get_real_time() // 1_000_000 - count["counted"] < 24 * 3600
+            )
+            if count:
+                self.show_sizes(count)
+        except (ValueError, KeyError, TypeError):
+            fresh = False  # a damaged count is counted again
+        if fresh:
             return
-        self.sizes = {entry["name"]: entry["frees"] for entry in json.loads(out)}
-        # In place: rebuilding the list would drop a click on its way.
-        for name, size in self.size_labels.items():
+        # Two reloads close together both find the cache stale; one count.
+        if self.counting:
+            self.show_counting()
+            return
+        self.counting = True
+        self.show_counting()
+        run(["sizes", "--json"], self.sized)
+
+    def show_row_sizes(self) -> None:
+        """Each row's size, dimmed while it is counted again, or a spinner
+        where it was never counted, and its Remove, off while a count holds
+        the lock a removal needs; in place, since rebuilding the list would
+        drop a click on its way."""
+        for name, (size, waiting, remove) in self.size_labels.items():
+            if remove:
+                remove.set_sensitive(not self.counting)
+                remove.set_tooltip_text(
+                    _("Available once the space is counted")
+                    if self.counting
+                    else _("Remove")
+                )
             frees = self.sizes.get(name)
             if frees is not None:
                 size.set_label(GLib.format_size(frees))
-                size.set_visible(True)
+            size.set_visible(frees is not None)
+            waiting.set_visible(frees is None and self.counting)
+            if self.counting or self.stale:
+                size.add_css_class("stale")
+            else:
+                size.remove_css_class("stale")
+
+    def show_counting(self) -> None:
+        self.show_row_sizes()
+        if self.points:
+            self.count_spinner.set_visible(True)
+            self.counting_note.set_visible(True)
+            # One card at a time: the shared space is said once the count ends.
+            self.shared_label.set_visible(False)
+            self.free_button.set_sensitive(False)
+            self.free_button.set_tooltip_text(_("Available once the space is counted"))
+            self.total_label.set_label(
+                # TRANSLATORS: "5 restore points · counting the space…"
+                _("%s · counting the space…") % self.count_text()
+            )
+
+    def sized(self, ok: bool, out: str, err: str) -> None:
+        self.counting = False
+        if ok:
+            count = json.loads(out)
+            # A restore point taken or removed during the count: the list is
+            # read again, and with it the count just kept.
+            if [point["name"] for point in count["points"]] != [
+                point["name"] for point in self.points
+            ]:
+                self.reload()
+                return
+            self.show_sizes(count)
+            return
+        if self.points:
+            self.show_row_sizes()
+            self.count_spinner.set_visible(False)
+            self.counting_note.set_visible(False)
+            self.show_free_button()
+            self.total_label.set_label(self.count_text())
+        self.toasts.add_toast(Adw.Toast(title=err, timeout=0))
+
+    def show_sizes(self, count: dict) -> None:
+        self.sizes = {point["name"]: point["frees"] for point in count["points"]}
+        # Shared space is counted for the whole set: a count of other restore
+        # points says nothing of it, only of each point alone, dimmed.
+        self.stale = [point["name"] for point in count["points"]] != [
+            point["name"] for point in self.points
+        ]
+        self.with_older = (
+            {}
+            if self.stale
+            else {
+                point["name"]: point["with_older"]
+                for point in count["points"]
+                if point.get("with_older") is not None
+            }
+        )
+        self.together = None if self.stale else count["together"]
+        self.others_quotas = bool(count.get("others_quotas"))
+        self.show_row_sizes()
         if not self.points:
             return
-        total = sum(frees for frees in self.sizes.values() if frees)
-        # TRANSLATORS: "5 restore points · 11.3 GB", the space they take together.
-        self.total_label.set_label(
-            _("%(points)s · %(size)s")
-            % {"points": self.count_text(), "size": GLib.format_size(total)}
+        self.count_spinner.set_visible(self.counting)
+        self.counting_note.set_visible(self.counting)
+        self.show_free_button()
+        alone = sum(frees for frees in self.sizes.values() if frees)
+        self.shared_label.set_visible(
+            not self.counting
+            and self.together is not None
+            and self.together > alone * 1.1 + LITTLE
         )
+        if self.together is None:
+            self.total_label.set_label(self.count_text())
+            return
+        self.total_label.set_label(
+            # TRANSLATORS: "5 restore points · 11.3 GB", the space they take
+            # together.
+            _("%(points)s · %(size)s")
+            % {"points": self.count_text(), "size": GLib.format_size(self.together)}
+        )
+
+    def show_free_button(self) -> None:
+        """Free up space opens whenever no count runs."""
+        self.free_button.set_sensitive(not self.counting)
+        self.free_button.set_tooltip_text(None)
 
     def count_text(self) -> str:
         count = len(self.points)
         return ngettext("%d restore point", "%d restore points", count) % count
 
     def build(self) -> None:
-        self.size_labels: dict[str, Gtk.Label] = {}
+        self.size_labels: dict[
+            str, tuple[Gtk.Label, Adw.Spinner, Gtk.Button | None]
+        ] = {}
         column = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
             spacing=16,
@@ -467,13 +722,39 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 )
             )
         else:
-            heading = Gtk.Box(margin_top=10)
+            heading = Gtk.Box(margin_top=10, spacing=8)
             heading.append(label(_("Saved restore points"), "section", hexpand=True))
+            self.count_spinner = Adw.Spinner(visible=False, valign=Gtk.Align.CENTER)
+            heading.append(self.count_spinner)
             self.total_label = label(
                 self.count_text(), "section-meta", wrap=False, valign=Gtk.Align.CENTER
             )
             heading.append(self.total_label)
+            self.free_button = Gtk.Button(
+                child=Adw.ButtonContent(
+                    icon_name="edit-clear-all-symbolic", label=_("Free up space")
+                ),
+                css_classes=["pill"],
+                valign=Gtk.Align.CENTER,
+                sensitive=False,
+            )
+            self.free_button.connect("clicked", lambda *_: self.free_space_dialog())
+            heading.append(self.free_button)
             column.append(heading)
+            self.counting_note = note(
+                _(
+                    "Counting how much space each restore point frees. This can "
+                    "take a few minutes."
+                )
+            )
+            column.append(self.counting_note)
+            self.shared_label = note(
+                _(
+                    "Restore points share files with each other, so the sizes "
+                    "below do not add up to the total."
+                )
+            )
+            column.append(self.shared_label)
             column.append(self.timeline())
         self.toasts.set_child(
             Gtk.ScrolledWindow(
@@ -680,7 +961,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
     def timeline(self) -> Gtk.Widget:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        ordered = sorted(self.points, key=lambda p: p["created"], reverse=True)
+        ordered = self.points[::-1]  # newest first
         heading = None
         for index, point in enumerate(ordered):
             moment = local(point["created"])
@@ -786,8 +1067,18 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         )
         size.set_tooltip_text(_("The space only this restore point takes"))
         size.set_visible(frees is not None)
-        self.size_labels[point["name"]] = size
         card.append(size)
+        waiting = Adw.Spinner(
+            width_request=16,
+            height_request=16,
+            valign=Gtk.Align.CENTER,
+            visible=False,
+            tooltip_text=_("Counting the space…"),
+        )
+        waiting.update_property(
+            [Gtk.AccessibleProperty.LABEL], [_("Counting the space…")]
+        )
+        card.append(waiting)
         files = Gtk.Button(
             icon_name="folder-open-symbolic",
             css_classes=["flat", "circular"],
@@ -797,19 +1088,26 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         files.update_property([Gtk.AccessibleProperty.LABEL], [_("See files")])
         files.connect("clicked", lambda *_: self.browse(point))
         card.append(files)
+        remove = Gtk.Button(
+            icon_name="user-trash-symbolic",
+            css_classes=["flat", "circular", "remove"],
+            valign=Gtk.Align.CENTER,
+            tooltip_text=_("Remove"),
+            sensitive=not point["in_use"],
+        )
+        remove.update_property([Gtk.AccessibleProperty.LABEL], [_("Remove")])
+        remove.connect("clicked", lambda *_: self.delete_dialog(point, moment))
+        card.append(remove)
+        self.size_labels[point["name"]] = (
+            size,
+            waiting,
+            None if point["in_use"] else remove,
+        )
         restore = Gtk.Button(
             label=_("Restore"), css_classes=["restore"], valign=Gtk.Align.CENTER
         )
         restore.connect("clicked", lambda *_: self.restore_dialog(point, moment))
         card.append(restore)
-        remove = Gtk.Button(
-            label=_("Remove"),
-            css_classes=["destructive-action", "remove"],
-            valign=Gtk.Align.CENTER,
-        )
-        remove.set_sensitive(not point["in_use"])
-        remove.connect("clicked", lambda *_: self.delete_dialog(point, moment))
-        card.append(remove)
         row = Gtk.Box(spacing=12)
         row.append(rail)
         row.append(card)
@@ -1008,13 +1306,23 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             space.append(art("space.svg", 40))
             space.append(
                 label(
-                    _("Frees %s") % GLib.format_size(frees),
+                    _("Frees %s") % GLib.format_size(frees)
+                    if frees >= LITTLE
+                    else _("Frees little"),
                     "big-number",
                     wrap=False,
                     valign=Gtk.Align.CENTER,
                 )
             )
             box.append(space)
+            if frees < LITTLE:
+                box.append(
+                    label(
+                        _("Other restore points keep the same files."),
+                        "point-text",
+                        xalign=0.5,
+                    )
+                )
         box.append(label(_("This cannot be undone."), "point-text", xalign=0.5))
         dialog.set_extra_child(box)
         dialog.add_response("cancel", _("Cancel"))
@@ -1023,9 +1331,323 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
         def answered(_dialog: Adw.AlertDialog, response: str) -> None:
             if response == "delete":
-                run(["delete", point["name"]], self.done_reload)
+                self.removal_dialog([point["name"]])
 
         dialog.connect("response", answered)
+        dialog.present(self)
+
+    def removal_dialog(self, names: list[str]) -> None:
+        """Removes the restore points `names`, showing each step: the
+        removal, the boot menu, and the space btrfs frees after it."""
+        before = free_space()
+        count = len(names)
+        dialog = Adw.Dialog(
+            title=_("Removing restore points"), content_width=520, can_close=False
+        )
+        column = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=14,
+            margin_top=6,
+            margin_bottom=24,
+            margin_start=28,
+            margin_end=28,
+        )
+        steps: dict[str, tuple[Gtk.Stack, Gtk.Label, Gtk.Label]] = {}
+        for key, text in (
+            (
+                "remove",
+                ngettext(
+                    "Removing %d restore point", "Removing %d restore points", count
+                )
+                % count,
+            ),
+            ("boot-menu", _("Updating the boot menu")),
+            ("freeing", _("Freeing the space on the disk")),
+        ):
+            state = Gtk.Stack(valign=Gtk.Align.START, margin_top=2)
+            state.add_named(Gtk.Box(width_request=20, height_request=20), "waiting")
+            state.add_named(Adw.Spinner(width_request=20, height_request=20), "busy")
+            state.add_named(
+                Gtk.Image(icon_name="object-select-symbolic", css_classes=["success"]),
+                "done",
+            )
+            state.add_named(
+                Gtk.Image(icon_name="dialog-error-symbolic", css_classes=["error"]),
+                "failed",
+            )
+            title = label(text, "step-title", "dim-label")
+            note = label("", "step-text", visible=False)
+            texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            texts.append(title)
+            texts.append(note)
+            row = Gtk.Box(spacing=12)
+            row.append(state)
+            row.append(texts)
+            column.append(row)
+            steps[key] = (state, title, note)
+        outcome = label("", "freed-number", visible=False, margin_top=6)
+        problem = label("", "note-text", "error", visible=False)
+        hint = label(
+            _("You can close this: the disk goes on freeing the space."),
+            "step-text",
+            visible=False,
+            margin_top=6,
+        )
+        column.append(hint)
+        column.append(outcome)
+        column.append(problem)
+        close = Gtk.Button(
+            label=_("Close"),
+            css_classes=["pill", "suggested-action"],
+            sensitive=False,
+            margin_bottom=20,
+            margin_start=28,
+            margin_end=28,
+        )
+        close.connect("clicked", lambda *_: dialog.close())
+        current = {"key": "", "removed": 0, "ticking": False, "closed": False}
+        dialog.connect("closed", lambda *_: current.update(closed=True))
+
+        def begin(key: str) -> None:
+            if current["key"]:
+                end(current["key"])
+            current["key"] = key
+            state, title, _note = steps[key]
+            state.set_visible_child_name("busy")
+            title.remove_css_class("dim-label")
+
+        def end(key: str) -> None:
+            # A restore point that stays (in use) is said once the run ends.
+            stayed = key == "remove" and current["removed"] < count
+            steps[key][0].set_visible_child_name("failed" if stayed else "done")
+
+        def show_freed() -> bool:
+            if current["key"] != "freeing" or current["closed"]:
+                current["ticking"] = False
+                return GLib.SOURCE_REMOVE
+            # The space shows as free at each btrfs commit, so it grows in steps.
+            freed = free_space() - before
+            note = steps["freeing"][2]
+            # TRANSLATORS: "12.3 GB freed so far", while btrfs frees it.
+            note.set_label(_("%s freed so far") % GLib.format_size(max(0, freed)))
+            note.set_visible(freed > 0)
+            return GLib.SOURCE_CONTINUE
+
+        def step(line: dict) -> None:
+            if "removed" in line:
+                current["removed"] += 1
+                note = steps["remove"][2]
+                note.set_label(
+                    # TRANSLATORS: "3 of 8" restore points removed.
+                    _("%(done)d of %(all)d")
+                    % {"done": current["removed"], "all": count}
+                )
+                note.set_visible(count > 1)
+            elif line.get("step") in steps:
+                begin(line["step"])
+                if line["step"] == "freeing" and not current["ticking"]:
+                    current["ticking"] = True
+                    show_freed()
+                    GLib.timeout_add_seconds(1, show_freed)
+                    # The restore points are gone and the menu is right; on a
+                    # large disk btrfs may take minutes more to free the space.
+                    hint.set_visible(True)
+                    dialog.set_can_close(True)
+                    close.set_sensitive(True)
+                    self.reload()
+
+        def finished(ok: bool, err: str) -> None:
+            if current["key"]:
+                end(current["key"])
+            current["key"] = ""
+            freed = free_space() - before
+            hint.set_visible(False)
+            steps["freeing"][2].set_visible(False)
+            # A step that did not work warns without failing the removal.
+            problem.set_label(err)
+            problem.set_visible(bool(err))
+            if ok:
+                dialog.set_title(_("Restore points removed"))
+                # TRANSLATORS: "98.4 GB freed", once the removal ended.
+                outcome.set_label(_("%s freed") % GLib.format_size(max(0, freed)))
+                outcome.set_visible(freed > 0)
+            else:
+                dialog.set_title(_("It did not work"))
+            dialog.set_can_close(True)
+            close.set_sensitive(True)
+            close.grab_focus()
+            self.reload()
+
+        begin("remove")
+        view = Adw.ToolbarView(content=column)
+        view.add_top_bar(Adw.HeaderBar(show_end_title_buttons=False))
+        view.add_bottom_bar(close)
+        dialog.set_child(view)
+        dialog.present(self)
+        run_steps(["delete", *names], step, finished)
+
+    def free_space_dialog(self) -> None:
+        # Oldest first, the order the count grouped them in.
+        order = self.points
+        choices = cleanup_choices(order, self.with_older)
+        if not choices:
+            if len(order) < 2:
+                body = _("Only the newest restore point is left, and it always stays.")
+            elif self.others_quotas:
+                body = _(
+                    "Another program keeps quotas on this disk, so what removing "
+                    "several restore points frees is not counted."
+                )
+            elif any(point["in_use"] for point in order[:-1]):
+                body = _("The older restore points are in use until the next restart.")
+            else:
+                body = _(
+                    "The space of the restore points was not counted; open this "
+                    "window again to count it."
+                )
+            dialog = Adw.AlertDialog(heading=_("Nothing to free up now"), body=body)
+            dialog.add_response("close", _("Close"))
+            dialog.present(self)
+            return
+        dialog = Adw.Dialog(title=_("Free up space"), content_width=680)
+        column = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=18,
+            margin_top=6,
+            margin_bottom=24,
+            margin_start=28,
+            margin_end=28,
+        )
+        intro = Gtk.Box(spacing=18)
+        intro.append(art("space.svg", 64))
+        texts = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=4, valign=Gtk.Align.CENTER
+        )
+        texts.append(label(_("How many restore points should stay?"), "dialog-title"))
+        reassurance = label("", "note-text")
+        texts.append(reassurance)
+        intro.append(texts)
+        column.append(intro)
+
+        rows = Gtk.ListBox(
+            css_classes=["boxed-list", "cleanup"], selection_mode=Gtk.SelectionMode.NONE
+        )
+        # The choice keeping the most restore points that still frees at least
+        # half of what the largest one does.
+        freed = {k: self.with_older[order[k - 1]["name"]] for k in choices}
+        chosen = next(k for k in choices if freed[k] >= freed[choices[-1]] / 2)
+        selected = {"removed": chosen}
+        group = None
+        # The choice that frees most first, where the eye starts.
+        for removed in reversed(choices):
+            kept = len(order) - removed
+            first = date(local(order[0]["created"]))
+            last = date(local(order[removed - 1]["created"]))
+            if kept == 1:
+                title = _("Keep only the newest restore point")
+            else:
+                title = (
+                    ngettext(
+                        "Keep the %d newest restore point",
+                        "Keep the %d newest restore points",
+                        kept,
+                    )
+                    % kept
+                )
+            if removed == 1:
+                # TRANSLATORS: %s is a date, e.g. "November 25".
+                subtitle = _("Removes the restore point of %s") % first
+            elif first == last:
+                subtitle = ngettext(
+                    # TRANSLATORS: "Removes 2 restore points of November 25"
+                    "Removes %(count)d restore point of %(date)s",
+                    "Removes %(count)d restore points of %(date)s",
+                    removed,
+                ) % {"count": removed, "date": first}
+            else:
+                subtitle = ngettext(
+                    # TRANSLATORS: "Removes 8 restore points, from November 1 to November 6"
+                    "Removes %(count)d restore point, from %(first)s to %(last)s",
+                    "Removes %(count)d restore points, from %(first)s to %(last)s",
+                    removed,
+                ) % {"count": removed, "first": first, "last": last}
+            check = Gtk.CheckButton(
+                group=group, active=removed == chosen, valign=Gtk.Align.CENTER
+            )
+            group = group or check
+            row = Adw.ActionRow(
+                title=title, subtitle=subtitle, activatable_widget=check
+            )
+            row.add_prefix(check)
+            amount = Gtk.Box(
+                orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER
+            )
+            amount.append(
+                label(
+                    GLib.format_size(freed[removed]),
+                    "freed-number",
+                    wrap=False,
+                    xalign=1,
+                )
+            )
+            # TRANSLATORS: under a size in the cleanup choices, "24 GB / freed".
+            amount.append(label(_("freed"), "freed-word", wrap=False, xalign=1))
+            row.add_suffix(amount)
+            rows.append(row)
+
+            def picked(button: Gtk.CheckButton, count: int = removed) -> None:
+                if button.get_active():
+                    selected["removed"] = count
+                    show()
+
+            check.connect("toggled", picked)
+        column.append(rows)
+
+        cancel = Gtk.Button(label=_("Cancel"), css_classes=["pill"])
+        cancel.connect("clicked", lambda *_: dialog.close())
+        remove = Gtk.Button(css_classes=["pill", "destructive-action"])
+        buttons = Gtk.Box(
+            spacing=12,
+            homogeneous=True,
+            margin_bottom=20,
+            margin_start=28,
+            margin_end=28,
+        )
+        buttons.append(cancel)
+        buttons.append(remove)
+
+        def show() -> None:
+            removed = selected["removed"]
+            if any(point["home"] for point in order[:removed]):
+                reassurance.set_label(
+                    _(
+                        "Older copies of the system and of personal folders are "
+                        "removed. The files you use now are not touched."
+                    )
+                )
+            else:
+                reassurance.set_label(
+                    _(
+                        "Only older copies of the system are removed. Your own files "
+                        "are not touched."
+                    )
+                )
+            remove.set_label(
+                ngettext("Remove %d restore point", "Remove %d restore points", removed)
+                % removed
+            )
+
+        def confirmed(*_args) -> None:
+            dialog.close()
+            names = [point["name"] for point in order[: selected["removed"]]]
+            self.removal_dialog(names)
+
+        remove.connect("clicked", confirmed)
+        show()
+        view = Adw.ToolbarView(content=column)
+        view.add_top_bar(Adw.HeaderBar())
+        view.add_bottom_bar(buttons)
+        dialog.set_child(view)
         dialog.present(self)
 
     def browse(self, point: dict) -> None:

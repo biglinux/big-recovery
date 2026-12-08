@@ -7,3 +7,4 @@ Icon=big-btrfs-snapshot
 Categories=System;
 Keywords=snapshot;timeshift;backup;restore;btrfs;
 StartupNotify=true
+StartupWMClass=br.com.biglinux.BtrfsSnapshot

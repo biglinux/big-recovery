@@ -7,3 +7,4 @@ Icon=big-free-space
 Categories=System;
 Keywords=disk;space;storage;clean;cache;trash;
 StartupNotify=true
+StartupWMClass=br.com.biglinux.FreeSpace
