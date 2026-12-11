@@ -88,3 +88,10 @@ flowboxchild { padding: 0; }
 .freed-number { font-size: 18px; font-weight: 800; color: var(--success-color);
   font-feature-settings: "tnum"; }
 .freed-word { font-size: 12px; opacity: 0.7; }
+.system-card { border-radius: 18px; padding: 18px 22px; background: var(--card-bg-color);
+  border: 1px solid alpha(var(--card-fg-color), 0.08); }
+.system-card:hover { border-color: alpha(var(--accent-color), 0.5); }
+.system-name { font-size: 20px; font-weight: 700; }
+.system-text { font-size: 15px; font-weight: 400; opacity: 0.8; }
+banner.warning > revealer > widget { background-color: var(--warning-bg-color);
+  color: var(--warning-fg-color); }

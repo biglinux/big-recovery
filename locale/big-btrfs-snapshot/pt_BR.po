@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 19:02-0300\n"
+"POT-Creation-Date: 2026-12-11 19:29-0300\n"
 "PO-Revision-Date: 2026-11-27 22:20-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,6 +17,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. TRANSLATORS: "BigLinux, on the KIOXIA disk (220.6 GB)".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(system)s, on the %(disk)s disk (%(size)s)"
+msgstr "%(system)s, no disco %(disk)s (%(size)s)"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Linux"
+msgstr "Linux"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Today"
@@ -192,6 +202,10 @@ msgid "Restore Points (Snapshots)"
 msgstr "Pontos de restauração (Snapshots)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Choose another"
+msgstr "Escolher outro"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
 msgstr "Sobre"
 
@@ -248,23 +262,35 @@ msgstr ""
 "desbloqueado."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Which installed system do you want to restore?"
+msgstr "Qual sistema instalado você quer restaurar?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The computer started from the USB drive, in live mode. Choose the system "
+"installed on the computer that should go back to an earlier moment."
+msgstr ""
+"O computador foi iniciado pelo pendrive, no modo live. Escolha o sistema "
+"instalado no computador que deve voltar a um momento anterior."
+
+#. TRANSLATORS: "10 restore points · newest today, 16:00".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(count)s · newest %(when)s"
+msgstr "%(count)s · mais recente: %(when)s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%d restore point"
 msgid_plural "%d restore points"
 msgstr[0] "%d ponto"
 msgstr[1] "%d pontos"
 
+#. TRANSLATORS: %s is the installed system's computer name.
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Choose the system to restore"
-msgstr "Escolha o sistema a restaurar"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"This computer started from the live system. These systems are installed on "
-"its disks."
-msgstr ""
-"Este computador foi iniciado pelo sistema live. Estes são os sistemas "
-"instalados nos discos dele."
+#, python-format
+msgid "Restore points of the installed system “%s”, not of this live system"
+msgstr "Pontos de restauração do sistema instalado “%s”, não deste modo live"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Available once the space is counted"
@@ -331,18 +357,8 @@ msgid "Configure"
 msgstr "Configurar"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Another system"
-msgstr "Outro sistema"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How it works"
 msgstr "Como funciona"
-
-#. TRANSLATORS: "bruno-pc, on /dev/nvme0n1p2".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%(system)s, on %(device)s"
-msgstr "%(system)s, em %(device)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
@@ -556,8 +572,8 @@ msgid "The files as they are now are kept in a restore point"
 msgstr "Os arquivos como estão agora ficam guardados num ponto de restauração"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Go back"
-msgstr "Voltar"
+msgid "Apply"
+msgstr "Aplicar"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
@@ -1316,6 +1332,10 @@ msgid "Settings saved."
 msgstr "Configurações salvas."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "other-system only finds, lists and restores another system."
+msgstr "other-system só encontra, lista e restaura outro sistema."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--cached takes no other option."
 msgstr "--cached não aceita outra opção."
 
@@ -1348,10 +1368,6 @@ msgid ""
 msgstr ""
 "O disco de outro sistema exige a própria senha de administrador; use o other-"
 "system."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "other-system only finds, lists and restores another system."
-msgstr "other-system só encontra, lista e restaura outro sistema."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "release-quotas is for the package, not for pkexec."

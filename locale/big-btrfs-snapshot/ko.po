@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 19:02-0300\n"
+"POT-Creation-Date: 2026-12-11 19:29-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#. TRANSLATORS: "BigLinux, on the KIOXIA disk (220.6 GB)".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(system)s, on the %(disk)s disk (%(size)s)"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Linux"
+msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Today"
@@ -178,6 +188,10 @@ msgid "Restore Points (Snapshots)"
 msgstr "복원 지점(스냅샷)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Choose another"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
 msgstr "정보"
 
@@ -231,19 +245,31 @@ msgid ""
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Which installed system do you want to restore?"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The computer started from the USB drive, in live mode. Choose the system "
+"installed on the computer that should go back to an earlier moment."
+msgstr ""
+
+#. TRANSLATORS: "10 restore points · newest today, 16:00".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(count)s · newest %(when)s"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%d restore point"
 msgid_plural "%d restore points"
 msgstr[0] "복원 지점 %d개"
 
+#. TRANSLATORS: %s is the installed system's computer name.
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Choose the system to restore"
-msgstr ""
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"This computer started from the live system. These systems are installed on "
-"its disks."
+#, python-format
+msgid "Restore points of the installed system “%s”, not of this live system"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -308,18 +334,8 @@ msgid "Configure"
 msgstr "설정"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Another system"
-msgstr ""
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How it works"
 msgstr "작동 방식"
-
-#. TRANSLATORS: "bruno-pc, on /dev/nvme0n1p2".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%(system)s, on %(device)s"
-msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
@@ -529,8 +545,8 @@ msgid "The files as they are now are kept in a restore point"
 msgstr "현재 상태의 파일은 복원 지점에 보관됩니다"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Go back"
-msgstr "되돌리기"
+msgid "Apply"
+msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
@@ -1224,6 +1240,10 @@ msgid "Settings saved."
 msgstr "설정을 저장했습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "other-system only finds, lists and restores another system."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--cached takes no other option."
 msgstr ""
 
@@ -1253,10 +1273,6 @@ msgstr "%s은(는) 복원 지점의 이름이 아닙니다."
 msgid ""
 "The disk of another system needs its own administrator password; use other-"
 "system."
-msgstr ""
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "other-system only finds, lists and restores another system."
 msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot

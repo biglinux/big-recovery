@@ -121,7 +121,7 @@ mount_read_only() {
 # Each disk is read by a list --device of its own, so the checks that keep it
 # safe are the same.
 found_systems() {
-	local device fstype uuid running seen=' ' parent probe hostname name release restore_home points
+	local device fstype uuid running seen=' ' parent probe hostname name release restore_home points disk size
 	running=$(findmnt -no UUID /)
 	lsblk -rpno PATH,FSTYPE,UUID >/dev/null || fail 'Could not list the disks.'
 	while read -r device fstype uuid; do
@@ -156,10 +156,14 @@ found_systems() {
 		points=$("${BASH_SOURCE[0]}" list --json --device "$device") || continue
 		# A system with nothing to restore is not one to choose.
 		[[ $(jq length <<<"$points") -gt 0 ]] || continue
+		# The disk as a person knows it: its model and the partition's size.
+		disk=$(lsblk -dno MODEL "/dev/$(lsblk -no PKNAME "$device" | head -n 1)" 2>/dev/null | head -n 1)
+		size=$(lsblk -bdno SIZE "$device")
 		jq -cn --arg device "$device" --arg uuid "$uuid" --arg hostname "$hostname" \
-			--arg name "$name" --argjson restore_home "$restore_home" --argjson points "$points" \
-			'{device: $device, uuid: $uuid, hostname: $hostname, name: $name,
-			  restore_home: $restore_home, points: $points}'
+			--arg name "$name" --arg disk "${disk%"${disk##*[![:space:]]}"}" --argjson size "${size:-0}" \
+			--argjson restore_home "$restore_home" --argjson points "$points" \
+			'{device: $device, uuid: $uuid, hostname: $hostname, name: $name, disk: $disk,
+			  size: $size, restore_home: $restore_home, points: $points}'
 	done < <(lsblk -rpno PATH,FSTYPE,UUID)
 }
 
