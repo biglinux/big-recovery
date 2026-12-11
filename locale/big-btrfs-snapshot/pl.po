@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 19:58-0300\n"
+"POT-Creation-Date: 2026-12-11 19:02-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -244,6 +244,38 @@ msgid "Restore points are not available"
 msgstr "Punkty przywracania są niedostępne"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Look again"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No installed system has restore points"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"None of the disks of this computer holds a system on btrfs with restore "
+"points. An encrypted disk shows its systems once it is unlocked."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "%d punkt przywracania"
+msgstr[1] "%d punkty przywracania"
+msgstr[2] "%d punktów przywracania"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Choose the system to restore"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"This computer started from the live system. These systems are installed on "
+"its disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Available once the space is counted"
 msgstr ""
 
@@ -263,14 +295,6 @@ msgstr ""
 #, python-format
 msgid "%(points)s · %(size)s"
 msgstr "%(points)s · %(size)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%d restore point"
-msgid_plural "%d restore points"
-msgstr[0] "%d punkt przywracania"
-msgstr[1] "%d punkty przywracania"
-msgstr[2] "%d punktów przywracania"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -315,8 +339,18 @@ msgid "Configure"
 msgstr "Konfiguruj"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Another system"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How it works"
 msgstr "Jak to działa"
+
+#. TRANSLATORS: "bruno-pc, on /dev/nvme0n1p2".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(system)s, on %(device)s"
+msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
@@ -532,6 +566,11 @@ msgstr "Obecny stan plików zostanie zachowany w punkcie przywracania"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
 msgstr "Wróć"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restart the computer and start it from its disk, without the live system."
+msgstr ""
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -810,6 +849,10 @@ msgid ""
 "Usage: big-btrfs-snapshot COMMAND\n"
 "\n"
 "  list [--json] [--device DEV]        the restore points\n"
+"  systems [--json]                    the installed systems with restore "
+"points\n"
+"                                      on the other btrfs disks of this "
+"computer\n"
 "  create [--comment TEXT]             take one now\n"
 "  delete NAME... [--device DEV]       remove these restore points\n"
 "  restore NAME [--home|--no-home] [--device DEV]\n"
@@ -844,47 +887,14 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
-"Użycie: big-btrfs-snapshot POLECENIE\n"
-"\n"
-"  list [--json] [--device DEV]        lista punktów przywracania\n"
-"  create [--comment TEKST]            utwórz jeden teraz\n"
-"  delete NAZWA... [--device DEV]      usuń te punkty przywracania\n"
-"  restore NAZWA [--home|--no-home] [--device DEV]\n"
-"                                      przywróć system do NAZWA przy "
-"następnym\n"
-"                                      uruchomieniu, a /home z --home lub "
-"gdy\n"
-"                                      NAZWA go zawiera i opcja /home tego\n"
-"                                      systemu jest włączona, w tych "
-"ustawieniach\n"
-"                                      lub w Timeshift\n"
-"  size NAZWA [--json] [--device DEV]  miejsce na dysku zwolnione przez "
-"usunięcie\n"
-"                                      NAZWA\n"
-"  sizes [--json] [--device DEV]       to samo dla każdego punktu "
-"przywracania,\n"
-"                                      na podstawie limitów dyskowych\n"
-"  browse NAZWA [--device DEV]         otwórz pliki NAZWA tylko do odczytu;\n"
-"                                      wypisuje, gdzie\n"
-"  unbrowse                            zamknij wszystkie punkty przywracania\n"
-"                                      otwarte przez browse\n"
-"  set RODZAJ=yes|no RODZAJ-keep=N home=yes|no...\n"
-"                                      zmień harmonogram; RODZAJ to boot, "
-"hourly,\n"
-"                                      daily, weekly lub monthly albo update "
-"dla\n"
-"                                      punktu przywracania, który Pamac "
-"tworzy\n"
-"                                      przed każdą aktualizacją\n"
-"  settings                            harmonogram i kto tworzy punkty, jako "
-"JSON\n"
-"  scheduled                           utwórz, czego wymaga harmonogram, "
-"potem\n"
-"                                      wyczyść stare\n"
-"  prune                               usuń to, czego harmonogram już nie\n"
-"                                      przechowuje\n"
-"\n"
-"--device wskazuje dysk zainstalowanego systemu, z poziomu systemu live."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not list the disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not create a mount point under /run."
+msgstr "Nie udało się utworzyć punktu montowania w /run."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -915,10 +925,6 @@ msgstr ""
 #, sh-printf-format
 msgid "%s is not a disk partition."
 msgstr "%s nie jest partycją dysku."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not create a mount point under /run."
-msgstr "Nie udało się utworzyć punktu montowania w /run."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1303,8 +1309,14 @@ msgid "%s is not the name of a restore point."
 msgstr "%s nie jest nazwą punktu przywracania."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "--device is for a root shell on a live system."
-msgstr "--device służy do powłoki roota w systemie live."
+msgid ""
+"The disk of another system needs its own administrator password; use other-"
+"system."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "other-system only finds, lists and restores another system."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "release-quotas is for the package, not for pkexec."
@@ -1313,6 +1325,10 @@ msgstr ""
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is only for list, size, sizes, browse, delete and restore."
 msgstr "--device działa tylko z list, size, sizes, browse, delete i restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "systems finds the disks itself; it takes no --device."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name one restore point."
@@ -1359,6 +1375,14 @@ msgid ""
 msgstr ""
 "Punkty przywracania należą do całego systemu, więc potrzebne jest hasło "
 "administratora."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restore another installed system"
+msgstr ""
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restoring a system on another disk needs an administrator password."
+msgstr ""
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"

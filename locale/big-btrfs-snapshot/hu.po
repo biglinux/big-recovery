@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 19:58-0300\n"
+"POT-Creation-Date: 2026-12-11 19:02-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -230,6 +230,37 @@ msgid "Restore points are not available"
 msgstr "A visszaállítási pontok nem érhetők el"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Look again"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No installed system has restore points"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"None of the disks of this computer holds a system on btrfs with restore "
+"points. An encrypted disk shows its systems once it is unlocked."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "%d visszaállítási pont"
+msgstr[1] "%d visszaállítási pont"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Choose the system to restore"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"This computer started from the live system. These systems are installed on "
+"its disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Available once the space is counted"
 msgstr ""
 
@@ -249,13 +280,6 @@ msgstr ""
 #, python-format
 msgid "%(points)s · %(size)s"
 msgstr "%(points)s · %(size)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%d restore point"
-msgid_plural "%d restore points"
-msgstr[0] "%d visszaállítási pont"
-msgstr[1] "%d visszaállítási pont"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -300,8 +324,18 @@ msgid "Configure"
 msgstr "Beállítás"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Another system"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How it works"
 msgstr "Hogyan működik"
+
+#. TRANSLATORS: "bruno-pc, on /dev/nvme0n1p2".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(system)s, on %(device)s"
+msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
@@ -522,6 +556,11 @@ msgstr "A fájlok jelenlegi állapota egy visszaállítási pontban megmarad"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
 msgstr "Visszatérés"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restart the computer and start it from its disk, without the live system."
+msgstr ""
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -792,6 +831,10 @@ msgid ""
 "Usage: big-btrfs-snapshot COMMAND\n"
 "\n"
 "  list [--json] [--device DEV]        the restore points\n"
+"  systems [--json]                    the installed systems with restore "
+"points\n"
+"                                      on the other btrfs disks of this "
+"computer\n"
 "  create [--comment TEXT]             take one now\n"
 "  delete NAME... [--device DEV]       remove these restore points\n"
 "  restore NAME [--home|--no-home] [--device DEV]\n"
@@ -826,51 +869,14 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
-"Használat: big-btrfs-snapshot PARANCS\n"
-"\n"
-"  list [--json] [--device DEV]        a visszaállítási pontok listája\n"
-"  create [--comment SZÖVEG]           egy pont létrehozása most\n"
-"  delete NÉV... [--device DEV]        ezen visszaállítási pontok "
-"eltávolítása\n"
-"  restore NÉV [--home|--no-home] [--device DEV]\n"
-"                                      a rendszer visszaállítása NÉV "
-"állapotára a\n"
-"                                      következő indításkor, a /home-é pedig\n"
-"                                      --home esetén, vagy ha NÉV "
-"tartalmazza, és\n"
-"                                      annak a rendszernek a /home beállítása "
-"be\n"
-"                                      van kapcsolva, ezekben a "
-"beállításokban\n"
-"                                      vagy a Timeshiftben\n"
-"  size NÉV [--json] [--device DEV]    a NÉV eltávolításával felszabaduló\n"
-"                                      lemezterület\n"
-"  sizes [--json] [--device DEV]       ugyanez minden visszaállítási pontra, "
-"a\n"
-"                                      kvóták alapján\n"
-"  browse NÉV [--device DEV]           NÉV fájljainak megnyitása csak "
-"olvasásra;\n"
-"                                      kiírja, hol\n"
-"  unbrowse                            a browse által megnyitott összes\n"
-"                                      visszaállítási pont bezárása\n"
-"  set TÍPUS=yes|no TÍPUS-keep=N home=yes|no...\n"
-"                                      az ütemezés módosítása; a TÍPUS lehet\n"
-"                                      boot, hourly, daily, weekly vagy "
-"monthly,\n"
-"                                      illetve update a Pamac által minden\n"
-"                                      frissítés előtt készített "
-"visszaállítási\n"
-"                                      ponthoz\n"
-"  settings                            az ütemezés és az, hogy ki készíti a\n"
-"                                      pontokat, JSON formátumban\n"
-"  scheduled                           az ütemezés szerinti pontok "
-"elkészítése,\n"
-"                                      majd a felesleg törlése\n"
-"  prune                               annak eltávolítása, amit az ütemezés "
-"már\n"
-"                                      nem őriz meg\n"
-"\n"
-"A --device egy telepített rendszer lemezét adja meg, live rendszerből."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not list the disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not create a mount point under /run."
+msgstr "Nem sikerült csatolási pontot létrehozni a /run alatt."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -901,10 +907,6 @@ msgstr ""
 #, sh-printf-format
 msgid "%s is not a disk partition."
 msgstr "A(z) %s nem lemezpartíció."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not create a mount point under /run."
-msgstr "Nem sikerült csatolási pontot létrehozni a /run alatt."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1301,8 +1303,14 @@ msgid "%s is not the name of a restore point."
 msgstr "A(z) %s nem egy visszaállítási pont neve."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "--device is for a root shell on a live system."
-msgstr "A --device élő rendszeren futó root parancsértelmezőhöz való."
+msgid ""
+"The disk of another system needs its own administrator password; use other-"
+"system."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "other-system only finds, lists and restores another system."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "release-quotas is for the package, not for pkexec."
@@ -1313,6 +1321,10 @@ msgid "--device is only for list, size, sizes, browse, delete and restore."
 msgstr ""
 "A --device csak a list, size, sizes, browse, delete és restore parancsokkal "
 "használható."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "systems finds the disks itself; it takes no --device."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name one restore point."
@@ -1360,6 +1372,14 @@ msgid ""
 msgstr ""
 "A visszaállítási pontok az egész rendszerhez tartoznak, ezért rendszergazdai "
 "jelszó szükséges."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restore another installed system"
+msgstr ""
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restoring a system on another disk needs an administrator password."
+msgstr ""
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"

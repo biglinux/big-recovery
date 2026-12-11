@@ -432,6 +432,22 @@ for command in create scheduled prune; do
 done
 "$copy" list --device "$loop" >/dev/null
 check "list takes --device" test $? -eq 0
+udevadm settle
+lists_the_disk() {
+	"$copy" systems --json | jq -e --arg loop "$loop" 'any(.[]; .device == $loop and .name == "Test Linux")' >/dev/null
+}
+check "systems lists the disk and its system" lists_the_disk
+refused_through_pkexec() { ! PKEXEC_UID=1000 "$copy" "$@" >/dev/null 2>&1; }
+check "pkexec refuses --device without other-system" refused_through_pkexec list --device "$loop"
+check "pkexec refuses systems without other-system" refused_through_pkexec systems
+check "other-system reaches the disk through pkexec" \
+	env PKEXEC_UID=1000 BIG_BTRFS_SNAPSHOT_OTHER_SYSTEM=1 "$copy" list --device "$loop"
+refused_through_other_system() {
+	! PKEXEC_UID=1000 BIG_BTRFS_SNAPSHOT_OTHER_SYSTEM=1 "$copy" "$@" >/dev/null 2>&1
+}
+check "other-system refuses to remove a restore point" refused_through_other_system delete 2001-01-01_00-00-00 --device "$loop"
+check "other-system refuses this system's own commands" refused_through_other_system list
+check "other-system refuses to change the schedule" refused_through_other_system set daily=no
 link_skipped() { ! names | grep -q 2001-01-01; }
 check "a restore point whose @ is a link is not listed" link_skipped
 run delete 2001-01-01_00-00-00 >/dev/null 2>&1

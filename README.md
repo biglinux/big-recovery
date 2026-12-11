@@ -49,6 +49,15 @@ schedule and who runs it. Pamac's own snapshots
 Pamac keeps its own, and `set update=yes|no update-keep=N` changes that
 through `pamac config` where Pamac has the `SnapshotEnabled` setting.
 
+Started from a live system, the window (`big-btrfs-snapshot-gtk`, in the
+Control Center) lists the systems installed on the computer's btrfs disks that
+have restore points (`big-btrfs-snapshot systems`) and restores the one chosen
+with `--device`. pkexec reaches another system's disk only through
+`/usr/lib/big-btrfs-snapshot/other-system`, whose polkit action asks for the
+password every time, so the answer kept for the usual action never reaches it.
+Restore points are taken and removed by the installed system itself; from the
+live system the window only restores.
+
 `sizes` counts with btrfs quotas what removing each restore point frees, alone
 and with every older one: restore points share most of what they hold, so
 removing one frees little of it and the figures do not add up. The window's

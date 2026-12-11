@@ -1,0 +1,7 @@
+#!/bin/bash
+# big-btrfs-snapshot for the disk of another installed system, the one a live
+# system restores. pkexec starts it under its own polkit action, which asks for
+# the password every time; the tool takes --device and systems through pkexec
+# only from here.
+export BIG_BTRFS_SNAPSHOT_OTHER_SYSTEM=1
+exec /usr/bin/big-btrfs-snapshot "$@"

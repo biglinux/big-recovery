@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 19:58-0300\n"
+"POT-Creation-Date: 2026-12-11 19:02-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -230,6 +230,37 @@ msgid "Restore points are not available"
 msgstr "Återställningspunkter är inte tillgängliga"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Look again"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No installed system has restore points"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"None of the disks of this computer holds a system on btrfs with restore "
+"points. An encrypted disk shows its systems once it is unlocked."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "%d återställningspunkt"
+msgstr[1] "%d återställningspunkter"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Choose the system to restore"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"This computer started from the live system. These systems are installed on "
+"its disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Available once the space is counted"
 msgstr ""
 
@@ -249,13 +280,6 @@ msgstr ""
 #, python-format
 msgid "%(points)s · %(size)s"
 msgstr "%(points)s · %(size)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%d restore point"
-msgid_plural "%d restore points"
-msgstr[0] "%d återställningspunkt"
-msgstr[1] "%d återställningspunkter"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -298,8 +322,18 @@ msgid "Configure"
 msgstr "Ställ in"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Another system"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How it works"
 msgstr "Så fungerar det"
+
+#. TRANSLATORS: "bruno-pc, on /dev/nvme0n1p2".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(system)s, on %(device)s"
+msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
@@ -513,6 +547,11 @@ msgstr "Filerna som de är nu sparas i en återställningspunkt"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
 msgstr "Gå tillbaka"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restart the computer and start it from its disk, without the live system."
+msgstr ""
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -783,6 +822,10 @@ msgid ""
 "Usage: big-btrfs-snapshot COMMAND\n"
 "\n"
 "  list [--json] [--device DEV]        the restore points\n"
+"  systems [--json]                    the installed systems with restore "
+"points\n"
+"                                      on the other btrfs disks of this "
+"computer\n"
 "  create [--comment TEXT]             take one now\n"
 "  delete NAME... [--device DEV]       remove these restore points\n"
 "  restore NAME [--home|--no-home] [--device DEV]\n"
@@ -817,46 +860,14 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
-"Användning: big-btrfs-snapshot KOMMANDO\n"
-"\n"
-"  list [--json] [--device DEV]        återställningspunkterna\n"
-"  create [--comment TEXT]             skapa en nu\n"
-"  delete NAMN... [--device DEV]       ta bort dessa återställningspunkter\n"
-"  restore NAMN [--home|--no-home] [--device DEV]\n"
-"                                      ta tillbaka systemet till NAMN vid "
-"nästa\n"
-"                                      start, och /home med --home, eller "
-"när\n"
-"                                      NAMN har det och /home-valet för det\n"
-"                                      systemet är påslaget, i dessa\n"
-"                                      inställningar eller i Timeshift\n"
-"  size NAMN [--json] [--device DEV]   diskutrymmet som frigörs om NAMN tas "
-"bort\n"
-"  sizes [--json] [--device DEV]       samma sak för varje "
-"återställningspunkt,\n"
-"                                      utifrån kvoter\n"
-"  browse NAMN [--device DEV]          öppna filerna i NAMN skrivskyddat; "
-"skriver\n"
-"                                      ut var\n"
-"  unbrowse                            stäng alla återställningspunkter som\n"
-"                                      browse öppnade\n"
-"  set TYP=yes|no TYP-keep=N home=yes|no...\n"
-"                                      ändra schemat; TYP är boot, hourly, "
-"daily,\n"
-"                                      weekly eller monthly, eller update "
-"för\n"
-"                                      återställningspunkten som Pamac "
-"skapar\n"
-"                                      före varje uppdatering\n"
-"  settings                            schemat och vem som skapar punkterna, "
-"som\n"
-"                                      JSON\n"
-"  scheduled                           skapa det schemat kräver och rensa "
-"sedan\n"
-"  prune                               ta bort det schemat inte längre "
-"behåller\n"
-"\n"
-"--device anger disken för ett installerat system, från ett live-system."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not list the disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not create a mount point under /run."
+msgstr "Kunde inte skapa en monteringspunkt under /run."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -888,10 +899,6 @@ msgstr ""
 #, sh-printf-format
 msgid "%s is not a disk partition."
 msgstr "%s är ingen diskpartition."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not create a mount point under /run."
-msgstr "Kunde inte skapa en monteringspunkt under /run."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1274,8 +1281,14 @@ msgid "%s is not the name of a restore point."
 msgstr "%s är inte namnet på en återställningspunkt."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "--device is for a root shell on a live system."
-msgstr "--device är till för ett root-skal på ett live-system."
+msgid ""
+"The disk of another system needs its own administrator password; use other-"
+"system."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "other-system only finds, lists and restores another system."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "release-quotas is for the package, not for pkexec."
@@ -1284,6 +1297,10 @@ msgstr ""
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is only for list, size, sizes, browse, delete and restore."
 msgstr "--device gäller bara list, size, sizes, browse, delete och restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "systems finds the disks itself; it takes no --device."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name one restore point."
@@ -1330,6 +1347,14 @@ msgid ""
 msgstr ""
 "Återställningspunkter hör till hela systemet, så ett administratörslösenord "
 "krävs."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restore another installed system"
+msgstr ""
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restoring a system on another disk needs an administrator password."
+msgstr ""
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"

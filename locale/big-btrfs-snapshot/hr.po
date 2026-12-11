@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 19:58-0300\n"
+"POT-Creation-Date: 2026-12-11 19:02-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -244,6 +244,38 @@ msgid "Restore points are not available"
 msgstr "Točke vraćanja nisu dostupne"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Look again"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No installed system has restore points"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"None of the disks of this computer holds a system on btrfs with restore "
+"points. An encrypted disk shows its systems once it is unlocked."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "%d točka vraćanja"
+msgstr[1] "%d točke vraćanja"
+msgstr[2] "%d točaka vraćanja"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Choose the system to restore"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"This computer started from the live system. These systems are installed on "
+"its disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Available once the space is counted"
 msgstr ""
 
@@ -263,14 +295,6 @@ msgstr ""
 #, python-format
 msgid "%(points)s · %(size)s"
 msgstr "%(points)s · %(size)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%d restore point"
-msgid_plural "%d restore points"
-msgstr[0] "%d točka vraćanja"
-msgstr[1] "%d točke vraćanja"
-msgstr[2] "%d točaka vraćanja"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -313,8 +337,18 @@ msgid "Configure"
 msgstr "Podesi"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Another system"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How it works"
 msgstr "Kako funkcionira"
+
+#. TRANSLATORS: "bruno-pc, on /dev/nvme0n1p2".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(system)s, on %(device)s"
+msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
@@ -530,6 +564,11 @@ msgstr "Datoteke kakve su sada čuvaju se u točki vraćanja"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
 msgstr "Vrati"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restart the computer and start it from its disk, without the live system."
+msgstr ""
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -806,6 +845,10 @@ msgid ""
 "Usage: big-btrfs-snapshot COMMAND\n"
 "\n"
 "  list [--json] [--device DEV]        the restore points\n"
+"  systems [--json]                    the installed systems with restore "
+"points\n"
+"                                      on the other btrfs disks of this "
+"computer\n"
 "  create [--comment TEXT]             take one now\n"
 "  delete NAME... [--device DEV]       remove these restore points\n"
 "  restore NAME [--home|--no-home] [--device DEV]\n"
@@ -840,44 +883,14 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
-"Uporaba: big-btrfs-snapshot NAREDBA\n"
-"\n"
-"  list [--json] [--device DEV]        popis točaka vraćanja\n"
-"  create [--comment TEKST]            izradi jednu sada\n"
-"  delete IME... [--device DEV]        ukloni ove točke vraćanja\n"
-"  restore IME [--home|--no-home] [--device DEV]\n"
-"                                      vrati sustav na IME pri sljedećem\n"
-"                                      pokretanju, a /home uz --home ili kada "
-"ga\n"
-"                                      IME sadrži i kada je opcija /home tog\n"
-"                                      sustava uključena, u ovim postavkama "
-"ili u\n"
-"                                      Timeshiftu\n"
-"  size IME [--json] [--device DEV]    prostor na disku koji oslobađa "
-"uklanjanje\n"
-"                                      IME\n"
-"  sizes [--json] [--device DEV]       isto za svaku točku vraćanja, prema\n"
-"                                      kvotama\n"
-"  browse IME [--device DEV]           otvori datoteke IME samo za čitanje;\n"
-"                                      ispisuje gdje\n"
-"  unbrowse                            zatvori sve točke vraćanja koje je "
-"otvorio\n"
-"                                      browse\n"
-"  set VRSTA=yes|no VRSTA-keep=N home=yes|no...\n"
-"                                      promijeni raspored; VRSTA je boot, "
-"hourly,\n"
-"                                      daily, weekly ili monthly, ili update "
-"za\n"
-"                                      točku vraćanja koju Pamac izrađuje "
-"prije\n"
-"                                      svakog ažuriranja\n"
-"  settings                            raspored i tko izrađuje točke, kao "
-"JSON\n"
-"  scheduled                           izradi ono što raspored traži, zatim\n"
-"                                      počisti\n"
-"  prune                               ukloni ono što raspored više ne čuva\n"
-"\n"
-"--device navodi disk instaliranog sustava, iz live sustava."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not list the disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not create a mount point under /run."
+msgstr "Nije moguće izraditi točku montiranja u /run."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -907,10 +920,6 @@ msgstr "Ovaj sustav nije na btrfs-u pa nema točke vraćanja ove vrste."
 #, sh-printf-format
 msgid "%s is not a disk partition."
 msgstr "%s nije particija diska."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not create a mount point under /run."
-msgstr "Nije moguće izraditi točku montiranja u /run."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1286,8 +1295,14 @@ msgid "%s is not the name of a restore point."
 msgstr "%s nije naziv točke vraćanja."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "--device is for a root shell on a live system."
-msgstr "--device je za root ljusku na live sustavu."
+msgid ""
+"The disk of another system needs its own administrator password; use other-"
+"system."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "other-system only finds, lists and restores another system."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "release-quotas is for the package, not for pkexec."
@@ -1296,6 +1311,10 @@ msgstr ""
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is only for list, size, sizes, browse, delete and restore."
 msgstr "--device služi samo za list, size, sizes, browse, delete i restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "systems finds the disks itself; it takes no --device."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name one restore point."
@@ -1342,6 +1361,14 @@ msgid ""
 msgstr ""
 "Točke vraćanja pripadaju cijelom sustavu pa je potrebna administratorska "
 "lozinka."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restore another installed system"
+msgstr ""
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restoring a system on another disk needs an administrator password."
+msgstr ""
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 19:58-0300\n"
+"POT-Creation-Date: 2026-12-11 19:02-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -243,6 +243,38 @@ msgid "Restore points are not available"
 msgstr "Body obnovení nejsou k dispozici"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Look again"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No installed system has restore points"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"None of the disks of this computer holds a system on btrfs with restore "
+"points. An encrypted disk shows its systems once it is unlocked."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "%d bod obnovení"
+msgstr[1] "%d body obnovení"
+msgstr[2] "%d bodů obnovení"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Choose the system to restore"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"This computer started from the live system. These systems are installed on "
+"its disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Available once the space is counted"
 msgstr ""
 
@@ -262,14 +294,6 @@ msgstr ""
 #, python-format
 msgid "%(points)s · %(size)s"
 msgstr "%(points)s · %(size)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%d restore point"
-msgid_plural "%d restore points"
-msgstr[0] "%d bod obnovení"
-msgstr[1] "%d body obnovení"
-msgstr[2] "%d bodů obnovení"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -314,8 +338,18 @@ msgid "Configure"
 msgstr "Nastavit"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Another system"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How it works"
 msgstr "Jak to funguje"
+
+#. TRANSLATORS: "bruno-pc, on /dev/nvme0n1p2".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(system)s, on %(device)s"
+msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "at startup"
@@ -532,6 +566,11 @@ msgstr "Soubory v současném stavu se uchovají v bodě obnovení"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Go back"
 msgstr "Vrátit se"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restart the computer and start it from its disk, without the live system."
+msgstr ""
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -808,6 +847,10 @@ msgid ""
 "Usage: big-btrfs-snapshot COMMAND\n"
 "\n"
 "  list [--json] [--device DEV]        the restore points\n"
+"  systems [--json]                    the installed systems with restore "
+"points\n"
+"                                      on the other btrfs disks of this "
+"computer\n"
 "  create [--comment TEXT]             take one now\n"
 "  delete NAME... [--device DEV]       remove these restore points\n"
 "  restore NAME [--home|--no-home] [--device DEV]\n"
@@ -842,42 +885,14 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
-"Použití: big-btrfs-snapshot PŘÍKAZ\n"
-"\n"
-"  list [--json] [--device DEV]        seznam bodů obnovení\n"
-"  create [--comment TEXT]             vytvořit jeden nyní\n"
-"  delete NÁZEV... [--device DEV]      odstranit tyto body obnovení\n"
-"  restore NÁZEV [--home|--no-home] [--device DEV]\n"
-"                                      vrátit systém do NÁZEV při dalším\n"
-"                                      spuštění, a /home s --home, nebo když "
-"ho\n"
-"                                      NÁZEV obsahuje a volba /home daného\n"
-"                                      systému je zapnutá, v tomto nastavení "
-"nebo\n"
-"                                      v Timeshiftu\n"
-"  size NÁZEV [--json] [--device DEV]  místo na disku, které uvolní "
-"odstranění\n"
-"                                      NÁZEV\n"
-"  sizes [--json] [--device DEV]       totéž pro každý bod obnovení, podle "
-"kvót\n"
-"  browse NÁZEV [--device DEV]         otevřít soubory NÁZEV jen pro čtení;\n"
-"                                      vypíše kde\n"
-"  unbrowse                            zavřít všechny body obnovení otevřené\n"
-"                                      příkazem browse\n"
-"  set DRUH=yes|no DRUH-keep=N home=yes|no...\n"
-"                                      změnit plán; DRUH je boot, hourly, "
-"daily,\n"
-"                                      weekly nebo monthly, nebo update pro "
-"bod\n"
-"                                      obnovení, který Pamac vytváří před "
-"každou\n"
-"                                      aktualizací\n"
-"  settings                            plán a kdo body vytváří, jako JSON\n"
-"  scheduled                           vytvořit, co plán vyžaduje, a pak\n"
-"                                      pročistit\n"
-"  prune                               odstranit, co už plán neuchovává\n"
-"\n"
-"--device určuje disk nainstalovaného systému při práci z live systému."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not list the disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not create a mount point under /run."
+msgstr "Nepodařilo se vytvořit přípojný bod v /run."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -907,10 +922,6 @@ msgstr "Tento systém není na btrfs, takže nemá body obnovení tohoto druhu."
 #, sh-printf-format
 msgid "%s is not a disk partition."
 msgstr "%s není oddíl disku."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not create a mount point under /run."
-msgstr "Nepodařilo se vytvořit přípojný bod v /run."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1281,8 +1292,14 @@ msgid "%s is not the name of a restore point."
 msgstr "%s není název bodu obnovení."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "--device is for a root shell on a live system."
-msgstr "--device je určeno pro shell roota v systému live."
+msgid ""
+"The disk of another system needs its own administrator password; use other-"
+"system."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "other-system only finds, lists and restores another system."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "release-quotas is for the package, not for pkexec."
@@ -1291,6 +1308,10 @@ msgstr ""
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is only for list, size, sizes, browse, delete and restore."
 msgstr "--device je jen pro list, size, sizes, browse, delete a restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "systems finds the disks itself; it takes no --device."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name one restore point."
@@ -1335,6 +1356,14 @@ msgid ""
 "Restore points belong to the whole system, so an administrator password is "
 "needed."
 msgstr "Body obnovení patří celému systému, proto je potřeba heslo správce."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restore another installed system"
+msgstr ""
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restoring a system on another disk needs an administrator password."
+msgstr ""
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"
