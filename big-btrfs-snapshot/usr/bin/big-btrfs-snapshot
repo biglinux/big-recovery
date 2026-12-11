@@ -121,7 +121,7 @@ mount_read_only() {
 # Each disk is read by a list --device of its own, so the checks that keep it
 # safe are the same.
 found_systems() {
-	local device fstype uuid running seen=' ' parent probe hostname name release restore_home points disk size
+	local device fstype uuid running seen=' ' parent probe hostname name release restore_home points disk size zone
 	running=$(findmnt -no UUID /)
 	lsblk -rpno PATH,FSTYPE,UUID >/dev/null || fail 'Could not list the disks.'
 	while read -r device fstype uuid; do
@@ -133,7 +133,7 @@ found_systems() {
 		parent=$(mktemp -d /run/big-btrfs-snapshot.XXXXXX) || fail 'Could not create a mount point under /run.'
 		probe=$parent/top
 		trap 'umount "$probe" 2>/dev/null; rmdir "$probe" "$parent" 2>/dev/null' EXIT
-		hostname='' name='' restore_home=false points=''
+		hostname='' name='' restore_home=false points='' zone=''
 		mkdir "$probe" && mount_read_only "$device" "$probe" 2>/dev/null &&
 			[[ -d $probe/@ && ! -L $probe/@ && -d $probe/timeshift-btrfs/snapshots && ! -L $probe/timeshift-btrfs ]] &&
 			points=yes
@@ -148,6 +148,9 @@ found_systems() {
 				break
 			done
 			home_option "$probe/@" && restore_home=true
+			# The zone's name, which the window shows its times in.
+			zone=$(readlink "$probe/@/etc/localtime")
+			[[ $zone == */zoneinfo/* ]] && zone=${zone##*/zoneinfo/} || zone=''
 		fi
 		umount "$probe" 2>/dev/null
 		rmdir "$probe" "$parent" 2>/dev/null
@@ -161,9 +164,9 @@ found_systems() {
 		size=$(lsblk -bdno SIZE "$device")
 		jq -cn --arg device "$device" --arg uuid "$uuid" --arg hostname "$hostname" \
 			--arg name "$name" --arg disk "${disk%"${disk##*[![:space:]]}"}" --argjson size "${size:-0}" \
-			--argjson restore_home "$restore_home" --argjson points "$points" \
+			--arg zone "$zone" --argjson restore_home "$restore_home" --argjson points "$points" \
 			'{device: $device, uuid: $uuid, hostname: $hostname, name: $name, disk: $disk,
-			  size: $size, restore_home: $restore_home, points: $points}'
+			  size: $size, timezone: $zone, restore_home: $restore_home, points: $points}'
 	done < <(lsblk -rpno PATH,FSTYPE,UUID)
 }
 
@@ -376,6 +379,9 @@ mount_top() {
 	# the raw list of mounts.
 	fs_device=$(findmnt -rno MAJ:MIN "$top")
 	[[ $fs_device == "$(findmnt -rno MAJ:MIN /)" ]] && running_system=yes
+	# Restore points are named and dated in the time zone of the system they
+	# belong to, not in a live system's.
+	[[ $running_system == no && -e $top/@/etc/localtime ]] && export TZ=":$top/@/etc/localtime"
 	snapshots=$top/timeshift-btrfs/snapshots
 	# Nothing here follows a link: on another system's disk a link could send a
 	# delete or a write anywhere.

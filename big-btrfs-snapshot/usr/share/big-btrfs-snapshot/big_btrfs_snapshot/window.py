@@ -207,12 +207,23 @@ def note(text: str) -> Gtk.Box:
     return card
 
 
-def local(created: int) -> GLib.DateTime:
-    return GLib.DateTime.new_from_unix_local(created)
+# The time zone the restore points are shown in: this system's, or from a live
+# system the installed system's, so the times are the ones its person saw.
+zone = GLib.TimeZone.new_local()
+
+
+def local(created: int, where: GLib.TimeZone | None = None) -> GLib.DateTime:
+    return GLib.DateTime.new_from_unix_utc(created).to_timezone(where or zone)
+
+
+def system_zone(system: dict) -> GLib.TimeZone:
+    """The installed system's own time zone, else this one's."""
+    named = system["timezone"] and GLib.TimeZone.new_identifier(system["timezone"])
+    return named or GLib.TimeZone.new_local()
 
 
 def day_title(moment: GLib.DateTime) -> str:
-    today = GLib.DateTime.new_now_local()
+    today = GLib.DateTime.new_now(moment.get_timezone())
     days = (
         today.get_ymd() != moment.get_ymd(),
         today.add_days(-1).get_ymd() != moment.get_ymd(),
@@ -227,7 +238,7 @@ def day_title(moment: GLib.DateTime) -> str:
 
 def when(moment: GLib.DateTime) -> str:
     """The moment as a person says it: today or yesterday with the time, else the date."""
-    today = GLib.DateTime.new_now_local()
+    today = GLib.DateTime.new_now(moment.get_timezone())
     if today.get_ymd() == moment.get_ymd():
         # TRANSLATORS: %s is a time of day.
         return _("today, %s") % moment.format("%H:%M")
@@ -321,9 +332,7 @@ def detail(point: dict, kind_id: str) -> str:
         return " · ".join(parts)
     if kind_id == "before":
         restored = point["comment"].removeprefix(BEFORE_RESTORING).rstrip("'")
-        moment = GLib.DateTime.new_from_iso8601(
-            restored.replace(" ", "T"), GLib.TimeZone.new_local()
-        )
+        moment = GLib.DateTime.new_from_iso8601(restored.replace(" ", "T"), zone)
         # TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
         return _("Undoes going back to %s") % (
             date_time(moment) if moment else restored
@@ -669,7 +678,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         """One installed system, in words a person recognizes: the computer's
         name, the disk it is on and its newest restore point."""
         count = len(system["points"])
-        newest = local(max(point["created"] for point in system["points"]))
+        newest = local(
+            max(point["created"] for point in system["points"]), system_zone(system)
+        )
         card = Gtk.Box(spacing=18)
         card.append(art("hero.svg", 64))
         texts = Gtk.Box(
@@ -718,7 +729,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         return button
 
     def open_system(self, system: dict) -> None:
+        global zone
         self.system = system
+        zone = system_zone(system)
         # The installed system's own /home option starts the restore's switch.
         self.settings = {"restore_home": system["restore_home"]}
         self.settings_error = ""
