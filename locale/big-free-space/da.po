@@ -1,0 +1,287 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-free-space\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 22:08-0300\n"
+"PO-Revision-Date: 2026-11-28 19:06-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "Free Up Space"
+msgstr "Frigør plads"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Program installation copies"
+msgstr "Installationskopier af programmer"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old versions kept after updates. They can be downloaded again."
+msgstr "Gamle versioner, der gemmes efter opdateringer. De kan hentes igen."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Programs' temporary files"
+msgstr "Programmers midlertidige filer"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Created by programs and created again when needed."
+msgstr "Oprettes af programmer og oprettes igen efter behov."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old system records"
+msgstr "Gamle systemlogfiler"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Technical notes older than 7 days."
+msgstr "Tekniske noter, der er ældre end 7 dage."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "About"
+msgstr "Om"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Main menu"
+msgstr "Hovedmenu"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Disk usage"
+msgstr "Diskforbrug"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Measuring…"
+msgstr "Måler…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "See what will be removed"
+msgstr "Se, hvad der fjernes"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "See what takes the disk"
+msgstr "Se, hvad der fylder på disken"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Review before deleting"
+msgstr "Gennemgå før sletning"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old restore points"
+msgstr "Gamle gendannelsespunkter"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Choose which to remove in Restore Points"
+msgstr "Vælg i Gendannelsespunkter, hvilke der skal fjernes"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Trash"
+msgstr "Papirkurv"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%(free)s free of %(total)s. Measuring the rest…"
+msgstr "%(free)s ledig af %(total)s. Måler resten…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"%(free)s free of %(total)s. Your files: %(files)s. Temporary files: "
+"%(cache)s. Trash: %(trash)s. System and programs: %(system)s."
+msgstr ""
+"%(free)s ledig af %(total)s. Dine filer: %(files)s. Midlertidige filer: "
+"%(cache)s. Papirkurv: %(trash)s. System og programmer: %(system)s."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"%(free)s free of %(total)s. System and programs: %(system)s. Your files are "
+"on another disk."
+msgstr ""
+"%(free)s ledig af %(total)s. System og programmer: %(system)s. Dine filer "
+"ligger på en anden disk."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "free of %s"
+msgstr "ledig af %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "The disk is almost full. Photos, documents and conversations stay."
+msgstr "Disken er næsten fuld. Billeder, dokumenter og samtaler bevares."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid ""
+"Installation copies, temporary files and old records. Photos, documents and "
+"conversations stay."
+msgstr ""
+"Installationskopier, midlertidige filer og gamle logfiler. Billeder, "
+"dokumenter og samtaler bevares."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Measuring what can go…"
+msgstr "Måler, hvad der kan fjernes…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Also the trash of other drives"
+msgstr "Også papirkurven på andre drev"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "You can free up to %s"
+msgstr "Du kan frigøre op til %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Nothing to remove now"
+msgstr "Intet at fjerne lige nu"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "The trash is empty"
+msgstr "Papirkurven er tom"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Free up to %s"
+msgstr "Frigør op til %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Free space"
+msgstr "Frigør plads"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Photos, documents and conversations are not in this cleanup."
+msgstr "Billeder, dokumenter og samtaler er ikke med i denne oprydning."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "What will be removed"
+msgstr "Hvad der fjernes"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Free up to %s?"
+msgstr "Frigør op til %s?"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid ""
+"Photos, documents, conversations and installed programs stay. This cannot be "
+"undone; programs create again what they need."
+msgstr ""
+"Billeder, dokumenter, samtaler og installerede programmer bevares. Det kan "
+"ikke fortrydes; programmerne opretter igen det, de har brug for."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Cancel"
+msgstr "Annuller"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Empty the trash?"
+msgstr "Tøm papirkurven?"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"Deletes %s of files in the trash, also on other drives. This cannot be "
+"undone."
+msgstr "Sletter %s i papirkurven, også på andre drev. Det kan ikke fortrydes."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Open Trash"
+msgstr "Åbn papirkurv"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Empty Trash"
+msgstr "Tøm papirkurv"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Freeing space…"
+msgstr "Frigør plads…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "This needs the password of an administrator of this computer."
+msgstr "Dette kræver adgangskoden til en administrator på denne computer."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Freed %s"
+msgstr "%s frigjort"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Now there is %(free)s free of %(total)s."
+msgstr "Nu er der %(free)s ledig af %(total)s."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Home folder"
+msgstr "Hjemmemappe"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "This folder is empty."
+msgstr "Denne mappe er tom."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Shows where the space is; you decide what to do by opening the folder."
+msgstr ""
+"Viser, hvor pladsen bruges; du bestemmer selv, hvad der skal ske, ved at "
+"åbne mappen."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%s in total"
+msgstr "%s i alt"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%(count)d more item, %(size)s together"
+msgid_plural "%(count)d more items, %(size)s together"
+msgstr[0] "%(count)d element mere, %(size)s tilsammen"
+msgstr[1] "%(count)d elementer mere, %(size)s tilsammen"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "What takes the disk"
+msgstr "Hvad der fylder på disken"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Open in file manager"
+msgstr "Åbn i filhåndtering"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Share of the folder"
+msgstr "Andel af mappen"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Back"
+msgstr "Tilbage"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "It did not work"
+msgstr "Det lykkedes ikke"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Close"
+msgstr "Luk"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "See what takes the disk and remove what programs create again"
+msgstr ""
+"Se, hvad der fylder på disken, og fjern det, som programmer opretter igen"
+
+#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+msgid "Free up space on the system"
+msgstr "Frigør plads på systemet"
+
+#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+msgid ""
+"Program installation copies and system records belong to the whole system, "
+"so an administrator password is needed."
+msgstr ""
+"Installationskopier af programmer og systemlogfiler hører til hele systemet, "
+"så der kræves en administratoradgangskode."
+
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "disk;space;storage;clean;cache;trash;"
+msgstr "disk;plads;lager;ryd op;oprydning;cache;papirkurv;"
