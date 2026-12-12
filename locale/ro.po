@@ -193,7 +193,7 @@ msgstr "Eliberează spațiu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "„Eliberează spațiu” nu este instalat."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -234,11 +234,11 @@ msgstr "Copiere, vizualizare sau ștergere de fișiere."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Eliberează spațiu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Vedeți ce ocupă spațiu pe disc."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -380,7 +380,7 @@ msgstr "Nu opriți calculatorul."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Panou de recuperare"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

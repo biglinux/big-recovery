@@ -187,7 +187,7 @@ msgstr "释放空间"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "未安装“释放空间”程序。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -228,11 +228,11 @@ msgstr "复制、查看或删除文件。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "释放空间"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "查看磁盘空间被什么占用。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -374,7 +374,7 @@ msgstr "请勿关闭计算机。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "恢复面板"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

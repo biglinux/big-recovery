@@ -191,7 +191,7 @@ msgstr "Libérer de l'espace"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "« Libérer de l'espace » n'est pas installé."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -232,11 +232,11 @@ msgstr "Copier, voir ou supprimer des fichiers."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Libérer de l'espace"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Voir ce qui occupe le disque."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -378,7 +378,7 @@ msgstr "N'éteignez pas l'ordinateur."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Panneau de restauration"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

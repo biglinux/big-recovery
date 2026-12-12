@@ -191,7 +191,7 @@ msgstr "Ruimte vrijmaken"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "‘Ruimte vrijmaken’ is niet geïnstalleerd."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -232,11 +232,11 @@ msgstr "Bestanden kopiëren, bekijken of verwijderen."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Ruimte vrijmaken"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Bekijken wat ruimte op de schijf inneemt."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -378,7 +378,7 @@ msgstr "Schakel de computer niet uit."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Herstelpaneel"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

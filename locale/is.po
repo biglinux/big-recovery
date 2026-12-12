@@ -189,7 +189,7 @@ msgstr "Losa pláss"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "„Losa pláss“ er ekki uppsett."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -230,11 +230,11 @@ msgstr "Afrita, skoða eða eyða skrám."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Losa pláss"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Skoða hvað tekur pláss á diskinum."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -376,7 +376,7 @@ msgstr "Ekki slökkva á tölvunni."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Endurheimtarspjald"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

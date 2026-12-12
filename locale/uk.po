@@ -192,7 +192,7 @@ msgstr "Звільнити місце"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "Програму «Звільнити місце» не встановлено."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -233,11 +233,11 @@ msgstr "Копіювати, переглядати або видаляти фа�
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Звільнити місце"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Подивіться, що займає диск."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -379,7 +379,7 @@ msgstr "Не вимикайте комп’ютер."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Панель відновлення"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

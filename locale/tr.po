@@ -186,7 +186,7 @@ msgstr "Yer aç"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "Yer Aç uygulaması yüklü değil."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -227,11 +227,11 @@ msgstr "Dosyaları kopyalayın, görüntüleyin veya silin."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Yer aç"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Diski neyin kapladığına bakın."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -373,7 +373,7 @@ msgstr "Bilgisayarı kapatmayın."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Kurtarma paneli"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

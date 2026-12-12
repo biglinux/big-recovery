@@ -190,7 +190,7 @@ msgstr "Vapauta tilaa"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "Vapauta tilaa -sovellusta ei ole asennettu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -231,11 +231,11 @@ msgstr "Kopioi, katso tai poista tiedostoja."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Vapauta tilaa"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Katso, mikä vie levytilaa."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -377,7 +377,7 @@ msgstr "Älä sammuta tietokonetta."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Palautuspaneeli"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

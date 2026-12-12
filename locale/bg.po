@@ -189,7 +189,7 @@ msgstr "Освобождаване на място"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "Програмата „Освобождаване на място“ не е инсталирана."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -230,11 +230,11 @@ msgstr "Копиране, преглед или изтриване на файл
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Освобождаване на място"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Вижте какво заема диска."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -376,7 +376,7 @@ msgstr "Не изключвайте компютъра."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Панел за възстановяване"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

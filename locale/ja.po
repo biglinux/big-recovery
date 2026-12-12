@@ -187,7 +187,7 @@ msgstr "容量を解放"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "「容量を解放」がインストールされていません。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -228,11 +228,11 @@ msgstr "ファイルのコピー、表示、削除。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "容量を解放"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "何がディスクを使っているかを確認します。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -374,7 +374,7 @@ msgstr "コンピューターの電源を切らないでください。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "復旧パネル"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

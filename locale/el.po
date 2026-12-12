@@ -190,7 +190,7 @@ msgstr "Απελευθέρωση χώρου"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "Το πρόγραμμα Απελευθέρωση χώρου δεν είναι εγκατεστημένο."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -231,11 +231,11 @@ msgstr "Αντιγραφή, προβολή ή διαγραφή αρχείων."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Απελευθέρωση χώρου"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Δείτε τι καταλαμβάνει τον δίσκο."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -377,7 +377,7 @@ msgstr "Μην κλείσετε τον υπολογιστή."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Πίνακας επαναφοράς"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"
