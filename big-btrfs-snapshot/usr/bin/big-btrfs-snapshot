@@ -110,6 +110,11 @@ usage() {
 # system has: the link is only read, never followed, and its name is checked.
 zone_of() {
 	local zone
+	# With no link at all the system keeps UTC.
+	if [[ ! -e $1/etc/localtime && ! -L $1/etc/localtime ]]; then
+		printf 'UTC\n'
+		return
+	fi
 	zone=$(readlink "$1/etc/localtime") || return 1
 	zone=${zone##*/zoneinfo/}
 	[[ $zone =~ ^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$ && -f /usr/share/zoneinfo/$zone ]] || return 1
@@ -119,11 +124,86 @@ zone_of() {
 # Mounts a btrfs read-only at $2, without setuid or device files, and without
 # replaying the log a crash or a hibernation left, which would write. Programs
 # keep their execute bit, which the settings of the system there are read by.
-# A filesystem already mounted elsewhere refuses the rescue option, so it is
-# mounted without it.
+# A filesystem already mounted elsewhere refuses the rescue option and has no
+# log left to replay, so only that one is mounted without it.
 mount_read_only() {
 	mount -o ro,nosuid,nodev,rescue=nologreplay,subvolid=5 "$1" "$2" 2>/dev/null ||
-		mount -o ro,nosuid,nodev,subvolid=5 "$1" "$2"
+		{ findmnt -rn --source "$1" >/dev/null && mount -o ro,nosuid,nodev,subvolid=5 "$1" "$2"; }
+}
+
+# Whether the system on device $2, its btrfs mounted at $1, is hibernated: its
+# next start would resume over whatever a restore changed. The hibernation
+# image is in a swap partition on its disks or named in its fstab, or in a
+# swap file: one its fstab names, one in its @swapfile, or the hibernate file
+# BigLinux keeps in swap.conf's swapfile_path with no swap line in fstab.
+hibernated() {
+	local top=$1 fstab conf hibernate=/swapfile/hibernate path kind swap file member
+	local -a members=("$2") swaps files=("$top"/@swapfile/* "$top/@/swapfile")
+	# Each disk the btrfs spans, read from the kernel while it is mounted.
+	for member in /sys/fs/btrfs/"$(findmnt -no UUID "$top")"/devices/*; do
+		[[ -e $member ]] && members+=("/dev/${member##*/}")
+	done
+	# Their disks: the roots of the inverse tree, whose PKNAME is a child.
+	mapfile -t swaps < <(lsblk -snrpo NAME,TYPE "${members[@]}" |
+		awk '($2 == "disk" || $2 == "loop") && !seen[$1]++ {print $1}')
+	# A link from its settings out of the system would read this one's.
+	conf=$(realpath -e "$top/@/etc/systemd/swap.conf" 2>/dev/null)
+	if [[ $conf == "$top/@/"* ]]; then
+		path=$(awk -F= '$1 == "swapfile_path" {path = $2} END {gsub(/["\047]/, "", path); print path}' "$conf")
+		[[ $path == /* ]] && hibernate=$path/hibernate
+	fi
+	fstab=$(realpath -e "$top/@/etc/fstab" 2>/dev/null)
+	[[ $fstab == "$top/@/"* ]] || fstab=/dev/null
+	while read -r kind swap; do
+		# fstab writes a space in a path as \040.
+		printf -v swap '%b' "$swap"
+		if [[ $kind == file ]]; then
+			files+=("$top/$swap")
+		elif [[ $swap == /dev/* ]]; then
+			[[ -b $swap ]] && swaps+=("$swap")
+		elif [[ $swap == *=* ]] && swap=$(findfs "$swap" 2>/dev/null); then
+			swaps+=("$swap")
+		fi
+	done < <(awk -v hibernate="$hibernate" '
+		$1 ~ /^#/ { next }
+		$3 == "btrfs" && match("," $4 ",", /,subvol=[^,]*,/) {
+			subvol = substr("," $4 ",", RSTART + 8, RLENGTH - 9)
+			sub(/^\//, "", subvol)
+			point = $2
+			if (point != "/")
+				sub(/\/+$/, "", point)
+			mounted[point] = subvol
+		}
+		$3 == "swap" { swap[++count] = $1 }
+		END {
+			swap[++count] = hibernate
+			for (i = 1; i <= count; i++) {
+				path = swap[i]
+				if (path !~ /^\// || path ~ /^\/dev\//) {
+					print "device", path
+					continue
+				}
+				# A swap file lies in the subvolume of the deepest mount point holding it.
+				point = ""
+				for (m in mounted)
+					if ((m == "/" || index(path, m "/") == 1) && length(m) > length(point))
+						point = m
+				if (point == "")
+					print "file", "@" path
+				else if (point == "/")
+					print "file", mounted[point] path
+				else
+					print "file", mounted[point] substr(path, length(point) + 1)
+			}
+		}' "$fstab")
+	# With no disk found, lsblk lists every one: refusing more is the safe side.
+	[[ $(lsblk -rnpo FSTYPE "${swaps[@]}") == *swsuspend* ]] && return 0
+	for file in "${files[@]}"; do
+		file=$(realpath -e "$file" 2>/dev/null) || continue
+		[[ $file == "$top/"* && -f $file ]] || continue
+		[[ $(dd if="$file" bs=1 skip=4086 count=9 status=none 2>/dev/null) == @(S1SUSPEND|ULSUSPEND) ]] && return 0
+	done
+	return 1
 }
 
 # One line of JSON for each installed system on a btrfs disk other than the
@@ -154,10 +234,11 @@ found_systems() {
 				hostname=$(head -c 255 "$probe/@/etc/hostname" | head -n 1)
 			for release in "$probe/@/etc/os-release" "$probe/@/usr/lib/os-release"; do
 				[[ -f $release && ! -L $release ]] || continue
-				name=$(head -c 4096 "$release" | sed -n 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p')
+				name=$(head -c 4096 "$release" | sed -n 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p; T; q')
 				break
 			done
-			home_option "$probe/@" && restore_home=true
+			# Its complaints about that system's settings are not this one's.
+			home_option "$probe/@" 2>/dev/null && restore_home=true
 			# The zone the window shows its times in.
 			zone=$(zone_of "$probe/@") || zone=''
 		fi
@@ -308,8 +389,15 @@ load_config() {
 # brings /home back too. ROOT is where the system's settings are, empty for
 # the running one. Settings it cannot read leave /home as it is.
 home_option() {
-	local root=$1
+	local root=$1 inside
 	local CONFIG=$root$CONFIG TIMESHIFT=$root$TIMESHIFT TIMESHIFT_CONFIG=$root$TIMESHIFT_CONFIG
+	# Another system's links resolve on this one: a file they lead out of
+	# that system to is not its settings, and is left unread.
+	if [[ -n $root ]]; then
+		inside=$(realpath -e "$root") || return 1
+		[[ ! -e $CONFIG || $(realpath -e "$CONFIG") == "$inside"/* ]] || CONFIG=
+		[[ ! -e $TIMESHIFT_CONFIG || $(realpath -e "$TIMESHIFT_CONFIG") == "$inside"/* ]] || TIMESHIFT_CONFIG=
+	fi
 	# A subshell, so a settings file load_config refuses does not end the restore.
 	(
 		load_config
@@ -371,9 +459,14 @@ mount_top() {
 	trap unmount_top EXIT
 	top=$top_parent/top
 	mkdir "$top" || fail 'Could not create a mount point under /run.'
-	# Listing another system's disk writes nothing to it.
-	if [[ $command == list && -n $device ]]; then
-		mount_read_only "$device" "$top"
+	# Listing another system's disk writes nothing to it, and restoring it
+	# writes nothing while that system is hibernated.
+	if [[ -n $1 && $command == @(list|restore) ]]; then
+		mount_read_only "$device" "$top" || fail 'Could not mount %s.' "$device"
+		if [[ $command == restore ]]; then
+			hibernated "$top" "$device" && fail 'The system on %s is hibernated: start it from its disk and shut it down, then restore it.' "$device"
+			umount "$top" && mount -o subvolid=5 "$device" "$top"
+		fi
 	else
 		mount -o subvolid=5 "$device" "$top"
 	fi || fail 'Could not mount %s.' "$device"
@@ -468,7 +561,8 @@ load_snapshots() {
 			warn 'Skipping %s: its info.json cannot be read.' "$name"
 			continue
 		fi
-		if ! [[ ${created[$name]} =~ ^[0-9]+$ ]]; then
+		# Up to the end of year 9999, the last one a date can show.
+		if ! [[ ${created[$name]} =~ ^[0-9]{1,12}$ ]] || ((10#${created[$name]} > 253402300799)); then
 			created[$name]=$(name_time "$name") || continue
 		fi
 		pamac[$name]=

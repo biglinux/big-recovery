@@ -1509,8 +1509,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 )
                 if not ok:
                     self.fail(notes)
-                    # Another system's points are read with a password again;
-                    # a refused or failed restore changed nothing to read.
+                    # Reading another system's points again would ask for the
+                    # password again, so its list stays as it was read.
                     if self.system is None:
                         self.reload()
                     return
