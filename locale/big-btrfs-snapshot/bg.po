@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 19:29-0300\n"
+"POT-Creation-Date: 2026-12-11 22:00-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -21,11 +21,11 @@ msgstr ""
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(system)s, on the %(disk)s disk (%(size)s)"
-msgstr ""
+msgstr "%(system)s, на диска %(disk)s (%(size)s)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Linux"
-msgstr ""
+msgstr "Linux"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Today"
@@ -60,7 +60,7 @@ msgstr "%-d %B в %H:%M"
 #. TRANSLATORS: strftime format for a date alone, e.g. "November 25".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "%B %-d"
-msgstr ""
+msgstr "%-d %B"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Before updating"
@@ -202,7 +202,7 @@ msgstr "Точки за възстановяване (моментни сним�
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Choose another"
-msgstr ""
+msgstr "Избор на друга"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
@@ -245,33 +245,39 @@ msgstr "Точките за възстановяване не са достъп�
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Look again"
-msgstr ""
+msgstr "Търсене отново"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No installed system has restore points"
-msgstr ""
+msgstr "Никоя инсталирана система няма точки за възстановяване"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "None of the disks of this computer holds a system on btrfs with restore "
 "points. An encrypted disk shows its systems once it is unlocked."
 msgstr ""
+"Нито един диск на този компютър не съдържа система на btrfs с точки за "
+"възстановяване. Системите на шифрован диск се показват, след като той бъде "
+"отключен."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Which installed system do you want to restore?"
-msgstr ""
+msgstr "Коя инсталирана система искате да възстановите?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "The computer started from the USB drive, in live mode. Choose the system "
 "installed on the computer that should go back to an earlier moment."
 msgstr ""
+"Компютърът е стартиран от USB устройството в режим Live. Изберете "
+"инсталираната на компютъра система, която трябва да се върне към по-ранен "
+"момент."
 
 #. TRANSLATORS: "10 restore points · newest today, 16:00".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(count)s · newest %(when)s"
-msgstr ""
+msgstr "%(count)s · последна: %(when)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -285,10 +291,12 @@ msgstr[1] "%d точки за възстановяване"
 #, python-format
 msgid "Restore points of the installed system “%s”, not of this live system"
 msgstr ""
+"Точки за възстановяване на инсталираната система „%s“, а не на тази Live "
+"система"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Available once the space is counted"
-msgstr ""
+msgstr "Достъпно, след като мястото бъде изчислено"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Remove"
@@ -298,7 +306,7 @@ msgstr "Премахване"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%s · counting the space…"
-msgstr ""
+msgstr "%s · изчисляване на мястото…"
 
 #. TRANSLATORS: "5 restore points · 11.3 GB", the space they take
 #. together.
@@ -322,19 +330,23 @@ msgstr "Запазени точки за възстановяване"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Освобождаване на място"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Counting how much space each restore point frees. This can take a few "
 "minutes."
 msgstr ""
+"Изчислява се колко място освобождава всяка точка за възстановяване. Това "
+"може да отнеме няколко минути."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points share files with each other, so the sizes below do not add up "
 "to the total."
 msgstr ""
+"Точките за възстановяване споделят файлове помежду си, затова сборът от "
+"размерите по-долу не съвпада с общия размер."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Bring the system back to a moment when it worked"
@@ -506,7 +518,7 @@ msgstr "Мястото, което заема само тази точка за 
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Counting the space…"
-msgstr ""
+msgstr "Изчисляване на мястото…"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "See files"
@@ -568,12 +580,14 @@ msgstr "Сегашното състояние на файловете се за�
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Apply"
-msgstr ""
+msgstr "Прилагане"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restart the computer and start it from its disk, without the live system."
 msgstr ""
+"Рестартирайте компютъра и го стартирайте от собствения му диск, без Live "
+"системата."
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -588,11 +602,11 @@ msgstr "Освобождава %s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Frees little"
-msgstr ""
+msgstr "Освобождава малко"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Other restore points keep the same files."
-msgstr ""
+msgstr "Други точки за възстановяване съдържат същите файлове."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "This cannot be undone."
@@ -600,101 +614,107 @@ msgstr "Това не може да бъде отменено."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Removing restore points"
-msgstr ""
+msgstr "Премахване на точки за възстановяване"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Removing %d restore point"
 msgid_plural "Removing %d restore points"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Премахва се %d точка за възстановяване"
+msgstr[1] "Премахват се %d точки за възстановяване"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Updating the boot menu"
-msgstr ""
+msgstr "Актуализиране на менюто за зареждане"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Freeing the space on the disk"
-msgstr ""
+msgstr "Освобождаване на място на диска"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "You can close this: the disk goes on freeing the space."
-msgstr ""
+msgstr "Можете да затворите това: дискът продължава да освобождава мястото."
 
 #. TRANSLATORS: "12.3 GB freed so far", while btrfs frees it.
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%s freed so far"
-msgstr ""
+msgstr "Досега са освободени %s"
 
 #. TRANSLATORS: "3 of 8" restore points removed.
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(done)d of %(all)d"
-msgstr ""
+msgstr "%(done)d от %(all)d"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore points removed"
-msgstr ""
+msgstr "Точките за възстановяване са премахнати"
 
 #. TRANSLATORS: "98.4 GB freed", once the removal ended.
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%s freed"
-msgstr ""
+msgstr "Освободени: %s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Only the newest restore point is left, and it always stays."
 msgstr ""
+"Остана само най-новата точка за възстановяване, а тя винаги се запазва."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Another program keeps quotas on this disk, so what removing several restore "
 "points frees is not counted."
 msgstr ""
+"Друга програма поддържа квоти на този диск, затова мястото, което "
+"освобождава премахването на няколко точки за възстановяване, не се изчислява."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr ""
+"По-старите точки за възстановяване се използват до следващото рестартиране."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "The space of the restore points was not counted; open this window again to "
 "count it."
 msgstr ""
+"Мястото на точките за възстановяване не беше изчислено; отворете отново този "
+"прозорец, за да го изчислите."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Nothing to free up now"
-msgstr ""
+msgstr "Сега няма какво да се освободи"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How many restore points should stay?"
-msgstr ""
+msgstr "Колко точки за възстановяване да останат?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep only the newest restore point"
-msgstr ""
+msgstr "Запазване само на най-новата точка за възстановяване"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keep the %d newest restore point"
 msgid_plural "Keep the %d newest restore points"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Запазване на %d най-нова точка за възстановяване"
+msgstr[1] "Запазване на най-новите %d точки за възстановяване"
 
 #. TRANSLATORS: %s is a date, e.g. "November 25".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Removes the restore point of %s"
-msgstr ""
+msgstr "Премахва точката за възстановяване от %s"
 
 #. TRANSLATORS: "Removes 2 restore points of November 25"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Removes %(count)d restore point of %(date)s"
 msgid_plural "Removes %(count)d restore points of %(date)s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Премахва %(count)d точка за възстановяване от %(date)s"
+msgstr[1] "Премахва %(count)d точки за възстановяване от %(date)s"
 
 #. TRANSLATORS: "Removes 8 restore points, from November 1 to November 6"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -702,30 +722,36 @@ msgstr[1] ""
 msgid "Removes %(count)d restore point, from %(first)s to %(last)s"
 msgid_plural "Removes %(count)d restore points, from %(first)s to %(last)s"
 msgstr[0] ""
+"Премахва %(count)d точка за възстановяване, от %(first)s до %(last)s"
 msgstr[1] ""
+"Премахва %(count)d точки за възстановяване, от %(first)s до %(last)s"
 
 #. TRANSLATORS: under a size in the cleanup choices, "24 GB / freed".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "freed"
-msgstr ""
+msgstr "освободени"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Older copies of the system and of personal folders are removed. The files "
 "you use now are not touched."
 msgstr ""
+"Премахват се по-стари копия на системата и на личните папки. Файловете, "
+"които използвате сега, не се засягат."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Only older copies of the system are removed. Your own files are not touched."
 msgstr ""
+"Премахват се само по-стари копия на системата. Вашите собствени файлове не "
+"се засягат."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Remove %d restore point"
 msgid_plural "Remove %d restore points"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Премахване на %d точка за възстановяване"
+msgstr[1] "Премахване на %d точки за възстановяване"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "This restore point does not include /home."
@@ -882,10 +908,53 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
+"Употреба: big-btrfs-snapshot COMMAND\n"
+"\n"
+"  list [--json] [--device DEV]        точките за възстановяване\n"
+"  systems [--json]                    инсталираните системи с точки за "
+"възстановяване\n"
+"                                      на другите btrfs дискове на този "
+"компютър\n"
+"  create [--comment TEXT]             създаване на точка сега\n"
+"  delete NAME... [--device DEV]       премахване на тези точки за "
+"възстановяване\n"
+"  restore NAME [--home|--no-home] [--device DEV]\n"
+"                                      връщане на системата към NAME при "
+"следващото\n"
+"                                      стартиране, а /home – с --home или "
+"когато NAME\n"
+"                                      го съдържа и опцията за /home на тази "
+"система\n"
+"                                      е включена в тези настройки или в "
+"Timeshift\n"
+"  size NAME [--json] [--device DEV]   мястото, което освобождава "
+"премахването на NAME\n"
+"  sizes [--json] [--device DEV]       същото за всяка точка за "
+"възстановяване, по квотите\n"
+"  browse NAME [--device DEV]          отваряне на файловете на NAME само за "
+"четене; показва къде\n"
+"  unbrowse                            затваряне на всичко, отворено с "
+"browse\n"
+"  set KIND=yes|no KIND-keep=N home=yes|no...\n"
+"                                      промяна на графика; KIND е boot, "
+"hourly,\n"
+"                                      daily, weekly или monthly, или update "
+"за\n"
+"                                      точката, която Pamac създава преди "
+"всяка актуализация\n"
+"  settings                            графикът и кой създава точките, като "
+"JSON\n"
+"  scheduled                           създаване на нужното по графика, после "
+"почистване\n"
+"  prune                               премахване на това, което графикът "
+"вече не пази\n"
+"\n"
+"--device указва диска на инсталирана система, когато работите от Live "
+"система."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not list the disks."
-msgstr ""
+msgstr "Не може да се получи списъкът с дискове."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not create a mount point under /run."
@@ -957,6 +1026,8 @@ msgid ""
 "Another big-btrfs-snapshot kept working for half an hour; try again when it "
 "ends."
 msgstr ""
+"Друг процес big-btrfs-snapshot работи половин час; опитайте отново, когато "
+"приключи."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another big-btrfs-snapshot is already working; try again when it ends."
@@ -1194,7 +1265,7 @@ msgstr "Премахването на %s освобождава около %s."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Removing all of them frees %s."
-msgstr ""
+msgstr "Премахването на всички освобождава %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1235,17 +1306,17 @@ msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota groups."
-msgstr ""
+msgstr "Не могат да се прочетат групите квоти."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
-msgstr ""
+msgstr "Квотите на %s не могат да се изключат."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Turned off the btrfs quotas nothing used on %s."
-msgstr ""
+msgstr "Изключени са квотите на btrfs на %s, които не се използваха от нищо."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1287,15 +1358,15 @@ msgstr "Настройките са запазени."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "other-system only finds, lists and restores another system."
-msgstr ""
+msgstr "other-system само намира, изброява и възстановява друга система."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--cached takes no other option."
-msgstr ""
+msgstr "--cached не приема други опции."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Nothing was counted yet."
-msgstr ""
+msgstr "Все още нищо не е изчислено."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "This needs administrator rights; run it with sudo."
@@ -1320,10 +1391,12 @@ msgid ""
 "The disk of another system needs its own administrator password; use other-"
 "system."
 msgstr ""
+"Дискът на друга система изисква паролата на администратор да се въведе "
+"отделно; използвайте other-system."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "release-quotas is for the package, not for pkexec."
-msgstr ""
+msgstr "release-quotas е стъпка на пакета, а не за pkexec."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is only for list, size, sizes, browse, delete and restore."
@@ -1331,7 +1404,7 @@ msgstr "--device е само за list, size, sizes, browse, delete и restore."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "systems finds the disks itself; it takes no --device."
-msgstr ""
+msgstr "systems сам намира дисковете; не приема --device."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name one restore point."
@@ -1353,15 +1426,15 @@ msgstr "Посочете точките за възстановяване, ко�
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Updating the boot menu…"
-msgstr ""
+msgstr "Актуализиране на менюто за зареждане…"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Freeing the space…"
-msgstr ""
+msgstr "Освобождаване на мястото…"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not wait for the space to be freed."
-msgstr ""
+msgstr "Не може да се изчака освобождаването на мястото."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name the one restore point to bring back."
@@ -1382,11 +1455,12 @@ msgstr ""
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Restore another installed system"
-msgstr ""
+msgstr "Възстановяване на друга инсталирана система"
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Restoring a system on another disk needs an administrator password."
 msgstr ""
+"Възстановяването на система на друг диск изисква парола на администратор."
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"

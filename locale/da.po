@@ -189,7 +189,7 @@ msgstr "Frigør plads"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "“Frigør plads” er ikke installeret."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -230,11 +230,11 @@ msgstr "Kopiér, se eller slet filer."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Frigør plads"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Se, hvad der fylder på disken."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -376,7 +376,7 @@ msgstr "Sluk ikke computeren."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Gendannelsespanel"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

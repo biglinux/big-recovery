@@ -78,9 +78,65 @@
        is asked every time, so the answer kept above never reaches another disk. -->
   <action id="br.com.biglinux.btrfs-snapshot.other-system">
     <description>Restore another installed system</description>
+    <description xml:lang="zh_TW">還原另一個已安裝的系統</description>
+    <description xml:lang="zh_CN">还原另一个已安装的系统</description>
+    <description xml:lang="uk">Відновити іншу встановлену систему</description>
+    <description xml:lang="tr">Kurulu başka bir sistemi geri yükle</description>
+    <description xml:lang="sv">Återställ ett annat installerat system</description>
+    <description xml:lang="sk">Obnoviť iný nainštalovaný systém</description>
+    <description xml:lang="ru">Восстановить другую установленную систему</description>
+    <description xml:lang="ro">Restaurarea altui sistem instalat</description>
     <description xml:lang="pt_BR">Restaurar outro sistema instalado</description>
+    <description xml:lang="pt">Restaurar outro sistema instalado</description>
+    <description xml:lang="pl">Przywróć inny zainstalowany system</description>
+    <description xml:lang="nl">Een ander geïnstalleerd systeem herstellen</description>
+    <description xml:lang="nb">Gjenopprett et annet installert system</description>
+    <description xml:lang="ko">설치된 다른 시스템 복원</description>
+    <description xml:lang="ja">インストール済みの別のシステムを復元</description>
+    <description xml:lang="it">Ripristina un altro sistema installato</description>
+    <description xml:lang="is">Endurheimta annað uppsett kerfi</description>
+    <description xml:lang="hu">Másik telepített rendszer visszaállítása</description>
+    <description xml:lang="hr">Vrati drugi instalirani sustav</description>
+    <description xml:lang="he">שחזור מערכת מותקנת אחרת</description>
+    <description xml:lang="fr">Restaurer un autre système installé</description>
+    <description xml:lang="fi">Palauta toinen asennettu järjestelmä</description>
+    <description xml:lang="et">Taasta teine paigaldatud süsteem</description>
+    <description xml:lang="es">Restaurar otro sistema instalado</description>
+    <description xml:lang="el">Επαναφορά άλλου εγκατεστημένου συστήματος</description>
+    <description xml:lang="de">Ein anderes installiertes System wiederherstellen</description>
+    <description xml:lang="da">Gendan et andet installeret system</description>
+    <description xml:lang="cs">Obnovit jiný nainstalovaný systém</description>
+    <description xml:lang="bg">Възстановяване на друга инсталирана система</description>
     <message>Restoring a system on another disk needs an administrator password.</message>
+    <message xml:lang="zh_TW">還原另一顆磁碟上的系統需要系統管理員密碼。</message>
+    <message xml:lang="zh_CN">还原另一块磁盘上的系统需要管理员密码。</message>
+    <message xml:lang="uk">Для відновлення системи на іншому диску потрібен пароль адміністратора.</message>
+    <message xml:lang="tr">Başka bir diskteki sistemi geri yüklemek için yönetici parolası gerekir.</message>
+    <message xml:lang="sv">Att återställa ett system på en annan disk kräver ett administratörslösenord.</message>
+    <message xml:lang="sk">Obnovenie systému na inom disku vyžaduje heslo správcu.</message>
+    <message xml:lang="ru">Для восстановления системы на другом диске нужен пароль администратора.</message>
+    <message xml:lang="ro">Restaurarea unui sistem de pe alt disc necesită parola unui administrator.</message>
     <message xml:lang="pt_BR">Restaurar um sistema em outro disco exige a senha de um administrador.</message>
+    <message xml:lang="pt">Restaurar um sistema noutro disco exige a palavra-passe de um administrador.</message>
+    <message xml:lang="pl">Przywrócenie systemu na innym dysku wymaga hasła administratora.</message>
+    <message xml:lang="nl">Voor het herstellen van een systeem op een andere schijf is een beheerderswachtwoord nodig.</message>
+    <message xml:lang="nb">Å gjenopprette et system på en annen disk krever et administratorpassord.</message>
+    <message xml:lang="ko">다른 디스크에 있는 시스템을 복원하려면 관리자 비밀번호가 필요합니다.</message>
+    <message xml:lang="ja">別のディスクのシステムを復元するには、管理者のパスワードが必要です。</message>
+    <message xml:lang="it">Per ripristinare un sistema su un altro disco serve la password di un amministratore.</message>
+    <message xml:lang="is">Til að endurheimta kerfi á öðrum diski þarf lykilorð kerfisstjóra.</message>
+    <message xml:lang="hu">Egy másik lemezen lévő rendszer visszaállításához rendszergazdai jelszó szükséges.</message>
+    <message xml:lang="hr">Vraćanje sustava na drugom disku traži administratorsku lozinku.</message>
+    <message xml:lang="he">שחזור מערכת בדיסק אחר דורש סיסמת מנהל.</message>
+    <message xml:lang="fr">La restauration d'un système sur un autre disque nécessite un mot de passe d'administrateur.</message>
+    <message xml:lang="fi">Toisella levyllä olevan järjestelmän palauttaminen vaatii ylläpitäjän salasanan.</message>
+    <message xml:lang="et">Teisel kettal oleva süsteemi taastamiseks on vaja administraatori parooli.</message>
+    <message xml:lang="es">Restaurar un sistema en otro disco requiere una contraseña de administrador.</message>
+    <message xml:lang="el">Η επαναφορά ενός συστήματος που βρίσκεται σε άλλον δίσκο χρειάζεται τον κωδικό ενός διαχειριστή.</message>
+    <message xml:lang="de">Zum Wiederherstellen eines Systems auf einem anderen Datenträger ist ein Administratorpasswort erforderlich.</message>
+    <message xml:lang="da">Gendannelse af et system på en anden disk kræver en administratoradgangskode.</message>
+    <message xml:lang="cs">Obnovení systému na jiném disku vyžaduje heslo správce.</message>
+    <message xml:lang="bg">Възстановяването на система на друг диск изисква парола на администратор.</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>no</allow_inactive>

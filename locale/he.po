@@ -190,7 +190,7 @@ msgstr "פינוי מקום"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "התוכנה „פינוי מקום” אינה מותקנת."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -231,11 +231,11 @@ msgstr "העתקה, הצגה או מחיקה של קבצים."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "פינוי מקום"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "אפשר לראות מה תופס את הדיסק."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -377,7 +377,7 @@ msgstr "אין לכבות את המחשב."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "לוח השחזור"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

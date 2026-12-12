@@ -189,7 +189,7 @@ msgstr "Frigör utrymme"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "”Frigör utrymme” är inte installerat."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -230,11 +230,11 @@ msgstr "Kopiera, visa eller ta bort filer."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Frigör utrymme"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Visa vad som tar plats på disken."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -376,7 +376,7 @@ msgstr "Stäng inte av datorn."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Återställningspanel"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

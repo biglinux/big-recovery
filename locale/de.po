@@ -191,7 +191,7 @@ msgstr "Speicherplatz freigeben"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "„Speicherplatz freigeben“ ist nicht installiert."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -232,11 +232,11 @@ msgstr "Dateien kopieren, ansehen oder löschen."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Speicherplatz freigeben"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Ansehen, was Platz auf dem Datenträger belegt."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -378,7 +378,7 @@ msgstr "Schalten Sie den Computer nicht aus."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Wiederherstellungsleiste"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"
