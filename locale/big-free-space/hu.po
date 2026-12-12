@@ -1,0 +1,296 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-free-space\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 22:08-0300\n"
+"PO-Revision-Date: 2026-11-28 19:06-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "Free Up Space"
+msgstr "Hely felszabadítása"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Program installation copies"
+msgstr "Programok telepítési másolatai"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old versions kept after updates. They can be downloaded again."
+msgstr "Frissítések után megtartott régi verziók. Újra letölthetők."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Programs' temporary files"
+msgstr "Programok ideiglenes fájljai"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Created by programs and created again when needed."
+msgstr "A programok hozzák létre őket, és szükség esetén újra létrehozzák."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old system records"
+msgstr "Régi rendszerbejegyzések"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Technical notes older than 7 days."
+msgstr "7 napnál régebbi műszaki feljegyzések."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "About"
+msgstr "Névjegy"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Main menu"
+msgstr "Főmenü"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Disk usage"
+msgstr "Lemezhasználat"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Measuring…"
+msgstr "Mérés…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "See what will be removed"
+msgstr "Nézze meg, mi törlődik"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "See what takes the disk"
+msgstr "Nézze meg, mi foglal helyet a lemezen"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Review before deleting"
+msgstr "Ellenőrizze törlés előtt"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old restore points"
+msgstr "Régi visszaállítási pontok"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Choose which to remove in Restore Points"
+msgstr ""
+"Válassza ki a Visszaállítási pontok programban, melyeket szeretné "
+"eltávolítani"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Trash"
+msgstr "Kuka"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%(free)s free of %(total)s. Measuring the rest…"
+msgstr "%(free)s szabad, összesen %(total)s. A többi mérése…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"%(free)s free of %(total)s. Your files: %(files)s. Temporary files: "
+"%(cache)s. Trash: %(trash)s. System and programs: %(system)s."
+msgstr ""
+"%(free)s szabad, összesen %(total)s. Saját fájlok: %(files)s. Ideiglenes "
+"fájlok: %(cache)s. Kuka: %(trash)s. Rendszer és programok: %(system)s."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"%(free)s free of %(total)s. System and programs: %(system)s. Your files are "
+"on another disk."
+msgstr ""
+"%(free)s szabad, összesen %(total)s. Rendszer és programok: %(system)s. A "
+"saját fájlok másik lemezen vannak."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "free of %s"
+msgstr "szabad, összesen %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "The disk is almost full. Photos, documents and conversations stay."
+msgstr ""
+"A lemez majdnem megtelt. A fényképek, dokumentumok és beszélgetések "
+"megmaradnak."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid ""
+"Installation copies, temporary files and old records. Photos, documents and "
+"conversations stay."
+msgstr ""
+"Telepítési másolatok, ideiglenes fájlok és régi bejegyzések. A fényképek, "
+"dokumentumok és beszélgetések megmaradnak."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Measuring what can go…"
+msgstr "Annak mérése, mi távolítható el…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Also the trash of other drives"
+msgstr "A többi meghajtó kukája is"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "You can free up to %s"
+msgstr "Legfeljebb %s szabadítható fel"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Nothing to remove now"
+msgstr "Most nincs mit eltávolítani"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "The trash is empty"
+msgstr "A kuka üres"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Free up to %s"
+msgstr "Legfeljebb %s felszabadítása"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Free space"
+msgstr "Hely felszabadítása"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Photos, documents and conversations are not in this cleanup."
+msgstr ""
+"A fényképek, dokumentumok és beszélgetések nem részei ennek a tisztításnak."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "What will be removed"
+msgstr "Törlendő elemek"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Free up to %s?"
+msgstr "Felszabadít legfeljebb %s helyet?"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid ""
+"Photos, documents, conversations and installed programs stay. This cannot be "
+"undone; programs create again what they need."
+msgstr ""
+"A fényképek, dokumentumok, beszélgetések és a telepített programok "
+"megmaradnak. Ez nem vonható vissza; a programok újra létrehozzák, amire "
+"szükségük van."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Cancel"
+msgstr "Mégse"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Empty the trash?"
+msgstr "Kiüríti a kukát?"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"Deletes %s of files in the trash, also on other drives. This cannot be "
+"undone."
+msgstr ""
+"Törli a kukában lévő fájlokat (%s), a többi meghajtón is. Ez nem vonható "
+"vissza."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Open Trash"
+msgstr "Kuka megnyitása"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Empty Trash"
+msgstr "Kuka ürítése"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Freeing space…"
+msgstr "Hely felszabadítása…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "This needs the password of an administrator of this computer."
+msgstr "Ehhez a számítógép egyik rendszergazdájának jelszava szükséges."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Freed %s"
+msgstr "%s felszabadítva"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Now there is %(free)s free of %(total)s."
+msgstr "Most %(free)s szabad, összesen %(total)s."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Home folder"
+msgstr "Saját mappa"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "This folder is empty."
+msgstr "Ez a mappa üres."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Shows where the space is; you decide what to do by opening the folder."
+msgstr ""
+"Megmutatja, mi foglalja a helyet; hogy mit tesz vele, azt a mappa megnyitása "
+"után döntheti el."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%s in total"
+msgstr "Összesen %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%(count)d more item, %(size)s together"
+msgid_plural "%(count)d more items, %(size)s together"
+msgstr[0] "Még %(count)d elem, összesen %(size)s"
+msgstr[1] "Még %(count)d elem, összesen %(size)s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "What takes the disk"
+msgstr "Mi foglal helyet a lemezen"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Open in file manager"
+msgstr "Megnyitás fájlkezelőben"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Share of the folder"
+msgstr "Arány a mappán belül"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Back"
+msgstr "Vissza"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "It did not work"
+msgstr "Nem sikerült"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Close"
+msgstr "Bezárás"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "See what takes the disk and remove what programs create again"
+msgstr ""
+"Nézze meg, mi foglal helyet a lemezen, és távolítsa el, amit a programok "
+"újra létrehoznak"
+
+#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+msgid "Free up space on the system"
+msgstr "Hely felszabadítása a rendszeren"
+
+#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+msgid ""
+"Program installation copies and system records belong to the whole system, "
+"so an administrator password is needed."
+msgstr ""
+"A programok telepítési másolatai és a rendszerbejegyzések az egész "
+"rendszerhez tartoznak, ezért rendszergazdai jelszó szükséges."
+
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "disk;space;storage;clean;cache;trash;"
+msgstr "lemez;hely;tárhely;tisztítás;gyorsítótár;kuka;"

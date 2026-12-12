@@ -1,0 +1,293 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-free-space\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 22:08-0300\n"
+"PO-Revision-Date: 2026-11-28 19:06-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "Free Up Space"
+msgstr "Ruimte vrijmaken"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Program installation copies"
+msgstr "Installatiebestanden van programma's"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old versions kept after updates. They can be downloaded again."
+msgstr ""
+"Oude versies die na updates bewaard zijn. Ze kunnen opnieuw worden "
+"gedownload."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Programs' temporary files"
+msgstr "Tijdelijke bestanden van programma's"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Created by programs and created again when needed."
+msgstr "Aangemaakt door programma's en opnieuw aangemaakt wanneer nodig."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old system records"
+msgstr "Oude systeemlogboeken"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Technical notes older than 7 days."
+msgstr "Technische notities ouder dan 7 dagen."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "About"
+msgstr "Over"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Main menu"
+msgstr "Hoofdmenu"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Disk usage"
+msgstr "Schijfgebruik"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Measuring…"
+msgstr "Meten…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "See what will be removed"
+msgstr "Bekijken wat er wordt verwijderd"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "See what takes the disk"
+msgstr "Bekijken wat ruimte op de schijf inneemt"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Review before deleting"
+msgstr "Controleren voor het verwijderen"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old restore points"
+msgstr "Oude herstelpunten"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Choose which to remove in Restore Points"
+msgstr "Kies in Herstelpunten welke u wilt verwijderen"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Trash"
+msgstr "Prullenbak"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%(free)s free of %(total)s. Measuring the rest…"
+msgstr "%(free)s vrij van %(total)s. De rest wordt gemeten…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"%(free)s free of %(total)s. Your files: %(files)s. Temporary files: "
+"%(cache)s. Trash: %(trash)s. System and programs: %(system)s."
+msgstr ""
+"%(free)s vrij van %(total)s. Uw bestanden: %(files)s. Tijdelijke bestanden: "
+"%(cache)s. Prullenbak: %(trash)s. Systeem en programma's: %(system)s."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"%(free)s free of %(total)s. System and programs: %(system)s. Your files are "
+"on another disk."
+msgstr ""
+"%(free)s vrij van %(total)s. Systeem en programma's: %(system)s. Uw "
+"bestanden staan op een andere schijf."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "free of %s"
+msgstr "vrij van %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "The disk is almost full. Photos, documents and conversations stay."
+msgstr ""
+"De schijf is bijna vol. Foto's, documenten en gesprekken blijven bewaard."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid ""
+"Installation copies, temporary files and old records. Photos, documents and "
+"conversations stay."
+msgstr ""
+"Installatiebestanden, tijdelijke bestanden en oude logboeken. Foto's, "
+"documenten en gesprekken blijven bewaard."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Measuring what can go…"
+msgstr "Meten wat weg kan…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Also the trash of other drives"
+msgstr "Ook de prullenbak van andere schijven"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "You can free up to %s"
+msgstr "U kunt tot %s vrijmaken"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Nothing to remove now"
+msgstr "Nu niets te verwijderen"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "The trash is empty"
+msgstr "De prullenbak is leeg"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Free up to %s"
+msgstr "Tot %s vrijmaken"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Free space"
+msgstr "Ruimte vrijmaken"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Photos, documents and conversations are not in this cleanup."
+msgstr "Foto's, documenten en gesprekken vallen niet onder deze opschoning."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "What will be removed"
+msgstr "Wat er wordt verwijderd"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Free up to %s?"
+msgstr "Tot %s vrijmaken?"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid ""
+"Photos, documents, conversations and installed programs stay. This cannot be "
+"undone; programs create again what they need."
+msgstr ""
+"Foto's, documenten, gesprekken en geïnstalleerde programma's blijven "
+"bewaard. Dit kan niet ongedaan worden gemaakt; programma's maken opnieuw aan "
+"wat ze nodig hebben."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Empty the trash?"
+msgstr "Prullenbak legen?"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"Deletes %s of files in the trash, also on other drives. This cannot be "
+"undone."
+msgstr ""
+"Verwijdert %s aan bestanden in de prullenbak, ook op andere schijven. Dit "
+"kan niet ongedaan worden gemaakt."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Open Trash"
+msgstr "Prullenbak openen"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Empty Trash"
+msgstr "Prullenbak legen"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Freeing space…"
+msgstr "Ruimte wordt vrijgemaakt…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "This needs the password of an administrator of this computer."
+msgstr "Hiervoor is het wachtwoord van een beheerder van deze computer nodig."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Freed %s"
+msgstr "%s vrijgemaakt"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Now there is %(free)s free of %(total)s."
+msgstr "Nu is er %(free)s vrij van %(total)s."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Home folder"
+msgstr "Persoonlijke map"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "This folder is empty."
+msgstr "Deze map is leeg."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Shows where the space is; you decide what to do by opening the folder."
+msgstr ""
+"Laat zien waar de ruimte zit; u beslist wat u doet door de map te openen."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%s in total"
+msgstr "%s in totaal"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%(count)d more item, %(size)s together"
+msgid_plural "%(count)d more items, %(size)s together"
+msgstr[0] "Nog %(count)d item, samen %(size)s"
+msgstr[1] "Nog %(count)d items, samen %(size)s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "What takes the disk"
+msgstr "Wat ruimte op de schijf inneemt"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Open in file manager"
+msgstr "Openen in bestandsbeheerder"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Share of the folder"
+msgstr "Aandeel in de map"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Back"
+msgstr "Terug"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "It did not work"
+msgstr "Het is niet gelukt"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Close"
+msgstr "Sluiten"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "See what takes the disk and remove what programs create again"
+msgstr ""
+"Bekijk wat ruimte op de schijf inneemt en verwijder wat programma's opnieuw "
+"aanmaken"
+
+#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+msgid "Free up space on the system"
+msgstr "Ruimte vrijmaken op het systeem"
+
+#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+msgid ""
+"Program installation copies and system records belong to the whole system, "
+"so an administrator password is needed."
+msgstr ""
+"Installatiebestanden van programma's en systeemlogboeken horen bij het hele "
+"systeem, dus er is een beheerderswachtwoord nodig."
+
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "disk;space;storage;clean;cache;trash;"
+msgstr "schijf;ruimte;opslag;opschonen;opruimen;cache;prullenbak;"

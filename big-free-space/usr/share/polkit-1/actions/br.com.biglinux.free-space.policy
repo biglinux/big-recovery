@@ -5,9 +5,65 @@
   <vendor_url>https://www.biglinux.com.br</vendor_url>
   <action id="br.com.biglinux.free-space">
     <description>Free up space on the system</description>
+    <description xml:lang="zh_TW">釋放系統空間</description>
+    <description xml:lang="zh_CN">释放系统空间</description>
+    <description xml:lang="uk">Звільнити місце в системі</description>
+    <description xml:lang="tr">Sistemde yer aç</description>
+    <description xml:lang="sv">Frigör utrymme på systemet</description>
+    <description xml:lang="sk">Uvoľniť miesto v systéme</description>
+    <description xml:lang="ru">Освободить место в системе</description>
+    <description xml:lang="ro">Eliberează spațiu în sistem</description>
     <description xml:lang="pt_BR">Liberar espaço no sistema</description>
+    <description xml:lang="pt">Libertar espaço no sistema</description>
+    <description xml:lang="pl">Zwolnij miejsce w systemie</description>
+    <description xml:lang="nl">Ruimte vrijmaken op het systeem</description>
+    <description xml:lang="nb">Frigjør plass på systemet</description>
+    <description xml:lang="ko">시스템 공간 확보</description>
+    <description xml:lang="ja">システムの容量を解放</description>
+    <description xml:lang="it">Liberare spazio nel sistema</description>
+    <description xml:lang="is">Losa pláss á kerfinu</description>
+    <description xml:lang="hu">Hely felszabadítása a rendszeren</description>
+    <description xml:lang="hr">Oslobodi prostor u sustavu</description>
+    <description xml:lang="he">פינוי מקום במערכת</description>
+    <description xml:lang="fr">Libérer de l'espace sur le système</description>
+    <description xml:lang="fi">Vapauta tilaa järjestelmästä</description>
+    <description xml:lang="et">Vabasta süsteemis ruumi</description>
+    <description xml:lang="es">Liberar espacio en el sistema</description>
+    <description xml:lang="el">Απελευθέρωση χώρου στο σύστημα</description>
+    <description xml:lang="de">Speicherplatz im System freigeben</description>
+    <description xml:lang="da">Frigør plads på systemet</description>
+    <description xml:lang="cs">Uvolnit místo v systému</description>
+    <description xml:lang="bg">Освобождаване на място в системата</description>
     <message>Program installation copies and system records belong to the whole system, so an administrator password is needed.</message>
+    <message xml:lang="zh_TW">程式安裝副本和系統記錄屬於整個系統，因此需要系統管理員密碼。</message>
+    <message xml:lang="zh_CN">程序安装副本和系统记录属于整个系统，因此需要管理员密码。</message>
+    <message xml:lang="uk">Інсталяційні копії програм і системні записи належать усій системі, тому потрібен пароль адміністратора.</message>
+    <message xml:lang="tr">Program kurulum kopyaları ve sistem kayıtları tüm sisteme aittir, bu yüzden bir yönetici parolası gerekir.</message>
+    <message xml:lang="sv">Installationskopior av program och systemloggar hör till hela systemet, så ett administratörslösenord krävs.</message>
+    <message xml:lang="sk">Inštalačné kópie programov a systémové záznamy patria celému systému, preto je potrebné heslo správcu.</message>
+    <message xml:lang="ru">Установочные копии программ и системные записи относятся ко всей системе, поэтому нужен пароль администратора.</message>
+    <message xml:lang="ro">Copiile de instalare ale programelor și jurnalele sistemului aparțin întregului sistem, așa că este necesară parola unui administrator.</message>
     <message xml:lang="pt_BR">As cópias de instalação de programas e os registros do sistema são do sistema inteiro, por isso é preciso a senha de administrador.</message>
+    <message xml:lang="pt">As cópias de instalação de programas e os registos do sistema pertencem a todo o sistema, por isso é necessária a palavra-passe de um administrador.</message>
+    <message xml:lang="pl">Kopie instalacyjne programów i zapisy systemowe należą do całego systemu, więc potrzebne jest hasło administratora.</message>
+    <message xml:lang="nl">Installatiebestanden van programma's en systeemlogboeken horen bij het hele systeem, dus er is een beheerderswachtwoord nodig.</message>
+    <message xml:lang="nb">Installasjonskopier av programmer og systemlogger gjelder hele systemet, så det trengs et administratorpassord.</message>
+    <message xml:lang="ko">프로그램 설치 사본과 시스템 기록은 시스템 전체에 속하므로 관리자 암호가 필요합니다.</message>
+    <message xml:lang="ja">プログラムのインストール用コピーとシステム記録はシステム全体に関わるため、管理者のパスワードが必要です。</message>
+    <message xml:lang="it">Le copie di installazione dei programmi e i registri di sistema riguardano l'intero sistema, quindi serve la password di un amministratore.</message>
+    <message xml:lang="is">Uppsetningareintök forrita og kerfisannálar tilheyra öllu kerfinu og því þarf lykilorð kerfisstjóra.</message>
+    <message xml:lang="hu">A programok telepítési másolatai és a rendszerbejegyzések az egész rendszerhez tartoznak, ezért rendszergazdai jelszó szükséges.</message>
+    <message xml:lang="hr">Instalacijske kopije programa i zapisi sustava pripadaju cijelom sustavu pa je potrebna administratorska lozinka.</message>
+    <message xml:lang="he">עותקי ההתקנה של התוכנות ורשומות המערכת שייכים לכל המערכת, ולכן נדרשת סיסמת מנהל.</message>
+    <message xml:lang="fr">Les copies d'installation des programmes et les journaux système concernent tout le système, un mot de passe d'administrateur est donc nécessaire.</message>
+    <message xml:lang="fi">Ohjelmien asennuskopiot ja järjestelmämerkinnät koskevat koko järjestelmää, joten tarvitaan ylläpitäjän salasana.</message>
+    <message xml:lang="et">Programmide paigalduskoopiad ja süsteemikirjed kuuluvad kogu süsteemile, seega on vaja administraatori parooli.</message>
+    <message xml:lang="es">Las copias de instalación de programas y los registros del sistema pertenecen a todo el sistema, por eso se necesita una contraseña de administrador.</message>
+    <message xml:lang="el">Τα αντίγραφα εγκατάστασης προγραμμάτων και οι καταγραφές συστήματος αφορούν όλο το σύστημα, γι' αυτό χρειάζεται ο κωδικός ενός διαχειριστή.</message>
+    <message xml:lang="de">Installationskopien von Programmen und Systemprotokolle gehören zum gesamten System, daher wird ein Administratorpasswort benötigt.</message>
+    <message xml:lang="da">Installationskopier af programmer og systemlogfiler hører til hele systemet, så der kræves en administratoradgangskode.</message>
+    <message xml:lang="cs">Instalační kopie programů a systémové záznamy patří celému systému, proto je potřeba heslo správce.</message>
+    <message xml:lang="bg">Инсталационните копия на програми и системните записи принадлежат на цялата система, затова е нужна парола на администратор.</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>no</allow_inactive>
