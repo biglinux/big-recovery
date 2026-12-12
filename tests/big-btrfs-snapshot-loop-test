@@ -346,7 +346,8 @@ for dir in "$mnt"/timeshift-btrfs/snapshots/*/; do
 	[[ ${dir##*/} == "$first" ]] || before=${dir##*/}
 done
 check "previous @ kept" test "$(cat "$mnt/timeshift-btrfs/snapshots/$before/@/marker")" = 2
-check "pre-restore record" test "$(jq -r .comments "$mnt/timeshift-btrfs/snapshots/$before/info.json")" = "Before restoring '$(date -d "@$(jq -r .created "$mnt/timeshift-btrfs/snapshots/$first/info.json")" '+%Y-%m-%d %H:%M:%S')'"
+# The system in the file has no /etc/localtime, so it keeps UTC.
+check "pre-restore record" test "$(jq -r .comments "$mnt/timeshift-btrfs/snapshots/$before/info.json")" = "Before restoring '$(TZ=UTC date -d "@$(jq -r .created "$mnt/timeshift-btrfs/snapshots/$first/info.json")" '+%Y-%m-%d %H:%M:%S')'"
 check "no staging left" test ! -e "$mnt/@.restoring"
 untop
 
@@ -382,6 +383,24 @@ mkdir -p "$mnt/@$work"
 printf 'HOME=yes\n' >"$mnt/@$work/big-btrfs-snapshot.conf"
 untop
 check "--device follows the /home option of the system on the disk" test "$(home_after_restore --device "$loop")" = 1
+# A hibernated system would resume over the restored one.
+top
+mkdir "$mnt/@swapfile"
+{
+	head -c 4086 /dev/zero
+	printf 'S1SUSPEND\0'
+} >"$mnt/@swapfile/1"
+echo 4 >"$mnt/@/marker"
+untop
+refuses_hibernated() {
+	! run restore "$first" --device "$loop" 2>"$work/restore.err" >/dev/null &&
+		grep -q 'is hibernated' "$work/restore.err"
+}
+check "a hibernated system is not restored" refuses_hibernated
+top
+check "and is left as it was" test "$(cat "$mnt/@/marker")" = 4
+rm -r "$mnt/@swapfile"
+untop
 check "restored /home with --home" test "$(home_after_restore --home)" = 1
 
 # A failing restore hook undoes the swap.

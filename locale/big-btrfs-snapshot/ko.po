@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:00-0300\n"
+"POT-Creation-Date: 2026-12-11 22:09-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -940,6 +940,15 @@ msgstr "%s은(는) 디스크 파티션이 아닙니다."
 #, sh-printf-format
 msgid "Could not mount %s."
 msgstr "%s을(를) 마운트하지 못했습니다."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"The system on %s is hibernated: start it from its disk and shut it down, "
+"then restore it."
+msgstr ""
+"%s의 시스템이 최대 절전 모드 상태입니다. 해당 디스크에서 시스템을 시작한 후 "
+"종료하고 복원하십시오."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "This btrfs has no @ subvolume, the layout restore points need."

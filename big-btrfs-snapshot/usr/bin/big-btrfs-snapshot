@@ -110,6 +110,11 @@ usage() {
 # system has: the link is only read, never followed, and its name is checked.
 zone_of() {
 	local zone
+	# With no link at all the system keeps UTC.
+	if [[ ! -e $1/etc/localtime && ! -L $1/etc/localtime ]]; then
+		printf 'UTC\n'
+		return
+	fi
 	zone=$(readlink "$1/etc/localtime") || return 1
 	zone=${zone##*/zoneinfo/}
 	[[ $zone =~ ^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$ && -f /usr/share/zoneinfo/$zone ]] || return 1
@@ -119,11 +124,24 @@ zone_of() {
 # Mounts a btrfs read-only at $2, without setuid or device files, and without
 # replaying the log a crash or a hibernation left, which would write. Programs
 # keep their execute bit, which the settings of the system there are read by.
-# A filesystem already mounted elsewhere refuses the rescue option, so it is
-# mounted without it.
+# A filesystem already mounted elsewhere refuses the rescue option and has no
+# log left to replay, so only that one is mounted without it.
 mount_read_only() {
 	mount -o ro,nosuid,nodev,rescue=nologreplay,subvolid=5 "$1" "$2" 2>/dev/null ||
-		mount -o ro,nosuid,nodev,subvolid=5 "$1" "$2"
+		{ findmnt -rn --source "$1" >/dev/null && mount -o ro,nosuid,nodev,subvolid=5 "$1" "$2"; }
+}
+
+# Whether the system on the btrfs mounted at $1 is hibernated: its next start
+# would resume over whatever a restore changed. The hibernation image is in a
+# swap partition or in the swap file of the system's @swapfile.
+hibernated() {
+	local file
+	lsblk -rno FSTYPE | grep -qx swsuspend && return 0
+	for file in "$1"/@swapfile/* "$1/@/swapfile"; do
+		[[ -f $file && ! -L $file ]] || continue
+		[[ $(dd if="$file" bs=1 skip=4086 count=9 status=none 2>/dev/null) == @(S1SUSPEND|ULSUSPEND) ]] && return 0
+	done
+	return 1
 }
 
 # One line of JSON for each installed system on a btrfs disk other than the
@@ -154,10 +172,11 @@ found_systems() {
 				hostname=$(head -c 255 "$probe/@/etc/hostname" | head -n 1)
 			for release in "$probe/@/etc/os-release" "$probe/@/usr/lib/os-release"; do
 				[[ -f $release && ! -L $release ]] || continue
-				name=$(head -c 4096 "$release" | sed -n 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p')
+				name=$(head -c 4096 "$release" | sed -n 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p; T; q')
 				break
 			done
-			home_option "$probe/@" && restore_home=true
+			# Its complaints about that system's settings are not this one's.
+			home_option "$probe/@" 2>/dev/null && restore_home=true
 			# The zone the window shows its times in.
 			zone=$(zone_of "$probe/@") || zone=''
 		fi
@@ -371,9 +390,14 @@ mount_top() {
 	trap unmount_top EXIT
 	top=$top_parent/top
 	mkdir "$top" || fail 'Could not create a mount point under /run.'
-	# Listing another system's disk writes nothing to it.
-	if [[ $command == list && -n $device ]]; then
-		mount_read_only "$device" "$top"
+	# Listing another system's disk writes nothing to it, and restoring it
+	# writes nothing while that system is hibernated.
+	if [[ -n $1 && $command == @(list|restore) ]]; then
+		mount_read_only "$device" "$top" || fail 'Could not mount %s.' "$device"
+		if [[ $command == restore ]]; then
+			hibernated "$top" && fail 'The system on %s is hibernated: start it from its disk and shut it down, then restore it.' "$device"
+			umount "$top" && mount -o subvolid=5 "$device" "$top"
+		fi
 	else
 		mount -o subvolid=5 "$device" "$top"
 	fi || fail 'Could not mount %s.' "$device"

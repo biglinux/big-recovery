@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:00-0300\n"
+"POT-Creation-Date: 2026-12-11 22:09-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -985,6 +985,15 @@ msgstr "%s är ingen diskpartition."
 #, sh-printf-format
 msgid "Could not mount %s."
 msgstr "Kunde inte montera %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"The system on %s is hibernated: start it from its disk and shut it down, "
+"then restore it."
+msgstr ""
+"Systemet på %s är i dvala: starta det från dess egen disk och stäng av det, "
+"och återställ det sedan."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "This btrfs has no @ subvolume, the layout restore points need."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:00-0300\n"
+"POT-Creation-Date: 2026-12-11 22:09-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -920,6 +920,13 @@ msgstr "%s 不是磁碟分割區。"
 #, sh-printf-format
 msgid "Could not mount %s."
 msgstr "無法掛載 %s。"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid ""
+"The system on %s is hibernated: start it from its disk and shut it down, "
+"then restore it."
+msgstr "%s 上的系統處於休眠狀態：請從其磁碟開機並關機，然後再還原。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "This btrfs has no @ subvolume, the layout restore points need."
