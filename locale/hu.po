@@ -190,7 +190,7 @@ msgstr "Hely felszabadítása"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "A Hely felszabadítása program nincs telepítve."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -231,11 +231,11 @@ msgstr "Fájlok másolása, megtekintése vagy törlése."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Hely felszabadítása"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Nézze meg, mi foglalja a lemezt."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -377,7 +377,7 @@ msgstr "Ne kapcsolja ki a számítógépet."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Helyreállítási panel"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

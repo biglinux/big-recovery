@@ -187,7 +187,7 @@ msgstr "공간 확보"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "공간 확보 프로그램이 설치되어 있지 않습니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -228,11 +228,11 @@ msgstr "파일을 복사하거나 보거나 삭제합니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "공간 확보"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "디스크를 무엇이 차지하는지 확인합니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -374,7 +374,7 @@ msgstr "컴퓨터를 끄지 마십시오."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "복구 패널"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

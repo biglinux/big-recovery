@@ -191,7 +191,7 @@ msgstr "Oslobodi prostor"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "Program Oslobodi prostor nije instaliran."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -232,11 +232,11 @@ msgstr "Kopirajte, pregledajte ili izbrišite datoteke."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Oslobodi prostor"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Pogledajte što zauzima disk."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -378,7 +378,7 @@ msgstr "Ne isključujte računalo."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Ploča oporavka"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"

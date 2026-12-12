@@ -190,7 +190,7 @@ msgstr "Uvoľniť miesto"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free Up Space is not installed."
-msgstr ""
+msgstr "Program Uvoľniť miesto nie je nainštalovaný."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
@@ -231,11 +231,11 @@ msgstr "Kopírovať, prezerať alebo mazať súbory."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Uvoľniť miesto"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
-msgstr ""
+msgstr "Pozrite sa, čo zaberá disk."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Programs"
@@ -377,7 +377,7 @@ msgstr "Nevypínajte počítač."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery panel"
-msgstr ""
+msgstr "Panel obnovy"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"
