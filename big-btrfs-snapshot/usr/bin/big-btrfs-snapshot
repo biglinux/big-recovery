@@ -131,14 +131,36 @@ mount_read_only() {
 		{ findmnt -rn --source "$1" >/dev/null && mount -o ro,nosuid,nodev,subvolid=5 "$1" "$2"; }
 }
 
-# Whether the system on the btrfs mounted at $1 is hibernated: its next start
-# would resume over whatever a restore changed. The hibernation image is in a
-# swap partition or in the swap file of the system's @swapfile.
+# Whether the system on device $2, its btrfs mounted at $1, is hibernated: its
+# next start would resume over whatever a restore changed. The hibernation
+# image is in a swap partition on its disks or named in its fstab, or in a
+# swap file its fstab names or in its @swapfile.
 hibernated() {
-	local file
-	lsblk -rno FSTYPE | grep -qx swsuspend && return 0
-	for file in "$1"/@swapfile/* "$1/@/swapfile"; do
-		[[ -f $file && ! -L $file ]] || continue
+	local top=$1 fstab swap file
+	local -a swaps files=("$top"/@swapfile/* "$top/@/swapfile")
+	# Its disks: the roots of the inverse tree, whose PKNAME is a child.
+	mapfile -t swaps < <(lsblk -snrpo NAME,TYPE "$2" | awk '$2 == "disk" || $2 == "loop" {print $1}')
+	# A link from its fstab out of the system would read this one's.
+	fstab=$(realpath -e "$top/@/etc/fstab" 2>/dev/null)
+	if [[ $fstab == "$top/@/"* ]]; then
+		while read -r swap; do
+			# fstab writes a space in a path as \040.
+			printf -v swap '%b' "$swap"
+			if [[ $swap == /dev/* ]]; then
+				[[ -b $swap ]] && swaps+=("$swap")
+			elif [[ $swap == /* ]]; then
+				# In @, or in a subvolume mounted one level down (@swap on /swap).
+				files+=("$top/@$swap" "$top"/@*/"${swap#/*/}")
+			elif [[ $swap == *=* ]] && swap=$(findfs "$swap" 2>/dev/null); then
+				swaps+=("$swap")
+			fi
+		done < <(awk '$1 !~ /^#/ && $3 == "swap" {print $1}' "$fstab")
+	fi
+	# With no disk found, lsblk lists every one: refusing more is the safe side.
+	[[ $(lsblk -rnpo FSTYPE "${swaps[@]}") == *swsuspend* ]] && return 0
+	for file in "${files[@]}"; do
+		file=$(realpath -e "$file" 2>/dev/null) || continue
+		[[ $file == "$top/"* && -f $file ]] || continue
 		[[ $(dd if="$file" bs=1 skip=4086 count=9 status=none 2>/dev/null) == @(S1SUSPEND|ULSUSPEND) ]] && return 0
 	done
 	return 1
@@ -327,15 +349,14 @@ load_config() {
 # brings /home back too. ROOT is where the system's settings are, empty for
 # the running one. Settings it cannot read leave /home as it is.
 home_option() {
-	local root=$1 file inside
+	local root=$1 inside
 	local CONFIG=$root$CONFIG TIMESHIFT=$root$TIMESHIFT TIMESHIFT_CONFIG=$root$TIMESHIFT_CONFIG
 	# Another system's links resolve on this one: a file they lead out of
-	# that system to is not its settings.
+	# that system to is not its settings, and is left unread.
 	if [[ -n $root ]]; then
 		inside=$(realpath -e "$root") || return 1
-		for file in "$CONFIG" "$TIMESHIFT_CONFIG"; do
-			[[ ! -e $file || $(realpath -e "$file") == "$inside"/* ]] || return 1
-		done
+		[[ ! -e $CONFIG || $(realpath -e "$CONFIG") == "$inside"/* ]] || CONFIG=
+		[[ ! -e $TIMESHIFT_CONFIG || $(realpath -e "$TIMESHIFT_CONFIG") == "$inside"/* ]] || TIMESHIFT_CONFIG=
 	fi
 	# A subshell, so a settings file load_config refuses does not end the restore.
 	(
@@ -403,7 +424,7 @@ mount_top() {
 	if [[ -n $1 && $command == @(list|restore) ]]; then
 		mount_read_only "$device" "$top" || fail 'Could not mount %s.' "$device"
 		if [[ $command == restore ]]; then
-			hibernated "$top" && fail 'The system on %s is hibernated: start it from its disk and shut it down, then restore it.' "$device"
+			hibernated "$top" "$device" && fail 'The system on %s is hibernated: start it from its disk and shut it down, then restore it.' "$device"
 			umount "$top" && mount -o subvolid=5 "$device" "$top"
 		fi
 	else

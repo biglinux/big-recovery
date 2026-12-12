@@ -22,7 +22,11 @@ hooks=$work/hooks
 copy=$work/big-btrfs-snapshot
 mkdir "$mnt" "$hooks"
 truncate -s 3G "$image"
-loop=$(losetup --find --show "$image")
+# The system's btrfs and, beside it, the swap partition a hibernation writes.
+printf ',3000M\n,,S\n' | sfdisk -q "$image"
+disk=$(losetup --partscan --find --show "$image")
+loop=${disk}p1
+udevadm settle
 sed -e "s|^CONFIG=.*|CONFIG=$work/big-btrfs-snapshot.conf|" \
 	-e "s|^TIMESHIFT=.*|TIMESHIFT=$work/timeshift|" \
 	-e "s|^TIMESHIFT_CONFIG=.*|TIMESHIFT_CONFIG=$work/timeshift.json|" \
@@ -39,10 +43,12 @@ grep -q "device=$loop" "$copy" || {
 	echo "the copy still takes the machine's own disk" >&2
 	exit 2
 }
+swap_loop=
 cleanup() {
 	umount -R "$work/browse" 2>/dev/null
 	umount "$mnt" 2>/dev/null
-	losetup -d "$loop"
+	losetup -d "$disk"
+	[[ -z $swap_loop ]] || losetup -d "$swap_loop"
 	rm -rf "$work"
 }
 trap cleanup EXIT
@@ -391,6 +397,21 @@ ln -s "$work/outside.conf" "$mnt/@$work/big-btrfs-snapshot.conf"
 untop
 check "--device reads no settings through a link out of the disk" test "$(home_after_restore --device "$loop")" = 2
 rm "$work/outside.conf"
+# Only the link is skipped: the system's own settings still count.
+printf '{"include_btrfs_home_for_backup":"true"}\n' >"$work/outside.json"
+top
+mkdir -p "$mnt/@$work"
+printf 'HOME=yes\n' >"$mnt/@$work/big-btrfs-snapshot.conf"
+ln -s "$work/outside.json" "$mnt/@$work/timeshift.json"
+untop
+check "--device skips only the settings that link out of the disk" test "$(home_after_restore --device "$loop")" = 1
+top
+mkdir -p "$mnt/@$work"
+printf 'HOME=no\n' >"$mnt/@$work/big-btrfs-snapshot.conf"
+ln -s "$work/outside.json" "$mnt/@$work/timeshift.json"
+untop
+check "and leaves the linked one unread" test "$(home_after_restore --device "$loop")" = 2
+rm "$work/outside.json"
 # A hibernated system would resume over the restored one.
 top
 mkdir "$mnt/@swapfile"
@@ -408,6 +429,42 @@ check "a hibernated system is not restored" refuses_hibernated
 top
 check "and is left as it was" test "$(cat "$mnt/@/marker")" = 4
 rm -r "$mnt/@swapfile"
+untop
+# A hibernated swap partition belongs to the system whose disk or fstab holds it.
+mkswap -q "${disk}p2"
+printf 'S1SUSPEND\0' | dd of="${disk}p2" bs=1 seek=4086 conv=notrunc status=none
+udevadm trigger --settle "${disk}p2"
+check "a hibernated swap on its own disk stops it" refuses_hibernated
+wipefs -qa "${disk}p2"
+udevadm trigger --settle "${disk}p2"
+truncate -s 1M "$work/swap"
+mkswap -q "$work/swap"
+printf 'S1SUSPEND\0' | dd of="$work/swap" bs=1 seek=4086 conv=notrunc status=none
+swap_loop=$(losetup --find --show "$work/swap")
+udevadm settle
+restores() { run restore "$first" --device "$loop" >/dev/null 2>"$work/restore.err"; }
+check "a hibernated swap on another disk does not stop a restore" restores
+top
+mkdir -p "$mnt/@/etc"
+printf 'UUID=%s none swap defaults 0 0\n' "$(blkid -o value -s UUID "$swap_loop")" >"$mnt/@/etc/fstab"
+echo 4 >"$mnt/@/marker"
+untop
+check "the swap its fstab names stops it" refuses_hibernated
+top
+check "and leaves it as it was" test "$(cat "$mnt/@/marker")" = 4
+btrfs -q subvolume create "$mnt/@swap"
+{
+	head -c 4086 /dev/zero
+	printf 'S1SUSPEND\0'
+} >"$mnt/@swap/swap file"
+printf '/swap/swap\\040file none swap defaults 0 0\n' >"$mnt/@/etc/fstab"
+untop
+losetup -d "$swap_loop"
+swap_loop=
+check "and so does the swap file its fstab names" refuses_hibernated
+top
+rm "$mnt/@/etc/fstab"
+btrfs -q subvolume delete "$mnt/@swap"
 untop
 check "restored /home with --home" test "$(home_after_restore --home)" = 1
 
