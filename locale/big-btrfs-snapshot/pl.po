@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 19:29-0300\n"
+"POT-Creation-Date: 2026-12-11 22:00-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -22,11 +22,11 @@ msgstr ""
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(system)s, on the %(disk)s disk (%(size)s)"
-msgstr ""
+msgstr "%(system)s, na dysku %(disk)s (%(size)s)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Linux"
-msgstr ""
+msgstr "Linux"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Today"
@@ -61,7 +61,7 @@ msgstr "%-d %B, %H:%M"
 #. TRANSLATORS: strftime format for a date alone, e.g. "November 25".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "%B %-d"
-msgstr ""
+msgstr "%-d %B"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Before updating"
@@ -216,7 +216,7 @@ msgstr "Punkty przywracania (migawki)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Choose another"
-msgstr ""
+msgstr "Wybierz inny"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
@@ -259,33 +259,38 @@ msgstr "Punkty przywracania są niedostępne"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Look again"
-msgstr ""
+msgstr "Szukaj ponownie"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "No installed system has restore points"
-msgstr ""
+msgstr "Żaden zainstalowany system nie ma punktów przywracania"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "None of the disks of this computer holds a system on btrfs with restore "
 "points. An encrypted disk shows its systems once it is unlocked."
 msgstr ""
+"Na żadnym dysku tego komputera nie ma systemu na btrfs z punktami "
+"przywracania. Systemy z zaszyfrowanego dysku pojawią się po jego "
+"odblokowaniu."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Which installed system do you want to restore?"
-msgstr ""
+msgstr "Który zainstalowany system chcesz przywrócić?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "The computer started from the USB drive, in live mode. Choose the system "
 "installed on the computer that should go back to an earlier moment."
 msgstr ""
+"Komputer uruchomiono z dysku USB w trybie live. Wybierz system zainstalowany "
+"na komputerze, który ma wrócić do wcześniejszej chwili."
 
 #. TRANSLATORS: "10 restore points · newest today, 16:00".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(count)s · newest %(when)s"
-msgstr ""
+msgstr "%(count)s · najnowszy: %(when)s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -300,10 +305,11 @@ msgstr[2] "%d punktów przywracania"
 #, python-format
 msgid "Restore points of the installed system “%s”, not of this live system"
 msgstr ""
+"Punkty przywracania zainstalowanego systemu „%s”, nie tego systemu live"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Available once the space is counted"
-msgstr ""
+msgstr "Dostępne po policzeniu miejsca"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Remove"
@@ -313,7 +319,7 @@ msgstr "Usuń"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%s · counting the space…"
-msgstr ""
+msgstr "%s · liczenie miejsca…"
 
 #. TRANSLATORS: "5 restore points · 11.3 GB", the space they take
 #. together.
@@ -338,19 +344,23 @@ msgstr "Zapisane punkty przywracania"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Free up space"
-msgstr ""
+msgstr "Zwolnij miejsce"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Counting how much space each restore point frees. This can take a few "
 "minutes."
 msgstr ""
+"Trwa liczenie, ile miejsca zwolni każdy punkt przywracania. Może to potrwać "
+"kilka minut."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points share files with each other, so the sizes below do not add up "
 "to the total."
 msgstr ""
+"Punkty przywracania współdzielą pliki, więc suma poniższych rozmiarów nie "
+"daje całości."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Bring the system back to a moment when it worked"
@@ -519,7 +529,7 @@ msgstr "Miejsce zajmowane tylko przez ten punkt przywracania"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Counting the space…"
-msgstr ""
+msgstr "Liczenie miejsca…"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "See files"
@@ -581,12 +591,14 @@ msgstr "Obecny stan plików zostanie zachowany w punkcie przywracania"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Apply"
-msgstr ""
+msgstr "Zastosuj"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restart the computer and start it from its disk, without the live system."
 msgstr ""
+"Uruchom ponownie komputer i uruchom go z jego własnego dysku, bez systemu "
+"live."
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -601,11 +613,11 @@ msgstr "Zwalnia %s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Frees little"
-msgstr ""
+msgstr "Zwalnia niewiele"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Other restore points keep the same files."
-msgstr ""
+msgstr "Te same pliki przechowują inne punkty przywracania."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "This cannot be undone."
@@ -613,137 +625,147 @@ msgstr "Tego nie można cofnąć."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Removing restore points"
-msgstr ""
+msgstr "Usuwanie punktów przywracania"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Removing %d restore point"
 msgid_plural "Removing %d restore points"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Usuwanie %d punktu przywracania"
+msgstr[1] "Usuwanie %d punktów przywracania"
+msgstr[2] "Usuwanie %d punktów przywracania"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Updating the boot menu"
-msgstr ""
+msgstr "Aktualizowanie menu startowego"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Freeing the space on the disk"
-msgstr ""
+msgstr "Zwalnianie miejsca na dysku"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "You can close this: the disk goes on freeing the space."
-msgstr ""
+msgstr "Możesz to zamknąć: dysk nadal będzie zwalniał miejsce."
 
 #. TRANSLATORS: "12.3 GB freed so far", while btrfs frees it.
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%s freed so far"
-msgstr ""
+msgstr "Dotąd zwolniono %s"
 
 #. TRANSLATORS: "3 of 8" restore points removed.
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%(done)d of %(all)d"
-msgstr ""
+msgstr "%(done)d z %(all)d"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore points removed"
-msgstr ""
+msgstr "Usunięto punkty przywracania"
 
 #. TRANSLATORS: "98.4 GB freed", once the removal ended.
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "%s freed"
-msgstr ""
+msgstr "Zwolniono %s"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Only the newest restore point is left, and it always stays."
 msgstr ""
+"Został tylko najnowszy punkt przywracania, który zawsze jest zachowywany."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Another program keeps quotas on this disk, so what removing several restore "
 "points frees is not counted."
 msgstr ""
+"Inny program utrzymuje limity dyskowe na tym dysku, więc nie jest liczone, "
+"ile miejsca zwolni usunięcie kilku punktów przywracania."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr ""
+"Starsze punkty przywracania są w użyciu do następnego ponownego uruchomienia."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "The space of the restore points was not counted; open this window again to "
 "count it."
 msgstr ""
+"Nie policzono miejsca zajmowanego przez punkty przywracania; otwórz to okno "
+"ponownie, aby je policzyć."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Nothing to free up now"
-msgstr ""
+msgstr "Teraz nie ma czego zwalniać"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How many restore points should stay?"
-msgstr ""
+msgstr "Ile punktów przywracania ma zostać?"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep only the newest restore point"
-msgstr ""
+msgstr "Zachowaj tylko najnowszy punkt przywracania"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Keep the %d newest restore point"
 msgid_plural "Keep the %d newest restore points"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Zachowaj %d najnowszy punkt przywracania"
+msgstr[1] "Zachowaj %d najnowsze punkty przywracania"
+msgstr[2] "Zachowaj %d najnowszych punktów przywracania"
 
 #. TRANSLATORS: %s is a date, e.g. "November 25".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Removes the restore point of %s"
-msgstr ""
+msgstr "Usuwa punkt przywracania z %s"
 
 #. TRANSLATORS: "Removes 2 restore points of November 25"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Removes %(count)d restore point of %(date)s"
 msgid_plural "Removes %(count)d restore points of %(date)s"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Usuwa %(count)d punkt przywracania z %(date)s"
+msgstr[1] "Usuwa %(count)d punkty przywracania z %(date)s"
+msgstr[2] "Usuwa %(count)d punktów przywracania z %(date)s"
 
 #. TRANSLATORS: "Removes 8 restore points, from November 1 to November 6"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Removes %(count)d restore point, from %(first)s to %(last)s"
 msgid_plural "Removes %(count)d restore points, from %(first)s to %(last)s"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Usuwa %(count)d punkt przywracania, od %(first)s do %(last)s"
+msgstr[1] "Usuwa %(count)d punkty przywracania, od %(first)s do %(last)s"
+msgstr[2] "Usuwa %(count)d punktów przywracania, od %(first)s do %(last)s"
 
 #. TRANSLATORS: under a size in the cleanup choices, "24 GB / freed".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "freed"
-msgstr ""
+msgstr "zwolnione"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Older copies of the system and of personal folders are removed. The files "
 "you use now are not touched."
 msgstr ""
+"Usuwane są starsze kopie systemu i folderów osobistych. Pliki, których teraz "
+"używasz, pozostają nietknięte."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Only older copies of the system are removed. Your own files are not touched."
 msgstr ""
+"Usuwane są tylko starsze kopie systemu. Twoje własne pliki pozostają "
+"nietknięte."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Remove %d restore point"
 msgid_plural "Remove %d restore points"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Usuń %d punkt przywracania"
+msgstr[1] "Usuń %d punkty przywracania"
+msgstr[2] "Usuń %d punktów przywracania"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "This restore point does not include /home."
@@ -903,10 +925,49 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
+"Użycie: big-btrfs-snapshot COMMAND\n"
+"\n"
+"  list [--json] [--device DEV]        punkty przywracania\n"
+"  systems [--json]                    zainstalowane systemy z punktami "
+"przywracania\n"
+"                                      na innych dyskach btrfs tego "
+"komputera\n"
+"  create [--comment TEXT]             utwórz punkt teraz\n"
+"  delete NAME... [--device DEV]       usuń te punkty przywracania\n"
+"  restore NAME [--home|--no-home] [--device DEV]\n"
+"                                      przy następnym uruchomieniu przywróć "
+"system do NAME,\n"
+"                                      a /home z --home albo gdy NAME go "
+"zawiera\n"
+"                                      i opcja /home tego systemu jest "
+"włączona\n"
+"                                      w tych ustawieniach lub w Timeshift\n"
+"  size NAME [--json] [--device DEV]   ile miejsca na dysku zwolni usunięcie "
+"NAME\n"
+"  sizes [--json] [--device DEV]       to samo dla każdego punktu, według "
+"limitów dyskowych\n"
+"  browse NAME [--device DEV]          otwórz pliki NAME tylko do odczytu; "
+"wypisuje gdzie\n"
+"  unbrowse                            zamknij wszystko, co otworzył browse\n"
+"  set KIND=yes|no KIND-keep=N home=yes|no...\n"
+"                                      zmień harmonogram; KIND to boot, "
+"hourly,\n"
+"                                      daily, weekly lub monthly albo update "
+"dla\n"
+"                                      punktu, który Pamac tworzy przed każdą "
+"aktualizacją\n"
+"  settings                            harmonogram i kto tworzy punkty, jako "
+"JSON\n"
+"  scheduled                           utwórz to, czego wymaga harmonogram, "
+"potem wyczyść\n"
+"  prune                               usuń to, czego harmonogram już nie "
+"przechowuje\n"
+"\n"
+"--device wskazuje dysk zainstalowanego systemu podczas pracy w systemie live."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not list the disks."
-msgstr ""
+msgstr "Nie udało się wyświetlić listy dysków."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not create a mount point under /run."
@@ -976,6 +1037,8 @@ msgid ""
 "Another big-btrfs-snapshot kept working for half an hour; try again when it "
 "ends."
 msgstr ""
+"Inny proces big-btrfs-snapshot pracował przez pół godziny; spróbuj ponownie, "
+"gdy skończy."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another big-btrfs-snapshot is already working; try again when it ends."
@@ -1206,7 +1269,7 @@ msgstr "Usunięcie %s zwolni około %s."
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Removing all of them frees %s."
-msgstr ""
+msgstr "Usunięcie wszystkich zwolni %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1247,17 +1310,17 @@ msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota groups."
-msgstr ""
+msgstr "Nie udało się odczytać grup limitów dyskowych."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
-msgstr ""
+msgstr "Nie udało się wyłączyć limitów dyskowych na %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Turned off the btrfs quotas nothing used on %s."
-msgstr ""
+msgstr "Wyłączono na %s limity dyskowe btrfs, których nic nie używało."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1300,15 +1363,15 @@ msgstr "Zapisano ustawienia."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "other-system only finds, lists and restores another system."
-msgstr ""
+msgstr "other-system tylko znajduje, wyświetla i przywraca inny system."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--cached takes no other option."
-msgstr ""
+msgstr "--cached nie przyjmuje innych opcji."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Nothing was counted yet."
-msgstr ""
+msgstr "Jeszcze niczego nie policzono."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "This needs administrator rights; run it with sudo."
@@ -1333,10 +1396,12 @@ msgid ""
 "The disk of another system needs its own administrator password; use other-"
 "system."
 msgstr ""
+"Dysk innego systemu wymaga osobnego podania hasła administratora; użyj other-"
+"system."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "release-quotas is for the package, not for pkexec."
-msgstr ""
+msgstr "release-quotas to krok instalacji pakietu, nie dla pkexec."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--device is only for list, size, sizes, browse, delete and restore."
@@ -1344,7 +1409,7 @@ msgstr "--device działa tylko z list, size, sizes, browse, delete i restore."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "systems finds the disks itself; it takes no --device."
-msgstr ""
+msgstr "systems samo znajduje dyski; nie przyjmuje --device."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name one restore point."
@@ -1366,15 +1431,15 @@ msgstr "Podaj punkty przywracania do usunięcia."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Updating the boot menu…"
-msgstr ""
+msgstr "Aktualizowanie menu startowego…"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Freeing the space…"
-msgstr ""
+msgstr "Zwalnianie miejsca…"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not wait for the space to be freed."
-msgstr ""
+msgstr "Nie udało się zaczekać na zwolnienie miejsca."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name the one restore point to bring back."
@@ -1394,11 +1459,11 @@ msgstr ""
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Restore another installed system"
-msgstr ""
+msgstr "Przywróć inny zainstalowany system"
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Restoring a system on another disk needs an administrator password."
-msgstr ""
+msgstr "Przywrócenie systemu na innym dysku wymaga hasła administratora."
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"
