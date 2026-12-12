@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 19:58-0300\n"
+"POT-Creation-Date: 2026-12-11 19:29-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+#. TRANSLATORS: "BigLinux, on the KIOXIA disk (220.6 GB)".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(system)s, on the %(disk)s disk (%(size)s)"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Linux"
+msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Today"
@@ -191,6 +201,10 @@ msgid "Restore Points (Snapshots)"
 msgstr "Taastepunktid (hetktõmmised)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Choose another"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
 msgstr "Teave"
 
@@ -230,6 +244,49 @@ msgid "Restore points are not available"
 msgstr "Taastepunktid pole saadaval"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Look again"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No installed system has restore points"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"None of the disks of this computer holds a system on btrfs with restore "
+"points. An encrypted disk shows its systems once it is unlocked."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Which installed system do you want to restore?"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The computer started from the USB drive, in live mode. Choose the system "
+"installed on the computer that should go back to an earlier moment."
+msgstr ""
+
+#. TRANSLATORS: "10 restore points · newest today, 16:00".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(count)s · newest %(when)s"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "%d taastepunkt"
+msgstr[1] "%d taastepunkti"
+
+#. TRANSLATORS: %s is the installed system's computer name.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Restore points of the installed system “%s”, not of this live system"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Available once the space is counted"
 msgstr ""
 
@@ -249,13 +306,6 @@ msgstr ""
 #, python-format
 msgid "%(points)s · %(size)s"
 msgstr "%(points)s · %(size)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%d restore point"
-msgid_plural "%d restore points"
-msgstr[0] "%d taastepunkt"
-msgstr[1] "%d taastepunkti"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -509,8 +559,13 @@ msgid "The files as they are now are kept in a restore point"
 msgstr "Failid jäetakse praegusel kujul taastepunkti alles"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Go back"
-msgstr "Mine tagasi"
+msgid "Apply"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restart the computer and start it from its disk, without the live system."
+msgstr ""
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -781,6 +836,10 @@ msgid ""
 "Usage: big-btrfs-snapshot COMMAND\n"
 "\n"
 "  list [--json] [--device DEV]        the restore points\n"
+"  systems [--json]                    the installed systems with restore "
+"points\n"
+"                                      on the other btrfs disks of this "
+"computer\n"
 "  create [--comment TEXT]             take one now\n"
 "  delete NAME... [--device DEV]       remove these restore points\n"
 "  restore NAME [--home|--no-home] [--device DEV]\n"
@@ -815,43 +874,14 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
-"Kasutamine: big-btrfs-snapshot KÄSK\n"
-"\n"
-"  list [--json] [--device DEV]        taastepunktid\n"
-"  create [--comment TEKST]            loo üks kohe\n"
-"  delete NIMI... [--device DEV]       eemalda need taastepunktid\n"
-"  restore NIMI [--home|--no-home] [--device DEV]\n"
-"                                      vii süsteem järgmisel käivitusel "
-"tagasi\n"
-"                                      punkti NIMI ja /home võtmega --home "
-"või\n"
-"                                      siis, kui NIMI seda sisaldab ja selle\n"
-"                                      süsteemi /home-valik on sees, nendes\n"
-"                                      seadetes või Timeshiftis\n"
-"  size NIMI [--json] [--device DEV]   kettaruum, mille NIMI eemaldamine "
-"vabastab\n"
-"  sizes [--json] [--device DEV]       sama iga taastepunkti kohta, kvootide\n"
-"                                      põhjal\n"
-"  browse NIMI [--device DEV]          ava punkti NIMI failid "
-"kirjutuskaitstult;\n"
-"                                      väljastab asukoha\n"
-"  unbrowse                            sulge kõik taastepunktid, mille "
-"browse\n"
-"                                      avas\n"
-"  set LIIK=yes|no LIIK-keep=N home=yes|no...\n"
-"                                      muuda ajakava; LIIK on boot, hourly,\n"
-"                                      daily, weekly või monthly või update\n"
-"                                      taastepunkti jaoks, mille Pamac loob "
-"enne\n"
-"                                      iga uuendust\n"
-"  settings                            ajakava ja punktide looja JSON-"
-"vormingus\n"
-"  scheduled                           loo, mida ajakava nõuab, ja korista "
-"siis\n"
-"  prune                               eemalda, mida ajakava enam alles ei "
-"hoia\n"
-"\n"
-"--device nimetab paigaldatud süsteemi ketta, live-süsteemist."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not list the disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not create a mount point under /run."
+msgstr "Haakepunkti loomine kausta /run ebaõnnestus."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -882,10 +912,6 @@ msgstr ""
 #, sh-printf-format
 msgid "%s is not a disk partition."
 msgstr "%s ei ole kettapartitsioon."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not create a mount point under /run."
-msgstr "Haakepunkti loomine kausta /run ebaõnnestus."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1235,6 +1261,10 @@ msgid "Settings saved."
 msgstr "Seaded salvestatud."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "other-system only finds, lists and restores another system."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--cached takes no other option."
 msgstr ""
 
@@ -1261,8 +1291,10 @@ msgid "%s is not the name of a restore point."
 msgstr "%s ei ole taastepunkti nimi."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "--device is for a root shell on a live system."
-msgstr "--device on mõeldud live-süsteemi juurkasutaja kesta jaoks."
+msgid ""
+"The disk of another system needs its own administrator password; use other-"
+"system."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "release-quotas is for the package, not for pkexec."
@@ -1272,6 +1304,10 @@ msgstr ""
 msgid "--device is only for list, size, sizes, browse, delete and restore."
 msgstr ""
 "--device sobib ainult käskudele list, size, sizes, browse, delete ja restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "systems finds the disks itself; it takes no --device."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name one restore point."
@@ -1318,6 +1354,14 @@ msgid ""
 msgstr ""
 "Taastepunktid kuuluvad kogu süsteemile, seega on vaja administraatori "
 "parooli."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restore another installed system"
+msgstr ""
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restoring a system on another disk needs an administrator password."
+msgstr ""
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"

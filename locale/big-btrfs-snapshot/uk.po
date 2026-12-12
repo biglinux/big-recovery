@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 19:58-0300\n"
+"POT-Creation-Date: 2026-12-11 19:29-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,6 +17,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : "
 "n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+#. TRANSLATORS: "BigLinux, on the KIOXIA disk (220.6 GB)".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(system)s, on the %(disk)s disk (%(size)s)"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Linux"
+msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Today"
@@ -218,6 +228,10 @@ msgid "Restore Points (Snapshots)"
 msgstr "Точки відновлення (знімки)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Choose another"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
 msgstr "Про програму"
 
@@ -257,6 +271,51 @@ msgid "Restore points are not available"
 msgstr "Точки відновлення недоступні"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Look again"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No installed system has restore points"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"None of the disks of this computer holds a system on btrfs with restore "
+"points. An encrypted disk shows its systems once it is unlocked."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Which installed system do you want to restore?"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The computer started from the USB drive, in live mode. Choose the system "
+"installed on the computer that should go back to an earlier moment."
+msgstr ""
+
+#. TRANSLATORS: "10 restore points · newest today, 16:00".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(count)s · newest %(when)s"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "%d точка відновлення"
+msgstr[1] "%d точки відновлення"
+msgstr[2] "%d точок відновлення"
+msgstr[3] "%d точка відновлення"
+
+#. TRANSLATORS: %s is the installed system's computer name.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Restore points of the installed system “%s”, not of this live system"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Available once the space is counted"
 msgstr ""
 
@@ -276,15 +335,6 @@ msgstr ""
 #, python-format
 msgid "%(points)s · %(size)s"
 msgstr "%(points)s · %(size)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%d restore point"
-msgid_plural "%d restore points"
-msgstr[0] "%d точка відновлення"
-msgstr[1] "%d точки відновлення"
-msgstr[2] "%d точок відновлення"
-msgstr[3] "%d точка відновлення"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -544,8 +594,13 @@ msgid "The files as they are now are kept in a restore point"
 msgstr "Поточний стан файлів збережеться в точці відновлення"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Go back"
-msgstr "Повернутися"
+msgid "Apply"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restart the computer and start it from its disk, without the live system."
+msgstr ""
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -830,6 +885,10 @@ msgid ""
 "Usage: big-btrfs-snapshot COMMAND\n"
 "\n"
 "  list [--json] [--device DEV]        the restore points\n"
+"  systems [--json]                    the installed systems with restore "
+"points\n"
+"                                      on the other btrfs disks of this "
+"computer\n"
 "  create [--comment TEXT]             take one now\n"
 "  delete NAME... [--device DEV]       remove these restore points\n"
 "  restore NAME [--home|--no-home] [--device DEV]\n"
@@ -864,48 +923,14 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
-"Використання: big-btrfs-snapshot КОМАНДА\n"
-"\n"
-"  list [--json] [--device DEV]        список точок відновлення\n"
-"  create [--comment ТЕКСТ]            створити точку зараз\n"
-"  delete НАЗВА... [--device DEV]      вилучити ці точки відновлення\n"
-"  restore НАЗВА [--home|--no-home] [--device DEV]\n"
-"                                      повернути систему до НАЗВА під час\n"
-"                                      наступного запуску, а /home із --home "
-"або\n"
-"                                      якщо НАЗВА його містить і параметр /"
-"home\n"
-"                                      цієї системи ввімкнено, у цих\n"
-"                                      налаштуваннях або в Timeshift\n"
-"  size НАЗВА [--json] [--device DEV]  місце на диску, яке звільнить "
-"вилучення\n"
-"                                      НАЗВА\n"
-"  sizes [--json] [--device DEV]       те саме для кожної точки відновлення, "
-"за\n"
-"                                      квотами\n"
-"  browse НАЗВА [--device DEV]         відкрити файли НАЗВА лише для "
-"читання;\n"
-"                                      виводить шлях\n"
-"  unbrowse                            закрити всі точки відновлення, "
-"відкриті\n"
-"                                      командою browse\n"
-"  set ВИД=yes|no ВИД-keep=N home=yes|no...\n"
-"                                      змінити розклад; ВИД: boot, hourly, "
-"daily,\n"
-"                                      weekly або monthly, або update для "
-"точки\n"
-"                                      відновлення, яку Pamac створює перед\n"
-"                                      кожним оновленням\n"
-"  settings                            розклад і хто створює точки, у "
-"форматі\n"
-"                                      JSON\n"
-"  scheduled                           створити те, що вимагає розклад, "
-"потім\n"
-"                                      вилучити зайві\n"
-"  prune                               вилучити те, що розклад більше не "
-"зберігає\n"
-"\n"
-"--device вказує диск встановленої системи під час роботи з live-системи."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not list the disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not create a mount point under /run."
+msgstr "Не вдалося створити точку монтування в /run."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -936,10 +961,6 @@ msgstr ""
 #, sh-printf-format
 msgid "%s is not a disk partition."
 msgstr "%s не є розділом диска."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not create a mount point under /run."
-msgstr "Не вдалося створити точку монтування в /run."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1298,6 +1319,10 @@ msgid "Settings saved."
 msgstr "Налаштування збережено."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "other-system only finds, lists and restores another system."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--cached takes no other option."
 msgstr ""
 
@@ -1324,8 +1349,10 @@ msgid "%s is not the name of a restore point."
 msgstr "%s не є назвою точки відновлення."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "--device is for a root shell on a live system."
-msgstr "--device призначено для оболонки root у live-системі."
+msgid ""
+"The disk of another system needs its own administrator password; use other-"
+"system."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "release-quotas is for the package, not for pkexec."
@@ -1335,6 +1362,10 @@ msgstr ""
 msgid "--device is only for list, size, sizes, browse, delete and restore."
 msgstr ""
 "--device використовується лише з list, size, sizes, browse, delete і restore."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "systems finds the disks itself; it takes no --device."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name one restore point."
@@ -1380,6 +1411,14 @@ msgid ""
 "needed."
 msgstr ""
 "Точки відновлення належать усій системі, тому потрібен пароль адміністратора."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restore another installed system"
+msgstr ""
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restoring a system on another disk needs an administrator password."
+msgstr ""
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"

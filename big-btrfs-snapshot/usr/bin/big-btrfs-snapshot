@@ -82,6 +82,8 @@ usage() {
 	say 'Usage: big-btrfs-snapshot COMMAND
 
   list [--json] [--device DEV]        the restore points
+  systems [--json]                    the installed systems with restore points
+                                      on the other btrfs disks of this computer
   create [--comment TEXT]             take one now
   delete NAME... [--device DEV]       remove these restore points
   restore NAME [--home|--no-home] [--device DEV]
@@ -102,6 +104,91 @@ usage() {
   prune                               remove what the schedule no longer keeps
 
 --device names the disk of an installed system, from a live system.'
+}
+
+# The time zone the installed system at $1 (its @) names, when it is one this
+# system has: the link is only read, never followed, and its name is checked.
+zone_of() {
+	local zone
+	zone=$(readlink "$1/etc/localtime") || return 1
+	zone=${zone##*/zoneinfo/}
+	[[ $zone =~ ^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$ && -f /usr/share/zoneinfo/$zone ]] || return 1
+	printf '%s\n' "$zone"
+}
+
+# Mounts a btrfs read-only at $2, without setuid or device files, and without
+# replaying the log a crash or a hibernation left, which would write. Programs
+# keep their execute bit, which the settings of the system there are read by.
+# A filesystem already mounted elsewhere refuses the rescue option, so it is
+# mounted without it.
+mount_read_only() {
+	mount -o ro,nosuid,nodev,rescue=nologreplay,subvolid=5 "$1" "$2" 2>/dev/null ||
+		mount -o ro,nosuid,nodev,subvolid=5 "$1" "$2"
+}
+
+# One line of JSON for each installed system on a btrfs disk other than the
+# running one that has restore points: what a live system offers to restore.
+# Each disk is read by a list --device of its own, so the checks that keep it
+# safe are the same.
+found_systems() {
+	local device fstype uuid running seen=' ' parent probe hostname name release restore_home points disk size zone
+	running=$(findmnt -no UUID /)
+	lsblk -rpno PATH,FSTYPE,UUID >/dev/null || fail 'Could not list the disks.'
+	while read -r device fstype uuid; do
+		# A btrfs on several disks lists each of them; it is one system.
+		[[ $fstype == btrfs && -n $uuid && $uuid != "$running" && $seen != *" $uuid "* ]] || continue
+		seen+="$uuid "
+		# The mount takes the btrfs root's mode; its 0700 parent keeps other
+		# accounts out while it is mounted, as in mount_top.
+		parent=$(mktemp -d /run/big-btrfs-snapshot.XXXXXX) || fail 'Could not create a mount point under /run.'
+		probe=$parent/top
+		trap 'umount "$probe" 2>/dev/null; rmdir "$probe" "$parent" 2>/dev/null' EXIT
+		hostname='' name='' restore_home=false points='' zone=''
+		mkdir "$probe" && mount_read_only "$device" "$probe" 2>/dev/null &&
+			[[ -d $probe/@ && ! -L $probe/@ && -d $probe/timeshift-btrfs/snapshots && ! -L $probe/timeshift-btrfs ]] &&
+			points=yes
+		if [[ -n $points ]]; then
+			# Only the file at the end of each path is checked not to be a
+			# link; what is read is one short line of text either way.
+			[[ -f $probe/@/etc/hostname && ! -L $probe/@/etc/hostname ]] &&
+				hostname=$(head -c 255 "$probe/@/etc/hostname" | head -n 1)
+			for release in "$probe/@/etc/os-release" "$probe/@/usr/lib/os-release"; do
+				[[ -f $release && ! -L $release ]] || continue
+				name=$(head -c 4096 "$release" | sed -n 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p')
+				break
+			done
+			home_option "$probe/@" && restore_home=true
+			# The zone the window shows its times in.
+			zone=$(zone_of "$probe/@") || zone=''
+		fi
+		umount "$probe" 2>/dev/null
+		rmdir "$probe" "$parent" 2>/dev/null
+		trap - EXIT
+		[[ -n $points ]] || continue
+		points=$("${BASH_SOURCE[0]}" list --json --device "$device") || continue
+		# A system with nothing to restore is not one to choose.
+		[[ $(jq length <<<"$points") -gt 0 ]] || continue
+		# The disk as a person knows it: its model and the partition's size.
+		disk=$(lsblk -sprno NAME,TYPE "$device" | awk '$2 == "disk" { print $1; exit }')
+		[[ -n $disk ]] && disk=$(lsblk -dno MODEL "$disk")
+		size=$(lsblk -bdno SIZE "$device")
+		jq -cn --arg device "$device" --arg uuid "$uuid" --arg hostname "$hostname" \
+			--arg name "$name" --arg disk "${disk%"${disk##*[![:space:]]}"}" --argjson size "${size:-0}" \
+			--arg zone "$zone" --argjson restore_home "$restore_home" --argjson points "$points" \
+			'{device: $device, uuid: $uuid, hostname: $hostname, name: $name, disk: $disk,
+			  size: $size, timezone: $zone, restore_home: $restore_home, points: $points}'
+	done < <(lsblk -rpno PATH,FSTYPE,UUID)
+}
+
+systems() {
+	local json=$1 found
+	found=$(found_systems) || exit 1
+	if [[ $json == yes ]]; then
+		jq -s . <<<"$found"
+		return
+	fi
+	# Free text from another disk: no terminal control sequence reaches the screen.
+	jq -r '"\(.device)  \(.hostname)  \(.name)  \(.points | length)" | gsub("[\u0000-\u001f\u007f]"; " ")' <<<"$found"
 }
 
 # Settings ---------------------------------------------------------------------
@@ -270,7 +357,7 @@ unmount_top() {
 # Without a device it is the running system's: the device / is mounted from,
 # never a UUID, which a cloned disk shares.
 mount_top() {
-	local device=$1 link
+	local device=$1 link zone
 	if [[ -z $device ]]; then
 		[[ $(findmnt -no FSTYPE /) == btrfs ]] ||
 			fail 'This system is not on btrfs, so it has no restore points of this kind.'
@@ -284,7 +371,12 @@ mount_top() {
 	trap unmount_top EXIT
 	top=$top_parent/top
 	mkdir "$top" || fail 'Could not create a mount point under /run.'
-	mount -o subvolid=5 "$device" "$top" || fail 'Could not mount %s.' "$device"
+	# Listing another system's disk writes nothing to it.
+	if [[ $command == list && -n $device ]]; then
+		mount_read_only "$device" "$top"
+	else
+		mount -o subvolid=5 "$device" "$top"
+	fi || fail 'Could not mount %s.' "$device"
 	fs_source=$device
 	if [[ ! -d $top/@ || -L $top/@ ]]; then
 		# Another layout has no schedule to keep; the timer is not a failure.
@@ -297,6 +389,11 @@ mount_top() {
 	# the raw list of mounts.
 	fs_device=$(findmnt -rno MAJ:MIN "$top")
 	[[ $fs_device == "$(findmnt -rno MAJ:MIN /)" ]] && running_system=yes
+	# Restore points are named and dated in the time zone of the system they
+	# belong to, not in a live system's.
+	if [[ $running_system == no ]] && zone=$(zone_of "$top/@"); then
+		export TZ=":$zone"
+	fi
 	snapshots=$top/timeshift-btrfs/snapshots
 	# Nothing here follows a link: on another system's disk a link could send a
 	# delete or a write anywhere.
@@ -1105,11 +1202,14 @@ list() {
 
 command=$1
 shift
-[[ $command == @(list|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse|set|settings|release-quotas) ]] || {
+[[ $command == @(list|systems|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse|set|settings|release-quotas) ]] || {
 	usage
 	[[ $command == @(-h|--help|help) ]]
 	exit
 }
+if [[ ${BIG_BTRFS_SNAPSHOT_OTHER_SYSTEM:-} == 1 && $command != @(systems|list|restore) ]]; then
+	fail 'other-system only finds, lists and restores another system.'
+fi
 # It reads only files every account can read, so the window asks for it
 # without a password.
 if [[ $command == settings ]]; then
@@ -1160,15 +1260,27 @@ while (($#)); do
 	esac
 	shift
 done
-# A live system runs this as root; through pkexec, the window never asks for
-# another disk, and polkit's kept answer must not reach one.
-[[ -n $device && -n ${PKEXEC_UID:-} ]] && fail '--device is for a root shell on a live system.'
+# Another system's disk is reached from a root shell, or through pkexec only by
+# other-system, whose polkit action asks for the password every time: the
+# answer polkit keeps for the usual action must not reach another disk.
+if [[ (-n $device || $command == systems) && -n ${PKEXEC_UID:-} && ${BIG_BTRFS_SNAPSHOT_OTHER_SYSTEM:-} != 1 ]]; then
+	fail 'The disk of another system needs its own administrator password; use other-system.'
+fi
+# other-system finds, lists and restores another system, nothing more.
+if [[ ${BIG_BTRFS_SNAPSHOT_OTHER_SYSTEM:-} == 1 && $command != systems && -z $device ]]; then
+	fail 'other-system only finds, lists and restores another system.'
+fi
 # Turning quotas off is the package's own step, not one the window asks for.
 [[ $command == release-quotas && -n ${PKEXEC_UID:-} ]] && fail 'release-quotas is for the package, not for pkexec.'
 # The schedule and its settings belong to the system they run on.
 [[ -n $device && $command == @(create|scheduled|prune|release-quotas) ]] &&
 	fail '--device is only for list, size, sizes, browse, delete and restore.'
 
+if [[ $command == systems ]]; then
+	[[ -z $device ]] || fail 'systems finds the disks itself; it takes no --device.'
+	systems "$json"
+	exit
+fi
 # The timer runs on every system the package is on; only btrfs has a schedule.
 [[ $command == @(scheduled|release-quotas) && -z $device && $(findmnt -no FSTYPE /) != btrfs ]] && exit 0
 if [[ $command == scheduled ]]; then

@@ -1,6 +1,7 @@
 """The restore points window. Everything it shows and does goes through
 big-btrfs-snapshot, run as root by pkexec except to read the schedule; this
-file only draws and asks."""
+file only draws and asks. Started from a live system, it restores the systems
+installed on the computer's disks instead."""
 
 import gettext
 import json
@@ -14,6 +15,9 @@ _ = gettext.gettext
 ngettext = gettext.ngettext
 
 CLI = "/usr/bin/big-btrfs-snapshot"
+# The tool for another installed system's disk, under a polkit action that asks
+# for the password every time.
+OTHER_SYSTEM = "/usr/lib/big-btrfs-snapshot/other-system"
 HERE = Path(__file__).parent
 ART = HERE.parent / "art"
 LEVELS = ("boot", "hourly", "daily", "weekly", "monthly")
@@ -22,12 +26,21 @@ BEFORE_RESTORING = "Before restoring '"
 
 
 def run(
-    args: list[str], done: Callable[[bool, str, str], None], as_root: bool = True
+    args: list[str],
+    done: Callable[[bool, str, str], None],
+    as_root: bool = True,
+    other_system: bool = False,
 ) -> None:
     """Runs big-btrfs-snapshot, as root unless told otherwise, and hands done
-    its success and output."""
+    its success and output; with other_system, for another system's disk."""
+    if other_system:
+        command = ["pkexec", OTHER_SYSTEM, *args]
+    elif as_root:
+        command = ["pkexec", CLI, *args]
+    else:
+        command = [CLI, *args]
     process = Gio.Subprocess.new(
-        ["pkexec", CLI, *args] if as_root else [CLI, *args],
+        command,
         Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
     )
 
@@ -110,6 +123,28 @@ def run_steps(
     process.wait_async(None, exited)
 
 
+def started_live() -> bool:
+    """Whether this is the live system: the ISO's boot loader names its
+    image on the kernel command line."""
+    return "misobasedir=" in Path("/proc/cmdline").read_text()
+
+
+def system_name(system: dict) -> str:
+    return system["hostname"] or system["name"] or system["device"]
+
+
+def disk_text(system: dict) -> str:
+    return (
+        # TRANSLATORS: "BigLinux, on the KIOXIA disk (220.6 GB)".
+        _("%(system)s, on the %(disk)s disk (%(size)s)")
+        % {
+            "system": system["name"] or _("Linux"),
+            "disk": system["disk"] or system["device"],
+            "size": GLib.format_size(system["size"]),
+        }
+    )
+
+
 def free_space() -> int:
     """The free space of the running system's disk."""
     info = Gio.File.new_for_path("/").query_filesystem_info("filesystem::free", None)
@@ -172,12 +207,27 @@ def note(text: str) -> Gtk.Box:
     return card
 
 
-def local(created: int) -> GLib.DateTime:
-    return GLib.DateTime.new_from_unix_local(created)
+# The time zone the restore points are shown in: this system's, or from a live
+# system the installed system's, so the times are the ones its person saw.
+zone = GLib.TimeZone.new_local()
+
+
+def local(created: int, where: GLib.TimeZone | None = None) -> GLib.DateTime:
+    return GLib.DateTime.new_from_unix_utc(created).to_timezone(where or zone)
+
+
+def system_zone(system: dict) -> GLib.TimeZone:
+    """The installed system's own time zone, else this one's."""
+    if system["timezone"]:
+        try:
+            return GLib.TimeZone.new_identifier(system["timezone"])
+        except TypeError:
+            pass  # GLib knows no zone of that name: this system's stands in
+    return GLib.TimeZone.new_local()
 
 
 def day_title(moment: GLib.DateTime) -> str:
-    today = GLib.DateTime.new_now_local()
+    today = GLib.DateTime.new_now(moment.get_timezone())
     days = (
         today.get_ymd() != moment.get_ymd(),
         today.add_days(-1).get_ymd() != moment.get_ymd(),
@@ -192,7 +242,7 @@ def day_title(moment: GLib.DateTime) -> str:
 
 def when(moment: GLib.DateTime) -> str:
     """The moment as a person says it: today or yesterday with the time, else the date."""
-    today = GLib.DateTime.new_now_local()
+    today = GLib.DateTime.new_now(moment.get_timezone())
     if today.get_ymd() == moment.get_ymd():
         # TRANSLATORS: %s is a time of day.
         return _("today, %s") % moment.format("%H:%M")
@@ -286,9 +336,7 @@ def detail(point: dict, kind_id: str) -> str:
         return " · ".join(parts)
     if kind_id == "before":
         restored = point["comment"].removeprefix(BEFORE_RESTORING).rstrip("'")
-        moment = GLib.DateTime.new_from_iso8601(
-            restored.replace(" ", "T"), GLib.TimeZone.new_local()
-        )
+        moment = GLib.DateTime.new_from_iso8601(restored.replace(" ", "T"), zone)
         # TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
         return _("Undoes going back to %s") % (
             date_time(moment) if moment else restored
@@ -430,8 +478,20 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         # Settings changed on the settings page, saved when it closes.
         self.changes: dict[str, str] = {}
         self.browsed = False
-        self.toasts = Adw.ToastOverlay()
-        self.view = Adw.ToolbarView(content=self.toasts)
+        # The installed system chosen from a live system; None for this one.
+        self.system: dict | None = None
+        self.toasts = Adw.ToastOverlay(vexpand=True)
+        # From a live system: whose restore points these are, never this one's.
+        # Above the page rather than among the top bars, which a theme may
+        # paint as the header bar: this one stays the warning color.
+        self.system_banner = Adw.Banner(
+            button_label=_("Choose another"), css_classes=["warning"]
+        )
+        self.system_banner.connect("button-clicked", lambda *_: self.find_systems())
+        page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        page.append(self.system_banner)
+        page.append(self.toasts)
+        self.view = Adw.ToolbarView(content=page)
         header = Adw.HeaderBar()
         menu = Gio.Menu()
         menu.append(_("About"), "win.about")
@@ -515,6 +575,10 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         )
 
     def reload(self) -> None:
+        if started_live():
+            self.find_systems()
+            return
+
         # A settings file that cannot be read must not keep a person from the
         # restore points themselves.
         def read(ok: bool, out: str, err: str) -> None:
@@ -525,13 +589,172 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         run(["settings"], read, as_root=False)
 
     def not_available(self, err: str) -> None:
-        self.toasts.set_child(
-            Adw.StatusPage(
-                icon_name="dialog-warning-symbolic",
-                title=_("Restore points are not available"),
-                description=err,
+        page = Adw.StatusPage(
+            icon_name="dialog-warning-symbolic",
+            title=_("Restore points are not available"),
+            description=err,
+        )
+        if started_live():
+            page.set_child(self.try_again_button())
+        self.toasts.set_child(page)
+
+    def try_again_button(self) -> Gtk.Widget:
+        """Back to the systems on the disks: from the live system a refused
+        password or a disk unlocked since is answered by looking again."""
+        button = Gtk.Button(
+            label=_("Look again"),
+            css_classes=["pill", "suggested-action"],
+            halign=Gtk.Align.CENTER,
+        )
+        button.connect("clicked", lambda *_: self.find_systems())
+        return button
+
+    def find_systems(self) -> None:
+        """From a live system: the systems installed on the disks, to choose
+        the one to restore."""
+        self.system = None
+        self.system_banner.set_revealed(False)
+        self.show_loading()
+
+        def found(ok: bool, out: str, err: str) -> None:
+            if not ok:
+                self.not_available(err)
+                return
+            systems = json.loads(out)
+            if not systems:
+                self.toasts.set_child(
+                    Adw.StatusPage(
+                        icon_name="drive-harddisk-symbolic",
+                        title=_("No installed system has restore points"),
+                        description=_(
+                            "None of the disks of this computer holds a system "
+                            "on btrfs with restore points. An encrypted disk "
+                            "shows its systems once it is unlocked."
+                        ),
+                        child=self.try_again_button(),
+                    )
+                )
+                return
+            self.choose_system(systems)
+
+        run(["systems", "--json"], found, other_system=True)
+
+    def choose_system(self, systems: list[dict]) -> None:
+        column = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=14,
+            margin_top=28,
+            margin_bottom=28,
+            margin_start=24,
+            margin_end=24,
+        )
+        column.append(
+            label(
+                _("Which installed system do you want to restore?"),
+                "hero-title",
+                xalign=0.5,
+                justify=Gtk.Justification.CENTER,
             )
         )
+        column.append(
+            label(
+                _(
+                    "The computer started from the USB drive, in live mode. Choose "
+                    "the system installed on the computer that should go back to an "
+                    "earlier moment."
+                ),
+                "help-lead",
+                xalign=0.5,
+                justify=Gtk.Justification.CENTER,
+                margin_bottom=8,
+            )
+        )
+        for system in systems:
+            column.append(self.system_card(system))
+        self.toasts.set_child(
+            Gtk.ScrolledWindow(
+                hscrollbar_policy=Gtk.PolicyType.NEVER,
+                child=Adw.Clamp(maximum_size=680, child=column),
+            )
+        )
+
+    def system_card(self, system: dict) -> Gtk.Widget:
+        """One installed system, in words a person recognizes: the computer's
+        name, the disk it is on and its newest restore point."""
+        count = len(system["points"])
+        newest = local(
+            max(point["created"] for point in system["points"]), system_zone(system)
+        )
+        card = Gtk.Box(spacing=18)
+        card.append(art("hero.svg", 64))
+        texts = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=4,
+            hexpand=True,
+            valign=Gtk.Align.CENTER,
+        )
+        # Text from another disk, so plain text, never markup.
+        texts.append(label(system_name(system), "system-name", use_markup=False))
+        texts.append(label(disk_text(system), "system-text", use_markup=False))
+        texts.append(
+            label(
+                # TRANSLATORS: "10 restore points · newest today, 16:00".
+                _("%(count)s · newest %(when)s")
+                % {
+                    "count": ngettext("%d restore point", "%d restore points", count)
+                    % count,
+                    "when": when(newest),
+                },
+                "system-text",
+            )
+        )
+        card.append(texts)
+        card.append(
+            Gtk.Image(
+                icon_name="go-next-symbolic",
+                accessible_role=Gtk.AccessibleRole.PRESENTATION,
+            )
+        )
+        button = Gtk.Button(child=card, css_classes=["system-card"])
+        button.update_property(
+            [Gtk.AccessibleProperty.LABEL],
+            [
+                " ".join(
+                    child.get_label()
+                    for child in (
+                        texts.get_first_child(),
+                        texts.get_first_child().get_next_sibling(),
+                        texts.get_last_child(),
+                    )
+                )
+            ],
+        )
+        button.connect("clicked", lambda *_: self.open_system(system))
+        return button
+
+    def open_system(self, system: dict) -> None:
+        global zone
+        self.system = system
+        zone = system_zone(system)
+        # The installed system's own /home option starts the restore's switch.
+        self.settings = {"restore_home": system["restore_home"]}
+        self.settings_error = ""
+        self.system_banner.set_title(
+            # TRANSLATORS: %s is the installed system's computer name.
+            _("Restore points of the installed system “%s”, not of this live system")
+            % GLib.markup_escape_text(system_name(system))
+        )
+        self.system_banner.set_revealed(True)
+        self.show_points(system["points"])
+
+    def show_points(self, points: list[dict]) -> None:
+        self.points = points
+        self.sizes = {}
+        self.with_older = {}
+        self.together = None
+        self.stale = False
+        self.others_quotas = False
+        self.build()
 
     def read_points(self, pamac: dict | None) -> None:
         self.pamac = pamac
@@ -540,13 +763,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             if not ok:
                 self.not_available(err)
                 return
-            self.points = json.loads(out)
-            self.sizes = {}
-            self.with_older = {}
-            self.together = None
-            self.stale = False
-            self.others_quotas = False
-            self.build()
+            self.show_points(json.loads(out))
             if self.counting:
                 self.show_counting()
             elif self.points:
@@ -737,6 +954,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 css_classes=["pill"],
                 valign=Gtk.Align.CENTER,
                 sensitive=False,
+                # Another system frees its space from itself.
+                visible=self.system is None,
             )
             self.free_button.connect("clicked", lambda *_: self.free_space_dialog())
             heading.append(self.free_button)
@@ -778,21 +997,36 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         summary = Gtk.Box(spacing=8, css_classes=["hero-sub"])
         summary.append(
             Gtk.Image(
-                icon_name="emblem-synchronizing-symbolic",
+                icon_name="emblem-synchronizing-symbolic"
+                if self.system is None
+                else "drive-harddisk-symbolic",
                 accessible_role=Gtk.AccessibleRole.PRESENTATION,
             )
         )
         summary.append(label(self.schedule_text(), hexpand=True))
         texts.append(summary)
         buttons = Gtk.Box(spacing=10, margin_top=6, homogeneous=True)
+        if self.system is None:
+            actions = (
+                (
+                    "list-add-symbolic",
+                    _("Create now"),
+                    ["pill", "suggested-action"],
+                    self.create_dialog,
+                ),
+                (
+                    "emblem-system-symbolic",
+                    _("Configure"),
+                    ["pill"],
+                    self.settings_page,
+                ),
+            )
+        else:
+            # Restore points are taken and scheduled by the installed system;
+            # the banner above changes which one.
+            actions = ()
         for icon, text, css, action in (
-            (
-                "list-add-symbolic",
-                _("Create now"),
-                ["pill", "suggested-action"],
-                self.create_dialog,
-            ),
-            ("emblem-system-symbolic", _("Configure"), ["pill"], self.settings_page),
+            *actions,
             ("help-about-symbolic", _("How it works"), ["pill"], self.explain_page),
         ):
             button = Gtk.Button(
@@ -805,7 +1039,10 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         return box
 
     def schedule_text(self) -> str:
-        """What makes restore points by itself, in one sentence."""
+        """What makes restore points by itself, in one sentence; for another
+        system, which one it is."""
+        if self.system is not None:
+            return disk_text(self.system)
         if not self.settings:
             return self.settings_error
         enabled = self.settings["enabled"]
@@ -1087,7 +1324,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         )
         files.update_property([Gtk.AccessibleProperty.LABEL], [_("See files")])
         files.connect("clicked", lambda *_: self.browse(point))
-        card.append(files)
+        if self.system is None:
+            card.append(files)
         remove = Gtk.Button(
             icon_name="user-trash-symbolic",
             css_classes=["flat", "circular", "remove"],
@@ -1097,7 +1335,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         )
         remove.update_property([Gtk.AccessibleProperty.LABEL], [_("Remove")])
         remove.connect("clicked", lambda *_: self.delete_dialog(point, moment))
-        card.append(remove)
+        if self.system is None:
+            card.append(remove)
         self.size_labels[point["name"]] = (
             size,
             waiting,
@@ -1241,7 +1480,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         buttons = Gtk.Box(spacing=12, homogeneous=True, margin_top=8)
         cancel = Gtk.Button(label=_("Cancel"), css_classes=["pill"])
         cancel.connect("clicked", lambda *_: dialog.close())
-        go = Gtk.Button(label=_("Go back"), css_classes=["pill", "suggested-action"])
+        go = Gtk.Button(label=_("Apply"), css_classes=["pill", "suggested-action"])
         buttons.append(cancel)
         buttons.append(go)
         body.append(buttons)
@@ -1270,18 +1509,40 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 )
                 if not ok:
                     self.fail(notes)
-                elif notes:
+                    # Another system's points are read with a password again;
+                    # a refused or failed restore changed nothing to read.
+                    if self.system is None:
+                        self.reload()
+                    return
+                if self.system is not None:
+                    # Nothing on this live system shows that it is pending.
+                    notes = "\n\n".join(
+                        [
+                            _(
+                                "Restart the computer and start it from its disk, "
+                                "without the live system."
+                            ),
+                            *([notes] if notes else []),
+                        ]
+                    )
+                if notes:
                     left = Adw.AlertDialog(
                         heading=_("Restart to use the restored system."), body=notes
                     )
                     left.add_response("close", _("Close"))
                     left.present(self)
-                self.reload()
+                if self.system is None:
+                    self.reload()
 
             home_option = []
             if point["home"]:
                 home_option = ["--home" if home.get_active() else "--no-home"]
-            run(["restore", point["name"], *home_option], restored)
+            device = [] if self.system is None else ["--device", self.system["device"]]
+            run(
+                ["restore", point["name"], *home_option, *device],
+                restored,
+                other_system=self.system is not None,
+            )
 
         go.connect("clicked", start)
         view.set_content(

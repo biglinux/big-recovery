@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 19:58-0300\n"
+"POT-Creation-Date: 2026-12-11 19:29-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#. TRANSLATORS: "BigLinux, on the KIOXIA disk (220.6 GB)".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(system)s, on the %(disk)s disk (%(size)s)"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Linux"
+msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Today"
@@ -178,6 +188,10 @@ msgid "Restore Points (Snapshots)"
 msgstr "복원 지점(스냅샷)"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Choose another"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "About"
 msgstr "정보"
 
@@ -217,6 +231,48 @@ msgid "Restore points are not available"
 msgstr "복원 지점을 사용할 수 없습니다"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Look again"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "No installed system has restore points"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"None of the disks of this computer holds a system on btrfs with restore "
+"points. An encrypted disk shows its systems once it is unlocked."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Which installed system do you want to restore?"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The computer started from the USB drive, in live mode. Choose the system "
+"installed on the computer that should go back to an earlier moment."
+msgstr ""
+
+#. TRANSLATORS: "10 restore points · newest today, 16:00".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%(count)s · newest %(when)s"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "복원 지점 %d개"
+
+#. TRANSLATORS: %s is the installed system's computer name.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "Restore points of the installed system “%s”, not of this live system"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Available once the space is counted"
 msgstr ""
 
@@ -236,12 +292,6 @@ msgstr ""
 #, python-format
 msgid "%(points)s · %(size)s"
 msgstr "%(points)s · %(size)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%d restore point"
-msgid_plural "%d restore points"
-msgstr[0] "복원 지점 %d개"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restart to use the restored system."
@@ -495,8 +545,13 @@ msgid "The files as they are now are kept in a restore point"
 msgstr "현재 상태의 파일은 복원 지점에 보관됩니다"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Go back"
-msgstr "되돌리기"
+msgid "Apply"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Restart the computer and start it from its disk, without the live system."
+msgstr ""
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -760,6 +815,10 @@ msgid ""
 "Usage: big-btrfs-snapshot COMMAND\n"
 "\n"
 "  list [--json] [--device DEV]        the restore points\n"
+"  systems [--json]                    the installed systems with restore "
+"points\n"
+"                                      on the other btrfs disks of this "
+"computer\n"
 "  create [--comment TEXT]             take one now\n"
 "  delete NAME... [--device DEV]       remove these restore points\n"
 "  restore NAME [--home|--no-home] [--device DEV]\n"
@@ -794,35 +853,14 @@ msgid ""
 "\n"
 "--device names the disk of an installed system, from a live system."
 msgstr ""
-"사용법: big-btrfs-snapshot 명령\n"
-"\n"
-"  list [--json] [--device DEV]        복원 지점 목록\n"
-"  create [--comment 텍스트]           지금 하나 만들기\n"
-"  delete 이름... [--device DEV]       지정한 복원 지점 제거\n"
-"  restore 이름 [--home|--no-home] [--device DEV]\n"
-"                                      다음 시작 때 시스템을 이름 시점으로\n"
-"                                      되돌림. --home을 주거나, 이름에 /home"
-"이\n"
-"                                      있고 그 시스템의 /home 옵션이 이 설정\n"
-"                                      또는 Timeshift에서 켜져 있으면 /home"
-"도\n"
-"                                      되돌림\n"
-"  size 이름 [--json] [--device DEV]   이름을 제거하면 확보되는 디스크 공간\n"
-"  sizes [--json] [--device DEV]       모든 복원 지점의 같은 값, 쿼터 기준\n"
-"  browse 이름 [--device DEV]          이름의 파일을 읽기 전용으로 열고\n"
-"                                      위치를 출력\n"
-"  unbrowse                            browse로 연 복원 지점을 모두 닫기\n"
-"  set 종류=yes|no 종류-keep=N home=yes|no...\n"
-"                                      일정 변경. 종류는 boot, hourly, "
-"daily,\n"
-"                                      weekly, monthly 또는 Pamac이 업데이트\n"
-"                                      전마다 만드는 복원 지점인 update\n"
-"  settings                            일정과 만드는 주체를 JSON으로 출력\n"
-"  scheduled                           일정에 따라 만든 뒤 오래된 것 정리\n"
-"  prune                               일정에서 더 이상 보관하지 않는 것 제"
-"거\n"
-"\n"
-"--device는 라이브 시스템에서 설치된 시스템의 디스크를 지정합니다."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not list the disks."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not create a mount point under /run."
+msgstr "/run 아래에 마운트 지점을 만들지 못했습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -852,10 +890,6 @@ msgstr "이 시스템은 btrfs가 아니므로 이런 종류의 복원 지점이
 #, sh-printf-format
 msgid "%s is not a disk partition."
 msgstr "%s은(는) 디스크 파티션이 아닙니다."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not create a mount point under /run."
-msgstr "/run 아래에 마운트 지점을 만들지 못했습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1206,6 +1240,10 @@ msgid "Settings saved."
 msgstr "설정을 저장했습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "other-system only finds, lists and restores another system."
+msgstr ""
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "--cached takes no other option."
 msgstr ""
 
@@ -1232,8 +1270,10 @@ msgid "%s is not the name of a restore point."
 msgstr "%s은(는) 복원 지점의 이름이 아닙니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "--device is for a root shell on a live system."
-msgstr "--device는 라이브 시스템의 root 셸에서 사용하는 옵션입니다."
+msgid ""
+"The disk of another system needs its own administrator password; use other-"
+"system."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "release-quotas is for the package, not for pkexec."
@@ -1244,6 +1284,10 @@ msgid "--device is only for list, size, sizes, browse, delete and restore."
 msgstr ""
 "--device는 list, size, sizes, browse, delete, restore에서만 사용할 수 있습니"
 "다."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "systems finds the disks itself; it takes no --device."
+msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Name one restore point."
@@ -1288,6 +1332,14 @@ msgid ""
 "Restore points belong to the whole system, so an administrator password is "
 "needed."
 msgstr "복원 지점은 시스템 전체에 속하므로 관리자 비밀번호가 필요합니다."
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restore another installed system"
+msgstr ""
+
+#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+msgid "Restoring a system on another disk needs an administrator password."
+msgstr ""
 
 #: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"
