@@ -106,6 +106,16 @@ usage() {
 --device names the disk of an installed system, from a live system.'
 }
 
+# The time zone the installed system at $1 (its @) names, when it is one this
+# system has: the link is only read, never followed, and its name is checked.
+zone_of() {
+	local zone
+	zone=$(readlink "$1/etc/localtime") || return 1
+	zone=${zone##*/zoneinfo/}
+	[[ $zone =~ ^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$ && -f /usr/share/zoneinfo/$zone ]] || return 1
+	printf '%s\n' "$zone"
+}
+
 # Mounts a btrfs read-only at $2, without setuid or device files, and without
 # replaying the log a crash or a hibernation left, which would write. Programs
 # keep their execute bit, which the settings of the system there are read by.
@@ -148,9 +158,8 @@ found_systems() {
 				break
 			done
 			home_option "$probe/@" && restore_home=true
-			# The zone's name, which the window shows its times in.
-			zone=$(readlink "$probe/@/etc/localtime")
-			[[ $zone == */zoneinfo/* ]] && zone=${zone##*/zoneinfo/} || zone=''
+			# The zone the window shows its times in.
+			zone=$(zone_of "$probe/@") || zone=''
 		fi
 		umount "$probe" 2>/dev/null
 		rmdir "$probe" "$parent" 2>/dev/null
@@ -160,7 +169,8 @@ found_systems() {
 		# A system with nothing to restore is not one to choose.
 		[[ $(jq length <<<"$points") -gt 0 ]] || continue
 		# The disk as a person knows it: its model and the partition's size.
-		disk=$(lsblk -dno MODEL "/dev/$(lsblk -no PKNAME "$device" | head -n 1)" 2>/dev/null | head -n 1)
+		disk=$(lsblk -sprno NAME,TYPE "$device" | awk '$2 == "disk" { print $1; exit }')
+		[[ -n $disk ]] && disk=$(lsblk -dno MODEL "$disk")
 		size=$(lsblk -bdno SIZE "$device")
 		jq -cn --arg device "$device" --arg uuid "$uuid" --arg hostname "$hostname" \
 			--arg name "$name" --arg disk "${disk%"${disk##*[![:space:]]}"}" --argjson size "${size:-0}" \
@@ -347,7 +357,7 @@ unmount_top() {
 # Without a device it is the running system's: the device / is mounted from,
 # never a UUID, which a cloned disk shares.
 mount_top() {
-	local device=$1 link
+	local device=$1 link zone
 	if [[ -z $device ]]; then
 		[[ $(findmnt -no FSTYPE /) == btrfs ]] ||
 			fail 'This system is not on btrfs, so it has no restore points of this kind.'
@@ -381,7 +391,9 @@ mount_top() {
 	[[ $fs_device == "$(findmnt -rno MAJ:MIN /)" ]] && running_system=yes
 	# Restore points are named and dated in the time zone of the system they
 	# belong to, not in a live system's.
-	[[ $running_system == no && -e $top/@/etc/localtime ]] && export TZ=":$top/@/etc/localtime"
+	if [[ $running_system == no ]] && zone=$(zone_of "$top/@"); then
+		export TZ=":$zone"
+	fi
 	snapshots=$top/timeshift-btrfs/snapshots
 	# Nothing here follows a link: on another system's disk a link could send a
 	# delete or a write anywhere.

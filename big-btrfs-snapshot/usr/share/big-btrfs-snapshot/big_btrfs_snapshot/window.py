@@ -218,8 +218,12 @@ def local(created: int, where: GLib.TimeZone | None = None) -> GLib.DateTime:
 
 def system_zone(system: dict) -> GLib.TimeZone:
     """The installed system's own time zone, else this one's."""
-    named = system["timezone"] and GLib.TimeZone.new_identifier(system["timezone"])
-    return named or GLib.TimeZone.new_local()
+    if system["timezone"]:
+        try:
+            return GLib.TimeZone.new_identifier(system["timezone"])
+        except TypeError:
+            pass  # GLib knows no zone of that name: this system's stands in
+    return GLib.TimeZone.new_local()
 
 
 def day_title(moment: GLib.DateTime) -> str:
