@@ -1,0 +1,297 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-free-space\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 22:08-0300\n"
+"PO-Revision-Date: 2026-11-28 19:06-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "Free Up Space"
+msgstr "Απελευθέρωση χώρου"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Program installation copies"
+msgstr "Αντίγραφα εγκατάστασης προγραμμάτων"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old versions kept after updates. They can be downloaded again."
+msgstr ""
+"Παλιές εκδόσεις που κρατήθηκαν μετά τις ενημερώσεις. Μπορούν να ληφθούν ξανά."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Programs' temporary files"
+msgstr "Προσωρινά αρχεία προγραμμάτων"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Created by programs and created again when needed."
+msgstr ""
+"Δημιουργούνται από τα προγράμματα και ξαναδημιουργούνται όταν χρειαστεί."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old system records"
+msgstr "Παλιές καταγραφές συστήματος"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Technical notes older than 7 days."
+msgstr "Τεχνικές σημειώσεις παλαιότερες των 7 ημερών."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "About"
+msgstr "Σχετικά"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Main menu"
+msgstr "Κύριο μενού"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Disk usage"
+msgstr "Χρήση δίσκου"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Measuring…"
+msgstr "Μέτρηση…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "See what will be removed"
+msgstr "Δείτε τι θα αφαιρεθεί"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "See what takes the disk"
+msgstr "Δείτε τι καταλαμβάνει τον δίσκο"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Review before deleting"
+msgstr "Ελέγξτε πριν από τη διαγραφή"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old restore points"
+msgstr "Παλιά σημεία επαναφοράς"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Choose which to remove in Restore Points"
+msgstr "Επιλέξτε ποια θα αφαιρεθούν στα Σημεία επαναφοράς"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Trash"
+msgstr "Απορρίμματα"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%(free)s free of %(total)s. Measuring the rest…"
+msgstr "Ελεύθερα %(free)s από %(total)s. Μέτρηση των υπολοίπων…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"%(free)s free of %(total)s. Your files: %(files)s. Temporary files: "
+"%(cache)s. Trash: %(trash)s. System and programs: %(system)s."
+msgstr ""
+"Ελεύθερα %(free)s από %(total)s. Τα αρχεία σας: %(files)s. Προσωρινά αρχεία: "
+"%(cache)s. Απορρίμματα: %(trash)s. Σύστημα και προγράμματα: %(system)s."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"%(free)s free of %(total)s. System and programs: %(system)s. Your files are "
+"on another disk."
+msgstr ""
+"Ελεύθερα %(free)s από %(total)s. Σύστημα και προγράμματα: %(system)s. Τα "
+"αρχεία σας βρίσκονται σε άλλο δίσκο."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "free of %s"
+msgstr "ελεύθερα από %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "The disk is almost full. Photos, documents and conversations stay."
+msgstr ""
+"Ο δίσκος είναι σχεδόν γεμάτος. Οι φωτογραφίες, τα έγγραφα και οι συνομιλίες "
+"μένουν."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid ""
+"Installation copies, temporary files and old records. Photos, documents and "
+"conversations stay."
+msgstr ""
+"Αντίγραφα εγκατάστασης, προσωρινά αρχεία και παλιές καταγραφές. Οι "
+"φωτογραφίες, τα έγγραφα και οι συνομιλίες μένουν."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Measuring what can go…"
+msgstr "Μέτρηση όσων μπορούν να αφαιρεθούν…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Also the trash of other drives"
+msgstr "Και τα απορρίμματα άλλων δίσκων"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "You can free up to %s"
+msgstr "Μπορείτε να απελευθερώσετε έως %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Nothing to remove now"
+msgstr "Δεν υπάρχει τίποτα για αφαίρεση τώρα"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "The trash is empty"
+msgstr "Τα απορρίμματα είναι άδεια"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Free up to %s"
+msgstr "Απελευθέρωση έως %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Free space"
+msgstr "Απελευθέρωση χώρου"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Photos, documents and conversations are not in this cleanup."
+msgstr ""
+"Οι φωτογραφίες, τα έγγραφα και οι συνομιλίες δεν περιλαμβάνονται σε αυτόν "
+"τον καθαρισμό."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "What will be removed"
+msgstr "Τι θα αφαιρεθεί"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Free up to %s?"
+msgstr "Απελευθέρωση έως %s;"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid ""
+"Photos, documents, conversations and installed programs stay. This cannot be "
+"undone; programs create again what they need."
+msgstr ""
+"Οι φωτογραφίες, τα έγγραφα, οι συνομιλίες και τα εγκατεστημένα προγράμματα "
+"μένουν. Αυτό δεν μπορεί να αναιρεθεί· τα προγράμματα ξαναδημιουργούν ό,τι "
+"χρειάζονται."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Empty the trash?"
+msgstr "Άδειασμα των απορριμμάτων;"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"Deletes %s of files in the trash, also on other drives. This cannot be "
+"undone."
+msgstr ""
+"Διαγράφει αρχεία συνολικού μεγέθους %s από τα απορρίμματα, και σε άλλους "
+"δίσκους. Αυτό δεν μπορεί να αναιρεθεί."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Open Trash"
+msgstr "Άνοιγμα απορριμμάτων"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Empty Trash"
+msgstr "Άδειασμα απορριμμάτων"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Freeing space…"
+msgstr "Απελευθέρωση χώρου…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "This needs the password of an administrator of this computer."
+msgstr "Χρειάζεται ο κωδικός ενός διαχειριστή αυτού του υπολογιστή."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Freed %s"
+msgstr "Απελευθερώθηκαν %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Now there is %(free)s free of %(total)s."
+msgstr "Τώρα υπάρχουν ελεύθερα %(free)s από %(total)s."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Home folder"
+msgstr "Προσωπικός φάκελος"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "This folder is empty."
+msgstr "Αυτός ο φάκελος είναι άδειος."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Shows where the space is; you decide what to do by opening the folder."
+msgstr ""
+"Δείχνει τι καταλαμβάνει τον χώρο· εσείς αποφασίζετε τι θα κάνετε, ανοίγοντας "
+"τον φάκελο."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%s in total"
+msgstr "Σύνολο %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%(count)d more item, %(size)s together"
+msgid_plural "%(count)d more items, %(size)s together"
+msgstr[0] "Ακόμη %(count)d στοιχείο, συνολικά %(size)s"
+msgstr[1] "Ακόμη %(count)d στοιχεία, συνολικά %(size)s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "What takes the disk"
+msgstr "Τι καταλαμβάνει τον δίσκο"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Open in file manager"
+msgstr "Άνοιγμα στη διαχείριση αρχείων"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Share of the folder"
+msgstr "Ποσοστό του φακέλου"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Back"
+msgstr "Πίσω"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "It did not work"
+msgstr "Δεν πέτυχε"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Close"
+msgstr "Κλείσιμο"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "See what takes the disk and remove what programs create again"
+msgstr ""
+"Δείτε τι καταλαμβάνει τον δίσκο και αφαιρέστε ό,τι ξαναδημιουργούν τα "
+"προγράμματα"
+
+#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+msgid "Free up space on the system"
+msgstr "Απελευθέρωση χώρου στο σύστημα"
+
+#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+msgid ""
+"Program installation copies and system records belong to the whole system, "
+"so an administrator password is needed."
+msgstr ""
+"Τα αντίγραφα εγκατάστασης προγραμμάτων και οι καταγραφές συστήματος αφορούν "
+"όλο το σύστημα, γι' αυτό χρειάζεται ο κωδικός ενός διαχειριστή."
+
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "disk;space;storage;clean;cache;trash;"
+msgstr "δίσκος;χώρος;αποθήκευση;καθαρισμός;προσωρινή μνήμη;απορρίμματα;"

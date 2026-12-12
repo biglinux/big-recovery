@@ -1,0 +1,290 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-free-space\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 22:08-0300\n"
+"PO-Revision-Date: 2026-11-28 19:06-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "Free Up Space"
+msgstr "Oslobodi prostor"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Program installation copies"
+msgstr "Instalacijske kopije programa"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old versions kept after updates. They can be downloaded again."
+msgstr "Stare inačice zadržane nakon ažuriranja. Mogu se ponovno preuzeti."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Programs' temporary files"
+msgstr "Privremene datoteke programa"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Created by programs and created again when needed."
+msgstr "Stvaraju ih programi i ponovno ih stvaraju kad zatrebaju."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old system records"
+msgstr "Stari zapisi sustava"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Technical notes older than 7 days."
+msgstr "Tehničke bilješke starije od 7 dana."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "About"
+msgstr "O programu"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Main menu"
+msgstr "Glavni izbornik"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Disk usage"
+msgstr "Zauzeće diska"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Measuring…"
+msgstr "Mjerenje…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "See what will be removed"
+msgstr "Pogledaj što će biti uklonjeno"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "See what takes the disk"
+msgstr "Pogledaj što zauzima disk"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Review before deleting"
+msgstr "Provjerite prije brisanja"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Old restore points"
+msgstr "Stare točke vraćanja"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Choose which to remove in Restore Points"
+msgstr "Odaberite koje ukloniti u programu Točke vraćanja"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Trash"
+msgstr "Smeće"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%(free)s free of %(total)s. Measuring the rest…"
+msgstr "Slobodno %(free)s od %(total)s. Mjerenje ostatka…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"%(free)s free of %(total)s. Your files: %(files)s. Temporary files: "
+"%(cache)s. Trash: %(trash)s. System and programs: %(system)s."
+msgstr ""
+"Slobodno %(free)s od %(total)s. Vaše datoteke: %(files)s. Privremene "
+"datoteke: %(cache)s. Smeće: %(trash)s. Sustav i programi: %(system)s."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"%(free)s free of %(total)s. System and programs: %(system)s. Your files are "
+"on another disk."
+msgstr ""
+"Slobodno %(free)s od %(total)s. Sustav i programi: %(system)s. Vaše datoteke "
+"su na drugom disku."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "free of %s"
+msgstr "slobodno od %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "The disk is almost full. Photos, documents and conversations stay."
+msgstr "Disk je gotovo pun. Fotografije, dokumenti i razgovori ostaju."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid ""
+"Installation copies, temporary files and old records. Photos, documents and "
+"conversations stay."
+msgstr ""
+"Instalacijske kopije, privremene datoteke i stari zapisi. Fotografije, "
+"dokumenti i razgovori ostaju."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Measuring what can go…"
+msgstr "Mjerenje onoga što se može ukloniti…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Also the trash of other drives"
+msgstr "Uključujući smeće na drugim diskovima"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "You can free up to %s"
+msgstr "Možete osloboditi do %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Nothing to remove now"
+msgstr "Trenutno nema ništa za uklanjanje"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "The trash is empty"
+msgstr "Smeće je prazno"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Free up to %s"
+msgstr "Oslobodi do %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Free space"
+msgstr "Oslobodi prostor"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Photos, documents and conversations are not in this cleanup."
+msgstr "Fotografije, dokumenti i razgovori nisu dio ovog čišćenja."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "What will be removed"
+msgstr "Što će biti uklonjeno"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Free up to %s?"
+msgstr "Osloboditi do %s?"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid ""
+"Photos, documents, conversations and installed programs stay. This cannot be "
+"undone; programs create again what they need."
+msgstr ""
+"Fotografije, dokumenti, razgovori i instalirani programi ostaju. Ovo se ne "
+"može poništiti; programi će ponovno stvoriti ono što im treba."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Cancel"
+msgstr "Odustani"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Empty the trash?"
+msgstr "Isprazniti smeće?"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid ""
+"Deletes %s of files in the trash, also on other drives. This cannot be "
+"undone."
+msgstr ""
+"Briše datoteke iz smeća ukupne veličine %s, i na drugim diskovima. Ovo se ne "
+"može poništiti."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Open Trash"
+msgstr "Otvori smeće"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Empty Trash"
+msgstr "Isprazni smeće"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Freeing space…"
+msgstr "Oslobađanje prostora…"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "This needs the password of an administrator of this computer."
+msgstr "Za ovo je potrebna lozinka administratora ovog računala."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Freed %s"
+msgstr "Oslobođeno %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "Now there is %(free)s free of %(total)s."
+msgstr "Sada je slobodno %(free)s od %(total)s."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Home folder"
+msgstr "Osobna mapa"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "This folder is empty."
+msgstr "Ova mapa je prazna."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Shows where the space is; you decide what to do by opening the folder."
+msgstr ""
+"Prikazuje što zauzima prostor; što učiniti, odlučujete vi otvaranjem mape."
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%s in total"
+msgstr "Ukupno %s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#, python-format
+msgid "%(count)d more item, %(size)s together"
+msgid_plural "%(count)d more items, %(size)s together"
+msgstr[0] "Još %(count)d stavka, ukupno %(size)s"
+msgstr[1] "Još %(count)d stavke, ukupno %(size)s"
+msgstr[2] "Još %(count)d stavki, ukupno %(size)s"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "What takes the disk"
+msgstr "Što zauzima disk"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Open in file manager"
+msgstr "Otvori u upravitelju datoteka"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Share of the folder"
+msgstr "Udio u mapi"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Back"
+msgstr "Natrag"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "It did not work"
+msgstr "Nije uspjelo"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+msgid "Close"
+msgstr "Zatvori"
+
+#: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "See what takes the disk and remove what programs create again"
+msgstr ""
+"Pogledajte što zauzima disk i uklonite ono što programi ponovno stvaraju"
+
+#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+msgid "Free up space on the system"
+msgstr "Oslobodi prostor u sustavu"
+
+#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+msgid ""
+"Program installation copies and system records belong to the whole system, "
+"so an administrator password is needed."
+msgstr ""
+"Instalacijske kopije programa i zapisi sustava pripadaju cijelom sustavu pa "
+"je potrebna administratorska lozinka."
+
+#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+msgid "disk;space;storage;clean;cache;trash;"
+msgstr "disk;prostor;pohrana;čišćenje;predmemorija;cache;smeće;"
