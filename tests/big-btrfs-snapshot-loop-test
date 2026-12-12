@@ -457,15 +457,42 @@ btrfs -q subvolume create "$mnt/@swap"
 	head -c 4086 /dev/zero
 	printf 'S1SUSPEND\0'
 } >"$mnt/@swap/swap file"
-printf '/swap/swap\\040file none swap defaults 0 0\n' >"$mnt/@/etc/fstab"
+printf '%s\n' 'LABEL=x / btrfs subvol=/@ 0 0' 'LABEL=x /var/swap btrfs noatime,subvol=@swap 0 0' \
+	'/var/swap/swap\040file none swap defaults 0 0' >"$mnt/@/etc/fstab"
 untop
 losetup -d "$swap_loop"
 swap_loop=
 check "and so does the swap file its fstab names" refuses_hibernated
+# BigLinux hibernates to the hibernate file in swap.conf's directory, which
+# fstab only mounts.
 top
-rm "$mnt/@/etc/fstab"
+mv "$mnt/@swap/swap file" "$mnt/@swap/hibernate"
+mkdir -p "$mnt/@/etc/systemd"
+printf 'swapfile_path="/var/swap"\n' >"$mnt/@/etc/systemd/swap.conf"
+sed -i '/ swap /d' "$mnt/@/etc/fstab"
+untop
+check "and so does the hibernate file of swap.conf" refuses_hibernated
+top
+rm "$mnt/@/etc/fstab" "$mnt/@/etc/systemd/swap.conf"
 btrfs -q subvolume delete "$mnt/@swap"
 untop
+# The btrfs may span another disk, and that disk's swap partition counts too.
+truncate -s 1G "$work/member.img"
+printf ',800M\n,,S\n' | sfdisk -q "$work/member.img"
+swap_loop=$(losetup --partscan --find --show "$work/member.img")
+udevadm settle
+mkswap -q "${swap_loop}p2"
+printf 'S1SUSPEND\0' | dd of="${swap_loop}p2" bs=1 seek=4086 conv=notrunc status=none
+udevadm trigger --settle "${swap_loop}p2"
+top
+btrfs -q device add "${swap_loop}p1" "$mnt"
+untop
+check "a hibernated swap beside another disk of the btrfs stops it" refuses_hibernated
+top
+btrfs -q device remove "${swap_loop}p1" "$mnt"
+untop
+losetup -d "$swap_loop"
+swap_loop=
 check "restored /home with --home" test "$(home_after_restore --home)" = 1
 
 # A failing restore hook undoes the swap.

@@ -134,28 +134,68 @@ mount_read_only() {
 # Whether the system on device $2, its btrfs mounted at $1, is hibernated: its
 # next start would resume over whatever a restore changed. The hibernation
 # image is in a swap partition on its disks or named in its fstab, or in a
-# swap file its fstab names or in its @swapfile.
+# swap file: one its fstab names, one in its @swapfile, or the hibernate file
+# BigLinux keeps in swap.conf's swapfile_path with no swap line in fstab.
 hibernated() {
-	local top=$1 fstab swap file
-	local -a swaps files=("$top"/@swapfile/* "$top/@/swapfile")
-	# Its disks: the roots of the inverse tree, whose PKNAME is a child.
-	mapfile -t swaps < <(lsblk -snrpo NAME,TYPE "$2" | awk '$2 == "disk" || $2 == "loop" {print $1}')
-	# A link from its fstab out of the system would read this one's.
-	fstab=$(realpath -e "$top/@/etc/fstab" 2>/dev/null)
-	if [[ $fstab == "$top/@/"* ]]; then
-		while read -r swap; do
-			# fstab writes a space in a path as \040.
-			printf -v swap '%b' "$swap"
-			if [[ $swap == /dev/* ]]; then
-				[[ -b $swap ]] && swaps+=("$swap")
-			elif [[ $swap == /* ]]; then
-				# In @, or in a subvolume mounted one level down (@swap on /swap).
-				files+=("$top/@$swap" "$top"/@*/"${swap#/*/}")
-			elif [[ $swap == *=* ]] && swap=$(findfs "$swap" 2>/dev/null); then
-				swaps+=("$swap")
-			fi
-		done < <(awk '$1 !~ /^#/ && $3 == "swap" {print $1}' "$fstab")
+	local top=$1 fstab conf hibernate=/swapfile/hibernate path kind swap file member
+	local -a members=("$2") swaps files=("$top"/@swapfile/* "$top/@/swapfile")
+	# Each disk the btrfs spans, read from the kernel while it is mounted.
+	for member in /sys/fs/btrfs/"$(findmnt -no UUID "$top")"/devices/*; do
+		[[ -e $member ]] && members+=("/dev/${member##*/}")
+	done
+	# Their disks: the roots of the inverse tree, whose PKNAME is a child.
+	mapfile -t swaps < <(lsblk -snrpo NAME,TYPE "${members[@]}" |
+		awk '($2 == "disk" || $2 == "loop") && !seen[$1]++ {print $1}')
+	# A link from its settings out of the system would read this one's.
+	conf=$(realpath -e "$top/@/etc/systemd/swap.conf" 2>/dev/null)
+	if [[ $conf == "$top/@/"* ]]; then
+		path=$(awk -F= '$1 == "swapfile_path" {path = $2} END {gsub(/["\047]/, "", path); print path}' "$conf")
+		[[ $path == /* ]] && hibernate=$path/hibernate
 	fi
+	fstab=$(realpath -e "$top/@/etc/fstab" 2>/dev/null)
+	[[ $fstab == "$top/@/"* ]] || fstab=/dev/null
+	while read -r kind swap; do
+		# fstab writes a space in a path as \040.
+		printf -v swap '%b' "$swap"
+		if [[ $kind == file ]]; then
+			files+=("$top/$swap")
+		elif [[ $swap == /dev/* ]]; then
+			[[ -b $swap ]] && swaps+=("$swap")
+		elif [[ $swap == *=* ]] && swap=$(findfs "$swap" 2>/dev/null); then
+			swaps+=("$swap")
+		fi
+	done < <(awk -v hibernate="$hibernate" '
+		$1 ~ /^#/ { next }
+		$3 == "btrfs" && match("," $4 ",", /,subvol=[^,]*,/) {
+			subvol = substr("," $4 ",", RSTART + 8, RLENGTH - 9)
+			sub(/^\//, "", subvol)
+			point = $2
+			if (point != "/")
+				sub(/\/+$/, "", point)
+			mounted[point] = subvol
+		}
+		$3 == "swap" { swap[++count] = $1 }
+		END {
+			swap[++count] = hibernate
+			for (i = 1; i <= count; i++) {
+				path = swap[i]
+				if (path !~ /^\// || path ~ /^\/dev\//) {
+					print "device", path
+					continue
+				}
+				# A swap file lies in the subvolume of the deepest mount point holding it.
+				point = ""
+				for (m in mounted)
+					if ((m == "/" || index(path, m "/") == 1) && length(m) > length(point))
+						point = m
+				if (point == "")
+					print "file", "@" path
+				else if (point == "/")
+					print "file", mounted[point] path
+				else
+					print "file", mounted[point] substr(path, length(point) + 1)
+			}
+		}' "$fstab")
 	# With no disk found, lsblk lists every one: refusing more is the safe side.
 	[[ $(lsblk -rnpo FSTYPE "${swaps[@]}") == *swsuspend* ]] && return 0
 	for file in "${files[@]}"; do
