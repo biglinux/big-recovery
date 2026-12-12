@@ -327,8 +327,16 @@ load_config() {
 # brings /home back too. ROOT is where the system's settings are, empty for
 # the running one. Settings it cannot read leave /home as it is.
 home_option() {
-	local root=$1
+	local root=$1 file inside
 	local CONFIG=$root$CONFIG TIMESHIFT=$root$TIMESHIFT TIMESHIFT_CONFIG=$root$TIMESHIFT_CONFIG
+	# Another system's links resolve on this one: a file they lead out of
+	# that system to is not its settings.
+	if [[ -n $root ]]; then
+		inside=$(realpath -e "$root") || return 1
+		for file in "$CONFIG" "$TIMESHIFT_CONFIG"; do
+			[[ ! -e $file || $(realpath -e "$file") == "$inside"/* ]] || return 1
+		done
+	fi
 	# A subshell, so a settings file load_config refuses does not end the restore.
 	(
 		load_config
@@ -492,7 +500,8 @@ load_snapshots() {
 			warn 'Skipping %s: its info.json cannot be read.' "$name"
 			continue
 		fi
-		if ! [[ ${created[$name]} =~ ^[0-9]+$ ]]; then
+		# Up to the end of year 9999, the last one a date can show.
+		if ! [[ ${created[$name]} =~ ^[0-9]{1,12}$ ]] || ((10#${created[$name]} > 253402300799)); then
 			created[$name]=$(name_time "$name") || continue
 		fi
 		pamac[$name]=

@@ -383,6 +383,14 @@ mkdir -p "$mnt/@$work"
 printf 'HOME=yes\n' >"$mnt/@$work/big-btrfs-snapshot.conf"
 untop
 check "--device follows the /home option of the system on the disk" test "$(home_after_restore --device "$loop")" = 1
+# A link in that system resolves on this one; what it leads to is not its settings.
+printf 'HOME=yes\n' >"$work/outside.conf"
+top
+mkdir -p "$mnt/@$work"
+ln -s "$work/outside.conf" "$mnt/@$work/big-btrfs-snapshot.conf"
+untop
+check "--device reads no settings through a link out of the disk" test "$(home_after_restore --device "$loop")" = 2
+rm "$work/outside.conf"
 # A hibernated system would resume over the restored one.
 top
 mkdir "$mnt/@swapfile"
