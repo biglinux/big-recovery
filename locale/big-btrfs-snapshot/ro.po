@@ -683,8 +683,8 @@ msgstr ""
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The oldest restore point stays: the newer ones may not start."
 msgstr ""
-"Cel mai vechi punct de restaurare se păstrează: este posibil ca cele mai noi "
-"să nu pornească."
+"Cel mai vechi punct de restaurare se păstrează: este posibil ca punctele mai "
+"noi să nu pornească."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""

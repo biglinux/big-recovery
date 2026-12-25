@@ -270,9 +270,11 @@ LITTLE = 100 * 1000 * 1000
 
 
 def newest_whole(order: list[dict]) -> int:
-    """Where the newest restore point is that holds a whole system, or the
-    newest of all when none does."""
+    """Where the newest restore point is that holds a whole system. When none
+    does, one that may not start still goes before one without a system."""
     whole = [k for k, point in enumerate(order) if not point["unfinished"]]
+    if not whole:
+        whole = [k for k, point in enumerate(order) if point["system"]]
     return whole[-1] if whole else len(order) - 1
 
 

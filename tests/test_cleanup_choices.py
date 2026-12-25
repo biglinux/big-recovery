@@ -23,10 +23,18 @@ GB = 1000**3
 
 
 def points(
-    count: int, in_use: int | None = None, unfinished: tuple[int, ...] = ()
+    count: int,
+    in_use: int | None = None,
+    unfinished: tuple[int, ...] = (),
+    empty: tuple[int, ...] = (),
 ) -> list[dict]:
     return [
-        {"name": str(k), "in_use": k == in_use, "unfinished": k in unfinished}
+        {
+            "name": str(k),
+            "in_use": k == in_use,
+            "unfinished": k in unfinished or k in empty,
+            "system": k not in empty,
+        }
         for k in range(count)
     ]
 
@@ -62,16 +70,18 @@ class CleanupChoices(unittest.TestCase):
         # Too little for any choice but the ones always offered.
         with_older = {str(k): k + 1 for k in range(3)}
         cases = [
-            # (points taken during a package change, expected removed counts)
-            ((3,), [1, 2]),
-            ((2, 3), [1]),
-            ((1, 2, 3), []),
-            # With none whole, the newest stays.
-            ((0, 1, 2, 3), [2, 3]),
+            # (unfinished points, points without a system, expected removed counts)
+            ((3,), (), [1, 2]),
+            ((2, 3), (), [1]),
+            ((1, 2, 3), (), []),
+            # With none whole, the newest that holds a system stays.
+            ((0, 1, 2, 3), (), [2, 3]),
+            ((0, 1, 2), (3,), [1, 2]),
+            ((0,), (1, 2, 3), []),
         ]
-        for unfinished, expected in cases:
-            with self.subTest(unfinished=unfinished):
-                order = points(4, unfinished=unfinished)
+        for unfinished, empty, expected in cases:
+            with self.subTest(unfinished=unfinished, empty=empty):
+                order = points(4, unfinished=unfinished, empty=empty)
                 self.assertEqual(cleanup_choices(order, with_older), expected)
 
 

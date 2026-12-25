@@ -658,10 +658,10 @@ has_tag() {
 	[[ " ${tags[$1]} " == *" $2 "* ]]
 }
 
-# Whether a restore point holds no system that surely starts: a restore cut
-# short left its record alone, or pacman's lock is inside, as in the middle of a
-# package change. timeshift-autosnap takes its own under that lock too, but
-# before any package changes.
+# Whether a restore point holds no system, or one that may not start. A restore
+# that stopped midway can leave a record alone, or only /home; pacman's lock
+# inside means that packages were being changed. timeshift-autosnap takes its
+# own under that lock too, but before any package changes.
 unfinished() {
 	[[ ! -d $snapshots/$1/@ ||
 		(${comments[$1]} != '{timeshift-autosnap}'* && -e $snapshots/$1/@/$PACMAN_LOCK) ]]
@@ -1374,13 +1374,14 @@ list() {
 			jq -cn --arg name "$name" --argjson created "${created[$name]}" \
 				--arg tags "${tags[$name]}" --arg comment "${comments[$name]}" \
 				--argjson pamac "$([[ -n ${pamac[$name]} ]] && echo true || echo false)" \
+				--argjson system "$([[ -d $snapshots/$name/@ ]] && echo true || echo false)" \
 				--argjson home "$([[ -d $snapshots/$name/@home ]] && echo true || echo false)" \
 				--argjson in_use "$(in_use "$name" system && echo true || echo false)" \
 				--argjson unfinished "$(unfinished "$name" && echo true || echo false)" \
 				--argjson counts "$(pamac_counts "$name")" '{
 					name: $name, created: $created, tags: ($tags | split(" ")),
-					comment: $comment, pamac: $pamac, home: $home, in_use: $in_use,
-					unfinished: $unfinished, counts: $counts
+					comment: $comment, pamac: $pamac, system: $system, home: $home,
+					in_use: $in_use, unfinished: $unfinished, counts: $counts
 				}'
 		done | jq -s .
 		return

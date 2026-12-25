@@ -652,7 +652,8 @@ msgstr "残っているのは最新の復元ポイントだけです。これは
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The oldest restore point stays: the newer ones may not start."
 msgstr ""
-"最も古い復元ポイントは残ります。新しいポイントは起動しない可能性があります。"
+"最も古い復元ポイントは残ります。それより新しいポイントは起動しない可能性があ"
+"ります。"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
