@@ -1248,9 +1248,9 @@ msgid ""
 "being installed or removed. You can restore an older point now. If it does "
 "not start, open Restore points in the menu shown at startup."
 msgstr ""
-"Sistem geri yüklendi ama başlamayabilir: programlar kurulurken veya "
+"Sistem geri yüklendi ama açılmayabilir: programlar kurulurken veya "
 "kaldırılırken kaydedilmişti. Şimdi daha eski bir noktayı geri "
-"yükleyebilirsiniz. Başlamazsa açılışta görünen menüde Geri yükleme noktaları "
+"yükleyebilirsiniz. Açılmazsa açılışta görünen menüde Geri yükleme noktaları "
 "öğesini açın."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
