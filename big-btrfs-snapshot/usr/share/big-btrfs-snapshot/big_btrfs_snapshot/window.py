@@ -269,13 +269,20 @@ def date(moment: GLib.DateTime) -> str:
 LITTLE = 100 * 1000 * 1000
 
 
+def newest_whole(order: list[dict]) -> int:
+    """Where the newest restore point is whose system was not saved in the
+    middle of a package change, or the newest of all when each one was."""
+    whole = [k for k, point in enumerate(order) if not point["unfinished"]]
+    return whole[-1] if whole else len(order) - 1
+
+
 def cleanup_choices(order: list[dict], with_older: dict[str, int]) -> list[int]:
     """How many of the oldest restore points each cleanup choice removes:
     keeping only the newest or the two newest, however little that frees,
     and up to two keeping more, each freeing at least 1 GB and 10% more than
-    the one before it. Never the newest point, nor past one in use."""
+    the one before it. Never the newest whole point, nor past one in use."""
     reachable: list[int] = []
-    for point in order[:-1]:
+    for point in order[: newest_whole(order)]:
         frees = with_older.get(point["name"])
         if point["in_use"] or frees is None:
             break
@@ -1755,7 +1762,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         order = self.points
         choices = cleanup_choices(order, self.with_older)
         if not choices:
-            if len(order) < 2:
+            if newest_whole(order) < 1:
                 body = _("Only the newest restore point is left, and it always stays.")
             elif self.others_quotas:
                 body = _(

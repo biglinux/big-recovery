@@ -22,8 +22,13 @@ from big_btrfs_snapshot.window import cleanup_choices
 GB = 1000**3
 
 
-def points(count: int, in_use: int | None = None) -> list[dict]:
-    return [{"name": str(k), "in_use": k == in_use} for k in range(count)]
+def points(
+    count: int, in_use: int | None = None, unfinished: tuple[int, ...] = ()
+) -> list[dict]:
+    return [
+        {"name": str(k), "in_use": k == in_use, "unfinished": k in unfinished}
+        for k in range(count)
+    ]
 
 
 class CleanupChoices(unittest.TestCase):
@@ -49,6 +54,21 @@ class CleanupChoices(unittest.TestCase):
                 for point, gb in zip(order, freed, strict=False)
             }
             with self.subTest(count=count, in_use=in_use, freed=freed):
+                self.assertEqual(cleanup_choices(order, with_older), expected)
+
+    def test_newest_whole_point_stays(self) -> None:
+        with_older = {str(k): (k + 1) * 2 * GB for k in range(3)}
+        cases = [
+            # (points taken during a package change, expected removed counts)
+            ((3,), [1, 2]),
+            ((2, 3), [1]),
+            ((1, 2, 3), []),
+            # With none whole, the newest stays.
+            ((0, 1, 2, 3), [1, 2, 3]),
+        ]
+        for unfinished, expected in cases:
+            with self.subTest(unfinished=unfinished):
+                order = points(4, unfinished=unfinished)
                 self.assertEqual(cleanup_choices(order, with_older), expected)
 
 

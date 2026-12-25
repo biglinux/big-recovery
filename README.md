@@ -68,10 +68,10 @@ live system the window only restores.
 and with every older one: restore points share most of what they hold, so
 removing one frees little of it and the figures do not add up. The window's
 "Free up space" offers to keep the newest few, from those figures, and never
-removes the newest one. The scan takes minutes on a large disk, so the count of
-the running system is kept in `/var/cache/big-btrfs-snapshot/sizes.json`: the
-window shows it at once and counts again when it misses a restore point or is
-a day old.
+removes the newest one that was not saved in the middle of a package change. The
+scan takes minutes on a large disk, so the count of the running system is kept in
+`/var/cache/big-btrfs-snapshot/sizes.json`: the window shows it at once and
+counts again when it misses a restore point or is a day old.
 
 ## big-free-space
 
