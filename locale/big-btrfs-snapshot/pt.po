@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:02-0300\n"
+"POT-Creation-Date: 2026-12-25 18:47-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -662,12 +662,9 @@ msgid "Only the newest restore point is left, and it always stays."
 msgstr "Só resta o ponto de restauro mais recente, que fica sempre."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The oldest restore point stays: the newer ones were saved while programs "
-"were being installed or removed, and may not start."
+msgid "The oldest restore point stays: the newer ones may not start."
 msgstr ""
-"O ponto de restauro mais antigo fica: os mais recentes foram guardados "
-"enquanto eram instalados ou removidos programas e podem não arrancar."
+"O ponto de restauro mais antigo fica: os mais recentes podem não arrancar."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
