@@ -958,12 +958,15 @@ run_restore_hooks() {
 	fi
 	for hook in "$RESTORE_HOOKS"/*; do
 		[[ -f $hook && -x $hook ]] || continue
-		# The hook can be stopped even while this script ignores the signals.
-		# Its notes and its tools' progress go to stdout, so stderr holds only
-		# this script's own messages.
+		# Ctrl+C stops the hook even while this script ignores the signals; the
+		# end of the session does not: it ignores HUP and TERM, and tee takes
+		# what it writes once nobody reads. Nothing waits for tee, so what a hook
+		# leaves running does not hold the restore. Its notes and its tools'
+		# progress go to stdout, so stderr holds only this script's own messages.
 		(
-			trap - INT TERM HUP
-			TS_SNAPSHOT_PATH=$1 exec "$hook" 2>&1
+			exec > >(tee -p /dev/null) 2>&1
+			trap - INT PIPE
+			TS_SNAPSHOT_PATH=$1 exec "$hook"
 		) 9>&- || return 1
 	done
 	return 0
@@ -1017,10 +1020,9 @@ restore() {
 	when=$(date -d "@${created[$name]}" '+%Y-%m-%d %H:%M:%S')
 	# Where the replaced system goes, claimed before anything changes.
 	before=$(reserve_name) || fail 'Could not create a folder under %s; nothing was changed.' "$snapshots"
-	# From its record until the replaced system is in its place, an
-	# interruption would leave a restore point with nothing in it, or the
-	# replaced system where nothing records it.
-	trap '' INT TERM HUP
+	# Until the end: an interruption would leave a restore point with nothing
+	# in it, or the replaced system where nothing records it.
+	trap '' INT TERM HUP PIPE
 	# Timeshift's cleanup removes a folder with no record, which this one would
 	# be while the boot loader is reinstalled; one with a comment it keeps.
 	if ! write_info "$snapshots/$before" "$(name_time "$before")" ondemand "Before restoring '$when'"; then
@@ -1044,7 +1046,6 @@ restore() {
 		[[ $part == @home ]] && home_back=yes
 	done
 	sync -f "$top"
-	trap - INT TERM HUP
 
 	# The record again, now listing the subvolumes the restore moved in.
 	write_info "$snapshots/$before" "$(name_time "$before")" ondemand "Before restoring '$when'" ||
@@ -1391,6 +1392,7 @@ list() {
 
 command=$1
 shift
+arguments=("$@")
 [[ $command == @(list|systems|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse|set|settings|release-quotas) ]] || {
 	usage
 	[[ $command == @(-h|--help|help) ]]
@@ -1480,6 +1482,11 @@ if [[ $command == unbrowse ]]; then
 	# A root shell closes every account's; anyone else only their own.
 	stop_browsing '' "$(caller_uid)"
 	exit
+fi
+# A restore leaves the session it was started from: when that ends, as when a
+# remote connection drops, logind kills what runs in it.
+if [[ $command == restore && -d /run/systemd/system && $(</proc/self/cgroup) != */big-btrfs-snapshot-restore-* ]]; then
+	exec systemd-run --scope --quiet --collect --unit="big-btrfs-snapshot-restore-$$" -- "$0" restore "${arguments[@]}"
 fi
 mount_top "$device"
 [[ $command == @(list|size) ]] || take_lock

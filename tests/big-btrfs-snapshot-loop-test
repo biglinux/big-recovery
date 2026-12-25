@@ -581,6 +581,33 @@ check "failed hook keeps no staging" test ! -e "$mnt/@.restoring"
 untop
 check "failed hook adds no snapshot" test "$(names | wc -l)" = "$count"
 
+# Whoever reads the output may go away in the middle: the restore and its hooks
+# go on to the end.
+printf '#!/bin/sh\nset -e\n: >%s/hook-started\necho one\nsleep 1\necho two\n' "$work" >"$hooks/50-slow"
+chmod +x "$hooks/50-slow"
+env --default-signal=PIPE "$copy" restore "$first" 2>&1 | head -n 1 >/dev/null
+check "a restore nobody reads ends well" test "${PIPESTATUS[0]}" -eq 0
+# When a remote connection drops, its terminal goes and logind kills all that
+# its session runs.
+top
+echo 3 >"$mnt/@/marker"
+untop
+rm "$work/hook-started"
+systemd-run --quiet --scope --collect --unit="test-session-$$" script -qc "$copy restore $first" /dev/null >/dev/null &
+session=$!
+for ((tries = 0; tries < 100; tries++)); do
+	[[ -e $work/hook-started ]] && break
+	sleep 0.1
+done
+systemctl kill --signal=KILL "test-session-$$.scope"
+wait "$session" 2>/dev/null
+# The restore holds the lock until it ends.
+flock "$work/lock" true
+top
+check "and one whose session is gone too" test "$(cat "$mnt/@/marker")" = 1 -a ! -e "$mnt/@.restoring"
+untop
+rm "$hooks/50-slow"
+
 # A system left by a restore that stopped midway becomes a restore point.
 top
 btrfs subvolume create "$mnt/@.restoring" >/dev/null
