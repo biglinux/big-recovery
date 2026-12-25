@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:11-0300\n"
+"POT-Creation-Date: 2026-12-25 16:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -581,6 +581,10 @@ msgid ""
 msgstr ""
 "Endurræstu tölvuna og ræstu hana af hennar eigin diski, án live-kerfisins."
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Read this before you restart"
+msgstr "Lestu þetta áður en þú endurræsir"
+
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -1079,6 +1083,17 @@ msgid "Could not take the restore point of the system."
 msgstr "Ekki tókst að búa til endurheimtarpunkt kerfisins."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"No restore point was created: programs are being updated, installed or "
+"removed. Just wait for that to finish, then try again. If this message still "
+"appears much later, restart the computer and try again."
+msgstr ""
+"Enginn endurheimtarpunktur var búinn til: verið er að uppfæra, setja upp eða "
+"fjarlægja forrit. Bíddu bara þar til því er lokið og reyndu svo aftur. Ef "
+"þessi skilaboð birtast enn miklu seinna skaltu endurræsa tölvuna og reyna "
+"aftur."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of /home; nothing was kept."
 msgstr "Ekki tókst að búa til endurheimtarpunkt fyrir /home; ekkert var geymt."
 
@@ -1205,9 +1220,14 @@ msgid "%s has no /home to restore."
 msgstr "%s hefur ekkert /home til að endurheimta."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Packages are being installed or removed; restore once that ends."
+msgid ""
+"Nothing was restored: programs are being updated, installed or removed. Just "
+"wait for that to finish, then try again. If this message still appears much "
+"later, restart the computer and try again."
 msgstr ""
-"Verið er að setja upp eða fjarlægja pakka; endurheimtu þegar því er lokið."
+"Ekkert var endurheimt: verið er að uppfæra, setja upp eða fjarlægja forrit. "
+"Bíddu bara þar til því er lokið og reyndu svo aftur. Ef þessi skilaboð "
+"birtast enn miklu seinna skaltu endurræsa tölvuna og reyna aftur."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1251,6 +1271,17 @@ msgid ""
 msgstr ""
 "/home fer líka aftur til þess tíma við næstu ræsingu; skrárnar þar eins og "
 "þær eru núna verða áfram í endurheimtarpunktinum %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The system was restored but may not start: it was saved while programs were "
+"being installed or removed. You can restore an older point now. If it does "
+"not start, open Restore points in the menu shown at startup."
+msgstr ""
+"Kerfið var endurheimt en ræsist hugsanlega ekki: það var vistað á meðan "
+"verið var að setja upp eða fjarlægja forrit. Þú getur endurheimt eldri punkt "
+"núna. Ef það ræsist ekki skaltu opna Endurheimtupunktar í valmyndinni sem "
+"birtist við ræsingu."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

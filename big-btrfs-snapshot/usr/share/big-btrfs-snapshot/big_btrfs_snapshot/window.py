@@ -1527,7 +1527,10 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                     )
                 if notes:
                     left = Adw.AlertDialog(
-                        heading=_("Restart to use the restored system."), body=notes
+                        heading=_("Read this before you restart")
+                        if point["unfinished"]
+                        else _("Restart to use the restored system."),
+                        body=notes,
                     )
                     left.add_response("close", _("Close"))
                     left.present(self)

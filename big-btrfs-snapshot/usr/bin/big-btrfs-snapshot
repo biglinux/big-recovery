@@ -788,7 +788,7 @@ create_snapshot() {
 	if unfinished "$name"; then
 		btrfs subvolume delete "$dir/@" >/dev/null
 		rmdir "$dir"
-		warn 'Packages are being installed or removed; take the restore point once that ends. If none are, restart the computer and try again.'
+		warn 'No restore point was created: programs are being updated, installed or removed. Just wait for that to finish, then try again. If this message still appears much later, restart the computer and try again.'
 		exit "$TRY_LATER"
 	fi
 	if [[ $include_home == yes && -d $top/@home ]] &&
@@ -1014,7 +1014,7 @@ restore() {
 	# which is what a restore undoes.
 	if [[ $running_system == yes && -e /$PACMAN_LOCK ]] &&
 		(($(stat -c %Y "/$PACMAN_LOCK") >= $(boot_time))); then
-		fail 'Packages are being installed or removed; restore once that ends.'
+		fail 'Nothing was restored: programs are being updated, installed or removed. Just wait for that to finish, then try again. If this message still appears much later, restart the computer and try again.'
 	fi
 	keep_leftovers
 	when=$(date -d "@${created[$name]}" '+%Y-%m-%d %H:%M:%S')
@@ -1058,7 +1058,7 @@ restore() {
 	[[ $home_back == yes ]] &&
 		warn '/home also goes back to that moment at the next start; its files as they are now stay in restore point %s.' "$before"
 	unfinished "$name" &&
-		warn 'Packages were being installed or removed when this restore point was taken; if the system does not start, restore an older one.'
+		warn 'The system was restored but may not start: it was saved while programs were being installed or removed. You can restore an older point now. If it does not start, open Restore points in the menu shown at startup.'
 	return 0
 }
 
@@ -1372,10 +1372,11 @@ list() {
 				--argjson pamac "$([[ -n ${pamac[$name]} ]] && echo true || echo false)" \
 				--argjson home "$([[ -d $snapshots/$name/@home ]] && echo true || echo false)" \
 				--argjson in_use "$(in_use "$name" system && echo true || echo false)" \
+				--argjson unfinished "$(unfinished "$name" && echo true || echo false)" \
 				--argjson counts "$(pamac_counts "$name")" '{
 					name: $name, created: $created, tags: ($tags | split(" ")),
 					comment: $comment, pamac: $pamac, home: $home, in_use: $in_use,
-					counts: $counts
+					unfinished: $unfinished, counts: $counts
 				}'
 		done | jq -s .
 		return

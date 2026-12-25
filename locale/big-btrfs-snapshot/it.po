@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:11-0300\n"
+"POT-Creation-Date: 2026-12-25 16:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -583,6 +583,10 @@ msgid ""
 "Restart the computer and start it from its disk, without the live system."
 msgstr "Riavvia il computer e avvialo dal suo disco, senza il sistema live."
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Read this before you restart"
+msgstr "Leggi prima di riavviare"
+
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -1083,6 +1087,17 @@ msgid "Could not take the restore point of the system."
 msgstr "Impossibile creare il punto di ripristino del sistema."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"No restore point was created: programs are being updated, installed or "
+"removed. Just wait for that to finish, then try again. If this message still "
+"appears much later, restart the computer and try again."
+msgstr ""
+"Il punto di ripristino non è stato creato: ci sono programmi in fase di "
+"aggiornamento, installazione o rimozione. Basta aspettare che finisca e "
+"riprovare. Se molto più tardi compare ancora questo messaggio, riavvia il "
+"computer e riprova."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of /home; nothing was kept."
 msgstr ""
 "Impossibile creare il punto di ripristino di /home; non è stato conservato "
@@ -1213,10 +1228,14 @@ msgid "%s has no /home to restore."
 msgstr "%s non contiene /home da ripristinare."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Packages are being installed or removed; restore once that ends."
+msgid ""
+"Nothing was restored: programs are being updated, installed or removed. Just "
+"wait for that to finish, then try again. If this message still appears much "
+"later, restart the computer and try again."
 msgstr ""
-"Ci sono pacchetti in fase di installazione o rimozione; esegui il ripristino "
-"quando l'operazione sarà finita."
+"Non è stato ripristinato nulla: ci sono programmi in fase di aggiornamento, "
+"installazione o rimozione. Basta aspettare che finisca e riprovare. Se molto "
+"più tardi compare ancora questo messaggio, riavvia il computer e riprova."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1261,6 +1280,17 @@ msgid ""
 msgstr ""
 "Anche /home torna a quel momento al prossimo avvio; i suoi file così come "
 "sono ora restano nel punto di ripristino %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The system was restored but may not start: it was saved while programs were "
+"being installed or removed. You can restore an older point now. If it does "
+"not start, open Restore points in the menu shown at startup."
+msgstr ""
+"Il sistema è stato ripristinato, ma potrebbe non avviarsi: è stato salvato "
+"mentre venivano installati o rimossi dei programmi. Puoi ripristinare ora un "
+"punto più vecchio. Se non si avvia, apri Punti di ripristino nel menu che "
+"compare all'accensione."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

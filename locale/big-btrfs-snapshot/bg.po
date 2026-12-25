@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:11-0300\n"
+"POT-Creation-Date: 2026-12-25 16:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -589,6 +589,10 @@ msgstr ""
 "Рестартирайте компютъра и го стартирайте от собствения му диск, без Live "
 "системата."
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Read this before you restart"
+msgstr "Прочетете, преди да рестартирате"
+
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -1090,6 +1094,17 @@ msgid "Could not take the restore point of the system."
 msgstr "Не може да се създаде точката за възстановяване на системата."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"No restore point was created: programs are being updated, installed or "
+"removed. Just wait for that to finish, then try again. If this message still "
+"appears much later, restart the computer and try again."
+msgstr ""
+"Не е създадена точка за възстановяване: в момента се обновяват, инсталират "
+"или премахват програми. Просто изчакайте това да приключи и опитайте отново. "
+"Ако това съобщение се появи и много по-късно, рестартирайте компютъра и "
+"опитайте отново."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of /home; nothing was kept."
 msgstr ""
 "Не може да се създаде точката за възстановяване на /home; нищо не е запазено."
@@ -1221,10 +1236,15 @@ msgid "%s has no /home to restore."
 msgstr "%s няма /home за възстановяване."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Packages are being installed or removed; restore once that ends."
+msgid ""
+"Nothing was restored: programs are being updated, installed or removed. Just "
+"wait for that to finish, then try again. If this message still appears much "
+"later, restart the computer and try again."
 msgstr ""
-"В момента се инсталират или премахват пакети; възстановете, когато това "
-"приключи."
+"Нищо не е възстановено: в момента се обновяват, инсталират или премахват "
+"програми. Просто изчакайте това да приключи и опитайте отново. Ако това "
+"съобщение се появи и много по-късно, рестартирайте компютъра и опитайте "
+"отново."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1268,6 +1288,17 @@ msgid ""
 msgstr ""
 "/home също се връща към онзи момент при следващото стартиране; сегашните му "
 "файлове остават в точка за възстановяване %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The system was restored but may not start: it was saved while programs were "
+"being installed or removed. You can restore an older point now. If it does "
+"not start, open Restore points in the menu shown at startup."
+msgstr ""
+"Системата е възстановена, но може да не стартира: запазена е, докато са се "
+"инсталирали или премахвали програми. Сега можете да възстановите по-стара "
+"точка. Ако системата не стартира, отворете „Точки за възстановяване“ в "
+"менюто, което се показва при включване."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

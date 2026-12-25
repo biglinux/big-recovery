@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:11-0300\n"
+"POT-Creation-Date: 2026-12-25 16:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -583,6 +583,10 @@ msgid ""
 msgstr ""
 "Genstart computeren, og start den fra dens egen disk uden live-systemet."
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Read this before you restart"
+msgstr "Læs dette, før du genstarter"
+
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -1080,6 +1084,17 @@ msgid "Could not take the restore point of the system."
 msgstr "Kunne ikke oprette systemets gendannelsespunkt."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"No restore point was created: programs are being updated, installed or "
+"removed. Just wait for that to finish, then try again. If this message still "
+"appears much later, restart the computer and try again."
+msgstr ""
+"Der blev ikke oprettet et gendannelsespunkt: programmer er ved at blive "
+"opdateret, installeret eller fjernet. Vent blot, til det er færdigt, og prøv "
+"så igen. Hvis denne besked stadig vises meget senere, så genstart "
+"computeren, og prøv igen."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of /home; nothing was kept."
 msgstr "Kunne ikke oprette gendannelsespunktet for /home; intet blev gemt."
 
@@ -1207,8 +1222,14 @@ msgid "%s has no /home to restore."
 msgstr "%s har ingen /home at gendanne."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Packages are being installed or removed; restore once that ends."
-msgstr "Der installeres eller fjernes pakker; gendan, når det er færdigt."
+msgid ""
+"Nothing was restored: programs are being updated, installed or removed. Just "
+"wait for that to finish, then try again. If this message still appears much "
+"later, restart the computer and try again."
+msgstr ""
+"Intet blev gendannet: programmer er ved at blive opdateret, installeret "
+"eller fjernet. Vent blot, til det er færdigt, og prøv så igen. Hvis denne "
+"besked stadig vises meget senere, så genstart computeren, og prøv igen."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1251,6 +1272,17 @@ msgid ""
 msgstr ""
 "/home går også tilbage til det tidspunkt ved næste opstart; filerne, som de "
 "er nu, bevares i gendannelsespunktet %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The system was restored but may not start: it was saved while programs were "
+"being installed or removed. You can restore an older point now. If it does "
+"not start, open Restore points in the menu shown at startup."
+msgstr ""
+"Systemet blev gendannet, men starter måske ikke: det blev gemt, mens "
+"programmer blev installeret eller fjernet. Du kan gendanne et ældre punkt "
+"nu. Hvis det ikke starter, så åbn Gendannelsespunkter i menuen, der vises "
+"ved opstart."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

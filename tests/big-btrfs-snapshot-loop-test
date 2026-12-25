@@ -737,11 +737,11 @@ top
 touch "$mnt/$pacman_lock"
 untop
 create_refused() {
-	! run create 2>"$work/create.err" >/dev/null && grep -q 'Packages are being installed or removed' "$work/create.err"
+	! run create 2>"$work/create.err" >/dev/null && grep -q 'No restore point was created: programs are being updated' "$work/create.err"
 }
 check "create refuses while packages change" create_refused
 scheduled_waits() {
-	run scheduled 2>"$work/scheduled.err" >/dev/null && grep -q 'Packages are being installed or removed' "$work/scheduled.err"
+	run scheduled 2>"$work/scheduled.err" >/dev/null && grep -q 'No restore point was created: programs are being updated' "$work/scheduled.err"
 }
 check "scheduled says so and leaves it for its next run" scheduled_waits
 top
@@ -767,9 +767,11 @@ untop
 run scheduled >/dev/null
 mapfile -t after < <(names)
 check "a whole one is taken beside one from the middle of a change" test "${#after[@]}" = 3
+mapfile -t marked < <(run list --json | jq -r '.[] | select(.unfinished).name')
+check "and the list marks only the one from the middle" test "${marked[*]}" = "$unfinished"
 check "and neither it nor an older whole one goes" test "${after[*]:0:2}" = "$whole $unfinished"
 run restore "$unfinished" --no-home 2>"$work/restore.err" >/dev/null
-check "and restoring it says its system may not start" grep -q 'Packages were being installed or removed' "$work/restore.err"
+check "and restoring it says its system may not start" grep -q 'may not start: it was saved while programs' "$work/restore.err"
 top
 rm "$mnt/$pacman_lock"
 untop

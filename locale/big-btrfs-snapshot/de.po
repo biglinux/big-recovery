@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:11-0300\n"
+"POT-Creation-Date: 2026-12-25 16:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -595,6 +595,10 @@ msgstr ""
 "Starten Sie den Computer neu und starten Sie ihn ohne das Live-System von "
 "seinem Datenträger."
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Read this before you restart"
+msgstr "Vor dem Neustart lesen"
+
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -1112,6 +1116,18 @@ msgid "Could not take the restore point of the system."
 msgstr "Der Wiederherstellungspunkt des Systems konnte nicht erstellt werden."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"No restore point was created: programs are being updated, installed or "
+"removed. Just wait for that to finish, then try again. If this message still "
+"appears much later, restart the computer and try again."
+msgstr ""
+"Es wurde kein Wiederherstellungspunkt erstellt: Gerade werden Programme "
+"aktualisiert, installiert oder entfernt. Warten Sie einfach, bis das "
+"abgeschlossen ist, und versuchen Sie es dann erneut. Wenn diese Meldung viel "
+"später immer noch erscheint, starten Sie den Computer neu und versuchen Sie "
+"es erneut."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of /home; nothing was kept."
 msgstr ""
 "Der Wiederherstellungspunkt von /home konnte nicht erstellt werden; es wurde "
@@ -1246,10 +1262,15 @@ msgid "%s has no /home to restore."
 msgstr "%s enthält kein /home zum Wiederherstellen."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Packages are being installed or removed; restore once that ends."
+msgid ""
+"Nothing was restored: programs are being updated, installed or removed. Just "
+"wait for that to finish, then try again. If this message still appears much "
+"later, restart the computer and try again."
 msgstr ""
-"Es werden gerade Pakete installiert oder entfernt; führen Sie die "
-"Wiederherstellung durch, sobald das abgeschlossen ist."
+"Es wurde nichts wiederhergestellt: Gerade werden Programme aktualisiert, "
+"installiert oder entfernt. Warten Sie einfach, bis das abgeschlossen ist, "
+"und versuchen Sie es dann erneut. Wenn diese Meldung viel später immer noch "
+"erscheint, starten Sie den Computer neu und versuchen Sie es erneut."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1293,6 +1314,17 @@ msgid ""
 msgstr ""
 "/home kehrt beim nächsten Start ebenfalls zu diesem Zeitpunkt zurück; der "
 "jetzige Stand seiner Dateien bleibt im Wiederherstellungspunkt %s erhalten."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The system was restored but may not start: it was saved while programs were "
+"being installed or removed. You can restore an older point now. If it does "
+"not start, open Restore points in the menu shown at startup."
+msgstr ""
+"Das System wurde wiederhergestellt, startet aber möglicherweise nicht: Es "
+"wurde gesichert, während Programme installiert oder entfernt wurden. Sie "
+"können jetzt einen älteren Punkt wiederherstellen. Wenn es nicht startet, "
+"öffnen Sie im Menü beim Einschalten den Eintrag Wiederherstellungspunkte."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

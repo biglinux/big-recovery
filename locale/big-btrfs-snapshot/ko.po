@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:11-0300\n"
+"POT-Creation-Date: 2026-12-25 16:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -560,6 +560,10 @@ msgid ""
 msgstr ""
 "컴퓨터를 다시 시작하고, 라이브 시스템 없이 컴퓨터 자체 디스크로 시작하십시오."
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Read this before you restart"
+msgstr "다시 시작하기 전에 읽어 주십시오"
+
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -1032,6 +1036,16 @@ msgid "Could not take the restore point of the system."
 msgstr "시스템의 복원 지점을 만들지 못했습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"No restore point was created: programs are being updated, installed or "
+"removed. Just wait for that to finish, then try again. If this message still "
+"appears much later, restart the computer and try again."
+msgstr ""
+"복원 지점을 만들지 않았습니다. 지금 프로그램을 업데이트, 설치 또는 제거하고 "
+"있습니다. 끝날 때까지 기다린 후 다시 시도하십시오. 한참 뒤에도 이 메시지가 나"
+"타나면 컴퓨터를 다시 시작한 후 다시 시도하십시오."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of /home; nothing was kept."
 msgstr "/home의 복원 지점을 만들지 못했습니다. 아무것도 보관하지 않았습니다."
 
@@ -1157,8 +1171,14 @@ msgid "%s has no /home to restore."
 msgstr "%s에는 복원할 /home이 없습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Packages are being installed or removed; restore once that ends."
-msgstr "패키지를 설치하거나 제거하는 중입니다. 끝난 후에 복원하십시오."
+msgid ""
+"Nothing was restored: programs are being updated, installed or removed. Just "
+"wait for that to finish, then try again. If this message still appears much "
+"later, restart the computer and try again."
+msgstr ""
+"아무것도 복원하지 않았습니다. 지금 프로그램을 업데이트, 설치 또는 제거하고 있"
+"습니다. 끝날 때까지 기다린 후 다시 시도하십시오. 한참 뒤에도 이 메시지가 나타"
+"나면 컴퓨터를 다시 시작한 후 다시 시도하십시오."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1201,6 +1221,17 @@ msgid ""
 msgstr ""
 "다음에 시작하면 /home도 그 시점으로 돌아갑니다. 현재 상태의 파일은 복원 지점 "
 "%s에 남습니다."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The system was restored but may not start: it was saved while programs were "
+"being installed or removed. You can restore an older point now. If it does "
+"not start, open Restore points in the menu shown at startup."
+msgstr ""
+"시스템을 복원했지만 시작되지 않을 수 있습니다. 프로그램을 설치하거나 제거하"
+"는 도중에 저장된 시스템이기 때문입니다. 지금 더 오래된 지점을 복원할 수 있습"
+"니다. 시작되지 않으면 컴퓨터를 켤 때 나타나는 메뉴에서 ‘복원 지점’을 여십시"
+"오."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
