@@ -20,7 +20,7 @@ image=$work/disk.img
 mnt=$work/mnt
 hooks=$work/hooks
 copy=$work/big-btrfs-snapshot
-mkdir "$mnt" "$hooks"
+mkdir "$mnt" "$hooks" "$work/held"
 truncate -s 3G "$image"
 # The system's btrfs and, beside it, the swap partition a hibernation writes.
 printf ',3000M\n,,S\n' | sfdisk -q "$image"
@@ -47,12 +47,16 @@ swap_loop=
 cleanup() {
 	umount -R "$work/browse" 2>/dev/null
 	umount "$mnt" 2>/dev/null
+	umount "$work/held" 2>/dev/null
 	losetup -d "$disk"
 	[[ -z $swap_loop ]] || losetup -d "$swap_loop"
 	rm -rf "$work"
 }
 trap cleanup EXIT
 mkfs.btrfs -q "$loop"
+# btrfs ends a deletion at its next commit, 30 seconds away by default. Mounted
+# to the end, this one keeps the shorter time for every other mount.
+mount -o commit=1 "$loop" "$work/held"
 
 failures=0
 check() {
@@ -607,6 +611,9 @@ top
 check "and one whose session is gone too" test "$(cat "$mnt/@/marker")" = 1 -a ! -e "$mnt/@.restoring"
 untop
 rm "$hooks/50-slow"
+unshare -m bash -c 'mount --bind /usr/bin/false /usr/bin/systemd-run && exec "$@"' _ \
+	"$copy" restore "$first" >/dev/null 2>&1
+check "a restore goes on without systemd-run" test $? -eq 0
 
 # A system left by a restore that stopped midway becomes a restore point.
 top
@@ -775,6 +782,27 @@ check "and restoring it says its system may not start" grep -q 'may not start: i
 top
 rm "$mnt/$pacman_lock"
 untop
+# timeshift-autosnap takes its own under the lock, before any package changes.
+top
+jq '.comments = "{timeshift-autosnap} {created before upgrade}"' "$points/$unfinished/info.json" >"$work/i" &&
+	mv "$work/i" "$points/$unfinished/info.json"
+untop
+mapfile -t marked < <(run list --json | jq -r '.[] | select(.unfinished).name')
+check "one timeshift-autosnap took is not marked" test "${#marked[@]}" = 0
+
+# On the running system only a lock some process holds stops a restore.
+running=$work/running-system
+sed -e 's|^running_system=no|running_system=yes|' \
+	-e "s|^PACMAN_LOCK=.*|PACMAN_LOCK=${work#/}/db.lck|" "$copy" >"$running"
+chmod +x "$running"
+restore_refused() {
+	! "$running" restore "$whole" --no-home 2>"$work/restore.err" >/dev/null &&
+		grep -q 'Nothing was restored: programs are being updated' "$work/restore.err"
+}
+exec 8>"$work/db.lck"
+check "restore refuses while packages change" restore_refused
+exec 8>&-
+check "and undoes an update that died" "$running" restore "$whole" --no-home
 
 path_refused() { ! "$copy" delete ../x 2>/dev/null; }
 check "rejects a path as a name" path_refused
