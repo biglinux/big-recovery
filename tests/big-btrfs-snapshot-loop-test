@@ -702,6 +702,51 @@ mapfile -t after < <(names)
 check "the new daily counts toward the count kept" test "${#after[@]}" = 2
 check "and the oldest daily goes" test "${after[0]}" = "${before[1]}"
 
+# A system in the middle of a package change may not start: no restore point is
+# taken while pacman's lock exists.
+for name in $(names); do run delete "$name" >/dev/null; done
+pacman_lock=@/var/lib/pacman/db.lck
+top
+touch "$mnt/$pacman_lock"
+untop
+create_refused() {
+	! run create 2>"$work/create.err" >/dev/null && grep -q 'Packages are being installed or removed' "$work/create.err"
+}
+check "create refuses while packages change" create_refused
+scheduled_waits() {
+	run scheduled 2>"$work/scheduled.err" >/dev/null && grep -q 'Packages are being installed or removed' "$work/scheduled.err"
+}
+check "scheduled says so and leaves it for its next run" scheduled_waits
+top
+check "and nothing is left of what was refused" test -z "$(ls "$mnt/timeshift-btrfs/snapshots")"
+rm "$mnt/$pacman_lock"
+untop
+run scheduled >/dev/null
+whole=$(names)
+check "which takes it once that has ended" test -n "$whole"
+
+# One that an older version or Timeshift took in the middle of a package change
+# is not the day's and costs no whole one its place. It stays with them: it may
+# be the last system from before an update.
+run create >/dev/null
+unfinished=$(names | tail -n1)
+top
+points=$mnt/timeshift-btrfs/snapshots
+jq --arg c "$(date -d '-3 days' +%s)" '.created = $c' "$points/$whole/info.json" >"$work/i" &&
+	mv "$work/i" "$points/$whole/info.json"
+jq '.tags = "daily"' "$points/$unfinished/info.json" >"$work/i" && mv "$work/i" "$points/$unfinished/info.json"
+touch "$points/$unfinished/$pacman_lock"
+untop
+run scheduled >/dev/null
+mapfile -t after < <(names)
+check "a whole one is taken beside one from the middle of a change" test "${#after[@]}" = 3
+check "and neither it nor an older whole one goes" test "${after[*]:0:2}" = "$whole $unfinished"
+run restore "$unfinished" --no-home 2>"$work/restore.err" >/dev/null
+check "and restoring it says its system may not start" grep -q 'Packages were being installed or removed' "$work/restore.err"
+top
+rm "$mnt/$pacman_lock"
+untop
+
 path_refused() { ! "$copy" delete ../x 2>/dev/null; }
 check "rejects a path as a name" path_refused
 

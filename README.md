@@ -49,6 +49,12 @@ schedule and who runs it. Pamac's own snapshots
 Pamac keeps its own, and `set update=yes|no update-keep=N` changes that
 through `pamac config` where Pamac has the `SnapshotEnabled` setting.
 
+A system in the middle of a package change may not start, so this tool takes no
+restore point while pacman's lock exists; the schedule tries again an hour
+later. One with the lock inside, taken by an older version or by Timeshift,
+counts neither as the day's nor toward the number kept, and `restore` warns that
+its system may not start.
+
 Started from a live system, the window (`big-btrfs-snapshot-gtk`, in the
 Control Center) lists the systems installed on the computer's btrfs disks that
 have restore points (`big-btrfs-snapshot systems`) and restores the one chosen

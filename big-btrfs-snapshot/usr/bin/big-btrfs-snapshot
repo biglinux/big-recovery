@@ -26,6 +26,10 @@ CONFIG=/etc/big-btrfs-snapshot.conf
 TIMESHIFT=/usr/bin/timeshift
 TIMESHIFT_CONFIG=/etc/timeshift/timeshift.json
 TIMESHIFT_CRON=/etc/cron.d
+# Where pacman keeps its lock, in a system's root.
+PACMAN_LOCK=var/lib/pacman/db.lck
+# create_snapshot's status during a package change: the next run tries again.
+TRY_LATER=3
 LOCK=/run/lock/big-btrfs-snapshot.lock
 SETTINGS_LOCK=/run/lock/big-btrfs-snapshot-settings.lock
 RESTORE_HOOKS=/etc/timeshift/restore-hooks.d
@@ -654,6 +658,12 @@ has_tag() {
 	[[ " ${tags[$1]} " == *" $2 "* ]]
 }
 
+# Whether a restore point was taken in the middle of a package change, so that
+# its system may not start: pacman's lock is inside.
+unfinished() {
+	[[ -e $snapshots/$1/@/$PACMAN_LOCK ]]
+}
+
 # Whether a subvolume of this restore point is mounted now: the root after a
 # restore not yet started from, a /home brought back, a snapshot started from
 # the boot menu, or one browse opened. With "system", browse's do not count.
@@ -774,6 +784,13 @@ create_snapshot() {
 			fail 'A swap file in use is inside the system, which btrfs cannot copy. Restart the computer and try again.'
 		fail 'Could not take the restore point of the system.'
 	fi
+	# Asked of the copy: a package change may start on the system at any moment.
+	if unfinished "$name"; then
+		btrfs subvolume delete "$dir/@" >/dev/null
+		rmdir "$dir"
+		warn 'Packages are being installed or removed; take the restore point once that ends. If none are, restart the computer and try again.'
+		exit "$TRY_LATER"
+	fi
 	if [[ $include_home == yes && -d $top/@home ]] &&
 		! btrfs subvolume snapshot "$top/@home" "$dir/@home" >/dev/null; then
 		btrfs subvolume delete "$dir/@" >/dev/null
@@ -833,10 +850,14 @@ prune() {
 	local level name list count limit kept tag
 	for level in "${LEVELS[@]}"; do
 		list=()
+		count=0
 		for name in "${names[@]}"; do
-			[[ -z ${pamac[$name]} ]] && has_tag "$name" "$level" && list+=("$name")
+			if [[ -z ${pamac[$name]} ]] && has_tag "$name" "$level"; then
+				list+=("$name")
+				# One whose system may not start costs no other its place.
+				unfinished "$name" || count=$((count + 1))
+			fi
 		done
-		count=${#list[@]}
 		((count > keep[$level])) || continue
 		[[ $level == boot ]] || limit=$(level_limit "$level" "${keep[$level]}")
 		for name in "${list[@]}"; do
@@ -850,7 +871,7 @@ prune() {
 				[[ $tag != "$level" ]] && kept+=("$tag")
 			done
 			set_tags "$name" "${kept[@]}"
-			count=$((count - 1))
+			unfinished "$name" || count=$((count - 1))
 		done
 	done
 	list=()
@@ -873,7 +894,8 @@ scheduled() {
 		[[ ${enabled[$level]} == yes ]] || continue
 		latest=0
 		for name in "${names[@]}"; do
-			has_tag "$name" "$level" && ((created[$name] > latest)) && latest=${created[$name]}
+			has_tag "$name" "$level" && ! unfinished "$name" && ((created[$name] > latest)) &&
+				latest=${created[$name]}
 		done
 		case $level in
 		boot) ((latest < boot)) ;;
@@ -887,8 +909,8 @@ scheduled() {
 		# As Timeshift does: a restore point from the last hour, taken since
 		# this start, also serves as the scheduled one.
 		for name in "${names[@]}"; do
-			[[ -z ${pamac[$name]} ]] && ((created[$name] > now - 3600 + 59 && created[$name] >= boot)) &&
-				reuse=$name
+			[[ -z ${pamac[$name]} ]] && ! unfinished "$name" &&
+				((created[$name] > now - 3600 + 59 && created[$name] >= boot)) && reuse=$name
 		done
 		if [[ -n $reuse ]]; then
 			# The kinds it has are words; splitting them is the point.
@@ -900,7 +922,7 @@ scheduled() {
 				say 'Took restore point %s (%s).' "$name" "${due[*]}"
 				# The new one counts toward the kinds it was taken for.
 				load_snapshots
-			else
+			elif (($? != TRY_LATER)); then
 				status=1
 			fi
 		fi
@@ -987,8 +1009,8 @@ restore() {
 	# On the running system a lock taken since this start may belong to an
 	# update still running; an older one was left by an interrupted update,
 	# which is what a restore undoes.
-	if [[ $running_system == yes && -e $top/@/var/lib/pacman/db.lck ]] &&
-		(($(stat -c %Y "$top/@/var/lib/pacman/db.lck") >= $(boot_time))); then
+	if [[ $running_system == yes && -e /$PACMAN_LOCK ]] &&
+		(($(stat -c %Y "/$PACMAN_LOCK") >= $(boot_time))); then
 		fail 'Packages are being installed or removed; restore once that ends.'
 	fi
 	keep_leftovers
@@ -1034,6 +1056,8 @@ restore() {
 	# A line named for the tool, which the boot menu's restore window shows.
 	[[ $home_back == yes ]] &&
 		warn '/home also goes back to that moment at the next start; its files as they are now stay in restore point %s.' "$before"
+	unfinished "$name" &&
+		warn 'Packages were being installed or removed when this restore point was taken; if the system does not start, restore an older one.'
 	return 0
 }
 
