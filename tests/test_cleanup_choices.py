@@ -57,14 +57,15 @@ class CleanupChoices(unittest.TestCase):
                 self.assertEqual(cleanup_choices(order, with_older), expected)
 
     def test_newest_whole_point_stays(self) -> None:
-        with_older = {str(k): (k + 1) * 2 * GB for k in range(3)}
+        # Too little for any choice but the ones always offered.
+        with_older = {str(k): k + 1 for k in range(3)}
         cases = [
             # (points taken during a package change, expected removed counts)
             ((3,), [1, 2]),
             ((2, 3), [1]),
             ((1, 2, 3), []),
             # With none whole, the newest stays.
-            ((0, 1, 2, 3), [1, 2, 3]),
+            ((0, 1, 2, 3), [2, 3]),
         ]
         for unfinished, expected in cases:
             with self.subTest(unfinished=unfinished):

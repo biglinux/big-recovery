@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 16:11-0300\n"
+"POT-Creation-Date: 2026-12-25 17:02-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -634,6 +634,14 @@ msgstr "%s 확보함"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Only the newest restore point is left, and it always stays."
 msgstr "가장 최신 복원 지점만 남았으며, 이 지점은 항상 유지됩니다."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The oldest restore point stays: the newer ones were saved while programs "
+"were being installed or removed, and may not start."
+msgstr ""
+"가장 오래된 복원 지점은 유지됩니다. 더 최신 지점은 프로그램을 설치하거나 제거"
+"하는 도중에 저장되어 시작되지 않을 수 있습니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""

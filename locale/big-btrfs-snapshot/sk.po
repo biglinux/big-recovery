@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 16:11-0300\n"
+"POT-Creation-Date: 2026-12-25 17:02-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -671,6 +671,14 @@ msgstr "Uvoľnené %s"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Only the newest restore point is left, and it always stays."
 msgstr "Zostal len najnovší bod obnovy a ten sa ponecháva vždy."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The oldest restore point stays: the newer ones were saved while programs "
+"were being installed or removed, and may not start."
+msgstr ""
+"Najstarší bod obnovy sa ponecháva: novšie boli uložené vo chvíli, keď sa "
+"inštalovali alebo odstraňovali programy, a možno sa nespustia."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""

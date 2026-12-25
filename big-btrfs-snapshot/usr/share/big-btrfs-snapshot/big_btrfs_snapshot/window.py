@@ -277,24 +277,25 @@ def newest_whole(order: list[dict]) -> int:
 
 
 def cleanup_choices(order: list[dict], with_older: dict[str, int]) -> list[int]:
-    """How many of the oldest restore points each cleanup choice removes:
-    keeping only the newest or the two newest, however little that frees,
-    and up to two keeping more, each freeing at least 1 GB and 10% more than
-    the one before it. Never the newest whole point, nor past one in use."""
+    """How many of the oldest restore points each cleanup choice removes: all
+    before the newest whole one or all but one of those, however little that
+    frees, and up to two removing less, each freeing at least 1 GB and 10%
+    more than the one before it. Nothing past a point in use."""
+    most = newest_whole(order)
     reachable: list[int] = []
-    for point in order[: newest_whole(order)]:
+    for point in order[:most]:
         frees = with_older.get(point["name"])
         if point["in_use"] or frees is None:
             break
         reachable.append(frees)
     choices: list[int] = []
     freed = 0
-    for removed, frees in enumerate(reachable[: len(order) - 3], start=1):
+    for removed, frees in enumerate(reachable[: most - 2], start=1):
         if frees - freed >= 1000**3 and frees >= freed * 1.1:
             choices.append(removed)
             freed = frees
     choices = choices[-2:]
-    for removed in (len(order) - 2, len(order) - 1):
+    for removed in (most - 1, most):
         if 0 < removed <= len(reachable):
             choices.append(removed)
     return choices
@@ -1762,14 +1763,20 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         order = self.points
         choices = cleanup_choices(order, self.with_older)
         if not choices:
-            if newest_whole(order) < 1:
+            most = newest_whole(order)
+            if len(order) < 2:
                 body = _("Only the newest restore point is left, and it always stays.")
+            elif most < 1:
+                body = _(
+                    "The oldest restore point stays: the newer ones were saved while "
+                    "programs were being installed or removed, and may not start."
+                )
             elif self.others_quotas:
                 body = _(
                     "Another program keeps quotas on this disk, so what removing "
                     "several restore points frees is not counted."
                 )
-            elif any(point["in_use"] for point in order[:-1]):
+            elif any(point["in_use"] for point in order[:most]):
                 body = _("The older restore points are in use until the next restart.")
             else:
                 body = _(
