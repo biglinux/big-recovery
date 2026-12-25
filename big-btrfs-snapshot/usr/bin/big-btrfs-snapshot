@@ -658,11 +658,13 @@ has_tag() {
 	[[ " ${tags[$1]} " == *" $2 "* ]]
 }
 
-# Whether a restore point was taken in the middle of a package change, so that
-# its system may not start: pacman's lock is inside. timeshift-autosnap takes
-# its own under that lock too, but before any package changes.
+# Whether a restore point holds no system that surely starts: a restore cut
+# short left its record alone, or pacman's lock is inside, as in the middle of a
+# package change. timeshift-autosnap takes its own under that lock too, but
+# before any package changes.
 unfinished() {
-	[[ ${comments[$1]} != '{timeshift-autosnap}'* && -e $snapshots/$1/@/$PACMAN_LOCK ]]
+	[[ ! -d $snapshots/$1/@ ||
+		(${comments[$1]} != '{timeshift-autosnap}'* && -e $snapshots/$1/@/$PACMAN_LOCK) ]]
 }
 
 # Whether packages are being changed on the running system: libalpm keeps its

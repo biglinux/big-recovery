@@ -46,6 +46,8 @@ class CleanupChoices(unittest.TestCase):
             (11, 5, held_late, [1, 4]),
             # Keeping one or two is offered however little it frees.
             (4, None, [0.01, 0.02, 0.05], [2, 3]),
+            # Nothing past a point whose space was not counted.
+            (4, None, [1.5], [1]),
         ]
         for count, in_use, freed, expected in cases:
             order = points(count, in_use)

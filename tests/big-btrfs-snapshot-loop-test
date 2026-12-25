@@ -789,6 +789,16 @@ jq '.comments = "{timeshift-autosnap} {created before upgrade}"' "$points/$unfin
 untop
 mapfile -t marked < <(run list --json | jq -r '.[] | select(.unfinished).name')
 check "one timeshift-autosnap took is not marked" test "${#marked[@]}" = 0
+# A power cut in the middle of a restore can leave only the record of the
+# system it was about to keep.
+top
+mkdir "$points/2001-01-01_00-00-00"
+cp "$points/$whole/info.json" "$points/2001-01-01_00-00-00/"
+untop
+mapfile -t marked < <(run list --json | jq -r '.[] | select(.unfinished).name')
+check "a record with no system is marked" test "${marked[*]}" = 2001-01-01_00-00-00
+run delete 2001-01-01_00-00-00 >/dev/null
+check "and can be deleted" test "$(names | head -n1)" != 2001-01-01_00-00-00
 
 # On the running system only a lock some process holds stops a restore.
 running=$work/running-system
