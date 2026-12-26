@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:11-0300\n"
+"POT-Creation-Date: 2026-12-25 18:47-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -583,6 +583,10 @@ msgid ""
 msgstr ""
 "Käynnistä tietokone uudelleen sen omalta levyltä ilman live-järjestelmää."
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Read this before you restart"
+msgstr "Lue tämä ennen uudelleenkäynnistystä"
+
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -654,6 +658,10 @@ msgstr "%s vapautettu"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Only the newest restore point is left, and it always stays."
 msgstr "Jäljellä on vain uusin palautuspiste, ja se säilyy aina."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The oldest restore point stays: the newer ones may not start."
+msgstr "Vanhin palautuspiste säilyy: uudemmat eivät ehkä käynnisty."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
@@ -1077,6 +1085,17 @@ msgid "Could not take the restore point of the system."
 msgstr "Järjestelmän palautuspistettä ei voitu luoda."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"No restore point was created: programs are being updated, installed or "
+"removed. Just wait for that to finish, then try again. If this message still "
+"appears much later, restart the computer and try again."
+msgstr ""
+"Palautuspistettä ei luotu: ohjelmia päivitetään, asennetaan tai poistetaan "
+"parhaillaan. Odota vain, että se valmistuu, ja yritä sitten uudestaan. Jos "
+"tämä viesti näkyy vielä paljon myöhemmin, käynnistä tietokone uudelleen ja "
+"yritä uudestaan."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of /home; nothing was kept."
 msgstr "/home-kansion palautuspistettä ei voitu luoda; mitään ei säilytetty."
 
@@ -1202,8 +1221,15 @@ msgid "%s has no /home to restore."
 msgstr "Kohteessa %s ei ole palautettavaa /home-kansiota."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Packages are being installed or removed; restore once that ends."
-msgstr "Paketteja asennetaan tai poistetaan; palauta, kun se on valmis."
+msgid ""
+"Nothing was restored: programs are being updated, installed or removed. Just "
+"wait for that to finish, then try again. If this message still appears much "
+"later, restart the computer and try again."
+msgstr ""
+"Mitään ei palautettu: ohjelmia päivitetään, asennetaan tai poistetaan "
+"parhaillaan. Odota vain, että se valmistuu, ja yritä sitten uudestaan. Jos "
+"tämä viesti näkyy vielä paljon myöhemmin, käynnistä tietokone uudelleen ja "
+"yritä uudestaan."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1247,6 +1273,17 @@ msgid ""
 msgstr ""
 "Myös /home palaa siihen hetkeen seuraavassa käynnistyksessä; sen nykyiset "
 "tiedostot jäävät palautuspisteeseen %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The system was restored but may not start: it was saved while programs were "
+"being installed or removed. You can restore an older point now. If it does "
+"not start, open Restore points in the menu shown at startup."
+msgstr ""
+"Järjestelmä palautettiin, mutta se ei ehkä käynnisty: se tallennettiin, kun "
+"ohjelmia asennettiin tai poistettiin. Voit palauttaa nyt vanhemman pisteen. "
+"Jos se ei käynnisty, avaa Palautuspisteet käynnistyksen yhteydessä näkyvästä "
+"valikosta."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

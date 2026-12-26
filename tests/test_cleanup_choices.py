@@ -22,8 +22,21 @@ from big_btrfs_snapshot.window import cleanup_choices
 GB = 1000**3
 
 
-def points(count: int, in_use: int | None = None) -> list[dict]:
-    return [{"name": str(k), "in_use": k == in_use} for k in range(count)]
+def points(
+    count: int,
+    in_use: int | None = None,
+    unfinished: tuple[int, ...] = (),
+    empty: tuple[int, ...] = (),
+) -> list[dict]:
+    return [
+        {
+            "name": str(k),
+            "in_use": k == in_use,
+            "unfinished": k in unfinished or k in empty,
+            "system": k not in empty,
+        }
+        for k in range(count)
+    ]
 
 
 class CleanupChoices(unittest.TestCase):
@@ -41,6 +54,8 @@ class CleanupChoices(unittest.TestCase):
             (11, 5, held_late, [1, 4]),
             # Keeping one or two is offered however little it frees.
             (4, None, [0.01, 0.02, 0.05], [2, 3]),
+            # Nothing past a point whose space was not counted.
+            (4, None, [1.5], [1]),
         ]
         for count, in_use, freed, expected in cases:
             order = points(count, in_use)
@@ -49,6 +64,24 @@ class CleanupChoices(unittest.TestCase):
                 for point, gb in zip(order, freed, strict=False)
             }
             with self.subTest(count=count, in_use=in_use, freed=freed):
+                self.assertEqual(cleanup_choices(order, with_older), expected)
+
+    def test_newest_whole_point_stays(self) -> None:
+        # Too little for any choice but the ones always offered.
+        with_older = {str(k): k + 1 for k in range(3)}
+        cases = [
+            # (unfinished points, points without a system, expected removed counts)
+            ((3,), (), [1, 2]),
+            ((2, 3), (), [1]),
+            ((1, 2, 3), (), []),
+            # With none whole, the newest that holds a system stays.
+            ((0, 1, 2, 3), (), [2, 3]),
+            ((0, 1, 2), (3,), [1, 2]),
+            ((0,), (1, 2, 3), []),
+        ]
+        for unfinished, empty, expected in cases:
+            with self.subTest(unfinished=unfinished, empty=empty):
+                order = points(4, unfinished=unfinished, empty=empty)
                 self.assertEqual(cleanup_choices(order, with_older), expected)
 
 

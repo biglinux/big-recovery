@@ -49,6 +49,13 @@ schedule and who runs it. Pamac's own snapshots
 Pamac keeps its own, and `set update=yes|no update-keep=N` changes that
 through `pamac config` where Pamac has the `SnapshotEnabled` setting.
 
+A system in the middle of a package change may not start, so this tool takes no
+restore point while pacman's lock exists; the schedule tries again an hour
+later. One with the lock inside, taken by an older version or by Timeshift,
+counts neither as the day's nor toward the number kept, and `restore` warns that
+its system may not start. A record that an interrupted restore left without a
+system does not count either.
+
 Started from a live system, the window (`big-btrfs-snapshot-gtk`, in the
 Control Center) lists the systems installed on the computer's btrfs disks that
 have restore points (`big-btrfs-snapshot systems`) and restores the one chosen
@@ -62,10 +69,10 @@ live system the window only restores.
 and with every older one: restore points share most of what they hold, so
 removing one frees little of it and the figures do not add up. The window's
 "Free up space" offers to keep the newest few, from those figures, and never
-removes the newest one. The scan takes minutes on a large disk, so the count of
-the running system is kept in `/var/cache/big-btrfs-snapshot/sizes.json`: the
-window shows it at once and counts again when it misses a restore point or is
-a day old.
+removes the newest one that holds a whole system. The scan takes minutes on a
+large disk, so the count of the running system is kept in
+`/var/cache/big-btrfs-snapshot/sizes.json`: the window shows it at once and
+counts again when it misses a restore point or is a day old.
 
 ## big-free-space
 

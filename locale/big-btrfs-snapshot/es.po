@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:11-0300\n"
+"POT-Creation-Date: 2026-12-25 18:47-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -584,6 +584,10 @@ msgid ""
 "Restart the computer and start it from its disk, without the live system."
 msgstr "Reinicie el equipo e inícielo desde su disco, sin el sistema live."
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Read this before you restart"
+msgstr "Lea esto antes de reiniciar"
+
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -656,6 +660,12 @@ msgstr "%s liberados"
 msgid "Only the newest restore point is left, and it always stays."
 msgstr ""
 "Solo queda el punto de restauración más reciente, y siempre se conserva."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The oldest restore point stays: the newer ones may not start."
+msgstr ""
+"El punto de restauración más antiguo se conserva: puede que los más nuevos "
+"no arranquen."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
@@ -1088,6 +1098,17 @@ msgid "Could not take the restore point of the system."
 msgstr "No se pudo crear el punto de restauración del sistema."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"No restore point was created: programs are being updated, installed or "
+"removed. Just wait for that to finish, then try again. If this message still "
+"appears much later, restart the computer and try again."
+msgstr ""
+"No se creó ningún punto de restauración: se están actualizando, instalando o "
+"eliminando programas. Solo espere a que termine e inténtelo de nuevo. Si "
+"mucho más tarde sigue apareciendo este mensaje, reinicie el equipo e "
+"inténtelo de nuevo."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of /home; nothing was kept."
 msgstr "No se pudo crear el punto de restauración de /home; no se guardó nada."
 
@@ -1214,8 +1235,15 @@ msgid "%s has no /home to restore."
 msgstr "%s no tiene /home que restaurar."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Packages are being installed or removed; restore once that ends."
-msgstr "Se están instalando o quitando paquetes; restaure cuando termine."
+msgid ""
+"Nothing was restored: programs are being updated, installed or removed. Just "
+"wait for that to finish, then try again. If this message still appears much "
+"later, restart the computer and try again."
+msgstr ""
+"No se restauró nada: se están actualizando, instalando o eliminando "
+"programas. Solo espere a que termine e inténtelo de nuevo. Si mucho más "
+"tarde sigue apareciendo este mensaje, reinicie el equipo e inténtelo de "
+"nuevo."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1260,6 +1288,17 @@ msgid ""
 msgstr ""
 "/home también vuelve a ese momento en el próximo inicio; sus archivos tal "
 "como están ahora quedan en el punto de restauración %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The system was restored but may not start: it was saved while programs were "
+"being installed or removed. You can restore an older point now. If it does "
+"not start, open Restore points in the menu shown at startup."
+msgstr ""
+"El sistema se restauró, pero puede que no arranque: se guardó mientras se "
+"instalaban o eliminaban programas. Puede restaurar ahora un punto más "
+"antiguo. Si no arranca, abra Puntos de restauración en el menú que aparece "
+"al encender el equipo."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

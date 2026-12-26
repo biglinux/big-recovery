@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:11-0300\n"
+"POT-Creation-Date: 2026-12-25 18:47-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -581,6 +581,10 @@ msgid ""
 msgstr ""
 "Starta om datorn och starta den från dess egen disk, utan live-systemet."
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Read this before you restart"
+msgstr "Läs detta innan du startar om"
+
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -653,6 +657,11 @@ msgstr "%s frigjort"
 msgid "Only the newest restore point is left, and it always stays."
 msgstr ""
 "Bara den senaste återställningspunkten finns kvar, och den behålls alltid."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The oldest restore point stays: the newer ones may not start."
+msgstr ""
+"Den äldsta återställningspunkten behålls: de nyare kanske inte startar."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
@@ -1080,6 +1089,17 @@ msgid "Could not take the restore point of the system."
 msgstr "Kunde inte skapa systemets återställningspunkt."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"No restore point was created: programs are being updated, installed or "
+"removed. Just wait for that to finish, then try again. If this message still "
+"appears much later, restart the computer and try again."
+msgstr ""
+"Ingen återställningspunkt skapades: program håller på att uppdateras, "
+"installeras eller tas bort. Vänta bara tills det är klart och försök sedan "
+"igen. Om det här meddelandet fortfarande visas mycket senare, starta om "
+"datorn och försök igen."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of /home; nothing was kept."
 msgstr "Kunde inte skapa återställningspunkten för /home; ingenting sparades."
 
@@ -1208,8 +1228,15 @@ msgid "%s has no /home to restore."
 msgstr "%s har ingen /home att återställa."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Packages are being installed or removed; restore once that ends."
-msgstr "Paket installeras eller tas bort; återställ när det är klart."
+msgid ""
+"Nothing was restored: programs are being updated, installed or removed. Just "
+"wait for that to finish, then try again. If this message still appears much "
+"later, restart the computer and try again."
+msgstr ""
+"Inget återställdes: program håller på att uppdateras, installeras eller tas "
+"bort. Vänta bara tills det är klart och försök sedan igen. Om det här "
+"meddelandet fortfarande visas mycket senare, starta om datorn och försök "
+"igen."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1252,6 +1279,16 @@ msgid ""
 msgstr ""
 "/home går också tillbaka till den tidpunkten vid nästa start; filerna som de "
 "är nu finns kvar i återställningspunkten %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The system was restored but may not start: it was saved while programs were "
+"being installed or removed. You can restore an older point now. If it does "
+"not start, open Restore points in the menu shown at startup."
+msgstr ""
+"Systemet återställdes men kanske inte startar: det sparades medan program "
+"installerades eller togs bort. Du kan återställa en äldre punkt nu. Om det "
+"inte startar, öppna Återställningspunkter i menyn som visas vid start."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

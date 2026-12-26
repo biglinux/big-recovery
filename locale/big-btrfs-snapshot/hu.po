@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:11-0300\n"
+"POT-Creation-Date: 2026-12-25 18:47-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -592,6 +592,10 @@ msgstr ""
 "Indítsa újra a számítógépet, és indítsa a saját lemezéről, a live rendszer "
 "nélkül."
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Read this before you restart"
+msgstr "Olvassa el az újraindítás előtt"
+
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -663,6 +667,12 @@ msgstr "%s szabadult fel"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Only the newest restore point is left, and it always stays."
 msgstr "Csak a legújabb visszaállítási pont maradt, és az mindig megmarad."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The oldest restore point stays: the newer ones may not start."
+msgstr ""
+"A legrégebbi visszaállítási pont megmarad: lehet, hogy az újabbak nem "
+"indulnak el."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
@@ -1089,6 +1099,17 @@ msgid "Could not take the restore point of the system."
 msgstr "Nem sikerült elkészíteni a rendszer visszaállítási pontját."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"No restore point was created: programs are being updated, installed or "
+"removed. Just wait for that to finish, then try again. If this message still "
+"appears much later, restart the computer and try again."
+msgstr ""
+"Nem készült visszaállítási pont: éppen programok frissítése, telepítése vagy "
+"eltávolítása folyik. Csak várja meg, amíg befejeződik, majd próbálja újra. "
+"Ha ez az üzenet jóval később is megjelenik, indítsa újra a számítógépet, és "
+"próbálja újra."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of /home; nothing was kept."
 msgstr ""
 "Nem sikerült elkészíteni a /home visszaállítási pontját; semmi sem maradt "
@@ -1221,10 +1242,15 @@ msgid "%s has no /home to restore."
 msgstr "A(z) %s nem tartalmaz visszaállítható /home mappát."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Packages are being installed or removed; restore once that ends."
+msgid ""
+"Nothing was restored: programs are being updated, installed or removed. Just "
+"wait for that to finish, then try again. If this message still appears much "
+"later, restart the computer and try again."
 msgstr ""
-"Csomagok telepítése vagy eltávolítása van folyamatban; ha befejeződött, "
-"végezze el a visszaállítást."
+"Semmi sem lett visszaállítva: éppen programok frissítése, telepítése vagy "
+"eltávolítása folyik. Csak várja meg, amíg befejeződik, majd próbálja újra. "
+"Ha ez az üzenet jóval később is megjelenik, indítsa újra a számítógépet, és "
+"próbálja újra."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1267,6 +1293,17 @@ msgid ""
 msgstr ""
 "A /home is visszaáll arra a pillanatra a következő indításkor; jelenlegi "
 "fájljai a(z) %s visszaállítási pontban maradnak."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The system was restored but may not start: it was saved while programs were "
+"being installed or removed. You can restore an older point now. If it does "
+"not start, open Restore points in the menu shown at startup."
+msgstr ""
+"A rendszer visszaállt, de lehet, hogy nem indul el: a mentése programok "
+"telepítése vagy eltávolítása közben készült. Most visszaállíthat egy régebbi "
+"pontot. Ha nem indul el, nyissa meg a Visszaállítási pontok elemet az "
+"indításkor megjelenő menüben."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

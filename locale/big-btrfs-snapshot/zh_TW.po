@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:11-0300\n"
+"POT-Creation-Date: 2026-12-25 18:47-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -553,6 +553,10 @@ msgid ""
 "Restart the computer and start it from its disk, without the live system."
 msgstr "請重新開機，不使用 Live 系統，從電腦本身的磁碟啟動。"
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Read this before you restart"
+msgstr "重新開機前請先閱讀"
+
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -623,6 +627,10 @@ msgstr "已釋放 %s"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Only the newest restore point is left, and it always stays."
 msgstr "只剩下最新的還原點，它會一直保留。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The oldest restore point stays: the newer ones may not start."
+msgstr "最早的還原點會保留：較新的還原點可能無法啟動。"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
@@ -999,6 +1007,15 @@ msgid "Could not take the restore point of the system."
 msgstr "無法建立系統的還原點。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"No restore point was created: programs are being updated, installed or "
+"removed. Just wait for that to finish, then try again. If this message still "
+"appears much later, restart the computer and try again."
+msgstr ""
+"未建立還原點：正在更新、安裝或移除程式。請等待完成後再試一次。如果過了很久仍"
+"出現此訊息，請重新開機後再試一次。"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of /home; nothing was kept."
 msgstr "無法建立 /home 的還原點；未保留任何內容。"
 
@@ -1114,8 +1131,13 @@ msgid "%s has no /home to restore."
 msgstr "%s 中沒有可還原的 /home。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Packages are being installed or removed; restore once that ends."
-msgstr "正在安裝或移除套件；請等完成後再還原。"
+msgid ""
+"Nothing was restored: programs are being updated, installed or removed. Just "
+"wait for that to finish, then try again. If this message still appears much "
+"later, restart the computer and try again."
+msgstr ""
+"未還原任何內容：正在更新、安裝或移除程式。請等待完成後再試一次。如果過了很久"
+"仍出現此訊息，請重新開機後再試一次。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1155,6 +1177,15 @@ msgid ""
 "now stay in restore point %s."
 msgstr ""
 "下次開機時，/home 也會回到那個時刻；其中檔案目前的狀態會保留在還原點 %s 中。"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"The system was restored but may not start: it was saved while programs were "
+"being installed or removed. You can restore an older point now. If it does "
+"not start, open Restore points in the menu shown at startup."
+msgstr ""
+"系統已還原，但可能無法啟動：它是在安裝或移除程式的過程中儲存的。您現在可以還"
+"原較早的還原點。如果無法啟動，請在開機時顯示的選單中開啟「還原點」。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

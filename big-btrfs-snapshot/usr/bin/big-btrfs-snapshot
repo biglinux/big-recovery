@@ -26,6 +26,10 @@ CONFIG=/etc/big-btrfs-snapshot.conf
 TIMESHIFT=/usr/bin/timeshift
 TIMESHIFT_CONFIG=/etc/timeshift/timeshift.json
 TIMESHIFT_CRON=/etc/cron.d
+# Where pacman keeps its lock, in a system's root.
+PACMAN_LOCK=var/lib/pacman/db.lck
+# create_snapshot's status during a package change: the next run tries again.
+TRY_LATER=3
 LOCK=/run/lock/big-btrfs-snapshot.lock
 SETTINGS_LOCK=/run/lock/big-btrfs-snapshot-settings.lock
 RESTORE_HOOKS=/etc/timeshift/restore-hooks.d
@@ -654,6 +658,21 @@ has_tag() {
 	[[ " ${tags[$1]} " == *" $2 "* ]]
 }
 
+# Whether a restore point holds no system, or one that may not start. A restore
+# that stopped midway can leave a record alone, or only /home; pacman's lock
+# inside means that packages were being changed. timeshift-autosnap takes its
+# own under that lock too, but before any package changes.
+unfinished() {
+	[[ ! -d $snapshots/$1/@ ||
+		(${comments[$1]} != '{timeshift-autosnap}'* && -e $snapshots/$1/@/$PACMAN_LOCK) ]]
+}
+
+# Whether packages are being changed on the running system: libalpm keeps its
+# lock open until it ends, and one nobody holds was left by an update that died.
+packages_changing() {
+	[[ -n $(find /proc/[0-9]*/fd -lname "/$PACMAN_LOCK" -print -quit 2>/dev/null) ]]
+}
+
 # Whether a subvolume of this restore point is mounted now: the root after a
 # restore not yet started from, a /home brought back, a snapshot started from
 # the boot menu, or one browse opened. With "system", browse's do not count.
@@ -774,6 +793,13 @@ create_snapshot() {
 			fail 'A swap file in use is inside the system, which btrfs cannot copy. Restart the computer and try again.'
 		fail 'Could not take the restore point of the system.'
 	fi
+	# Asked of the copy: a package change may start on the system at any moment.
+	if unfinished "$name"; then
+		btrfs subvolume delete "$dir/@" >/dev/null
+		rmdir "$dir"
+		warn 'No restore point was created: programs are being updated, installed or removed. Just wait for that to finish, then try again. If this message still appears much later, restart the computer and try again.'
+		exit "$TRY_LATER"
+	fi
 	if [[ $include_home == yes && -d $top/@home ]] &&
 		! btrfs subvolume snapshot "$top/@home" "$dir/@home" >/dev/null; then
 		btrfs subvolume delete "$dir/@" >/dev/null
@@ -833,10 +859,14 @@ prune() {
 	local level name list count limit kept tag
 	for level in "${LEVELS[@]}"; do
 		list=()
+		count=0
 		for name in "${names[@]}"; do
-			[[ -z ${pamac[$name]} ]] && has_tag "$name" "$level" && list+=("$name")
+			if [[ -z ${pamac[$name]} ]] && has_tag "$name" "$level"; then
+				list+=("$name")
+				# One whose system may not start costs no other its place.
+				unfinished "$name" || count=$((count + 1))
+			fi
 		done
-		count=${#list[@]}
 		((count > keep[$level])) || continue
 		[[ $level == boot ]] || limit=$(level_limit "$level" "${keep[$level]}")
 		for name in "${list[@]}"; do
@@ -850,7 +880,7 @@ prune() {
 				[[ $tag != "$level" ]] && kept+=("$tag")
 			done
 			set_tags "$name" "${kept[@]}"
-			count=$((count - 1))
+			unfinished "$name" || count=$((count - 1))
 		done
 	done
 	list=()
@@ -873,7 +903,8 @@ scheduled() {
 		[[ ${enabled[$level]} == yes ]] || continue
 		latest=0
 		for name in "${names[@]}"; do
-			has_tag "$name" "$level" && ((created[$name] > latest)) && latest=${created[$name]}
+			has_tag "$name" "$level" && ! unfinished "$name" && ((created[$name] > latest)) &&
+				latest=${created[$name]}
 		done
 		case $level in
 		boot) ((latest < boot)) ;;
@@ -887,8 +918,8 @@ scheduled() {
 		# As Timeshift does: a restore point from the last hour, taken since
 		# this start, also serves as the scheduled one.
 		for name in "${names[@]}"; do
-			[[ -z ${pamac[$name]} ]] && ((created[$name] > now - 3600 + 59 && created[$name] >= boot)) &&
-				reuse=$name
+			[[ -z ${pamac[$name]} ]] && ! unfinished "$name" &&
+				((created[$name] > now - 3600 + 59 && created[$name] >= boot)) && reuse=$name
 		done
 		if [[ -n $reuse ]]; then
 			# The kinds it has are words; splitting them is the point.
@@ -900,7 +931,7 @@ scheduled() {
 				say 'Took restore point %s (%s).' "$name" "${due[*]}"
 				# The new one counts toward the kinds it was taken for.
 				load_snapshots
-			else
+			elif (($? != TRY_LATER)); then
 				status=1
 			fi
 		fi
@@ -936,12 +967,14 @@ run_restore_hooks() {
 	fi
 	for hook in "$RESTORE_HOOKS"/*; do
 		[[ -f $hook && -x $hook ]] || continue
-		# The hook can be stopped even while this script ignores the signals.
-		# Its notes and its tools' progress go to stdout, so stderr holds only
-		# this script's own messages.
+		# Of the signals this script ignores, Ctrl+C reaches the hook again; HUP
+		# and TERM, which the end of a session sends, do not. Through tee a hook
+		# can still write when the terminal is gone, and nothing waits for tee.
+		# Both outputs go to stdout: stderr holds only this script's messages.
 		(
-			trap - INT TERM HUP
-			TS_SNAPSHOT_PATH=$1 exec "$hook" 2>&1
+			exec > >(tee -p /dev/null) 2>&1
+			trap - INT PIPE
+			TS_SNAPSHOT_PATH=$1 exec "$hook"
 		) 9>&- || return 1
 	done
 	return 0
@@ -984,21 +1017,16 @@ restore() {
 	local name=$1 with_home=$2 source=$snapshots/$1 before part when home_back=no
 	[[ -d $source/@ && ! -L $source/@ ]] || fail '%s has no system to restore.' "$name"
 	[[ $with_home == no || (-d $source/@home && ! -L $source/@home) ]] || fail '%s has no /home to restore.' "$name"
-	# On the running system a lock taken since this start may belong to an
-	# update still running; an older one was left by an interrupted update,
-	# which is what a restore undoes.
-	if [[ $running_system == yes && -e $top/@/var/lib/pacman/db.lck ]] &&
-		(($(stat -c %Y "$top/@/var/lib/pacman/db.lck") >= $(boot_time))); then
-		fail 'Packages are being installed or removed; restore once that ends.'
+	if [[ $running_system == yes ]] && packages_changing; then
+		fail 'Nothing was restored: programs are being updated, installed or removed. Just wait for that to finish, then try again. If this message still appears much later, restart the computer and try again.'
 	fi
+	# Until the end: an interruption would leave a restore point with nothing
+	# in it, or the replaced system where nothing records it.
+	trap '' INT TERM HUP PIPE
 	keep_leftovers
 	when=$(date -d "@${created[$name]}" '+%Y-%m-%d %H:%M:%S')
 	# Where the replaced system goes, claimed before anything changes.
 	before=$(reserve_name) || fail 'Could not create a folder under %s; nothing was changed.' "$snapshots"
-	# From its record until the replaced system is in its place, an
-	# interruption would leave a restore point with nothing in it, or the
-	# replaced system where nothing records it.
-	trap '' INT TERM HUP
 	# Timeshift's cleanup removes a folder with no record, which this one would
 	# be while the boot loader is reinstalled; one with a comment it keeps.
 	if ! write_info "$snapshots/$before" "$(name_time "$before")" ondemand "Before restoring '$when'"; then
@@ -1022,7 +1050,6 @@ restore() {
 		[[ $part == @home ]] && home_back=yes
 	done
 	sync -f "$top"
-	trap - INT TERM HUP
 
 	# The record again, now listing the subvolumes the restore moved in.
 	write_info "$snapshots/$before" "$(name_time "$before")" ondemand "Before restoring '$when'" ||
@@ -1034,6 +1061,8 @@ restore() {
 	# A line named for the tool, which the boot menu's restore window shows.
 	[[ $home_back == yes ]] &&
 		warn '/home also goes back to that moment at the next start; its files as they are now stay in restore point %s.' "$before"
+	unfinished "$name" &&
+		warn 'The system was restored but may not start: it was saved while programs were being installed or removed. You can restore an older point now. If it does not start, open Restore points in the menu shown at startup.'
 	return 0
 }
 
@@ -1345,12 +1374,14 @@ list() {
 			jq -cn --arg name "$name" --argjson created "${created[$name]}" \
 				--arg tags "${tags[$name]}" --arg comment "${comments[$name]}" \
 				--argjson pamac "$([[ -n ${pamac[$name]} ]] && echo true || echo false)" \
+				--argjson system "$([[ -d $snapshots/$name/@ ]] && echo true || echo false)" \
 				--argjson home "$([[ -d $snapshots/$name/@home ]] && echo true || echo false)" \
 				--argjson in_use "$(in_use "$name" system && echo true || echo false)" \
+				--argjson unfinished "$(unfinished "$name" && echo true || echo false)" \
 				--argjson counts "$(pamac_counts "$name")" '{
 					name: $name, created: $created, tags: ($tags | split(" ")),
-					comment: $comment, pamac: $pamac, home: $home, in_use: $in_use,
-					counts: $counts
+					comment: $comment, pamac: $pamac, system: $system, home: $home,
+					in_use: $in_use, unfinished: $unfinished, counts: $counts
 				}'
 		done | jq -s .
 		return
@@ -1367,6 +1398,7 @@ list() {
 
 command=$1
 shift
+arguments=("$@")
 [[ $command == @(list|systems|create|delete|restore|scheduled|prune|size|sizes|browse|unbrowse|set|settings|release-quotas) ]] || {
 	usage
 	[[ $command == @(-h|--help|help) ]]
@@ -1456,6 +1488,14 @@ if [[ $command == unbrowse ]]; then
 	# A root shell closes every account's; anyone else only their own.
 	stop_browsing '' "$(caller_uid)"
 	exit
+fi
+# A restore leaves the session it was started from: when that ends, as when a
+# remote connection drops, logind kills what runs in it. An interrupted update
+# can have broken systemd-run: where "true" does not run in a scope, the restore
+# goes on in the session.
+if [[ $command == restore && $(</proc/self/cgroup) != */big-btrfs-snapshot-restore-* ]] &&
+	systemd-run --scope --quiet --collect -- true 2>/dev/null; then
+	exec systemd-run --scope --quiet --collect --unit="big-btrfs-snapshot-restore-$$" -- "$0" restore "${arguments[@]}"
 fi
 mount_top "$device"
 [[ $command == @(list|size) ]] || take_lock
