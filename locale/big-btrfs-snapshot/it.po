@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -667,14 +667,6 @@ msgstr ""
 "avviarsi."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"Un altro programma gestisce le quote su questo disco, quindi lo spazio "
-"liberato rimuovendo più punti di ripristino non viene calcolato."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr "I punti di ripristino più vecchi sono in uso fino al prossimo riavvio."
 
@@ -887,8 +879,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -931,8 +922,7 @@ msgstr ""
 "di\n"
 "                                      NAME libera\n"
 "  sizes [--json] [--device DEV]       lo stesso per ogni punto di "
-"ripristino, in\n"
-"                                      base alle quote\n"
+"ripristino\n"
 "  browse NAME [--device DEV]          apre i file di NAME in sola lettura;\n"
 "                                      indica dove\n"
 "  unbrowse                            chiude tutto ciò che browse ha aperto\n"
@@ -1309,55 +1299,26 @@ msgid "Removing %s frees about %s."
 msgstr "Rimuovendo %s si liberano circa %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "Rimuoverli tutti libera %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "Impossibile creare %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr ""
-"Impossibile sapere se le quote sono attive; non è stato modificato nulla."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "Impossibile calcolare lo spazio dei punti di ripristino."
+msgid "Could not read the quota groups."
+msgstr "Impossibile leggere i gruppi di quote."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "Impossibile leggere lo stato delle quote."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"Le quote di questo disco usano il conteggio semplice, che non indica quanto "
-"spazio libera la rimozione di un punto di ripristino."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "Il conteggio non è ancora aggiornato; riprova tra qualche minuto."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr ""
-"Impossibile disattivare di nuovo le quote su %s; lo farà il prossimo "
-"conteggio."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "Impossibile leggere i gruppi di quote."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "Impossibile disattivare le quote su %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "Rimuoverli tutti libera %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Impossibile calcolare lo spazio dei punti di ripristino."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1368,6 +1329,11 @@ msgstr "Le quote btrfs su %s, che nulla usava, sono state disattivate."
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s è aperto da un altro disco; chiudilo prima con unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Impossibile creare %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

@@ -6,7 +6,8 @@
 # file, so the machine's own are never touched.
 # Timeshift, when installed, is the oracle that it still lists what we write.
 
-script=$(dirname "$(readlink -f "$0")")/../big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+tree=$(dirname "$(readlink -f "$0")")/../big-btrfs-snapshot/usr
+script=$tree/bin/big-btrfs-snapshot
 # The tool speaks the system's language; the checks read its English messages.
 export LANG=C.UTF-8 LANGUAGE=
 ((EUID == 0)) || {
@@ -37,6 +38,7 @@ sed -e "s|^CONFIG=.*|CONFIG=$work/big-btrfs-snapshot.conf|" \
 	-e "s|^SNAPPER_CONFIGS=.*|SNAPPER_CONFIGS=$work/snapper|" \
 	-e "s|^BROWSE=.*|BROWSE=$work/browse|" \
 	-e "s|^SIZES_CACHE=.*|SIZES_CACHE=$work/sizes.json|" \
+	-e "s|^SIZES_COUNTER=.*|SIZES_COUNTER=$tree/lib/big-btrfs-snapshot/restore-point-sizes|" \
 	-e "s|device=\$(findmnt -nvo SOURCE /)|device=$loop|" "$script" >"$copy"
 chmod +x "$copy"
 grep -q "device=$loop" "$copy" || {
@@ -157,7 +159,7 @@ sync
 frees() { run size "$held" --json | jq -e '.frees >= 20 * 1024 * 1024' >/dev/null; }
 check "size counts what only the restore point holds" frees
 counted() { run sizes --json | jq -e --arg n "$held" '.points[] | select(.name == $n) | .frees >= 20 * 1024 * 1024' >/dev/null; }
-check "sizes counts it from quotas" counted
+check "sizes counts it too" counted
 # A 30 MiB file two restore points share is freed by neither alone, only by
 # removing all of them.
 top
@@ -199,6 +201,84 @@ check "and sizes counts them in it" counted_last
 top
 cp "$work/info.json.before" "$info"
 untop
+# btrfs's own count is the oracle: the exclusive data of each restore point,
+# and of a group of the K oldest ones. Small files make trees of several
+# levels, and a reflink holds a deleted file's data from outside.
+top
+for part in @ @home; do
+	mkdir "$mnt/$part/many"
+	for i in {1..6000}; do printf '%3000d' "$i" >"$mnt/$part/many/$i"; done
+done
+dd if=/dev/urandom of="$mnt/@/reflinked" bs=1M count=10 status=none
+untop
+sync
+for removed in 7 13 29; do
+	sleep 1
+	run create >/dev/null
+	top
+	for ((i = removed; i <= 6000; i += removed)); do rm -f "$mnt/@/many/$i" "$mnt/@home/many/$((i / 10))"; done
+	[[ -e $mnt/@/reflinked ]] && cp --reflink=always "$mnt/@/reflinked" "$mnt/@home/" && rm "$mnt/@/reflinked"
+	untop
+	sync
+done
+exclusive() { btrfs --format json qgroup show --raw "$mnt" | jq --arg id "$1" '.["qgroup-show"][] | select(.qgroupid == $id) | .exclusive'; }
+as_quotas_count() {
+	local counted point k=0 number frees with_older members=() ids wrong=0
+	counted=$(run sizes --json)
+	top
+	btrfs quota enable "$mnt"
+	for point in $(jq -r '.points[].name' <<<"$counted"); do
+		k=$((k + 1))
+		ids=()
+		for part in @ @home; do
+			ids+=("0/$(btrfs inspect-internal rootid "$mnt/timeshift-btrfs/snapshots/$point/$part")")
+		done
+		[[ -d $mnt/timeshift-btrfs/snapshots/$point/@/nested ]] &&
+			ids+=("0/$(btrfs inspect-internal rootid "$mnt/timeshift-btrfs/snapshots/$point/@/nested")")
+		members+=("${ids[@]}")
+		btrfs qgroup create "1/$k" "$mnt"
+		btrfs qgroup create "2/$k" "$mnt"
+		for id in "${members[@]}"; do btrfs qgroup assign --no-rescan "$id" "1/$k" "$mnt"; done 2>/dev/null
+		for id in "${ids[@]}"; do btrfs qgroup assign --no-rescan "$id" "2/$k" "$mnt"; done 2>/dev/null
+	done
+	btrfs quota rescan -W "$mnt" >/dev/null
+	btrfs quota rescan -w "$mnt" >/dev/null
+	while read -r number frees with_older; do
+		[[ $(exclusive "2/$number") == "$frees" && $(exclusive "1/$number") == "$with_older" ]] || {
+			printf 'point %s: quotas %s %s, sizes %s %s\n' "$number" "$(exclusive "2/$number")" "$(exclusive "1/$number")" "$frees" "$with_older"
+			wrong=1
+		}
+	done < <(jq -r '.points | to_entries[] | "\(.key + 1) \(.value.frees) \(.value.with_older)"' <<<"$counted")
+	btrfs quota disable "$mnt"
+	untop
+	((k >= 5 && !wrong))
+}
+check "sizes counts exactly what btrfs quotas do" as_quotas_count
+# A snapshot inside a restore point shares its blocks, of which it changed some.
+top
+inner=$mnt/timeshift-btrfs/snapshots/$(run list --json | jq -r '.[-1].name')/@
+btrfs subvolume snapshot "$inner" "$inner/nested" >/dev/null
+rm -f "$inner"/nested/many/{1..70}
+untop
+sync
+check "and with a snapshot inside a restore point" as_quotas_count
+top
+btrfs subvolume delete "$inner/nested" >/dev/null
+# A folder in the place of the system holds nothing of its own.
+folder=$mnt/timeshift-btrfs/snapshots/2020-01-01_00-00-00
+mkdir -p "$folder/@"
+cp "$mnt/timeshift-btrfs/snapshots/$first/info.json" "$folder/"
+untop
+folder_is_empty() { run sizes --json | jq -e '.points[] | select(.name == "2020-01-01_00-00-00") | .frees == 0' >/dev/null; }
+check "a folder is not counted as the whole disk" folder_is_empty
+top && rm -r "$folder" && untop
+# Right after a removal, before btrfs has cleaned it.
+removed=$(run list --json | jq -r '.[-2].name')
+top
+btrfs subvolume delete "$mnt/timeshift-btrfs/snapshots/$removed/"{@,@home} >/dev/null
+rm -r "$mnt/timeshift-btrfs/snapshots/$removed"
+untop
+check "and right after a removal" as_quotas_count
 quotas_on() {
 	top && btrfs quota status --is-enabled "$mnt"
 	local on=$?
@@ -206,12 +286,13 @@ quotas_on() {
 	return "$on"
 }
 quotas_off() { ! quotas_on; }
-check "sizes turns quotas off again" quotas_off
+run sizes >/dev/null
+check "sizes leaves quotas off" quotas_off
 top && btrfs quota enable "$mnt" && untop
 counts() { run sizes >/dev/null; }
 check "sizes counts under quotas kept by others" counts
 check "sizes leaves quotas on when they were on" quotas_on
-# Left on by a count that was stopped: the mark makes the next count finish it.
+# Left on by a count of an older version that was stopped, which its mark tells.
 top && touch "$mnt/timeshift-btrfs/.big-btrfs-snapshot-quotas" && untop
 run sizes >/dev/null
 check "sizes turns off quotas a stopped count left on" quotas_off
@@ -250,6 +331,17 @@ top && btrfs quota disable "$mnt" && untop
 top && btrfs quota enable "$mnt" && touch "$mnt/timeshift-btrfs/.big-btrfs-snapshot-quotas" && untop
 run release-quotas >/dev/null
 check "release-quotas also removes the mark of a stopped count" no_mark
+top && btrfs quota enable "$mnt" && untop
+run release-quotas --stopped-count >/dev/null
+check "--stopped-count keeps quotas no count left on" quotas_on
+top && btrfs qgroup create 1/1 "$mnt" && touch "$mnt/timeshift-btrfs/.big-btrfs-snapshot-quotas" && untop
+run release-quotas --stopped-count >/dev/null
+check "and turns off those one did, with the groups it made" quotas_off
+top && btrfs quota enable "$mnt" && btrfs qgroup limit 1G "$mnt/@" && touch "$mnt/timeshift-btrfs/.big-btrfs-snapshot-quotas" && untop
+run release-quotas --stopped-count >/dev/null
+check "but keeps those that hold a limit since" quotas_on
+check "without its mark" no_mark
+top && btrfs quota disable "$mnt" && untop
 refuses_pkexec() { ! PKEXEC_UID=1000 run release-quotas >/dev/null 2>&1; }
 check "release-quotas refuses pkexec" refuses_pkexec
 top && mv "$mnt/timeshift-btrfs/snapshots" "$mnt/timeshift-btrfs/away" &&

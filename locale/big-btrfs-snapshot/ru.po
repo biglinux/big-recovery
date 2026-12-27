@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -686,14 +686,6 @@ msgstr ""
 "Самая старая точка восстановления остаётся: более новые могут не запуститься."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"Другая программа использует квоты на этом диске, поэтому место, которое "
-"освобождает удаление нескольких точек восстановления, не подсчитывается."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr ""
 "Более старые точки восстановления используются до следующей перезагрузки."
@@ -911,8 +903,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -950,8 +941,7 @@ msgstr ""
 "                                      и параметр /home этой системы включён\n"
 "                                      в этих настройках или в Timeshift\n"
 "  size NAME [--json] [--device DEV]   сколько места освободит удаление NAME\n"
-"  sizes [--json] [--device DEV]       то же для каждой точки, по данным "
-"квот\n"
+"  sizes [--json] [--device DEV]       то же для каждой точки\n"
 "  browse NAME [--device DEV]          открыть файлы NAME только для чтения; "
 "выводит путь\n"
 "  unbrowse                            закрыть всё, что открыл browse\n"
@@ -1320,52 +1310,26 @@ msgid "Removing %s frees about %s."
 msgstr "Удаление %s освободит около %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "Удаление всех точек освободит %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "Не удалось создать %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "Не удалось определить, включены ли квоты; ничего не изменено."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "Не удалось подсчитать место, занятое точками восстановления."
+msgid "Could not read the quota groups."
+msgstr "Не удалось прочитать группы квот."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "Не удалось прочитать состояние квот."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"Квоты на этом диске используют упрощённый учёт, который не показывает, "
-"сколько освободит удаление точки восстановления."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "Подсчёт ещё не завершён; попробуйте снова через несколько минут."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr "Не удалось снова отключить квоты на %s; это сделает следующий подсчёт."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "Не удалось прочитать группы квот."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "Не удалось отключить квоты на %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "Удаление всех точек освободит %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Не удалось подсчитать место, занятое точками восстановления."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1376,6 +1340,11 @@ msgstr "На %s отключены квоты btrfs, которые ничем �
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s открыта с другого диска; сначала закройте её командой unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Не удалось создать %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

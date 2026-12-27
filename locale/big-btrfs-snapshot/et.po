@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -659,14 +659,6 @@ msgid "The oldest restore point stays: the newer ones may not start."
 msgstr "Vanim taastepunkt jääb alles: uuemad ei pruugi käivituda."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"Teine programm kasutab sellel kettal kvoote, seega ei arvestata, kui palju "
-"ruumi mitme taastepunkti eemaldamine vabastab."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr "Vanemad taastepunktid on kasutusel kuni järgmise taaskäivituseni."
 
@@ -877,8 +869,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -917,8 +908,7 @@ msgstr ""
 "                                      nendes seadetes või Timeshiftis\n"
 "  size NAME [--json] [--device DEV]   kettaruum, mille NAME eemaldamine "
 "vabastab\n"
-"  sizes [--json] [--device DEV]       sama iga taastepunkti kohta, kvootide "
-"põhjal\n"
+"  sizes [--json] [--device DEV]       sama iga taastepunkti kohta\n"
 "  browse NAME [--device DEV]          ava NAME failid kirjutuskaitstult; "
 "väljastab asukoha\n"
 "  unbrowse                            sulge kõik, mille browse avas\n"
@@ -1271,54 +1261,26 @@ msgid "Removing %s frees about %s."
 msgstr "%s eemaldamine vabastab umbes %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "Nende kõigi eemaldamine vabastab %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "%s loomine ebaõnnestus."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "Ei õnnestunud kindlaks teha, kas kvoodid on sees; midagi ei muudetud."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "Taastepunktide ruumi arvutamine ebaõnnestus."
+msgid "Could not read the quota groups."
+msgstr "Kvoodirühmade lugemine ebaõnnestus."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "Kvootide oleku lugemine ebaõnnestus."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"Selle ketta kvoodid kasutavad lihtsat arvestust, mis ei näita, kui palju "
-"taastepunkti eemaldamine vabastab."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "Arvestus pole veel ajakohane; proovi mõne minuti pärast uuesti."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr ""
-"Kvootide uuesti väljalülitamine kohas %s ebaõnnestus; järgmine arvestus teeb "
-"seda."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "Kvoodirühmade lugemine ebaõnnestus."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "Kvootide väljalülitamine kohas %s ebaõnnestus."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "Nende kõigi eemaldamine vabastab %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Taastepunktide ruumi arvutamine ebaõnnestus."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1329,6 +1291,11 @@ msgstr "Kohas %s lülitati välja btrfs-i kvoodid, mida miski ei kasutanud."
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s on avatud teiselt kettalt; sulge see esmalt käsuga unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "%s loomine ebaõnnestus."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

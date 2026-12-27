@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -664,14 +664,6 @@ msgstr ""
 "Elsti endurheimtarpunkturinn er geymdur: þeir nýrri ræsast hugsanlega ekki."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"Annað forrit notar kvóta á þessum diski, svo það sem losnar við að fjarlægja "
-"nokkra endurheimtarpunkta er ekki reiknað."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr "Eldri endurheimtarpunktarnir eru í notkun fram að næstu endurræsingu."
 
@@ -884,8 +876,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -926,8 +917,7 @@ msgstr ""
 "  size NAME [--json] [--device DEV]   plássið sem losnar við að fjarlægja "
 "NAME\n"
 "  sizes [--json] [--device DEV]       það sama fyrir hvern "
-"endurheimtarpunkt, út\n"
-"                                      frá kvótum\n"
+"endurheimtarpunkt\n"
 "  browse NAME [--device DEV]          opna skrár NAME aðeins til lestrar; "
 "birtir\n"
 "                                      hvar\n"
@@ -1299,52 +1289,26 @@ msgid "Removing %s frees about %s."
 msgstr "Ef %s er fjarlægður losna um það bil %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "Ef þeir eru allir fjarlægðir losna %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "Ekki tókst að búa til %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "Ekki tókst að ákvarða hvort kvótar séu virkir; engu var breytt."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "Ekki tókst að reikna pláss endurheimtarpunktanna."
+msgid "Could not read the quota groups."
+msgstr "Ekki tókst að lesa kvótahópana."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "Ekki tókst að lesa stöðu kvóta."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"Kvótar á þessum diski nota einfalda talningu, sem segir ekki hve mikið "
-"losnar við að fjarlægja endurheimtarpunkt."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "Talningin er ekki orðin uppfærð; reyndu aftur eftir nokkrar mínútur."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr "Ekki tókst að slökkva aftur á kvótum á %s; næsta talning gerir það."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "Ekki tókst að lesa kvótahópana."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "Ekki tókst að slökkva á kvótum á %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "Ef þeir eru allir fjarlægðir losna %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Ekki tókst að reikna pláss endurheimtarpunktanna."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1355,6 +1319,11 @@ msgstr "Slökkt var á btrfs-kvótum á %s þar sem ekkert notaði þá."
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s er opinn af öðrum diski; lokaðu honum fyrst með unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Ekki tókst að búa til %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

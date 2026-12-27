@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -633,12 +633,6 @@ msgid "The oldest restore point stays: the newer ones may not start."
 msgstr "最早的还原点会保留：较新的还原点可能无法启动。"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr "另一个程序在此磁盘上使用配额，因此不会统计删除多个还原点所释放的空间。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr "较旧的还原点在下次重新启动前仍在使用。"
 
@@ -835,8 +829,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -872,7 +865,7 @@ msgstr ""
 "或\n"
 "                                      Timeshift 中已开启时也还原\n"
 "  size NAME [--json] [--device DEV]   删除 NAME 可释放的磁盘空间\n"
-"  sizes [--json] [--device DEV]       每个还原点的同类信息，来自配额\n"
+"  sizes [--json] [--device DEV]       每个还原点的同类信息\n"
 "  browse NAME [--device DEV]          以只读方式打开 NAME 的文件；输出位置\n"
 "  unbrowse                            关闭 browse 打开的所有内容\n"
 "  set KIND=yes|no KIND-keep=N home=yes|no...\n"
@@ -1200,50 +1193,26 @@ msgid "Removing %s frees about %s."
 msgstr "删除 %s 大约可释放 %s。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "全部删除可释放 %s。"
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "无法创建 %s。"
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "无法确定配额是否已开启；未做任何更改。"
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "无法统计还原点占用的空间。"
+msgid "Could not read the quota groups."
+msgstr "无法读取配额组。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "无法读取配额状态。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr "此磁盘上的配额使用简单计数方式，无法得知删除还原点会释放多少空间。"
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "统计结果尚未更新；请几分钟后重试。"
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr "无法再次关闭 %s 上的配额；下次统计时会关闭。"
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "无法读取配额组。"
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "无法关闭 %s 上的配额。"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "全部删除可释放 %s。"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "无法统计还原点占用的空间。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1254,6 +1223,11 @@ msgstr "已关闭 %s 上没有任何程序使用的 btrfs 配额。"
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s 已从另一块磁盘打开；请先用 unbrowse 关闭它。"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "无法创建 %s。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

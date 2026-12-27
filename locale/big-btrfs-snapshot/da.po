@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -664,14 +664,6 @@ msgid "The oldest restore point stays: the newer ones may not start."
 msgstr "Det ældste gendannelsespunkt beholdes: de nyere starter måske ikke."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"Et andet program bruger kvoter på denne disk, så det, som fjernelse af flere "
-"gendannelsespunkter frigør, bliver ikke opgjort."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr "De ældre gendannelsespunkter er i brug indtil næste genstart."
 
@@ -881,8 +873,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -924,9 +915,7 @@ msgstr ""
 "                                      eller i Timeshift\n"
 "  size NAME [--json] [--device DEV]   den diskplads, som fjernelse af NAME\n"
 "                                      frigør\n"
-"  sizes [--json] [--device DEV]       det samme for hvert gendannelsespunkt, "
-"ud\n"
-"                                      fra kvoterne\n"
+"  sizes [--json] [--device DEV]       det samme for hvert gendannelsespunkt\n"
 "  browse NAME [--device DEV]          åbn filerne i NAME skrivebeskyttet; "
 "viser\n"
 "                                      hvor\n"
@@ -1299,52 +1288,26 @@ msgid "Removing %s frees about %s."
 msgstr "Fjernelse af %s frigør omkring %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "Fjernelse af dem alle frigør %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "Kunne ikke oprette %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "Kunne ikke afgøre, om kvoter er slået til; intet blev ændret."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "Kunne ikke opgøre gendannelsespunkternes plads."
+msgid "Could not read the quota groups."
+msgstr "Kunne ikke læse kvotegrupperne."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "Kunne ikke læse kvotestatus."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"Kvoterne på denne disk bruger simpel optælling, som ikke viser, hvad "
-"fjernelse af et gendannelsespunkt frigør."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "Optællingen er ikke opdateret endnu; prøv igen om et par minutter."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr "Kunne ikke slå kvoter fra igen på %s; det gør næste optælling."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "Kunne ikke læse kvotegrupperne."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "Kunne ikke slå kvoterne fra på %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "Fjernelse af dem alle frigør %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Kunne ikke opgøre gendannelsespunkternes plads."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1355,6 +1318,11 @@ msgstr "Slog btrfs-kvoterne fra på %s, da intet brugte dem."
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s er åbnet fra en anden disk; luk det først med unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Kunne ikke oprette %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

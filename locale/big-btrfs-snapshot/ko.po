@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -641,14 +641,6 @@ msgstr ""
 "가장 오래된 복원 지점은 유지됩니다. 더 최신 지점은 시작되지 않을 수 있습니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"다른 프로그램이 이 디스크에서 쿼터를 사용하고 있어, 복원 지점 여러 개를 제거"
-"할 때 확보되는 공간은 계산되지 않습니다."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr "이전 복원 지점은 다음에 다시 시작할 때까지 사용 중입니다."
 
@@ -852,8 +844,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -889,8 +880,7 @@ msgstr ""
 "                                      그 시스템의 /home 옵션이 이 설정이나\n"
 "                                      Timeshift에서 켜져 있을 때 되돌림\n"
 "  size NAME [--json] [--device DEV]   NAME을 제거하면 확보되는 디스크 공간\n"
-"  sizes [--json] [--device DEV]       모든 복원 지점에 대한 같은 정보, 쿼터 "
-"기준\n"
+"  sizes [--json] [--device DEV]       모든 복원 지점에 대한 같은 정보\n"
 "  browse NAME [--device DEV]          NAME의 파일을 읽기 전용으로 열고 위치"
 "를 출력\n"
 "  unbrowse                            browse로 연 것을 모두 닫기\n"
@@ -1249,52 +1239,26 @@ msgid "Removing %s frees about %s."
 msgstr "%s을(를) 제거하면 약 %s의 공간이 확보됩니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "모두 제거하면 확보되는 공간: %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "%s을(를) 만들지 못했습니다."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "쿼터가 켜져 있는지 알 수 없습니다. 아무것도 바꾸지 않았습니다."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "복원 지점의 공간을 계산하지 못했습니다."
+msgid "Could not read the quota groups."
+msgstr "쿼터 그룹을 읽지 못했습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "쿼터 상태를 읽지 못했습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"이 디스크의 쿼터는 단순 계산 방식을 사용하므로, 복원 지점을 제거했을 때 확보"
-"되는 공간을 알 수 없습니다."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "계산 결과가 아직 최신이 아닙니다. 몇 분 후에 다시 시도하십시오."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr "%s의 쿼터를 다시 끄지 못했습니다. 다음 계산 때 꺼집니다."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "쿼터 그룹을 읽지 못했습니다."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "%s의 쿼터를 끄지 못했습니다."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "모두 제거하면 확보되는 공간: %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "복원 지점의 공간을 계산하지 못했습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1305,6 +1269,11 @@ msgstr "%s에서 아무것도 사용하지 않는 btrfs 쿼터를 껐습니다."
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s은(는) 다른 디스크에서 열려 있습니다. 먼저 unbrowse로 닫으십시오."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "%s을(를) 만들지 못했습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

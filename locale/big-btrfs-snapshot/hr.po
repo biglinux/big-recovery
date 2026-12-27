@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -678,14 +678,6 @@ msgid "The oldest restore point stays: the newer ones may not start."
 msgstr "Najstarija točka vraćanja ostaje: novije se možda neće pokrenuti."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"Drugi program održava kvote na ovom disku pa se ne izračunava koliko "
-"prostora oslobađa uklanjanje više točaka vraćanja."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr "Starije točke vraćanja u upotrebi su do sljedećeg ponovnog pokretanja."
 
@@ -903,8 +895,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -944,8 +935,7 @@ msgstr ""
 "                                      u ovim postavkama ili u Timeshiftu\n"
 "  size NAME [--json] [--device DEV]   koliko prostora na disku oslobađa "
 "uklanjanje NAME\n"
-"  sizes [--json] [--device DEV]       isto za svaku točku vraćanja, prema "
-"kvotama\n"
+"  sizes [--json] [--device DEV]       isto za svaku točku vraćanja\n"
 "  browse NAME [--device DEV]          otvori datoteke NAME samo za čitanje; "
 "ispisuje gdje\n"
 "  unbrowse                            zatvori sve što je browse otvorio\n"
@@ -1300,53 +1290,26 @@ msgid "Removing %s frees about %s."
 msgstr "Uklanjanje %s oslobađa oko %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "Uklanjanje svih oslobađa %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "Nije moguće izraditi %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "Nije moguće utvrditi jesu li kvote uključene; ništa nije promijenjeno."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "Nije moguće izračunati prostor točaka vraćanja."
+msgid "Could not read the quota groups."
+msgstr "Nije moguće pročitati grupe kvota."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "Nije moguće pročitati stanje kvota."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"Kvote na ovom disku koriste jednostavno brojanje, koje ne pokazuje koliko "
-"oslobađa uklanjanje točke vraćanja."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "Izračun još nije ažuran; pokušajte ponovno za nekoliko minuta."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr ""
-"Nije moguće ponovno isključiti kvote na %s; isključit će ih sljedeći izračun."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "Nije moguće pročitati grupe kvota."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "Nije moguće isključiti kvote na %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "Uklanjanje svih oslobađa %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Nije moguće izračunati prostor točaka vraćanja."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1357,6 +1320,11 @@ msgstr "Na %s isključene su btrfs kvote koje ništa nije koristilo."
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s je otvoren s drugog diska; najprije ga zatvorite naredbom unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Nije moguće izraditi %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

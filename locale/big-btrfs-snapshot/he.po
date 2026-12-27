@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -682,14 +682,6 @@ msgid "The oldest restore point stays: the newer ones may not start."
 msgstr "נקודת השחזור הישנה ביותר נשמרת: ייתכן שהחדשות יותר לא יעלו."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"תוכנה אחרת מחזיקה מכסות בדיסק הזה, ולכן המקום שמתפנה בהסרת כמה נקודות שחזור "
-"אינו נספר."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr "נקודות השחזור הישנות יותר בשימוש עד להפעלה מחדש הבאה."
 
@@ -907,8 +899,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -943,7 +934,7 @@ msgstr ""
 "                                      והאפשרות /home של אותה מערכת פעילה\n"
 "                                      בהגדרות האלה או ב־Timeshift\n"
 "  size NAME [--json] [--device DEV]   המקום בדיסק שהסרת NAME מפנה\n"
-"  sizes [--json] [--device DEV]       אותו דבר לכל נקודת שחזור, לפי המכסות\n"
+"  sizes [--json] [--device DEV]       אותו דבר לכל נקודת שחזור\n"
 "  browse NAME [--device DEV]          פתיחת הקבצים של NAME לקריאה בלבד; "
 "מדפיס איפה\n"
 "  unbrowse                            סגירת כל מה ש־browse פתח\n"
@@ -1283,52 +1274,26 @@ msgid "Removing %s frees about %s."
 msgstr "הסרת %s תפנה בערך %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "הסרת כולן מפנה %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "לא ניתן ליצור את %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "לא ניתן לדעת אם המכסות פעילות; שום דבר לא השתנה."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "לא ניתן לחשב את המקום של נקודות השחזור."
+msgid "Could not read the quota groups."
+msgstr "לא ניתן לקרוא את קבוצות המכסות."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "לא ניתן לקרוא את מצב המכסות."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"המכסות בדיסק הזה משתמשות בספירה פשוטה, שלא מראה כמה מקום יתפנה בהסרת נקודת "
-"שחזור."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "הספירה עדיין לא מעודכנת; יש לנסות שוב בעוד כמה דקות."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr "לא ניתן לכבות שוב את המכסות ב־%s; הספירה הבאה תכבה אותן."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "לא ניתן לקרוא את קבוצות המכסות."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "לא ניתן לכבות את המכסות ב־%s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "הסרת כולן מפנה %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "לא ניתן לחשב את המקום של נקודות השחזור."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1339,6 +1304,11 @@ msgstr "כובו ב־%s מכסות btrfs ששום דבר לא השתמש בהן.
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s פתוח מדיסק אחר; יש לסגור אותו קודם עם unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "לא ניתן ליצור את %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

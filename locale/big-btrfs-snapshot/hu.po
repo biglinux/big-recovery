@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -675,14 +675,6 @@ msgstr ""
 "indulnak el."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"Egy másik program kvótákat használ ezen a lemezen, ezért nem számítható ki, "
-"mennyi helyet szabadít fel több visszaállítási pont eltávolítása."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr ""
 "A régebbi visszaállítási pontok a következő újraindításig használatban "
@@ -897,8 +889,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -940,8 +931,7 @@ msgstr ""
 "itt vagy a Timeshiftben\n"
 "  size NAME [--json] [--device DEV]   a NAME eltávolításával felszabaduló "
 "lemezterület\n"
-"  sizes [--json] [--device DEV]       ugyanez minden visszaállítási pontra, "
-"a kvóták alapján\n"
+"  sizes [--json] [--device DEV]       ugyanez minden visszaállítási pontra\n"
 "  browse NAME [--device DEV]          megnyitja a NAME fájljait csak "
 "olvasásra; kiírja, hol\n"
 "  unbrowse                            bezár mindent, amit a browse "
@@ -1316,56 +1306,26 @@ msgid "Removing %s frees about %s."
 msgstr "A(z) %s eltávolítása körülbelül %s helyet szabadít fel."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "Az összes eltávolítása %s helyet szabadít fel."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "Nem sikerült létrehozni: %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr ""
-"Nem sikerült megállapítani, hogy a kvóták be vannak-e kapcsolva; semmi sem "
-"változott."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "Nem sikerült kiszámítani a visszaállítási pontok helyfoglalását."
+msgid "Could not read the quota groups."
+msgstr "Nem sikerült beolvasni a kvótacsoportokat."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "Nem sikerült beolvasni a kvóták állapotát."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"Ezen a lemezen a kvóták egyszerűsített elszámolást használnak, amelyből nem "
-"derül ki, mennyi hely szabadul fel egy visszaállítási pont eltávolításával."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "A számítás még nem naprakész; próbálja újra néhány perc múlva."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr ""
-"Nem sikerült újra kikapcsolni a kvótákat itt: %s; a következő számítás "
-"kikapcsolja."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "Nem sikerült beolvasni a kvótacsoportokat."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "Nem sikerült kikapcsolni a kvótákat itt: %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "Az összes eltávolítása %s helyet szabadít fel."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Nem sikerült kiszámítani a visszaállítási pontok helyfoglalását."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1378,6 +1338,11 @@ msgid "%s is open from another disk; close it with unbrowse first."
 msgstr ""
 "A(z) %s egy másik lemezről van megnyitva; előbb zárja be az unbrowse "
 "paranccsal."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Nem sikerült létrehozni: %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

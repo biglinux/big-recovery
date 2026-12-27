@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -664,14 +664,6 @@ msgid "The oldest restore point stays: the newer ones may not start."
 msgstr "Vanhin palautuspiste säilyy: uudemmat eivät ehkä käynnisty."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"Toinen ohjelma käyttää kiintiöitä tällä levyllä, joten useiden "
-"palautuspisteiden poistamisen vapauttamaa tilaa ei lasketa."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr ""
 "Vanhemmat palautuspisteet ovat käytössä seuraavaan uudelleenkäynnistykseen "
@@ -886,8 +878,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -928,8 +919,7 @@ msgstr ""
 "Timeshiftissä\n"
 "  size NAME [--json] [--device DEV]   levytila, jonka NAME:n poistaminen "
 "vapauttaa\n"
-"  sizes [--json] [--device DEV]       sama jokaiselle palautuspisteelle "
-"kiintiöiden mukaan\n"
+"  sizes [--json] [--device DEV]       sama jokaiselle palautuspisteelle\n"
 "  browse NAME [--device DEV]          avaa NAME:n tiedostot vain luku "
 "-tilassa; tulostaa sijainnin\n"
 "  unbrowse                            sulje kaikki, mitä browse avasi\n"
@@ -1296,56 +1286,26 @@ msgid "Removing %s frees about %s."
 msgstr "Kohteen %s poistaminen vapauttaa noin %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "Niiden kaikkien poistaminen vapauttaa %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "Kohdetta %s ei voitu luoda."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "Ei voitu selvittää, ovatko kiintiöt käytössä; mitään ei muutettu."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "Palautuspisteiden tilaa ei voitu laskea."
+msgid "Could not read the quota groups."
+msgstr "Kiintiöryhmiä ei voitu lukea."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "Kiintiöiden tilaa ei voitu lukea."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"Tämän levyn kiintiöt käyttävät yksinkertaista laskentaa, josta ei selviä, "
-"paljonko palautuspisteen poistaminen vapauttaa."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr ""
-"Laskenta ei ole vielä ajan tasalla; yritä uudelleen muutaman minuutin "
-"kuluttua."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr ""
-"Kiintiöitä ei voitu poistaa uudelleen käytöstä kohteessa %s; seuraava "
-"laskenta tekee sen."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "Kiintiöryhmiä ei voitu lukea."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "Kiintiöitä ei voitu poistaa käytöstä kohteessa %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "Niiden kaikkien poistaminen vapauttaa %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Palautuspisteiden tilaa ei voitu laskea."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1356,6 +1316,11 @@ msgstr "Käyttämättömät btrfs-kiintiöt poistettiin käytöstä kohteessa %s
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s on avattu toiselta levyltä; sulje se ensin unbrowse-komennolla."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Kohdetta %s ei voitu luoda."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

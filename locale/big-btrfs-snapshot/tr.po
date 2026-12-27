@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -648,14 +648,6 @@ msgid "The oldest restore point stays: the newer ones may not start."
 msgstr "En eski geri yükleme noktası korunur: daha yenileri açılmayabilir."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"Başka bir program bu diskte kota tutuyor, bu yüzden birkaç geri yükleme "
-"noktasını kaldırmanın ne kadar yer açacağı hesaplanmıyor."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr ""
 "Eski geri yükleme noktaları bir sonraki yeniden başlatmaya kadar kullanımda."
@@ -863,8 +855,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -903,8 +894,7 @@ msgstr ""
 "ayarlarda\n"
 "                                      veya Timeshift'te açıksa döndür\n"
 "  size NAME [--json] [--device DEV]   NAME kaldırılınca açılacak disk alanı\n"
-"  sizes [--json] [--device DEV]       aynısı her geri yükleme noktası için, "
-"kotalardan\n"
+"  sizes [--json] [--device DEV]       aynısı her geri yükleme noktası için\n"
 "  browse NAME [--device DEV]          NAME dosyalarını salt okunur aç; "
 "yerini yazdırır\n"
 "  unbrowse                            browse ile açılan her şeyi kapat\n"
@@ -1268,53 +1258,26 @@ msgid "Removing %s frees about %s."
 msgstr "%s kaldırılırsa yaklaşık %s yer açılır."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "Hepsini kaldırmak %s yer açar."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "%s oluşturulamadı."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "Kotaların açık olup olmadığı anlaşılamadı; hiçbir şey değiştirilmedi."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "Geri yükleme noktalarının kapladığı alan hesaplanamadı."
+msgid "Could not read the quota groups."
+msgstr "Kota grupları okunamadı."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "Kota durumu okunamadı."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"Bu diskteki kotalar basit hesaplama kullanıyor; bu yöntem bir geri yükleme "
-"noktasını kaldırmanın ne kadar yer açacağını göstermez."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "Hesaplama henüz güncel değil; birkaç dakika sonra yeniden deneyin."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr ""
-"%s üzerinde kotalar yeniden kapatılamadı; bir sonraki hesaplama kapatacak."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "Kota grupları okunamadı."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "%s üzerinde kotalar kapatılamadı."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "Hepsini kaldırmak %s yer açar."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Geri yükleme noktalarının kapladığı alan hesaplanamadı."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1325,6 +1288,11 @@ msgstr "%s üzerinde hiçbir şeyin kullanmadığı btrfs kotaları kapatıldı.
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s başka bir diskten açık; önce unbrowse ile kapatın."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "%s oluşturulamadı."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

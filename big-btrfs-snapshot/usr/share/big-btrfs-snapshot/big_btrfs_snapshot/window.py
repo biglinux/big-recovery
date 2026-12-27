@@ -471,12 +471,10 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.sizes: dict[str, int | None] = {}
         # What removing every restore point frees; None where it was not counted.
         self.together: int | None = None
-        # A count runs as root for minutes and holds the tool's lock meanwhile.
+        # A count runs as root and holds the tool's lock meanwhile.
         self.counting = False
         # The sizes shown come from a count of other restore points.
         self.stale = False
-        # Quotas another program keeps: only each point alone is counted.
-        self.others_quotas = False
         # What removing each restore point and all older ones frees.
         self.with_older: dict[str, int] = {}
         self.pamac: dict | None = None
@@ -763,7 +761,6 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.with_older = {}
         self.together = None
         self.stale = False
-        self.others_quotas = False
         self.build()
 
     def read_points(self, pamac: dict | None) -> None:
@@ -783,22 +780,16 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
     def cached(self, ok: bool, out: str, _err: str) -> None:
         """Shows the last count at once and counts again where it does not
-        match the restore points or is a day old: a scan of a large disk takes
-        minutes."""
+        match the restore points or is a day old: a slow disk takes a while to
+        read."""
         try:
             count = json.loads(out) if ok else None
             counted = [point["name"] for point in count["points"]] if count else []
             fresh = (
                 count is not None
                 and counted == [point["name"] for point in self.points]
-                # A count whose groups failed is tried again; under quotas
-                # someone else keeps they are never counted.
-                and (
-                    count.get("others_quotas")
-                    or all(
-                        point.get("with_older") is not None for point in count["points"]
-                    )
-                )
+                # An older version could keep a count without these.
+                and all(point["with_older"] is not None for point in count["points"])
                 and GLib.get_real_time() // 1_000_000 - count["counted"] < 24 * 3600
             )
             if count:
@@ -890,7 +881,6 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             }
         )
         self.together = None if self.stale else count["together"]
-        self.others_quotas = bool(count.get("others_quotas"))
         self.show_row_sizes()
         if not self.points:
             return
@@ -1771,11 +1761,6 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             elif most < 1:
                 body = _(
                     "The oldest restore point stays: the newer ones may not start."
-                )
-            elif self.others_quotas:
-                body = _(
-                    "Another program keeps quotas on this disk, so what removing "
-                    "several restore points frees is not counted."
                 )
             elif any(point["in_use"] for point in order[:most]):
                 body = _("The older restore points are in use until the next restart.")

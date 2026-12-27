@@ -65,12 +65,15 @@ password every time, so the answer kept for the usual action never reaches it.
 Restore points are taken and removed by the installed system itself; from the
 live system the window only restores.
 
-`sizes` counts with btrfs quotas what removing each restore point frees, alone
-and with every older one: restore points share most of what they hold, so
-removing one frees little of it and the figures do not add up. The window's
-"Free up space" offers to keep the newest few, from those figures, and never
-removes the newest one that holds a whole system. The scan takes minutes on a
-large disk, so the count of the running system is kept in
+`sizes` counts what removing each restore point frees, alone and with every
+older one, without btrfs quotas, which stall the system while a restore point is
+removed. `/usr/lib/big-btrfs-snapshot/restore-point-sizes` reads the trees of
+all subvolumes from the disk and skips the parts they share; it gives no figures
+during a balance or with metadata in RAID5 or RAID6. Restore points share most
+of what they hold, so removing one frees little of it and the figures do not add
+up. The window's "Free up space" offers to keep the newest few, from those
+figures, and never removes the newest one that holds a whole system. A hard disk
+takes a while to read, so the count of the running system is kept in
 `/var/cache/big-btrfs-snapshot/sizes.json`: the window shows it at once and
 counts again when it misses a restore point or is a day old.
 

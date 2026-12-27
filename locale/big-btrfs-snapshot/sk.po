@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -677,14 +677,6 @@ msgid "The oldest restore point stays: the newer ones may not start."
 msgstr "Najstarší bod obnovy sa ponecháva: novšie sa možno nespustia."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"Na tomto disku používa kvóty iný program, preto sa nepočíta, koľko miesta "
-"uvoľní odstránenie viacerých bodov obnovy."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr "Staršie body obnovy sa používajú až do ďalšieho reštartu."
 
@@ -902,8 +894,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -943,8 +934,7 @@ msgstr ""
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   koľko miesta na disku uvoľní "
 "odstránenie NAME\n"
-"  sizes [--json] [--device DEV]       to isté pre každý bod obnovy, podľa "
-"kvót\n"
+"  sizes [--json] [--device DEV]       to isté pre každý bod obnovy\n"
 "  browse NAME [--device DEV]          otvoriť súbory NAME len na čítanie; "
 "vypíše kde\n"
 "  unbrowse                            zavrieť všetko, čo otvoril browse\n"
@@ -1294,52 +1284,26 @@ msgid "Removing %s frees about %s."
 msgstr "Odstránenie %s uvoľní približne %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "Odstránenie všetkých uvoľní %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "Nepodarilo sa vytvoriť %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "Nepodarilo sa zistiť, či sú kvóty zapnuté; nič sa nezmenilo."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "Nepodarilo sa spočítať miesto, ktoré zaberajú body obnovy."
+msgid "Could not read the quota groups."
+msgstr "Nepodarilo sa prečítať skupiny kvót."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "Nepodarilo sa prečítať stav kvót."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"Kvóty na tomto disku používajú jednoduché účtovanie, ktoré neukazuje, koľko "
-"miesta uvoľní odstránenie bodu obnovy."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "Výpočet ešte nie je aktuálny; skúste to znova o niekoľko minút."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr "Kvóty na %s sa nepodarilo znova vypnúť; vypne ich ďalší výpočet."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "Nepodarilo sa prečítať skupiny kvót."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "Kvóty na %s sa nepodarilo vypnúť."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "Odstránenie všetkých uvoľní %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Nepodarilo sa spočítať miesto, ktoré zaberajú body obnovy."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1350,6 +1314,11 @@ msgstr "Na %s sa vypli kvóty btrfs, ktoré nič nepoužívalo."
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s je otvorený z iného disku; najprv ho zatvorte príkazom unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Nepodarilo sa vytvoriť %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

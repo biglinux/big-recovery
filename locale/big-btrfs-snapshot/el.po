@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -674,14 +674,6 @@ msgstr ""
 "ξεκινήσουν."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"Ένα άλλο πρόγραμμα διατηρεί ποσοστώσεις σε αυτόν τον δίσκο, οπότε δεν "
-"υπολογίζεται πόσο χώρο απελευθερώνει η αφαίρεση πολλών σημείων επαναφοράς."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr ""
 "Τα παλαιότερα σημεία επαναφοράς είναι σε χρήση έως την επόμενη επανεκκίνηση."
@@ -895,8 +887,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -937,8 +928,7 @@ msgstr ""
 "στο Timeshift\n"
 "  size NAME [--json] [--device DEV]   ο χώρος που απελευθερώνει η αφαίρεση "
 "του NAME\n"
-"  sizes [--json] [--device DEV]       το ίδιο για κάθε σημείο επαναφοράς, "
-"από τις ποσοστώσεις\n"
+"  sizes [--json] [--device DEV]       το ίδιο για κάθε σημείο επαναφοράς\n"
 "  browse NAME [--device DEV]          άνοιγμα των αρχείων του NAME μόνο για "
 "ανάγνωση· δείχνει πού\n"
 "  unbrowse                            κλείσιμο όλων όσα άνοιξε το browse\n"
@@ -1315,57 +1305,26 @@ msgid "Removing %s frees about %s."
 msgstr "Η αφαίρεση του %s απελευθερώνει περίπου %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "Η αφαίρεση όλων απελευθερώνει %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "Δεν ήταν δυνατή η δημιουργία του %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr ""
-"Δεν ήταν δυνατό να διαπιστωθεί αν οι ποσοστώσεις είναι ενεργές· δεν άλλαξε "
-"τίποτα."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "Δεν ήταν δυνατός ο υπολογισμός του χώρου των σημείων επαναφοράς."
+msgid "Could not read the quota groups."
+msgstr "Δεν ήταν δυνατή η ανάγνωση των ομάδων ποσοστώσεων."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "Δεν ήταν δυνατή η ανάγνωση της κατάστασης των ποσοστώσεων."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"Οι ποσοστώσεις σε αυτόν τον δίσκο χρησιμοποιούν απλή καταμέτρηση, που δεν "
-"δείχνει πόσο χώρο απελευθερώνει η αφαίρεση ενός σημείου επαναφοράς."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr ""
-"Η καταμέτρηση δεν είναι ακόμη ενημερωμένη· δοκιμάστε ξανά σε λίγα λεπτά."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr ""
-"Δεν ήταν δυνατή η εκ νέου απενεργοποίηση των ποσοστώσεων στο %s· θα γίνει "
-"στην επόμενη καταμέτρηση."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "Δεν ήταν δυνατή η ανάγνωση των ομάδων ποσοστώσεων."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "Δεν ήταν δυνατή η απενεργοποίηση των ποσοστώσεων στο %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "Η αφαίρεση όλων απελευθερώνει %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Δεν ήταν δυνατός ο υπολογισμός του χώρου των σημείων επαναφοράς."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1377,6 +1336,11 @@ msgstr ""
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "Το %s είναι ανοιχτό από άλλον δίσκο· κλείστε το πρώτα με το unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Δεν ήταν δυνατή η δημιουργία του %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format

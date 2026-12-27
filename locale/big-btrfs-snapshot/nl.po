@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"POT-Creation-Date: 2026-12-27 14:26-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -666,14 +666,6 @@ msgstr ""
 "Het oudste herstelpunt blijft staan: de nieuwere starten misschien niet."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"Een ander programma gebruikt quota op deze schijf, dus wat het verwijderen "
-"van meerdere herstelpunten vrijmaakt, wordt niet geteld."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "The older restore points are in use until the next restart."
 msgstr "De oudere herstelpunten zijn in gebruik tot de volgende herstart."
 
@@ -887,8 +879,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -929,9 +920,7 @@ msgstr ""
 "  size NAME [--json] [--device DEV]   de schijfruimte die het verwijderen "
 "van\n"
 "                                      NAME vrijmaakt\n"
-"  sizes [--json] [--device DEV]       hetzelfde voor elk herstelpunt, op "
-"basis\n"
-"                                      van de quota\n"
+"  sizes [--json] [--device DEV]       hetzelfde voor elk herstelpunt\n"
 "  browse NAME [--device DEV]          de bestanden van NAME alleen-lezen "
 "openen;\n"
 "                                      toont waar\n"
@@ -1307,54 +1296,26 @@ msgid "Removing %s frees about %s."
 msgstr "Het verwijderen van %s maakt ongeveer %s vrij."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "Ze allemaal verwijderen maakt %s vrij."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "Kan %s niet aanmaken."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "Kan niet vaststellen of quota aan staan; er is niets gewijzigd."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "Kan de ruimte van de herstelpunten niet tellen."
+msgid "Could not read the quota groups."
+msgstr "Kan de quotagroepen niet lezen."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "Kan de quotastatus niet lezen."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"De quota op deze schijf gebruiken eenvoudige registratie, die niet aangeeft "
-"wat het verwijderen van een herstelpunt vrijmaakt."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr ""
-"De telling is nog niet bijgewerkt; probeer het over een paar minuten opnieuw."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr ""
-"Kan de quota op %s niet weer uitschakelen; de volgende telling doet dat."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "Kan de quotagroepen niet lezen."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "Kan de quota op %s niet uitschakelen."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "Ze allemaal verwijderen maakt %s vrij."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "Kan de ruimte van de herstelpunten niet tellen."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1365,6 +1326,11 @@ msgstr "De btrfs-quota op %s zijn uitgeschakeld, omdat niets ze gebruikte."
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s is geopend vanaf een andere schijf; sluit het eerst met unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "Kan %s niet aanmaken."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
