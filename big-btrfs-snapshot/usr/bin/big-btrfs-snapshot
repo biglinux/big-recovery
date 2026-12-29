@@ -37,6 +37,8 @@ RESTORE_HOOKS=/etc/timeshift/restore-hooks.d
 SNAPPER_CONFIGS=/etc/snapper/configs
 GRUB_MENU_SCRIPT=/etc/grub.d/41_snapshots-btrfs
 GRUB_CONFIG=/boot/grub/grub.cfg
+# The list of restore points GRUB_MENU_SCRIPT writes and GRUB_CONFIG loads.
+GRUB_SNAPSHOT_MENU=/boot/grub/grub-btrfs.cfg
 # Where browse mounts restore points for a file manager to open.
 BROWSE=/run/big-btrfs-snapshot-files
 # The last count of the running system's restore points, readable by everyone.
@@ -555,7 +557,7 @@ mount_top() {
 	# One superblock, one device number: what tells this system from a clone.
 	# Raw output: the aligned one pads the value, and in_use compares it with
 	# the raw list of mounts.
-	fs_device=$(findmnt -rno MAJ:MIN "$top")
+	fs_device=$(findmnt -rno MAJ:MIN "$top") || fail 'Could not read %s.' /proc/self/mountinfo
 	[[ $fs_device == "$(findmnt -rno MAJ:MIN /)" ]] && running_system=yes
 	# Restore points are named and dated in the time zone of the system they
 	# belong to, not in a live system's.
@@ -629,10 +631,10 @@ load_snapshots() {
 		[[ $name =~ $NAME_PATTERN && ! -L $dir && ! -L $dir/@ && ! -L $dir/@home ]] || continue
 		[[ -f $dir/info.json && ! -L $dir/info.json ]] || continue
 		# The separator is not whitespace to `read`, so an empty field stays a
-		# field; a comment's own line breaks become spaces.
+		# field; line breaks within a field become spaces.
 		if ! IFS=$'\x1f' read -r "created[$name]" "tags[$name]" "comments[$name]" < <(
-			jq -r '[(.created // ""), (.tags // ""), (.comments // "" | gsub("[\n\u001f]"; " "))]
-				| map(tostring) | join("\u001f")' "$dir/info.json" 2>/dev/null
+			jq -r '[(.created // ""), (.tags // ""), (.comments // "")]
+				| map(tostring | gsub("[\n\u001f]"; " ")) | join("\u001f")' "$dir/info.json" 2>/dev/null
 		); then
 			warn 'Skipping %s: its info.json cannot be read.' "$name"
 			continue
@@ -641,6 +643,7 @@ load_snapshots() {
 		if ! [[ ${created[$name]} =~ ^[0-9]{1,12}$ ]] || ((10#${created[$name]} > 253402300799)); then
 			created[$name]=$(name_time "$name") || continue
 		fi
+		created[$name]=$((10#${created[$name]}))
 		pamac[$name]=
 		[[ -f $dir/pamac.json ]] && pamac[$name]=yes
 		names+=("$name")
@@ -678,12 +681,17 @@ packages_changing() {
 	[[ -n $(find /proc/[0-9]*/fd -lname "/$PACMAN_LOCK" -print -quit 2>/dev/null) ]]
 }
 
-# Whether a subvolume of this restore point is mounted now: the root after a
-# restore not yet started from, a /home brought back, a snapshot started from
-# the boot menu, or one browse opened. With "system", browse's do not count.
+read_mounts() {
+	local found
+	found=$(findmnt -rno MAJ:MIN,FSROOT,TARGET) || fail 'Could not read %s.' /proc/self/mountinfo
+	mapfile -t mounts <<<"$found"
+}
+
+# Whether read_mounts found a subvolume of this restore point mounted: the root
+# after a restore not yet started from, a /home brought back, a snapshot started
+# from the boot menu, or one browse opened. With "system", browse's do not count.
 in_use() {
-	local mounts line majmin root target
-	mapfile -t mounts < <(findmnt -rno MAJ:MIN,FSROOT,TARGET)
+	local line majmin root target
 	for line in "${mounts[@]}"; do
 		read -r majmin root target <<<"$line"
 		[[ $2 == system && $target == "$BROWSE/"* ]] && continue
@@ -711,6 +719,7 @@ set_tags() {
 	tags[$name]=${list[*]}
 	write_record "$snapshots/$name/info.json" --arg tags "${tags[$name]}" '.tags = $tags' \
 		"$snapshots/$name/info.json" || warn 'Could not change the kinds of %s.' "$name"
+	touch "$snapshots"
 }
 
 # What Timeshift lists a snapshot by; the subvolumes are the ones present.
@@ -735,7 +744,7 @@ write_info() {
 			comments: $comments, live: "false", type: "btrfs",
 			subvolumes: ((if $root then {"@": ["@", "-1", "0", "0", $uuid]} else {} end)
 				+ if $home then {"@home": ["@home", "-1", "0", "0", $uuid]} else {} end)
-		}'
+		}' && touch "$snapshots"
 }
 
 # Timeshift keeps one symlink per kind; recreated whole after every change.
@@ -755,12 +764,20 @@ link_tags() {
 
 # grub-btrfs's daemon follows only snapshots taken while Timeshift runs. Its
 # generator writes the list grub.cfg loads, which a system has no copy of
-# until its first restore point.
+# until its first restore point. The list gets the date the folder of restore
+# points had before it was written, and every change to a restore point renews
+# that date: while the two are equal, the list is right.
 refresh_boot_menu() {
+	local read_at
 	[[ $running_system == yes && -x $GRUB_MENU_SCRIPT ]] || return 0
 	grep -qs snapshots-btrfs "$GRUB_CONFIG" || return 0
 	[[ $(findmnt -no FSROOT /) == /timeshift-btrfs/* ]] && return 0
-	"$GRUB_MENU_SCRIPT" >/dev/null 2>&1 9>&- || warn 'The boot menu was not updated.'
+	read_at=$(stat -c %y "$snapshots")
+	if "$GRUB_MENU_SCRIPT" >/dev/null 2>&1 9>&-; then
+		touch -c -d "$read_at" "$GRUB_SNAPSHOT_MENU"
+	else
+		warn 'The boot menu was not updated.'
+	fi
 }
 
 # Commands ---------------------------------------------------------------------
@@ -823,6 +840,7 @@ create_snapshot() {
 # Returns non-zero, with the reason said, when the snapshot stays.
 remove_snapshot() {
 	local name=$1 dir=$snapshots/$1 subvolume
+	read_mounts
 	if in_use "$name"; then
 		warn '%s is in use now (the running system, /home, or its files open in a file manager); it stays.' "$name"
 		return 1
@@ -838,6 +856,7 @@ remove_snapshot() {
 			warn 'Could not remove %s; it stays.' "$subvolume"
 			return 1
 		fi
+		touch "$snapshots"
 	done
 	rm -f -- "$dir/info.json" "$dir/pamac.json" "$dir/delete"
 	rmdir -- "$dir" 2>/dev/null || {
@@ -1275,8 +1294,9 @@ stop_browsing() {
 pamac_counts() {
 	local record=$snapshots/$1/pamac.json
 	[[ -f $record && ! -L $record ]] &&
-		jq -c '{installed, upgraded, removed} | map_values(if type == "number" then . else 0 end)' \
-			"$record" 2>/dev/null || echo null
+		jq -cs 'if length == 1
+			then .[0] | {installed, upgraded, removed} | map_values(if type == "number" then . else 0 end)
+			else null end' "$record" 2>/dev/null || echo null
 }
 
 # Changes the settings from KIND=yes|no, KIND-keep=N and home=yes|no words.
@@ -1314,25 +1334,28 @@ set_settings() {
 	say 'Settings saved.'
 }
 
+list_json() {
+	local name system home busy broken counts
+	read_mounts
+	for name in "${names[@]}"; do
+		system='' home='' busy='' broken='' counts=null
+		[[ -d $snapshots/$name/@ ]] && system=yes
+		[[ -d $snapshots/$name/@home ]] && home=yes
+		in_use "$name" system && busy=yes
+		unfinished "$name" && broken=yes
+		[[ -n ${pamac[$name]} ]] && counts=$(pamac_counts "$name")
+		printf '%s\x1f' "$name" "${created[$name]}" "${tags[$name]}" "${comments[$name]}" \
+			"${pamac[$name]}" "$system" "$home" "$busy" "$broken"
+		printf '%s\n' "$counts"
+	done | jq -Rn '[inputs | split("\u001f") | {
+		name: .[0], created: (.[1] | tonumber), tags: (.[2] | split(" ")),
+		comment: .[3], pamac: (.[4] != ""), system: (.[5] != ""), home: (.[6] != ""),
+		in_use: (.[7] != ""), unfinished: (.[8] != ""), counts: (.[9] | fromjson)
+	}]'
+}
+
 list() {
-	local name json=$1 comment kinds
-	if [[ $json == yes ]]; then
-		for name in "${names[@]}"; do
-			jq -cn --arg name "$name" --argjson created "${created[$name]}" \
-				--arg tags "${tags[$name]}" --arg comment "${comments[$name]}" \
-				--argjson pamac "$([[ -n ${pamac[$name]} ]] && echo true || echo false)" \
-				--argjson system "$([[ -d $snapshots/$name/@ ]] && echo true || echo false)" \
-				--argjson home "$([[ -d $snapshots/$name/@home ]] && echo true || echo false)" \
-				--argjson in_use "$(in_use "$name" system && echo true || echo false)" \
-				--argjson unfinished "$(unfinished "$name" && echo true || echo false)" \
-				--argjson counts "$(pamac_counts "$name")" '{
-					name: $name, created: $created, tags: ($tags | split(" ")),
-					comment: $comment, pamac: $pamac, system: $system, home: $home,
-					in_use: $in_use, unfinished: $unfinished, counts: $counts
-				}'
-		done | jq -s .
-		return
-	fi
+	local name comment kinds
 	for name in "${names[@]}"; do
 		# Free text from a file: no terminal control sequence reaches the screen.
 		comment=${comments[$name]//[$'\x01'-$'\x1f'$'\x7f']/ }
@@ -1460,7 +1483,13 @@ fi
 load_snapshots
 
 case $command in
-list) list "$json" ;;
+list)
+	if [[ $json == yes ]]; then
+		list_json
+	else
+		list
+	fi
+	;;
 release-quotas) release_quotas ;;
 sizes) sizes "$json" ;;
 size | browse)
@@ -1531,7 +1560,9 @@ scheduled | prune)
 	fi
 	load_snapshots
 	link_tags
-	refresh_boot_menu
+	# This runs every hour, and restore points change about once a day: here,
+	# in Timeshift or in Pamac.
+	[[ $(stat -c %y "$snapshots") == "$(stat -c %y "$GRUB_SNAPSHOT_MENU" 2>/dev/null)" ]] || refresh_boot_menu
 	exit "$status"
 	;;
 esac

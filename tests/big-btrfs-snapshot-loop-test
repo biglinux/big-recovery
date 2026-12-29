@@ -784,7 +784,7 @@ for dir in "$mnt"/timeshift-btrfs/snapshots/*/; do
 		"$mnt/timeshift-btrfs/snapshots/$name/info.json" >"$work/i" && mv "$work/i" "$mnt/timeshift-btrfs/snapshots/$name/info.json"
 	case $i in
 	0) jq '.comments = "keep"' "$mnt/timeshift-btrfs/snapshots/$name/info.json" >"$work/i" && mv "$work/i" "$mnt/timeshift-btrfs/snapshots/$name/info.json" ;;
-	1) echo '{}' >"$mnt/timeshift-btrfs/snapshots/$name/pamac.json" ;;
+	1) echo '{"upgraded": 3}' >"$mnt/timeshift-btrfs/snapshots/$name/pamac.json" ;;
 	esac
 	i=$((i + 1))
 done
@@ -797,6 +797,16 @@ check "Pamac's kept" grep -q "${all[1]}" <<<"$left"
 # three dailies only the newest stays.
 check "older dailies beyond the count removed" test "$left" = "${all[0]} ${all[1]} ${all[4]} "
 
+# A record cut short by a power cut loses its own figures and nothing else.
+upgrades() { run list --json | jq -r --arg name "${all[1]}" 'length as $points | .[] | select(.name == $name) | "\($points) \(.counts.upgraded)"'; }
+check "the packages of an update are counted" test "$(upgrades)" = "3 3"
+for damage in '' '{"upgraded": 3}}' '{"upgraded": 3} {}' '[1]'; do
+	top
+	printf '%s' "$damage" >"$mnt/timeshift-btrfs/snapshots/${all[1]}/pamac.json"
+	untop
+	check "and not from the record '$damage'" test "$(upgrades)" = "3 null"
+done
+
 # The schedule: due, then not due within the day.
 for name in $(names); do run delete "$name" >/dev/null; done
 run scheduled >/dev/null
@@ -808,6 +818,28 @@ run create >/dev/null
 run scheduled >/dev/null
 check "a fresh on-demand one also counts as daily" test "$(run list --json | jq -r '.[0].tags | join(" ")')" = "daily ondemand"
 check "and no second one is taken" test "$(names | wc -l)" = 1
+
+# The boot menu lists the restore points and their kinds.
+printf '#!/bin/sh\necho written >>"%s"\n: >"%s"\n' "$work/menus" "$work/grub-btrfs.cfg" >"$work/menu-script"
+echo snapshots-btrfs >"$work/grub.cfg"
+sed -e "s|^running_system=no|running_system=yes|" \
+	-e "s|^GRUB_MENU_SCRIPT=.*|GRUB_MENU_SCRIPT=$work/menu-script|" \
+	-e "s|^GRUB_CONFIG=.*|GRUB_CONFIG=$work/grub.cfg|" \
+	-e "s|^GRUB_SNAPSHOT_MENU=.*|GRUB_SNAPSHOT_MENU=$work/grub-btrfs.cfg|" "$copy" >"$work/with-menu"
+chmod +x "$work/menu-script" "$work/with-menu"
+menus_after_schedule() {
+	"$work/with-menu" scheduled >/dev/null
+	wc -l <"$work/menus"
+}
+check "the schedule writes a boot menu that is missing" test "$(menus_after_schedule)" = 1
+check "and leaves it while nothing changes" test "$(menus_after_schedule)" = 1
+for name in $(names); do run delete "$name" >/dev/null; done
+run create >/dev/null
+check "and writes it again when a kind changes" test "$(menus_after_schedule)" = 2
+run create >/dev/null
+check "or another program takes a restore point" test "$(menus_after_schedule)" = 3
+: >"$work/grub-btrfs.cfg"
+check "or writes the boot menu, which may miss the last change" test "$(menus_after_schedule)" = 4
 
 # The restore point the schedule takes counts at once: with two dailies older
 # than the two days kept, only the newer old one stays beside it.
