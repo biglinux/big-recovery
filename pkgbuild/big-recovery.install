@@ -13,43 +13,43 @@ enable_schedule_once() {
 	return 0
 }
 
-# Quotas older Timeshift left on are turned off once, when nothing uses them.
-# Only on a running system: in a build chroot / is not the disk it will run
-# from, and the next upgrade there does it.
-release_quotas_once() {
-	marker=/var/lib/big-btrfs-snapshot/quotas-released
+# Runs a step until it succeeds once. Only on a running system: in a build
+# chroot / is not the disk it will run from, and the next upgrade there does it.
+once_running() {
+	marker=/var/lib/big-btrfs-snapshot/$1
 	[ -e "$marker" ] && return 0
 	[ -d /run/systemd/system ] || return 0
 	# arch-chroot shares the host's /run: an offline upgrade waits for the
 	# system it installs into to start.
 	systemd-detect-virt --chroot >/dev/null 2>&1 && return 0
 	mkdir -p "${marker%/*}"
-	# An upgrade run through pkexec passes PKEXEC_UID on, which the command
-	# refuses so the window cannot ask for it.
-	env -u PKEXEC_UID big-btrfs-snapshot release-quotas && : >"$marker"
+	"$2" && : >"$marker"
 	return 0
 }
 
-# Versions that counted sizes with quotas left them on when a count was stopped.
-end_stopped_count_once() {
-	marker=/var/lib/big-btrfs-snapshot/stopped-count-ended
-	[ -e "$marker" ] && return 0
-	[ -d /run/systemd/system ] || return 0
-	systemd-detect-virt --chroot >/dev/null 2>&1 && return 0
-	mkdir -p "${marker%/*}"
-	env -u PKEXEC_UID big-btrfs-snapshot release-quotas --stopped-count && : >"$marker"
-	return 0
+# Quotas older Timeshift left on are turned off when nothing uses them. An
+# upgrade run through pkexec passes PKEXEC_UID on, which the command refuses so
+# the window cannot ask for it.
+release_quotas() {
+	env -u PKEXEC_UID big-btrfs-snapshot release-quotas
+}
+
+# Versions that counted sizes with quotas left them on when a count was
+# stopped, and kept figures this version does not read.
+end_quota_counts() {
+	rm -f /var/cache/big-btrfs-snapshot/sizes.json
+	env -u PKEXEC_UID big-btrfs-snapshot release-quotas --stopped-count
 }
 
 post_install() {
 	enable_schedule_once
-	release_quotas_once
+	once_running quotas-released release_quotas
 }
 
 post_upgrade() {
 	enable_schedule_once
-	release_quotas_once
-	end_stopped_count_once
+	once_running quotas-released release_quotas
+	once_running stopped-count-ended end_quota_counts
 }
 
 pre_remove() {
