@@ -17,9 +17,6 @@ _ = gettext.gettext
 ngettext = gettext.ngettext
 
 STYLE = Path(__file__).with_name("style.css")
-FORUM = "https://forum.biglinux.com.br"
-QR_BYTES = 600
-
 ART = Path(__file__).parent.parent / "art"
 # The checks in the order their fixes come: an update needs room and a
 # connection; the video driver comes last.
@@ -101,30 +98,6 @@ def chip(icon: str, color: str) -> Gtk.Box:
         )
     )
     return box
-
-
-def option_tile(
-    icon: str, color: str, title: str, text: str, on_click: Callable[[], None]
-) -> Gtk.Button:
-    button = Gtk.Button(css_classes=["tile"], hexpand=True)
-    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-    box.append(chip(icon, color))
-    box.append(label(title, "tile-title"))
-    box.append(label(text, "tile-text", chars=24))
-    button.set_child(box)
-    button.update_property(
-        [Gtk.AccessibleProperty.LABEL, Gtk.AccessibleProperty.DESCRIPTION],
-        [title, text],
-    )
-    button.connect("clicked", lambda *_: on_click())
-    return button
-
-
-def tile_grid(tiles: list[Gtk.Widget], columns: int = 4) -> Gtk.Grid:
-    grid = Gtk.Grid(column_spacing=16, row_spacing=16, column_homogeneous=True)
-    for index, tile in enumerate(tiles):
-        grid.attach(tile, index % columns, index // columns, 1, 1)
-    return grid
 
 
 def page(
@@ -211,16 +184,13 @@ def named_button(text: str, name: str, *classes: str) -> Gtk.Button:
 
 
 def qr_code(text: str) -> Gtk.Widget | None:
-    """The start of the summary as a QR code for a phone camera, drawn from
-    its module matrix; None without python-qrcode. The whole summary is
-    shown and saved below it: past QR_BYTES a phone camera reads the squares
-    poorly from a screen."""
+    """A link as a QR code for a phone camera; None without python-qrcode."""
     try:
         import qrcode
     except ImportError:
         return None
     code = qrcode.QRCode(border=4, error_correction=qrcode.constants.ERROR_CORRECT_L)
-    code.add_data(text.encode("utf-8")[:QR_BYTES])
+    code.add_data(text)
     code.make(fit=True)
     matrix = code.get_matrix()
     module = 4
@@ -358,7 +328,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             ("network", "network-wired-symbolic", _("Internet")),
             ("video", "video-display-symbolic", _("Video card")),
         ):
-            card = self.check_card(kind, icon, name)
+            card = self.check_card(icon, name)
             self.check_cards[kind] = card
             checks_row.append(card)
         checks_outer, checks_inners = pairs(checks_row)
@@ -427,7 +397,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             title=_("System Recovery"), child=adaptive, tag="home"
         )
 
-    def check_card(self, kind: str, icon: str, name: str) -> Gtk.Box:
+    def check_card(self, icon: str, name: str) -> Gtk.Box:
         card = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL, spacing=8, css_classes=["check"]
         )
@@ -508,7 +478,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         card.add_css_class("found")
         number = self.findings.index(finding) + 1
         top.append(Gtk.Label(label=str(number), css_classes=["check-number"]))
-        text, action_text, run = self.check_problem(finding, fact)
+        text, action_text, run = self.check_problem(finding)
         result.set_label(text)
         action = named_button(action_text, f"{action_text}: {text}", "primary")
         action.set_halign(Gtk.Align.START)
@@ -545,7 +515,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         return _("No problem seen")
 
     def check_problem(
-        self, finding: checks.Finding, fact
+        self, finding: checks.Finding
     ) -> tuple[str, str, Callable[[], None]]:
         detail = finding.detail
         if finding.kind == "disk":
