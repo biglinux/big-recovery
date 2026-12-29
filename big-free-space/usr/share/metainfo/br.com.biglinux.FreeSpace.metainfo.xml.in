@@ -15,6 +15,11 @@
   </developer>
   <url type="homepage">https://github.com/biglinux/big-recovery</url>
   <url type="bugtracker">https://github.com/biglinux/big-recovery/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/biglinux/big-recovery/main/docs/screenshots/free-up-space.png</image>
+    </screenshot>
+  </screenshots>
   <content_rating type="oars-1.1"/>
   <translation type="gettext">big-free-space</translation>
   <provides>
