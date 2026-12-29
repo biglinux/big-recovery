@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 18:43-0300\n"
+"Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
+"POT-Creation-Date: 2026-12-29 19:13-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -210,7 +210,7 @@ msgstr[1] "Možete se vratiti do %d mjeseca unatrag"
 msgstr[2] "Možete se vratiti do %d mjeseci unatrag"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Restore Points (Snapshots)"
 msgstr "Točke vraćanja (snimke)"
 
@@ -866,7 +866,7 @@ msgid "Keep more"
 msgstr "Čuvaj više"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Bring the system back to how it was at an earlier moment"
 msgstr "Vraćanje sustava u stanje iz ranijeg trenutka"
 
@@ -1439,11 +1439,11 @@ msgstr "Nije moguće pričekati oslobađanje prostora."
 msgid "Name the one restore point to bring back."
 msgstr "Navedite jednu točku vraćanja koju treba vratiti."
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Manage restore points"
 msgstr "Upravljanje točkama vraćanja"
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid ""
 "Restore points belong to the whole system, so an administrator password is "
 "needed."
@@ -1451,15 +1451,15 @@ msgstr ""
 "Točke vraćanja pripadaju cijelom sustavu pa je potrebna administratorska "
 "lozinka."
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Restore another installed system"
 msgstr "Vrati drugi instalirani sustav"
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Restoring a system on another disk needs an administrator password."
 msgstr "Vraćanje sustava na drugom disku traži administratorsku lozinku."
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"
 msgstr ""
 "snapshot;timeshift;backup;restore;btrfs;snimka;sigurnosna "

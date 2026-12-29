@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 18:43-0300\n"
+"Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
+"POT-Creation-Date: 2026-12-29 19:13-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -223,7 +223,7 @@ msgstr[2] "Можна повернутися щонайбільше на %d мі
 msgstr[3] "Можна повернутися щонайбільше на %d місяць назад"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Restore Points (Snapshots)"
 msgstr "Точки відновлення (знімки)"
 
@@ -890,7 +890,7 @@ msgid "Keep more"
 msgstr "Зберігати більше"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Bring the system back to how it was at an earlier moment"
 msgstr "Повернення системи до стану на попередній момент"
 
@@ -1477,27 +1477,27 @@ msgstr "Не вдалося дочекатися звільнення місця
 msgid "Name the one restore point to bring back."
 msgstr "Вкажіть одну точку відновлення, до якої треба повернутися."
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Manage restore points"
 msgstr "Керування точками відновлення"
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid ""
 "Restore points belong to the whole system, so an administrator password is "
 "needed."
 msgstr ""
 "Точки відновлення належать усій системі, тому потрібен пароль адміністратора."
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Restore another installed system"
 msgstr "Відновити іншу встановлену систему"
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Restoring a system on another disk needs an administrator password."
 msgstr ""
 "Для відновлення системи на іншому диску потрібен пароль адміністратора."
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"
 msgstr ""
 "snapshot;timeshift;backup;restore;btrfs;знімок;резервна "

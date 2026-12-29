@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: big-free-space\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:08-0300\n"
+"Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
+"POT-Creation-Date: 2026-12-29 19:13-0300\n"
 "PO-Revision-Date: 2026-11-28 19:06-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "Free Up Space"
 msgstr "공간 확보"
 
@@ -264,16 +264,16 @@ msgid "Close"
 msgstr "닫기"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "See what takes the disk and remove what programs create again"
 msgstr ""
 "디스크를 차지하는 항목을 확인하고 프로그램이 다시 만드는 파일을 제거합니다"
 
-#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+#: big-free-space/usr/share/polkit-1/actions/br.com.biglinux.free-space.policy.in
 msgid "Free up space on the system"
 msgstr "시스템 공간 확보"
 
-#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+#: big-free-space/usr/share/polkit-1/actions/br.com.biglinux.free-space.policy.in
 msgid ""
 "Program installation copies and system records belong to the whole system, "
 "so an administrator password is needed."
@@ -281,6 +281,6 @@ msgstr ""
 "프로그램 설치 사본과 시스템 기록은 시스템 전체에 속하므로 관리자 암호가 필요"
 "합니다."
 
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "disk;space;storage;clean;cache;trash;"
 msgstr "디스크;공간;저장소;정리;캐시;휴지통;"

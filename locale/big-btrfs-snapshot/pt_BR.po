@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 18:43-0300\n"
+"Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
+"POT-Creation-Date: 2026-12-29 19:13-0300\n"
 "PO-Revision-Date: 2026-11-27 22:20-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -197,7 +197,7 @@ msgstr[0] "Dá para voltar até %d mês atrás"
 msgstr[1] "Dá para voltar até %d meses atrás"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Restore Points (Snapshots)"
 msgstr "Pontos de restauração (Snapshots)"
 
@@ -842,7 +842,7 @@ msgid "Keep more"
 msgstr "Guardar mais"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "Bring the system back to how it was at an earlier moment"
 msgstr "Volte o sistema a um momento em que funcionava"
 
@@ -1428,11 +1428,11 @@ msgstr "Não foi possível esperar o espaço ser liberado."
 msgid "Name the one restore point to bring back."
 msgstr "Diga o ponto a trazer de volta."
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Manage restore points"
 msgstr "Gerenciar pontos de restauração"
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid ""
 "Restore points belong to the whole system, so an administrator password is "
 "needed."
@@ -1440,14 +1440,14 @@ msgstr ""
 "Os pontos de restauração são do sistema inteiro, por isso é preciso a senha "
 "de administrador."
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Restore another installed system"
 msgstr "Restaurar outro sistema instalado"
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Restoring a system on another disk needs an administrator password."
 msgstr "Restaurar um sistema em outro disco exige a senha de um administrador."
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"
 msgstr "snapshot;timeshift;backup;restaurar;ponto;btrfs;"

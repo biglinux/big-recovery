@@ -1,2 +1,7 @@
 __pycache__/
 .ruff_cache/
+.pytest_cache/
+# Made by scripts/install-tree.
+*.mo
+*.policy
+*.desktop

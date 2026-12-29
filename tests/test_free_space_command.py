@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 TREE = Path(__file__).resolve().parent.parent / "big-free-space/usr"
 COMMAND = TREE / "bin/big-free-space"
-POLICY = TREE / "share/polkit-1/actions/br.com.biglinux.free-space.policy"
+POLICY = TREE / "share/polkit-1/actions/br.com.biglinux.free-space.policy.in"
 STUB = '#!/bin/sh\nprintf "%s\\n" "$(basename "$0") $*" >> "$CALLS"\n'
 
 

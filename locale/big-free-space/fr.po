@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: big-free-space\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:08-0300\n"
+"Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
+"POT-Creation-Date: 2026-12-29 19:13-0300\n"
 "PO-Revision-Date: 2026-11-28 19:06-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "Free Up Space"
 msgstr "Libérer de l'espace"
 
@@ -275,16 +275,16 @@ msgid "Close"
 msgstr "Fermer"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "See what takes the disk and remove what programs create again"
 msgstr ""
 "Voir ce qui occupe le disque et supprimer ce que les programmes recréent"
 
-#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+#: big-free-space/usr/share/polkit-1/actions/br.com.biglinux.free-space.policy.in
 msgid "Free up space on the system"
 msgstr "Libérer de l'espace sur le système"
 
-#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+#: big-free-space/usr/share/polkit-1/actions/br.com.biglinux.free-space.policy.in
 msgid ""
 "Program installation copies and system records belong to the whole system, "
 "so an administrator password is needed."
@@ -292,6 +292,6 @@ msgstr ""
 "Les copies d'installation des programmes et les journaux système concernent "
 "tout le système, un mot de passe d'administrateur est donc nécessaire."
 
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "disk;space;storage;clean;cache;trash;"
 msgstr "disque;espace;stockage;nettoyer;nettoyage;cache;corbeille;"
