@@ -258,6 +258,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         dialog.present(self)
 
     def fail(self, message: str) -> None:
+        self.panel.leave()  # the dialog needs the keyboard, which the bar may hold
         interface.show_failure(self, message)
 
     def launch(self, commands: tuple[tuple[str, ...], ...], missing: str) -> None:
@@ -287,7 +288,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         def switched(result: commands.Result) -> None:
             if not result.ok:
-                self.panel.leave()  # the shortcut also works in the bar
                 self.fail(
                     _("The screen reader did not start or stop: %s") % result.message
                 )
