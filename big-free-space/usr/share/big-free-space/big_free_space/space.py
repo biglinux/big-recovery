@@ -266,7 +266,13 @@ def empty_dir(path: Path) -> None:
     # directory is emptied.
     if not path.is_dir(follow_symlinks=False):
         return
+    folder = path.resolve()
+    entries, _time = GioUnix.mount_entries_get()
+    mounts = [Path(entry.get_mount_path()) for entry in entries]
     for entry in path.iterdir():
+        # What is mounted in there, such as a cloud drive, is not this folder's.
+        if any(mount.is_relative_to(folder / entry.name) for mount in mounts):
+            continue
         if entry.is_dir() and not entry.is_symlink():
             shutil.rmtree(entry, onexc=written_meanwhile)
         else:
