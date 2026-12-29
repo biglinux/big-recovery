@@ -1,6 +1,5 @@
-"""Which cleanup choices Free up space offers, from the space each prefix of
-the oldest restore points frees; the expected choices follow the rule in the
-window's design: keep one, keep two, and up to two larger steps."""
+"""The choices "Free up space" offers: keep one, keep two, and up to two larger
+steps, or half of them while the space is not counted."""
 
 import unittest
 

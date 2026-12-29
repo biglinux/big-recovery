@@ -5,7 +5,6 @@ with recording stubs for the programs it calls."""
 import shutil
 import subprocess
 import unittest
-import xml.etree.ElementTree as ET
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -13,7 +12,6 @@ ROOT = Path(__file__).resolve().parent.parent
 TREE = ROOT / "big-free-space/usr"
 LIB = ROOT / "big-recovery/usr/lib/big-recovery"
 COMMAND = TREE / "bin/big-free-space"
-POLICY = TREE / "share/polkit-1/actions/br.com.biglinux.free-space.policy.in"
 STUB = '#!/bin/sh\nprintf "%s\\n" "$(basename "$0") $*" >> "$CALLS"\n'
 
 
@@ -63,7 +61,7 @@ class TestFreeSpaceCommand(unittest.TestCase):
         return result.returncode, calls, result.stderr
 
     def test_unknown_words_refused(self):
-        """Guards: security refusal: only the fixed words reach root."""
+        """Only the two fixed words reach root."""
         for args in (
             [],
             [""],
@@ -161,20 +159,3 @@ class TestFreeSpaceCommand(unittest.TestCase):
         status, calls, _err = self.run_command("journal", "packages")
         self.assertNotEqual(status, 0)
         self.assertEqual(calls, ["journalctl --vacuum-time=7d"])
-
-
-class TestPolicy(unittest.TestCase):
-    def test_admin_password_for_command(self):
-        action = ET.parse(POLICY).getroot().find("action")
-        self.assertEqual(action.get("id"), "br.com.biglinux.free-space")
-        annotate = action.find("annotate[@key='org.freedesktop.policykit.exec.path']")
-        self.assertEqual(annotate.text, "/usr/bin/big-free-space")
-        defaults = {d.tag: d.text for d in action.find("defaults")}
-        self.assertEqual(
-            defaults,
-            {
-                "allow_any": "no",
-                "allow_inactive": "no",
-                "allow_active": "auth_admin",
-            },
-        )

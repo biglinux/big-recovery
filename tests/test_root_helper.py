@@ -47,6 +47,7 @@ class TestRootHelper(unittest.TestCase):
             "journalctl",
             "systemd-run",
             "mkinitcpio",
+            "update-grub",
         ):
             (self.stubs / name).write_text(STUB)
             (self.stubs / name).chmod(0o755)
@@ -137,6 +138,20 @@ class TestRootHelper(unittest.TestCase):
         self.assertEqual(
             (status, calls[-1]),
             (0, f"grub-reboot gnulinux-6.1.0-1 x64-advanced-{UUID}"),
+        )
+
+    def test_update_finished_after_stale_lock(self):
+        """What the interrupted update never ran runs even when pacman fails."""
+        (self.pacman / "db.lck").touch()
+        run = f'{STUB}while [ "$1" != sh ]; do shift; done\nexec "$@"\n'
+        (self.stubs / "systemd-run").write_text(run)
+        (self.stubs / "pacman").write_text(f"{STUB}exit 1\n")
+        status, calls = self.run_helper("finish-update")
+        self.assertEqual(status, 1)
+        self.assertFalse((self.pacman / "db.lck").exists())
+        self.assertEqual(
+            [c for c in calls if c.startswith(("pacman", "mkinitcpio", "update"))],
+            ["pacman -Syu --noconfirm", "mkinitcpio -P", "update-grub "],
         )
 
     def test_keyring_rebuild_keeps_its_lock(self):

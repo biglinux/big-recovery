@@ -14,6 +14,11 @@ export LANG=C.UTF-8 LANGUAGE=
 	echo "run as root" >&2
 	exit 2
 }
+# The tool works on no other system.
+[[ $(findmnt -no FSTYPE /) == btrfs ]] || {
+	echo "the system of this machine is not on btrfs" >&2
+	exit 2
+}
 
 # Not /tmp: it may be mounted noexec, and the copy and the hooks must run.
 work=$(mktemp -d /var/tmp/big-btrfs-snapshot-test.XXXXXX)
