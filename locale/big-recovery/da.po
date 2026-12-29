@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:27-0300\n"
+"POT-Creation-Date: 2026-12-29 20:11-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,299 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "QR code with the link, for a phone camera"
+msgstr "QR-kode med linket, til mobilens kamera"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "BigLinux forum"
+msgstr "BigLinux-forum"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Create a topic telling what happened. The answers stay saved."
+msgstr "Opret et emne, og fortæl, hvad der skete. Svarene bliver gemt."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Telegram group"
+msgstr "Telegram-gruppe"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Talk with the community in real time. Good for quick questions."
+msgstr "Tal med fællesskabet i realtid. God til hurtige spørgsmål."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "What to tell"
+msgstr "Hvad du skal fortælle"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid ""
+"1. What you did before the problem (for example: updated and turned off)."
+msgstr ""
+"1. Hvad du gjorde før problemet (for eksempel: opdaterede og slukkede)."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "2. What appears on the screen after you log in."
+msgstr "2. Hvad der vises på skærmen, når du er logget ind."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "3. The link to the computer's report."
+msgstr "3. Linket til computerens rapport."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Ask for help"
+msgstr "Bed om hjælp"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid ""
+"Use your phone: it does not depend on this computer and works even if this "
+"one has no internet."
+msgstr ""
+"Brug din mobil: den afhænger ikke af denne computer og virker, selv om denne "
+"ikke har internet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Point the phone's camera, or type:"
+msgstr "Peg mobilens kamera hertil, eller skriv:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Open in this computer's browser"
+msgstr "Åbn i denne computers browser"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Big Hardware Info is not installed."
+msgstr "Big Hardware Info er ikke installeret."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Computer report"
+msgstr "Computerrapport"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Without serial numbers, MAC or IP addresses."
+msgstr "Uden serienumre, MAC- eller IP-adresser."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Create the report link"
+msgstr "Opret rapportlinket"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Save the report to a file"
+msgstr "Gem rapporten i en fil"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Save to a file"
+msgstr "Gem i en fil"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Report saved."
+msgstr "Rapporten er gemt."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Send the report to filebin.net?"
+msgstr "Send rapporten til filebin.net?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid ""
+"filebin.net is a public service on the internet: anyone with the link can "
+"open the report, and the service deletes it after 6 days."
+msgstr ""
+"filebin.net er en offentlig tjeneste på internettet: alle med linket kan "
+"åbne rapporten, og tjenesten sletter den efter 6 dage."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Cancel"
+msgstr "Annuller"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Only show it"
+msgstr "Vis den kun"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Send"
+msgstr "Send"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "The report could not be sent."
+msgstr "Rapporten kunne ikke sendes."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "The report could not be made."
+msgstr "Rapporten kunne ikke oprettes."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "The report could not be saved."
+msgstr "Rapporten kunne ikke gemmes."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Checking…"
+msgstr "Tjekker…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#, python-format
+msgid "%(free)s free of %(total)s"
+msgstr "%(free)s ledig af %(total)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "The last one finished"
+msgstr "Den sidste blev færdig"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Connected by cable"
+msgstr "Forbundet med kabel"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Connected to Wi-Fi"
+msgstr "Forbundet til Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#: big-recovery/usr/share/big-recovery/big_recovery/panel.py
+msgid "Connected"
+msgstr "Forbundet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#, python-format
+msgid "Driver in use: %s"
+msgstr "Driver i brug: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "No problem seen"
+msgstr "Intet problem set"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#, python-format
+msgid "Only %(free)s free of %(total)s"
+msgstr "Kun %(free)s ledig af %(total)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space"
+msgstr "Frigør plads"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect"
+msgstr "Forbind"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "No connection"
+msgstr "Ingen forbindelse"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#, python-format
+msgid "Stopped halfway on %s"
+msgstr "Stoppede halvvejs %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Stopped halfway"
+msgstr "Stoppede halvvejs"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Continue the update"
+msgstr "Fortsæt opdateringen"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Drawn without the video card driver (safe mode)"
+msgstr "Vist uden grafikkortets driver (sikker tilstand)"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See options"
+msgstr "Se muligheder"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "The video card driver did not start"
+msgstr "Grafikkortets driver startede ikke"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: big-recovery/usr/share/wayland-sessions/big-recovery.desktop.in
+msgid "System Recovery"
+msgstr "Systemgendannelse"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Checking the computer…"
+msgstr "Tjekker computeren…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Disk space"
+msgstr "Diskplads"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Update"
+msgstr "Opdatering"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Internet"
+msgstr "Internet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video card"
+msgstr "Grafikkort"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "What is happening?"
+msgstr "Hvad sker der?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Tools"
+msgstr "Værktøjer"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Free up space before continuing."
+msgstr "Frigør plads, før du fortsætter."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Connect to the internet first."
+msgstr "Forbind til internettet først."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "The check found no problems."
+msgstr "Tjekket fandt ingen problemer."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#, python-format
+msgid "%d problem found"
+msgid_plural "%d problems found"
+msgstr[0] "%d problem fundet"
+msgstr[1] "%d problemer fundet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Is something else happening?"
+msgstr "Sker der noget andet?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid ""
+"Fix them in the order of the numbers: without free space, the update cannot "
+"finish."
+msgstr ""
+"Ret dem i numrenes rækkefølge: uden ledig plads kan opdateringen ikke blive "
+"færdig."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/panel.py
+msgid "Recovery"
+msgstr "Gendannelse"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/panel.py
+msgid "Recovery panel"
+msgstr "Gendannelsespanel"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/panel.py
+msgid "Internet by cable"
+msgstr "Internet via kabel"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/panel.py
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/panel.py
+msgid "No internet"
+msgstr "Intet internet"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
 msgid "Password"
@@ -30,48 +323,29 @@ msgstr "Wi-Fi-adgangskode"
 msgid "Type the password of the network “%s”."
 msgstr "Skriv adgangskoden til netværket “%s”."
 
-#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Cancel"
-msgstr "Annuller"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect"
-msgstr "Forbind"
+msgid "Back to login"
+msgstr "Tilbage til login"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Square code with the summary, for a phone camera"
-msgstr "Firkantet kode med oversigten, til mobilens kamera"
+msgid "Go back to the login screen?"
+msgstr "Gå tilbage til login-skærmen?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#: big-recovery/usr/share/wayland-sessions/big-recovery.desktop.in
-msgid "System Recovery"
-msgstr "Systemgendannelse"
+msgid "Restart"
+msgstr "Genstart"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Checking the computer…"
-msgstr "Tjekker computeren…"
+msgid "Restart the computer?"
+msgstr "Genstart computeren?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Disk space"
-msgstr "Diskplads"
+msgid "Shut down"
+msgstr "Sluk"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Update"
-msgstr "Opdatering"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Internet"
-msgstr "Internet"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Video card"
-msgstr "Grafikkort"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "What is happening?"
-msgstr "Hvad sker der?"
+msgid "Shut down the computer?"
+msgstr "Sluk computeren?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Screen problem"
@@ -98,123 +372,8 @@ msgid "Undoes changes made to the system after that day."
 msgstr "Fortryder ændringer i systemet efter den dag."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Ask for help"
-msgstr "Bed om hjælp"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Forum and Telegram, from your phone."
 msgstr "Forum og Telegram, fra din mobil."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Tools"
-msgstr "Værktøjer"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Checking…"
-msgstr "Tjekker…"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%d problem found"
-msgid_plural "%d problems found"
-msgstr[0] "%d problem fundet"
-msgstr[1] "%d problemer fundet"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Fix them in the order of the numbers: without free space, the update cannot "
-"finish."
-msgstr ""
-"Ret dem i numrenes rækkefølge: uden ledig plads kan opdateringen ikke blive "
-"færdig."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Is something else happening?"
-msgstr "Sker der noget andet?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The check found no problems."
-msgstr "Tjekket fandt ingen problemer."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free space before continuing."
-msgstr "Frigør plads, før du fortsætter."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet first."
-msgstr "Forbind til internettet først."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%(free)s free of %(total)s"
-msgstr "%(free)s ledig af %(total)s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The last one finished"
-msgstr "Den sidste blev færdig"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected by cable"
-msgstr "Forbundet med kabel"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected to Wi-Fi"
-msgstr "Forbundet til Wi-Fi"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected"
-msgstr "Forbundet"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "Driver in use: %s"
-msgstr "Driver i brug: %s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No problem seen"
-msgstr "Intet problem set"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "Only %(free)s free of %(total)s"
-msgstr "Kun %(free)s ledig af %(total)s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free space"
-msgstr "Frigør plads"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free Up Space is not installed."
-msgstr "“Frigør plads” er ikke installeret."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No connection"
-msgstr "Ingen forbindelse"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "Stopped halfway on %s"
-msgstr "Stoppede halvvejs %s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Stopped halfway"
-msgstr "Stoppede halvvejs"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Continue the update"
-msgstr "Fortsæt opdateringen"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Drawn without the video card driver (safe mode)"
-msgstr "Vist uden grafikkortets driver (sikker tilstand)"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The video card driver did not start"
-msgstr "Grafikkortets driver startede ikke"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "See options"
-msgstr "Se muligheder"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "My files"
@@ -225,8 +384,8 @@ msgid "Copy, view or delete files."
 msgstr "Kopiér, se eller slet filer."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free up space"
-msgstr "Frigør plads"
+msgid "No file manager is installed."
+msgstr "Der er ikke installeret nogen filhåndtering."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
@@ -265,10 +424,6 @@ msgid "To show whoever is helping."
 msgstr "Til at vise den, der hjælper."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Big Hardware Info is not installed."
-msgstr "Big Hardware Info er ikke installeret."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Control Center"
 msgstr "Kontrolcenter"
 
@@ -293,44 +448,12 @@ msgid "No terminal is installed."
 msgstr "Der er ikke installeret nogen terminal."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Recovery"
-msgstr "Gendannelse"
+msgid "Screen reader"
+msgstr "Skærmlæser"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Back to login"
-msgstr "Tilbage til login"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Go back to the login screen?"
-msgstr "Gå tilbage til login-skærmen?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restart"
-msgstr "Genstart"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restart the computer?"
-msgstr "Genstart computeren?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Shut down"
-msgstr "Sluk"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Shut down the computer?"
-msgstr "Sluk computeren?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Internet by cable"
-msgstr "Internet via kabel"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No internet"
-msgstr "Intet internet"
+msgid "Turn it on or off, also with Super+Alt+S."
+msgstr "Slå den til eller fra, også med Super+Alt+S."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The programs opened from this screen will be closed."
@@ -341,8 +464,8 @@ msgid "No network settings program is installed."
 msgstr "Der er ikke installeret noget program til netværksindstillinger."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No file manager is installed."
-msgstr "Der er ikke installeret nogen filhåndtering."
+msgid "Free Up Space is not installed."
+msgstr "“Frigør plads” er ikke installeret."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen reader (Orca) is not installed."
@@ -350,8 +473,8 @@ msgstr "Skærmlæseren (Orca) er ikke installeret."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "The screen reader did not stop: %s"
-msgstr "Skærmlæseren stoppede ikke: %s"
+msgid "The screen reader did not start or stop: %s"
+msgstr "Skærmlæseren startede eller stoppede ikke: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -371,25 +494,21 @@ msgid "Do not turn off the computer."
 msgstr "Sluk ikke computeren."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Recovery panel"
-msgstr "Gendannelsespanel"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"
 msgstr "Færdig"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restart now"
-msgstr "Genstart nu"
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
+msgid "It did not work"
+msgstr "Det lykkedes ikke"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to start"
 msgstr "Tilbage til start"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
-msgid "It did not work"
-msgstr "Det lykkedes ikke"
+msgid "Restart now"
+msgstr "Genstart nu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Show this screen to someone who can help, or try again."
@@ -441,11 +560,11 @@ msgstr "Opdateringen stoppede halvvejs"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"The program that makes the video card show the image did not start. Choose "
-"one way, in this order."
+"Use these when the screen stays black or the video card driver did not "
+"start. Try them in this order."
 msgstr ""
-"Programmet, der får grafikkortet til at vise billedet, startede ikke. Vælg "
-"én vej, i denne rækkefølge."
+"Brug disse, når skærmen forbliver sort, eller grafikkortets driver ikke er "
+"startet. Prøv dem i denne rækkefølge."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install the video card program again"
@@ -485,12 +604,12 @@ msgid "The next start uses the screen without the video card."
 msgstr "Næste opstart bruger skærmen uden grafikkortet."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Start with an earlier version of the system"
-msgstr "Start med en tidligere version af systemet"
+msgid "Start with another system core (kernel)"
+msgstr "Start med en anden systemkerne (kernel)"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Uses the system core from before the update, for one start."
-msgstr "Bruger systemkernen fra før opdateringen, ved én opstart."
+msgid "Uses another installed version, for one start only."
+msgstr "Bruger en anden installeret version, kun ved én opstart."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose"
@@ -518,12 +637,12 @@ msgid "The next start uses this version."
 msgstr "Næste opstart bruger denne version."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Earlier versions of the system"
-msgstr "Tidligere versioner af systemet"
+msgid "System cores (kernels)"
+msgstr "Systemkerner (kernels)"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The image is too big, too small or turned"
-msgstr "Billedet er for stort, for lille eller drejet"
+msgid "Too big, too small, rotated or zoomed in"
+msgstr "For stor, for lille, drejet eller zoomet ind"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return the screen to the recommended size"
@@ -582,125 +701,15 @@ msgstr "Skærmen bliver sort"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"Options for the video card: a start without its driver, an earlier system "
-"core, the Driver Manager."
+"Options for the video card: a start without its driver, another system core, "
+"the Driver Manager."
 msgstr ""
-"Muligheder for grafikkortet: en opstart uden dets driver, en tidligere "
+"Muligheder for grafikkortet: en opstart uden dets driver, en anden "
 "systemkerne, Driveradministrator."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Too big, too small, rotated or zoomed in"
-msgstr "For stor, for lille, drejet eller zoomet ind"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Puts resolution, scale, zoom and rotation back to the defaults."
 msgstr "Sætter opløsning, skalering, zoom og rotation tilbage til standard."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "BigLinux forum"
-msgstr "BigLinux-forum"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Create a topic telling what happened. The answers stay saved."
-msgstr "Opret et emne, og fortæl, hvad der skete. Svarene bliver gemt."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Telegram group"
-msgstr "Telegram-gruppe"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Talk with the community in real time. Good for quick questions."
-msgstr "Tal med fællesskabet i realtid. God til hurtige spørgsmål."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "What to tell"
-msgstr "Hvad du skal fortælle"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"1. What you did before the problem (for example: updated and turned off)."
-msgstr ""
-"1. Hvad du gjorde før problemet (for eksempel: opdaterede og slukkede)."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "2. What appears on the screen after you log in."
-msgstr "2. Hvad der vises på skærmen, når du er logget ind."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "3. The link to the computer's report."
-msgstr "3. Linket til computerens rapport."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Computer report"
-msgstr "Computerrapport"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Without serial numbers, MAC or IP addresses."
-msgstr "Uden serienumre, MAC- eller IP-adresser."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Create the report link"
-msgstr "Opret rapportlinket"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save the report to a file"
-msgstr "Gem rapporten i en fil"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save to a file"
-msgstr "Gem i en fil"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Report saved."
-msgstr "Rapporten er gemt."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The report could not be sent."
-msgstr "Rapporten kunne ikke sendes."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The report could not be made."
-msgstr "Rapporten kunne ikke oprettes."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Send the report to filebin.net?"
-msgstr "Send rapporten til filebin.net?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"filebin.net is a public service on the internet: anyone with the link can "
-"open the report, and the service deletes it after 6 days."
-msgstr ""
-"filebin.net er en offentlig tjeneste på internettet: alle med linket kan "
-"åbne rapporten, og tjenesten sletter den efter 6 dage."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Only show it"
-msgstr "Vis den kun"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Send"
-msgstr "Send"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The report could not be saved."
-msgstr "Rapporten kunne ikke gemmes."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Use your phone: it does not depend on this computer and works even if this "
-"one has no internet."
-msgstr ""
-"Brug din mobil: den afhænger ikke af denne computer og virker, selv om denne "
-"ikke har internet."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Point the phone's camera, or type:"
-msgstr "Peg mobilens kamera hertil, eller skriv:"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Open in this computer's browser"
-msgstr "Åbn i denne computers browser"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""

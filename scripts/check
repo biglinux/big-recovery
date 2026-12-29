@@ -28,6 +28,7 @@ tree=$(mktemp -d)
 trap 'rm -r "$tree"' EXIT
 scripts/install-tree "$tree"
 desktop-file-validate "$tree"/usr/share/applications/*.desktop
+appstreamcli validate --no-net "$tree"/usr/share/metainfo/*.xml
 systemd-analyze verify --root="$tree" "$tree"/usr/lib/systemd/system/*
 # The exposure limits are tenths in the file and whole numbers for the option.
 jq -r 'to_entries[] | "\(.key) \(.value * 10)"' systemd-exposure.json |

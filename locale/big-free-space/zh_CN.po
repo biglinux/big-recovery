@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-free-space\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:27-0300\n"
+"POT-Creation-Date: 2026-12-29 20:11-0300\n"
 "PO-Revision-Date: 2026-11-28 19:06-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -15,6 +15,7 @@ msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Free Up Space"
 msgstr "释放空间"
 
@@ -146,7 +147,7 @@ msgid "Free up to %s"
 msgstr "释放最多 %s"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Free space"
+msgid "Free up space"
 msgstr "释放空间"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
@@ -216,6 +217,7 @@ msgid "This folder is empty."
 msgstr "此文件夹为空。"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Shows where the space is; you decide what to do by opening the folder."
 msgstr "显示空间被什么占用；打开文件夹后由您决定如何处理。"
 
@@ -244,6 +246,7 @@ msgstr "占文件夹的比例"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "See what takes the disk and remove what programs create again"
 msgstr "查看占用磁盘的内容，并删除程序会重新创建的文件"
 
@@ -260,3 +263,10 @@ msgstr "程序安装副本和系统记录属于整个系统，因此需要管理
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "disk;space;storage;clean;cache;trash;"
 msgstr "磁盘;空间;存储;清理;缓存;回收站;"
+
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
+msgid ""
+"Frees the space of program installation copies, temporary files and old "
+"system records. Photos, documents and conversations stay."
+msgstr ""
+"释放程序安装副本、临时文件和旧的系统记录占用的空间。照片、文档和对话会保留。"

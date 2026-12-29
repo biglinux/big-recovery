@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:27-0300\n"
+"POT-Creation-Date: 2026-12-29 20:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,173 +18,651 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
+msgid ""
+"A restore point is a photo of the system: the programs, the updates and the "
+"settings of one moment."
+msgstr "还原点就像系统的一张照片：记录某一时刻的程序、更新和设置。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "How to use them"
+msgstr "使用方法"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Made automatically"
+msgstr "自动创建"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Before every update and at the times you choose. Or with “Create now”."
+msgstr "在每次更新前以及您选择的时间创建。也可以点击“立即创建”。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Something went wrong?"
+msgstr "出问题了？"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "For example after an update: choose a moment when the computer worked."
+msgstr "例如在更新之后：选择计算机正常工作时的某一时刻。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Restore and restart"
+msgstr "还原并重新启动"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid ""
+"Click “Restore” and restart. The system as it is now becomes a restore "
+"point, so you can undo it."
+msgstr ""
+"点击“还原”并重新启动。当前的系统会成为一个还原点，因此可以撤销这次还原。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Good to know"
+msgstr "须知"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Takes little space"
+msgstr "占用空间少"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
+msgid ""
+"It is ready in a second, because it keeps only what changes afterwards. If "
+"an update replaces 500 MB of programs, the restore point keeps those old 500 "
+"MB, not the whole system."
+msgstr ""
+"还原点瞬间即可创建，因为它只保存之后发生变化的内容。如果一次更新替换了 500 "
+"MB 的程序，还原点只保存这些旧的 500 MB，而不是整个系统。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "If the system does not start"
+msgstr "系统无法启动时"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
+msgid "Restore points also appear in the menu shown when the computer starts."
+msgstr "还原点也会出现在计算机启动时显示的菜单中。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Your files"
+msgstr "您的文件"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid ""
+"Documents, photos and downloads (/home) go back too when the restore point "
+"includes them and “Include my files (/home)” is on; the restore window lets "
+"you change that each time. If they go back, the files as they are now are "
+"kept in a restore point."
+msgstr ""
+"当还原点包含文档、照片和下载（/home），并且“包含我的文件（/home）”已开启时，"
+"它们也会一起恢复；每次还原时，您都可以在还原窗口中更改此设置。如果它们一起恢"
+"复，文件的当前状态会保存在一个还原点中。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Not a copy on another disk"
+msgstr "不是另一块磁盘上的副本"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid ""
+"Restore points are on the same disk as the system: if the disk breaks, they "
+"are lost with it. Keep copies of important files on another disk."
+msgstr ""
+"还原点与系统位于同一块磁盘上：如果磁盘损坏，它们会一同丢失。请将重要文件的副"
+"本保存在另一块磁盘上。"
+
 #. TRANSLATORS: "BigLinux, on the KIOXIA disk (220.6 GB)".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
 #, python-format
 msgid "%(system)s, on the %(disk)s disk (%(size)s)"
 msgstr "%(system)s，位于 %(disk)s 磁盘（%(size)s）"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
 msgid "Linux"
 msgstr "Linux"
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
+msgid "Which installed system do you want to restore?"
+msgstr "要还原哪个已安装的系统？"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
+msgid ""
+"The computer started from the USB drive, in live mode. Choose the system "
+"installed on the computer that should go back to an earlier moment."
+msgstr ""
+"计算机已从 U 盘以 Live 模式启动。请选择计算机上安装的、需要回到之前某一时刻的"
+"系统。"
+
+#. TRANSLATORS: "10 restore points · newest today, 16:00".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
+#, python-format
+msgid "%(count)s · newest %(when)s"
+msgstr "%(count)s · 最新：%(when)s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "%d 个还原点"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Today"
 msgstr "今天"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Yesterday"
 msgstr "昨天"
 
 #. TRANSLATORS: a day heading, strftime format, e.g. "Wednesday, November 25".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "%A, %B %-d"
 msgstr "%-m月%-d日 %A"
 
 #. TRANSLATORS: %s is a time of day.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "today, %s"
 msgstr "今天 %s"
 
 #. TRANSLATORS: %s is a time of day.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "yesterday, %s"
 msgstr "昨天 %s"
 
 #. TRANSLATORS: strftime format for a date and time, e.g. "November 25, 22:05".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "%B %-d, %H:%M"
 msgstr "%-m月%-d日 %H:%M"
 
 #. TRANSLATORS: strftime format for a date alone, e.g. "November 25".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "%B %-d"
 msgstr "%-m月%-d日"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 msgid "Before updating"
 msgstr "更新前"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Before restoring"
 msgstr "还原前"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 msgid "At startup"
 msgstr "启动时"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Hourly"
 msgstr "每小时"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Daily"
 msgstr "每天"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Weekly"
 msgstr "每周"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Monthly"
 msgstr "每月"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Created by you"
 msgstr "手动创建"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "%d upgraded"
 msgid_plural "%d upgraded"
 msgstr[0] "更新 %d 个"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "%d installed"
 msgid_plural "%d installed"
 msgstr[0] "安装 %d 个"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "%d removed"
 msgid_plural "%d removed"
 msgstr[0] "删除 %d 个"
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "Undoes going back to %s"
 msgstr "撤销还原到 %s 的操作"
 
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Remove the restore point of %s?"
+msgstr "要删除 %s 的还原点吗？"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Frees %s"
+msgstr "释放 %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Frees little"
+msgstr "释放很少"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Other restore points keep the same files."
+msgstr "其他还原点也保留着相同的文件。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "This cannot be undone."
+msgstr "此操作无法撤销。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Cancel"
+msgstr "取消"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "Remove"
+msgstr "删除"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Removing restore points"
+msgstr "正在删除还原点"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Removing %d restore point"
+msgid_plural "Removing %d restore points"
+msgstr[0] "正在删除 %d 个还原点"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Updating the boot menu"
+msgstr "正在更新启动菜单"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Freeing the space on the disk"
+msgstr "正在释放磁盘空间"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "You can close this: the disk goes on freeing the space."
+msgstr "可以关闭此窗口：磁盘会继续释放空间。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Close"
+msgstr "关闭"
+
+#. TRANSLATORS: "3 of 8" restore points removed.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "%(done)d of %(all)d"
+msgstr "%(done)d/%(all)d"
+
+#. TRANSLATORS: "12.3 GB freed so far", while btrfs frees it.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "%s freed so far"
+msgstr "目前已释放 %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Restore points removed"
+msgstr "还原点已删除"
+
+#. TRANSLATORS: "98.4 GB freed", once the removal ended.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "%s freed"
+msgstr "已释放 %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "It did not work"
+msgstr "没有成功"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Only the newest restore point is left, and it always stays."
+msgstr "只剩下最新的还原点，它会一直保留。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "The oldest restore point stays: the newer ones may not start."
+msgstr "最早的还原点会保留：较新的还原点可能无法启动。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "The older restore points are in use until the next restart."
+msgstr "较旧的还原点在下次重新启动前仍在使用。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Free up space"
+msgstr "释放空间"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "How many restore points should stay?"
+msgstr "要保留多少个还原点？"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Counting how much space each restore point frees. This can take a few "
+"minutes."
+msgstr "正在统计删除每个还原点可释放多少空间。这可能需要几分钟。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid ""
+"The space of the restore points was not counted; open this window again to "
+"count it."
+msgstr "未统计还原点的空间；请重新打开此窗口进行统计。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Keep only the newest restore point"
+msgstr "只保留最新的还原点"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Keep the %d newest restore point"
+msgid_plural "Keep the %d newest restore points"
+msgstr[0] "保留最新的 %d 个还原点"
+
+#. TRANSLATORS: %s is a date, e.g. "November 25".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Removes the restore point of %s"
+msgstr "删除 %s 的还原点"
+
+#. TRANSLATORS: "Removes 2 restore points of November 25"
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Removes %(count)d restore point of %(date)s"
+msgid_plural "Removes %(count)d restore points of %(date)s"
+msgstr[0] "删除 %(date)s 的 %(count)d 个还原点"
+
+#. TRANSLATORS: "Removes 8 restore points, from November 1 to November 6"
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Removes %(count)d restore point, from %(first)s to %(last)s"
+msgid_plural "Removes %(count)d restore points, from %(first)s to %(last)s"
+msgstr[0] "删除 %(first)s 至 %(last)s 的 %(count)d 个还原点"
+
+#. TRANSLATORS: under a size in the cleanup choices, "24 GB / freed".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "freed"
+msgstr "可释放"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid ""
+"Older copies of the system and of personal folders are removed. The files "
+"you use now are not touched."
+msgstr "将删除系统和个人文件夹的旧副本。不会改动您正在使用的文件。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid ""
+"Only older copies of the system are removed. Your own files are not touched."
+msgstr "只删除系统的旧副本。不会改动您的个人文件。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Remove %d restore point"
+msgid_plural "Remove %d restore points"
+msgstr[0] "删除 %d 个还原点"
+
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+#, python-format
+msgid "Go back to %s?"
+msgstr "要回到 %s 吗？"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "System and programs go back to that moment"
+msgstr "系统和程序将回到那一刻"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "The system as it is now is kept"
+msgstr "当前的系统会被保留"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "It takes effect after a restart"
+msgstr "重新启动后生效"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "Apply"
+msgstr "应用"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "Now"
+msgstr "现在"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "Also bring back my files"
+msgstr "同时恢复我的文件"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "The files as they are now are kept in a restore point"
+msgstr "文件的当前状态会保存在一个还原点中"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "at startup"
+msgstr "启动时"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "every hour"
+msgstr "每小时"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "every day"
+msgstr "每天"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "every week"
+msgstr "每周"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "every month"
+msgstr "每月"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "before every update"
+msgstr "每次更新前"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "No automatic restore points"
+msgstr "不会自动创建还原点"
+
+#. TRANSLATORS: %s lists when, e.g. "every day, before every update".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "Automatic: %s"
+msgstr "自动：%s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d hour"
 msgid_plural "Keeps %(count)d: back up to %(count)d hours"
 msgstr[0] "保留 %(count)d 个：最多可回到 %(count)d 小时前"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d day"
 msgid_plural "Keeps %(count)d: back up to %(count)d days"
 msgstr[0] "保留 %(count)d 个：最多可回到 %(count)d 天前"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d week"
 msgid_plural "Keeps %(count)d: back up to %(count)d weeks"
 msgstr[0] "保留 %(count)d 个：最多可回到 %(count)d 周前"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d month"
 msgid_plural "Keeps %(count)d: back up to %(count)d months"
 msgstr[0] "保留 %(count)d 个：最多可回到 %(count)d 个月前"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps the last %d startup"
 msgid_plural "Keeps the last %d startups"
 msgstr[0] "保留最近 %d 次启动"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "You can go back up to %d startup"
-msgid_plural "You can go back up to %d startups"
-msgstr[0] "最多可回到 %d 次启动前"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 msgid "No restore points on a schedule"
 msgstr "没有按计划创建的还原点"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "You can go back up to %d hour"
 msgid_plural "You can go back up to %d hours"
 msgstr[0] "最多可回到 %d 小时前"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "You can go back up to %d day"
 msgid_plural "You can go back up to %d days"
 msgstr[0] "最多可回到 %d 天前"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "You can go back up to %d week"
 msgid_plural "You can go back up to %d weeks"
 msgstr[0] "最多可回到 %d 周前"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "You can go back up to %d month"
 msgid_plural "You can go back up to %d months"
 msgstr[0] "最多可回到 %d 个月前"
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "You can go back up to %d startup"
+msgid_plural "You can go back up to %d startups"
+msgstr[0] "最多可回到 %d 次启动前"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid ""
+"Each restore point is a moment the system can go back to. More points reach "
+"further back and take more space; the oldest ones are removed automatically."
+msgstr ""
+"每个还原点都是系统可以回到的一个时刻。还原点越多，能回到的时间越早，占用的空"
+"间也越多；最旧的还原点会被自动删除。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Automatic restore points"
+msgstr "自动还原点"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "One each time the computer starts."
+msgstr "每次计算机启动时创建一个。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Every hour"
+msgstr "每小时"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "For those who change the system all day. Takes more space."
+msgstr "适合整天都在更改系统的用户。占用更多空间。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Every day"
+msgstr "每天"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "One a day. This is what we recommend."
+msgstr "每天一个。这是我们推荐的方式。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Every week"
+msgstr "每周"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Keeps the system as it was weeks ago."
+msgstr "保留数周前的系统状态。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Every month"
+msgstr "每月"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Keeps the system as it was months ago."
+msgstr "保留数月前的系统状态。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Include my files (/home)"
+msgstr "包含我的文件（/home）"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid ""
+"Restore points also keep documents, photos and downloads, and take much more "
+"space. Going back then brings them back too; you can turn that off when "
+"restoring."
+msgstr ""
+"还原点也会保存文档、照片和下载，并占用多得多的空间。回退时它们也会一起恢复；"
+"还原时可以关闭此选项。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "Keeps the last %d update"
+msgid_plural "Keeps the last %d updates"
+msgstr[0] "保留最近 %d 次更新"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "for up to %d day"
+msgid_plural "for up to %d days"
+msgstr[0] "最多 %d 天"
+
+#. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "%(keeps)s, %(age)s"
+msgstr "%(keeps)s，%(age)s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid ""
+"The program manager saves the system right before it installs or updates "
+"programs."
+msgstr "程序管理器会在安装或更新程序之前保存系统。"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Keep fewer"
+msgstr "减少保留数量"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Keep more"
+msgstr "增加保留数量"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "With /home"
+msgstr "包含 /home"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "In use until restart"
+msgstr "重新启动前仍在使用"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "The space only this restore point takes"
+msgstr "仅此还原点占用的空间"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "Counting the space…"
+msgstr "正在统计空间…"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "See files"
+msgstr "查看文件"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "Restore"
+msgstr "还原"
+
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
 msgid "Restore Points (Snapshots)"
 msgstr "还原点（快照）"
 
@@ -220,10 +698,6 @@ msgstr ""
 "计算机重新启动时，还原点会自动关闭。"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Cancel"
-msgstr "取消"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway"
 msgstr "仍要关闭"
 
@@ -246,30 +720,6 @@ msgid ""
 msgstr ""
 "这台计算机的磁盘上都没有带还原点的 btrfs 系统。加密磁盘解锁后，才会显示其中的"
 "系统。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Which installed system do you want to restore?"
-msgstr "要还原哪个已安装的系统？"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The computer started from the USB drive, in live mode. Choose the system "
-"installed on the computer that should go back to an earlier moment."
-msgstr ""
-"计算机已从 U 盘以 Live 模式启动。请选择计算机上安装的、需要回到之前某一时刻的"
-"系统。"
-
-#. TRANSLATORS: "10 restore points · newest today, 16:00".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%(count)s · newest %(when)s"
-msgstr "%(count)s · 最新：%(when)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%d restore point"
-msgid_plural "%d restore points"
-msgstr[0] "%d 个还原点"
 
 #. TRANSLATORS: %s is the installed system's computer name.
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -303,16 +753,6 @@ msgid "Saved restore points"
 msgstr "已保存的还原点"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Free up space"
-msgstr "释放空间"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Counting how much space each restore point frees. This can take a few "
-"minutes."
-msgstr "正在统计删除每个还原点可释放多少空间。这可能需要几分钟。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points share files with each other, so the sizes below do not add up "
 "to the total."
@@ -335,160 +775,8 @@ msgid "How it works"
 msgstr "工作原理"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "at startup"
-msgstr "启动时"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "every hour"
-msgstr "每小时"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "every day"
-msgstr "每天"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "every week"
-msgstr "每周"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "every month"
-msgstr "每月"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "before every update"
-msgstr "每次更新前"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "No restore points are made by themselves"
-msgstr "不会自动创建还原点"
-
-#. TRANSLATORS: %s lists when, e.g. "every day, before every update".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Automatic: %s"
-msgstr "自动：%s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"A restore point is a photo of the system: the programs, the updates and the "
-"settings of one moment."
-msgstr "还原点就像系统的一张照片：记录某一时刻的程序、更新和设置。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "How to use them"
-msgstr "使用方法"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Made by themselves"
-msgstr "自动创建"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Before every update and at the times you choose. Or with “Create now”."
-msgstr "在每次更新前以及您选择的时间创建。也可以点击“立即创建”。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Something went wrong?"
-msgstr "出问题了？"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "For example after an update: choose a moment when the computer worked."
-msgstr "例如在更新之后：选择计算机正常工作时的某一时刻。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Restore and restart"
-msgstr "还原并重新启动"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Click “Restore” and restart. The system as it is now becomes a restore "
-"point, so you can undo it."
-msgstr ""
-"点击“还原”并重新启动。当前的系统会成为一个还原点，因此可以撤销这次还原。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Good to know"
-msgstr "须知"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Takes little space"
-msgstr "占用空间少"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"It is ready in a second, because it keeps only what changes afterwards. If "
-"an update replaces 500 MB of programs, the restore point keeps those old 500 "
-"MB, not the whole system."
-msgstr ""
-"还原点瞬间即可创建，因为它只保存之后发生变化的内容。如果一次更新替换了 500 "
-"MB 的程序，还原点只保存这些旧的 500 MB，而不是整个系统。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "If the system does not start"
-msgstr "系统无法启动时"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Restore points also appear in the menu shown when the computer turns on."
-msgstr "还原点也会显示在计算机开机时出现的菜单中。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Your files"
-msgstr "您的文件"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Documents, photos and downloads (/home) go back too when the restore point "
-"includes them and “Include my files (/home)” is on; the restore window lets "
-"you change that each time. If they go back, the files as they are now are "
-"kept in a restore point."
-msgstr ""
-"当还原点包含文档、照片和下载（/home），并且“包含我的文件（/home）”已开启时，"
-"它们也会一起恢复；每次还原时，您都可以在还原窗口中更改此设置。如果它们一起恢"
-"复，文件的当前状态会保存在一个还原点中。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Not a copy on another disk"
-msgstr "不是另一块磁盘上的副本"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Restore points are on the same disk as the system: if the disk breaks, they "
-"are lost with it. Keep copies of important files on another disk."
-msgstr ""
-"还原点与系统位于同一块磁盘上：如果磁盘损坏，它们会一同丢失。请将重要文件的副"
-"本保存在另一块磁盘上。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How restore points work"
 msgstr "还原点的工作原理"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "With /home"
-msgstr "包含 /home"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "In use until restart"
-msgstr "重新启动前仍在使用"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The space only this restore point takes"
-msgstr "仅此还原点占用的空间"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Counting the space…"
-msgstr "正在统计空间…"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "See files"
-msgstr "查看文件"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Remove"
-msgstr "删除"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Restore"
-msgstr "还原"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Create a restore point now?"
@@ -503,40 +791,6 @@ msgid "Create"
 msgstr "创建"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Now"
-msgstr "现在"
-
-#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Go back to %s?"
-msgstr "要回到 %s 吗？"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "System and programs go back to that moment"
-msgstr "系统和程序将回到那一刻"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The system as it is now is kept"
-msgstr "当前的系统会被保留"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "It takes effect after a restart"
-msgstr "重新启动后生效"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Also bring back my files"
-msgstr "同时恢复我的文件"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The files as they are now are kept in a restore point"
-msgstr "文件的当前状态会保存在一个还原点中"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Apply"
-msgstr "应用"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restart the computer and start it from its disk, without the live system."
 msgstr "请重新启动计算机，不使用 Live 系统，从它自己的磁盘启动。"
@@ -546,257 +800,16 @@ msgid "Read this before you restart"
 msgstr "重新启动前请阅读"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Close"
-msgstr "关闭"
-
-#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Remove the restore point of %s?"
-msgstr "要删除 %s 的还原点吗？"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Frees %s"
-msgstr "释放 %s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Frees little"
-msgstr "释放很少"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Other restore points keep the same files."
-msgstr "其他还原点也保留着相同的文件。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "This cannot be undone."
-msgstr "此操作无法撤销。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Removing restore points"
-msgstr "正在删除还原点"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Removing %d restore point"
-msgid_plural "Removing %d restore points"
-msgstr[0] "正在删除 %d 个还原点"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Updating the boot menu"
-msgstr "正在更新启动菜单"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Freeing the space on the disk"
-msgstr "正在释放磁盘空间"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "You can close this: the disk goes on freeing the space."
-msgstr "可以关闭此窗口：磁盘会继续释放空间。"
-
-#. TRANSLATORS: "12.3 GB freed so far", while btrfs frees it.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%s freed so far"
-msgstr "目前已释放 %s"
-
-#. TRANSLATORS: "3 of 8" restore points removed.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%(done)d of %(all)d"
-msgstr "%(done)d/%(all)d"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Restore points removed"
-msgstr "还原点已删除"
-
-#. TRANSLATORS: "98.4 GB freed", once the removal ended.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%s freed"
-msgstr "已释放 %s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "It did not work"
-msgstr "没有成功"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Only the newest restore point is left, and it always stays."
-msgstr "只剩下最新的还原点，它会一直保留。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The oldest restore point stays: the newer ones may not start."
-msgstr "最早的还原点会保留：较新的还原点可能无法启动。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The older restore points are in use until the next restart."
-msgstr "较旧的还原点在下次重新启动前仍在使用。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Nothing to free up now"
 msgstr "现在没有可释放的空间"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "How many restore points should stay?"
-msgstr "要保留多少个还原点？"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The space of the restore points was not counted; open this window again to "
-"count it."
-msgstr "未统计还原点的空间；请重新打开此窗口进行统计。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keep only the newest restore point"
-msgstr "只保留最新的还原点"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Keep the %d newest restore point"
-msgid_plural "Keep the %d newest restore points"
-msgstr[0] "保留最新的 %d 个还原点"
-
-#. TRANSLATORS: %s is a date, e.g. "November 25".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Removes the restore point of %s"
-msgstr "删除 %s 的还原点"
-
-#. TRANSLATORS: "Removes 2 restore points of November 25"
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Removes %(count)d restore point of %(date)s"
-msgid_plural "Removes %(count)d restore points of %(date)s"
-msgstr[0] "删除 %(date)s 的 %(count)d 个还原点"
-
-#. TRANSLATORS: "Removes 8 restore points, from November 1 to November 6"
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Removes %(count)d restore point, from %(first)s to %(last)s"
-msgid_plural "Removes %(count)d restore points, from %(first)s to %(last)s"
-msgstr[0] "删除 %(first)s 至 %(last)s 的 %(count)d 个还原点"
-
-#. TRANSLATORS: under a size in the cleanup choices, "24 GB / freed".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "freed"
-msgstr "可释放"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Older copies of the system and of personal folders are removed. The files "
-"you use now are not touched."
-msgstr "将删除系统和个人文件夹的旧副本。不会改动您正在使用的文件。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Only older copies of the system are removed. Your own files are not touched."
-msgstr "只删除系统的旧副本。不会改动您的个人文件。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Remove %d restore point"
-msgid_plural "Remove %d restore points"
-msgstr[0] "删除 %d 个还原点"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "This restore point does not include /home."
 msgstr "此还原点不包含 /home。"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Each restore point is a moment the system can go back to. More points reach "
-"further back and take more space; the oldest ones are removed by themselves."
-msgstr ""
-"每个还原点都是系统可以回到的一个时刻。还原点越多，能回到的时间越早，占用的空"
-"间也越多；最旧的还原点会被自动删除。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Keeps the last %d update"
-msgid_plural "Keeps the last %d updates"
-msgstr[0] "保留最近 %d 次更新"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "for up to %d day"
-msgid_plural "for up to %d days"
-msgstr[0] "最多 %d 天"
-
-#. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%(keeps)s, %(age)s"
-msgstr "%(keeps)s，%(age)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The program manager saves the system right before it installs or updates "
-"programs."
-msgstr "程序管理器会在安装或更新程序之前保存系统。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "One each time the computer starts."
-msgstr "每次计算机启动时创建一个。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Every hour"
-msgstr "每小时"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "For those who change the system all day. Takes more space."
-msgstr "适合整天都在更改系统的用户。占用更多空间。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Every day"
-msgstr "每天"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "One a day. This is what we recommend."
-msgstr "每天一个。这是我们推荐的方式。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Every week"
-msgstr "每周"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keeps the system as it was weeks ago."
-msgstr "保留数周前的系统状态。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Every month"
-msgstr "每月"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keeps the system as it was months ago."
-msgstr "保留数月前的系统状态。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Include my files (/home)"
-msgstr "包含我的文件（/home）"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Restore points also keep documents, photos and downloads, and take much more "
-"space. Going back then brings them back too; you can turn that off when "
-"restoring."
-msgstr ""
-"还原点也会保存文档、照片和下载，并占用多得多的空间。回退时它们也会一起恢复；"
-"还原时可以关闭此选项。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Automatic restore points"
-msgstr "自动还原点"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keep fewer"
-msgstr "减少保留数量"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keep more"
-msgstr "增加保留数量"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
 msgid "Bring the system back to how it was at an earlier moment"
 msgstr "让系统回到之前某一时刻的状态"
 
@@ -1069,10 +1082,11 @@ msgstr "一次中途停止的还原留下了一个系统；它已保存为还原
 #, sh-printf-format
 msgid ""
 "This system has no %s, so the boot loader was not prepared for the restored "
-"system; if it does not start, repair it with biglinux-grub-restore."
+"system; if it does not start, start the computer from the BigLinux USB drive "
+"and open “Restore the installed system”."
 msgstr ""
-"此系统没有 %s，因此未为还原后的系统准备引导加载程序；如果系统无法启动，请使"
-"用 biglinux-grub-restore 修复。"
+"此系统没有 %s，因此未为还原后的系统准备引导加载程序；如果系统无法启动，请从 "
+"BigLinux U 盘启动计算机，然后打开“恢复已安装的系统”。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1095,11 +1109,11 @@ msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
-"The boot loader may not match the system; if it does not start, repair it "
-"with biglinux-grub-restore."
+"The boot loader may not match the system; if it does not start, start the "
+"computer from the BigLinux USB drive and open “Restore the installed system”."
 msgstr ""
-"引导加载程序可能与系统不匹配；如果系统无法启动，请使用 biglinux-grub-restore "
-"修复。"
+"引导加载程序可能与系统不匹配；如果系统无法启动，请从 BigLinux U 盘启动计算"
+"机，然后打开“恢复已安装的系统”。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
@@ -1154,7 +1168,7 @@ msgstr "下次启动后，系统将回到 %s 时的状态。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
-msgid "What it was until now is kept as restore point %s."
+msgid "The system as it was until now is kept as restore point %s."
 msgstr "此前的系统已保存为还原点 %s。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot

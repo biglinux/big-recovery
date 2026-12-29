@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-free-space\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:27-0300\n"
+"POT-Creation-Date: 2026-12-29 20:11-0300\n"
 "PO-Revision-Date: 2026-11-28 19:06-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -15,6 +15,7 @@ msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Free Up Space"
 msgstr "공간 확보"
 
@@ -147,7 +148,7 @@ msgid "Free up to %s"
 msgstr "최대 %s 확보"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Free space"
+msgid "Free up space"
 msgstr "공간 확보"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
@@ -219,6 +220,7 @@ msgid "This folder is empty."
 msgstr "이 폴더는 비어 있습니다."
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Shows where the space is; you decide what to do by opening the folder."
 msgstr ""
 "무엇이 공간을 차지하는지 보여 줍니다. 폴더를 열어 어떻게 할지 직접 정하십시"
@@ -249,6 +251,7 @@ msgstr "폴더 내 비율"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "See what takes the disk and remove what programs create again"
 msgstr ""
 "디스크를 차지하는 항목을 확인하고 프로그램이 다시 만드는 파일을 제거합니다"
@@ -268,3 +271,11 @@ msgstr ""
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "disk;space;storage;clean;cache;trash;"
 msgstr "디스크;공간;저장소;정리;캐시;휴지통;"
+
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
+msgid ""
+"Frees the space of program installation copies, temporary files and old "
+"system records. Photos, documents and conversations stay."
+msgstr ""
+"프로그램 설치 사본, 임시 파일, 오래된 시스템 기록을 정리하여 공간을 확보합니"
+"다. 사진, 문서, 대화는 그대로 남습니다."

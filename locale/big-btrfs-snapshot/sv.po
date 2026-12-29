@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:27-0300\n"
+"POT-Creation-Date: 2026-12-29 20:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,98 +17,226 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
+msgid ""
+"A restore point is a photo of the system: the programs, the updates and the "
+"settings of one moment."
+msgstr ""
+"En återställningspunkt är en bild av systemet: programmen, uppdateringarna "
+"och inställningarna vid ett visst ögonblick."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "How to use them"
+msgstr "Så använder du dem"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Made automatically"
+msgstr "Skapas av sig själva"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Before every update and at the times you choose. Or with “Create now”."
+msgstr ""
+"Före varje uppdatering och vid de tider du väljer. Eller med ”Skapa nu”."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Something went wrong?"
+msgstr "Gick något fel?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "For example after an update: choose a moment when the computer worked."
+msgstr ""
+"Till exempel efter en uppdatering: välj en tidpunkt då datorn fungerade."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Restore and restart"
+msgstr "Återställ och starta om"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid ""
+"Click “Restore” and restart. The system as it is now becomes a restore "
+"point, so you can undo it."
+msgstr ""
+"Klicka på ”Återställ” och starta om. Systemet som det är nu blir en "
+"återställningspunkt, så att du kan ångra det."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Good to know"
+msgstr "Bra att veta"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Takes little space"
+msgstr "Tar lite utrymme"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
+msgid ""
+"It is ready in a second, because it keeps only what changes afterwards. If "
+"an update replaces 500 MB of programs, the restore point keeps those old 500 "
+"MB, not the whole system."
+msgstr ""
+"En återställningspunkt är klar på en sekund, eftersom den bara sparar det "
+"som ändras efteråt. Om en uppdatering ersätter 500 MB program sparar "
+"återställningspunkten de gamla 500 MB, inte hela systemet."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "If the system does not start"
+msgstr "Om systemet inte startar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
+msgid "Restore points also appear in the menu shown when the computer starts."
+msgstr "Återställningspunkter visas också i menyn som syns när datorn startar."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Your files"
+msgstr "Dina filer"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid ""
+"Documents, photos and downloads (/home) go back too when the restore point "
+"includes them and “Include my files (/home)” is on; the restore window lets "
+"you change that each time. If they go back, the files as they are now are "
+"kept in a restore point."
+msgstr ""
+"Dokument, foton och nedladdningar (/home) går också tillbaka tillsammans med "
+"systemet när återställningspunkten innehåller dem och ”Ta med mina filer (/"
+"home)” är påslaget; i återställningsfönstret kan du ändra det varje gång. Om "
+"de går tillbaka sparas filerna som de är nu i en återställningspunkt."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Not a copy on another disk"
+msgstr "Ingen kopia på en annan disk"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid ""
+"Restore points are on the same disk as the system: if the disk breaks, they "
+"are lost with it. Keep copies of important files on another disk."
+msgstr ""
+"Återställningspunkter ligger på samma disk som systemet: om disken går "
+"sönder förloras de med den. Spara kopior av viktiga filer på en annan disk."
+
 #. TRANSLATORS: "BigLinux, on the KIOXIA disk (220.6 GB)".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
 #, python-format
 msgid "%(system)s, on the %(disk)s disk (%(size)s)"
 msgstr "%(system)s, på disken %(disk)s (%(size)s)"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
 msgid "Linux"
 msgstr "Linux"
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
+msgid "Which installed system do you want to restore?"
+msgstr "Vilket installerat system vill du återställa?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
+msgid ""
+"The computer started from the USB drive, in live mode. Choose the system "
+"installed on the computer that should go back to an earlier moment."
+msgstr ""
+"Datorn startades från USB-enheten i live-läge. Välj det system på datorn som "
+"ska återgå till en tidigare tidpunkt."
+
+#. TRANSLATORS: "10 restore points · newest today, 16:00".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
+#, python-format
+msgid "%(count)s · newest %(when)s"
+msgstr "%(count)s · senaste: %(when)s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "%d återställningspunkt"
+msgstr[1] "%d återställningspunkter"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Today"
 msgstr "I dag"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Yesterday"
 msgstr "I går"
 
 #. TRANSLATORS: a day heading, strftime format, e.g. "Wednesday, November 25".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "%A, %B %-d"
 msgstr "%A %-d %B"
 
 #. TRANSLATORS: %s is a time of day.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "today, %s"
 msgstr "i dag, %s"
 
 #. TRANSLATORS: %s is a time of day.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "yesterday, %s"
 msgstr "i går, %s"
 
 #. TRANSLATORS: strftime format for a date and time, e.g. "November 25, 22:05".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "%B %-d, %H:%M"
 msgstr "%-d %B %H:%M"
 
 #. TRANSLATORS: strftime format for a date alone, e.g. "November 25".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "%B %-d"
 msgstr "%-d %B"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 msgid "Before updating"
 msgstr "Före uppdatering"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Before restoring"
 msgstr "Före återställning"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 msgid "At startup"
 msgstr "Vid start"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Hourly"
 msgstr "Varje timme"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Daily"
 msgstr "Varje dag"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Weekly"
 msgstr "Varje vecka"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Monthly"
 msgstr "Varje månad"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Created by you"
 msgstr "Skapad av dig"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "%d upgraded"
 msgid_plural "%d upgraded"
 msgstr[0] "%d uppdaterat"
 msgstr[1] "%d uppdaterade"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "%d installed"
 msgid_plural "%d installed"
 msgstr[0] "%d installerat"
 msgstr[1] "%d installerade"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "%d removed"
 msgid_plural "%d removed"
@@ -116,87 +244,466 @@ msgstr[0] "%d borttaget"
 msgstr[1] "%d borttagna"
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "Undoes going back to %s"
 msgstr "Ångrar återgången till %s"
 
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Remove the restore point of %s?"
+msgstr "Ta bort återställningspunkten från %s?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Frees %s"
+msgstr "Frigör %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Frees little"
+msgstr "Frigör lite"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Other restore points keep the same files."
+msgstr "Andra återställningspunkter innehåller samma filer."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "This cannot be undone."
+msgstr "Detta kan inte ångras."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "Remove"
+msgstr "Ta bort"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Removing restore points"
+msgstr "Tar bort återställningspunkter"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Removing %d restore point"
+msgid_plural "Removing %d restore points"
+msgstr[0] "Tar bort %d återställningspunkt"
+msgstr[1] "Tar bort %d återställningspunkter"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Updating the boot menu"
+msgstr "Uppdaterar startmenyn"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Freeing the space on the disk"
+msgstr "Frigör utrymmet på disken"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "You can close this: the disk goes on freeing the space."
+msgstr "Du kan stänga det här: disken fortsätter att frigöra utrymmet."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Close"
+msgstr "Stäng"
+
+#. TRANSLATORS: "3 of 8" restore points removed.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "%(done)d of %(all)d"
+msgstr "%(done)d av %(all)d"
+
+#. TRANSLATORS: "12.3 GB freed so far", while btrfs frees it.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "%s freed so far"
+msgstr "%s frigjort hittills"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Restore points removed"
+msgstr "Återställningspunkter borttagna"
+
+#. TRANSLATORS: "98.4 GB freed", once the removal ended.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "%s freed"
+msgstr "%s frigjort"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "It did not work"
+msgstr "Det fungerade inte"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Only the newest restore point is left, and it always stays."
+msgstr ""
+"Bara den senaste återställningspunkten finns kvar, och den behålls alltid."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "The oldest restore point stays: the newer ones may not start."
+msgstr ""
+"Den äldsta återställningspunkten behålls: de nyare kanske inte startar."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "The older restore points are in use until the next restart."
+msgstr "De äldre återställningspunkterna används fram till nästa omstart."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Free up space"
+msgstr "Frigör utrymme"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "How many restore points should stay?"
+msgstr "Hur många återställningspunkter ska behållas?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Counting how much space each restore point frees. This can take a few "
+"minutes."
+msgstr ""
+"Räknar ut hur mycket utrymme varje återställningspunkt frigör. Det kan ta "
+"några minuter."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid ""
+"The space of the restore points was not counted; open this window again to "
+"count it."
+msgstr ""
+"Återställningspunkternas utrymme räknades inte ut; öppna det här fönstret "
+"igen för att räkna ut det."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Keep only the newest restore point"
+msgstr "Behåll bara den senaste återställningspunkten"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Keep the %d newest restore point"
+msgid_plural "Keep the %d newest restore points"
+msgstr[0] "Behåll den %d senaste återställningspunkten"
+msgstr[1] "Behåll de %d senaste återställningspunkterna"
+
+#. TRANSLATORS: %s is a date, e.g. "November 25".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Removes the restore point of %s"
+msgstr "Tar bort återställningspunkten från %s"
+
+#. TRANSLATORS: "Removes 2 restore points of November 25"
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Removes %(count)d restore point of %(date)s"
+msgid_plural "Removes %(count)d restore points of %(date)s"
+msgstr[0] "Tar bort %(count)d återställningspunkt från %(date)s"
+msgstr[1] "Tar bort %(count)d återställningspunkter från %(date)s"
+
+#. TRANSLATORS: "Removes 8 restore points, from November 1 to November 6"
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Removes %(count)d restore point, from %(first)s to %(last)s"
+msgid_plural "Removes %(count)d restore points, from %(first)s to %(last)s"
+msgstr[0] ""
+"Tar bort %(count)d återställningspunkt, från %(first)s till %(last)s"
+msgstr[1] ""
+"Tar bort %(count)d återställningspunkter, från %(first)s till %(last)s"
+
+#. TRANSLATORS: under a size in the cleanup choices, "24 GB / freed".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "freed"
+msgstr "frigörs"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid ""
+"Older copies of the system and of personal folders are removed. The files "
+"you use now are not touched."
+msgstr ""
+"Äldre kopior av systemet och de personliga mapparna tas bort. Filerna du "
+"använder nu rörs inte."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid ""
+"Only older copies of the system are removed. Your own files are not touched."
+msgstr "Bara äldre kopior av systemet tas bort. Dina egna filer rörs inte."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Remove %d restore point"
+msgid_plural "Remove %d restore points"
+msgstr[0] "Ta bort %d återställningspunkt"
+msgstr[1] "Ta bort %d återställningspunkter"
+
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+#, python-format
+msgid "Go back to %s?"
+msgstr "Gå tillbaka till %s?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "System and programs go back to that moment"
+msgstr "System och program går tillbaka till den tidpunkten"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "The system as it is now is kept"
+msgstr "Systemet som det är nu sparas"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "It takes effect after a restart"
+msgstr "Gäller efter en omstart"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "Apply"
+msgstr "Verkställ"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "Now"
+msgstr "Nu"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "Also bring back my files"
+msgstr "Ta även tillbaka mina filer"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "The files as they are now are kept in a restore point"
+msgstr "Filerna som de är nu sparas i en återställningspunkt"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "at startup"
+msgstr "vid start"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "every hour"
+msgstr "varje timme"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "every day"
+msgstr "varje dag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "every week"
+msgstr "varje vecka"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "every month"
+msgstr "varje månad"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "before every update"
+msgstr "före varje uppdatering"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "No automatic restore points"
+msgstr "Inga återställningspunkter skapas automatiskt"
+
+#. TRANSLATORS: %s lists when, e.g. "every day, before every update".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "Automatic: %s"
+msgstr "Automatiskt: %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d hour"
 msgid_plural "Keeps %(count)d: back up to %(count)d hours"
 msgstr[0] "Behåller %(count)d: upp till %(count)d timme bakåt"
 msgstr[1] "Behåller %(count)d: upp till %(count)d timmar bakåt"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d day"
 msgid_plural "Keeps %(count)d: back up to %(count)d days"
 msgstr[0] "Behåller %(count)d: upp till %(count)d dag bakåt"
 msgstr[1] "Behåller %(count)d: upp till %(count)d dagar bakåt"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d week"
 msgid_plural "Keeps %(count)d: back up to %(count)d weeks"
 msgstr[0] "Behåller %(count)d: upp till %(count)d vecka bakåt"
 msgstr[1] "Behåller %(count)d: upp till %(count)d veckor bakåt"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d month"
 msgid_plural "Keeps %(count)d: back up to %(count)d months"
 msgstr[0] "Behåller %(count)d: upp till %(count)d månad bakåt"
 msgstr[1] "Behåller %(count)d: upp till %(count)d månader bakåt"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps the last %d startup"
 msgid_plural "Keeps the last %d startups"
 msgstr[0] "Behåller senaste %d start"
 msgstr[1] "Behåller senaste %d starter"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "You can go back up to %d startup"
-msgid_plural "You can go back up to %d startups"
-msgstr[0] "Du kan gå tillbaka upp till %d start"
-msgstr[1] "Du kan gå tillbaka upp till %d starter"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 msgid "No restore points on a schedule"
 msgstr "Inga schemalagda återställningspunkter"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "You can go back up to %d hour"
 msgid_plural "You can go back up to %d hours"
 msgstr[0] "Du kan gå tillbaka upp till %d timme"
 msgstr[1] "Du kan gå tillbaka upp till %d timmar"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "You can go back up to %d day"
 msgid_plural "You can go back up to %d days"
 msgstr[0] "Du kan gå tillbaka upp till %d dag"
 msgstr[1] "Du kan gå tillbaka upp till %d dagar"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "You can go back up to %d week"
 msgid_plural "You can go back up to %d weeks"
 msgstr[0] "Du kan gå tillbaka upp till %d vecka"
 msgstr[1] "Du kan gå tillbaka upp till %d veckor"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "You can go back up to %d month"
 msgid_plural "You can go back up to %d months"
 msgstr[0] "Du kan gå tillbaka upp till %d månad"
 msgstr[1] "Du kan gå tillbaka upp till %d månader"
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "You can go back up to %d startup"
+msgid_plural "You can go back up to %d startups"
+msgstr[0] "Du kan gå tillbaka upp till %d start"
+msgstr[1] "Du kan gå tillbaka upp till %d starter"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid ""
+"Each restore point is a moment the system can go back to. More points reach "
+"further back and take more space; the oldest ones are removed automatically."
+msgstr ""
+"Varje återställningspunkt är ett ögonblick som systemet kan gå tillbaka "
+"till. Fler punkter når längre bakåt och tar mer utrymme; de äldsta tas bort "
+"av sig själva."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Automatic restore points"
+msgstr "Automatiska återställningspunkter"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "One each time the computer starts."
+msgstr "En varje gång datorn startar."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Every hour"
+msgstr "Varje timme"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "For those who change the system all day. Takes more space."
+msgstr "För dig som ändrar systemet hela dagen. Tar mer utrymme."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Every day"
+msgstr "Varje dag"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "One a day. This is what we recommend."
+msgstr "En om dagen. Det här rekommenderar vi."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Every week"
+msgstr "Varje vecka"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Keeps the system as it was weeks ago."
+msgstr "Behåller systemet som det var för veckor sedan."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Every month"
+msgstr "Varje månad"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Keeps the system as it was months ago."
+msgstr "Behåller systemet som det var för månader sedan."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Include my files (/home)"
+msgstr "Ta med mina filer (/home)"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid ""
+"Restore points also keep documents, photos and downloads, and take much more "
+"space. Going back then brings them back too; you can turn that off when "
+"restoring."
+msgstr ""
+"Återställningspunkter sparar då också dokument, foton och nedladdningar och "
+"tar mycket mer utrymme. När du går tillbaka kommer då även de tillbaka; du "
+"kan stänga av det när du återställer."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "Keeps the last %d update"
+msgid_plural "Keeps the last %d updates"
+msgstr[0] "Behåller senaste %d uppdatering"
+msgstr[1] "Behåller senaste %d uppdateringar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "for up to %d day"
+msgid_plural "for up to %d days"
+msgstr[0] "i upp till %d dag"
+msgstr[1] "i upp till %d dagar"
+
+#. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "%(keeps)s, %(age)s"
+msgstr "%(keeps)s, %(age)s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid ""
+"The program manager saves the system right before it installs or updates "
+"programs."
+msgstr ""
+"Programhanteraren sparar systemet precis innan den installerar eller "
+"uppdaterar program."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Keep fewer"
+msgstr "Behåll färre"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Keep more"
+msgstr "Behåll fler"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "With /home"
+msgstr "Med /home"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "In use until restart"
+msgstr "Används fram till omstart"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "The space only this restore point takes"
+msgstr "Utrymmet som bara den här återställningspunkten tar"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "Counting the space…"
+msgstr "Räknar ut utrymmet…"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "See files"
+msgstr "Visa filer"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "Restore"
+msgstr "Återställ"
+
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
 msgid "Restore Points (Snapshots)"
 msgstr "Återställningspunkter (ögonblicksbilder)"
 
@@ -232,10 +739,6 @@ msgstr ""
 "Återställningspunkten stängs automatiskt när datorn startas om."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Cancel"
-msgstr "Avbryt"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway"
 msgstr "Stäng ändå"
 
@@ -259,31 +762,6 @@ msgstr ""
 "Ingen av datorns diskar innehåller ett system på btrfs med "
 "återställningspunkter. En krypterad disk visar sina system när den har låsts "
 "upp."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Which installed system do you want to restore?"
-msgstr "Vilket installerat system vill du återställa?"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The computer started from the USB drive, in live mode. Choose the system "
-"installed on the computer that should go back to an earlier moment."
-msgstr ""
-"Datorn startades från USB-enheten i live-läge. Välj det system på datorn som "
-"ska återgå till en tidigare tidpunkt."
-
-#. TRANSLATORS: "10 restore points · newest today, 16:00".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%(count)s · newest %(when)s"
-msgstr "%(count)s · senaste: %(when)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%d restore point"
-msgid_plural "%d restore points"
-msgstr[0] "%d återställningspunkt"
-msgstr[1] "%d återställningspunkter"
 
 #. TRANSLATORS: %s is the installed system's computer name.
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -319,18 +797,6 @@ msgid "Saved restore points"
 msgstr "Sparade återställningspunkter"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Free up space"
-msgstr "Frigör utrymme"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Counting how much space each restore point frees. This can take a few "
-"minutes."
-msgstr ""
-"Räknar ut hur mycket utrymme varje återställningspunkt frigör. Det kan ta "
-"några minuter."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points share files with each other, so the sizes below do not add up "
 "to the total."
@@ -355,167 +821,8 @@ msgid "How it works"
 msgstr "Så fungerar det"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "at startup"
-msgstr "vid start"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "every hour"
-msgstr "varje timme"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "every day"
-msgstr "varje dag"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "every week"
-msgstr "varje vecka"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "every month"
-msgstr "varje månad"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "before every update"
-msgstr "före varje uppdatering"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "No restore points are made by themselves"
-msgstr "Inga återställningspunkter skapas automatiskt"
-
-#. TRANSLATORS: %s lists when, e.g. "every day, before every update".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Automatic: %s"
-msgstr "Automatiskt: %s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"A restore point is a photo of the system: the programs, the updates and the "
-"settings of one moment."
-msgstr ""
-"En återställningspunkt är en bild av systemet: programmen, uppdateringarna "
-"och inställningarna vid ett visst ögonblick."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "How to use them"
-msgstr "Så använder du dem"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Made by themselves"
-msgstr "Skapas av sig själva"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Before every update and at the times you choose. Or with “Create now”."
-msgstr ""
-"Före varje uppdatering och vid de tider du väljer. Eller med ”Skapa nu”."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Something went wrong?"
-msgstr "Gick något fel?"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "For example after an update: choose a moment when the computer worked."
-msgstr ""
-"Till exempel efter en uppdatering: välj en tidpunkt då datorn fungerade."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Restore and restart"
-msgstr "Återställ och starta om"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Click “Restore” and restart. The system as it is now becomes a restore "
-"point, so you can undo it."
-msgstr ""
-"Klicka på ”Återställ” och starta om. Systemet som det är nu blir en "
-"återställningspunkt, så att du kan ångra det."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Good to know"
-msgstr "Bra att veta"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Takes little space"
-msgstr "Tar lite utrymme"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"It is ready in a second, because it keeps only what changes afterwards. If "
-"an update replaces 500 MB of programs, the restore point keeps those old 500 "
-"MB, not the whole system."
-msgstr ""
-"En återställningspunkt är klar på en sekund, eftersom den bara sparar det "
-"som ändras efteråt. Om en uppdatering ersätter 500 MB program sparar "
-"återställningspunkten de gamla 500 MB, inte hela systemet."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "If the system does not start"
-msgstr "Om systemet inte startar"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Restore points also appear in the menu shown when the computer turns on."
-msgstr "Återställningspunkter visas också i menyn som syns när datorn slås på."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Your files"
-msgstr "Dina filer"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Documents, photos and downloads (/home) go back too when the restore point "
-"includes them and “Include my files (/home)” is on; the restore window lets "
-"you change that each time. If they go back, the files as they are now are "
-"kept in a restore point."
-msgstr ""
-"Dokument, foton och nedladdningar (/home) går också tillbaka tillsammans med "
-"systemet när återställningspunkten innehåller dem och ”Ta med mina filer (/"
-"home)” är påslaget; i återställningsfönstret kan du ändra det varje gång. Om "
-"de går tillbaka sparas filerna som de är nu i en återställningspunkt."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Not a copy on another disk"
-msgstr "Ingen kopia på en annan disk"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Restore points are on the same disk as the system: if the disk breaks, they "
-"are lost with it. Keep copies of important files on another disk."
-msgstr ""
-"Återställningspunkter ligger på samma disk som systemet: om disken går "
-"sönder förloras de med den. Spara kopior av viktiga filer på en annan disk."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How restore points work"
 msgstr "Så fungerar återställningspunkter"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "With /home"
-msgstr "Med /home"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "In use until restart"
-msgstr "Används fram till omstart"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The space only this restore point takes"
-msgstr "Utrymmet som bara den här återställningspunkten tar"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Counting the space…"
-msgstr "Räknar ut utrymmet…"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "See files"
-msgstr "Visa filer"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Remove"
-msgstr "Ta bort"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Restore"
-msgstr "Återställ"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Create a restore point now?"
@@ -530,40 +837,6 @@ msgid "Create"
 msgstr "Skapa"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Now"
-msgstr "Nu"
-
-#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Go back to %s?"
-msgstr "Gå tillbaka till %s?"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "System and programs go back to that moment"
-msgstr "System och program går tillbaka till den tidpunkten"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The system as it is now is kept"
-msgstr "Systemet som det är nu sparas"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "It takes effect after a restart"
-msgstr "Gäller efter en omstart"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Also bring back my files"
-msgstr "Ta även tillbaka mina filer"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The files as they are now are kept in a restore point"
-msgstr "Filerna som de är nu sparas i en återställningspunkt"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Apply"
-msgstr "Verkställ"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restart the computer and start it from its disk, without the live system."
 msgstr ""
@@ -574,276 +847,16 @@ msgid "Read this before you restart"
 msgstr "Läs detta innan du startar om"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Close"
-msgstr "Stäng"
-
-#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Remove the restore point of %s?"
-msgstr "Ta bort återställningspunkten från %s?"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Frees %s"
-msgstr "Frigör %s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Frees little"
-msgstr "Frigör lite"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Other restore points keep the same files."
-msgstr "Andra återställningspunkter innehåller samma filer."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "This cannot be undone."
-msgstr "Detta kan inte ångras."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Removing restore points"
-msgstr "Tar bort återställningspunkter"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Removing %d restore point"
-msgid_plural "Removing %d restore points"
-msgstr[0] "Tar bort %d återställningspunkt"
-msgstr[1] "Tar bort %d återställningspunkter"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Updating the boot menu"
-msgstr "Uppdaterar startmenyn"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Freeing the space on the disk"
-msgstr "Frigör utrymmet på disken"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "You can close this: the disk goes on freeing the space."
-msgstr "Du kan stänga det här: disken fortsätter att frigöra utrymmet."
-
-#. TRANSLATORS: "12.3 GB freed so far", while btrfs frees it.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%s freed so far"
-msgstr "%s frigjort hittills"
-
-#. TRANSLATORS: "3 of 8" restore points removed.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%(done)d of %(all)d"
-msgstr "%(done)d av %(all)d"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Restore points removed"
-msgstr "Återställningspunkter borttagna"
-
-#. TRANSLATORS: "98.4 GB freed", once the removal ended.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%s freed"
-msgstr "%s frigjort"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "It did not work"
-msgstr "Det fungerade inte"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Only the newest restore point is left, and it always stays."
-msgstr ""
-"Bara den senaste återställningspunkten finns kvar, och den behålls alltid."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The oldest restore point stays: the newer ones may not start."
-msgstr ""
-"Den äldsta återställningspunkten behålls: de nyare kanske inte startar."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The older restore points are in use until the next restart."
-msgstr "De äldre återställningspunkterna används fram till nästa omstart."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Nothing to free up now"
 msgstr "Inget att frigöra just nu"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "How many restore points should stay?"
-msgstr "Hur många återställningspunkter ska behållas?"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The space of the restore points was not counted; open this window again to "
-"count it."
-msgstr ""
-"Återställningspunkternas utrymme räknades inte ut; öppna det här fönstret "
-"igen för att räkna ut det."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keep only the newest restore point"
-msgstr "Behåll bara den senaste återställningspunkten"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Keep the %d newest restore point"
-msgid_plural "Keep the %d newest restore points"
-msgstr[0] "Behåll den %d senaste återställningspunkten"
-msgstr[1] "Behåll de %d senaste återställningspunkterna"
-
-#. TRANSLATORS: %s is a date, e.g. "November 25".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Removes the restore point of %s"
-msgstr "Tar bort återställningspunkten från %s"
-
-#. TRANSLATORS: "Removes 2 restore points of November 25"
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Removes %(count)d restore point of %(date)s"
-msgid_plural "Removes %(count)d restore points of %(date)s"
-msgstr[0] "Tar bort %(count)d återställningspunkt från %(date)s"
-msgstr[1] "Tar bort %(count)d återställningspunkter från %(date)s"
-
-#. TRANSLATORS: "Removes 8 restore points, from November 1 to November 6"
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Removes %(count)d restore point, from %(first)s to %(last)s"
-msgid_plural "Removes %(count)d restore points, from %(first)s to %(last)s"
-msgstr[0] ""
-"Tar bort %(count)d återställningspunkt, från %(first)s till %(last)s"
-msgstr[1] ""
-"Tar bort %(count)d återställningspunkter, från %(first)s till %(last)s"
-
-#. TRANSLATORS: under a size in the cleanup choices, "24 GB / freed".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "freed"
-msgstr "frigörs"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Older copies of the system and of personal folders are removed. The files "
-"you use now are not touched."
-msgstr ""
-"Äldre kopior av systemet och de personliga mapparna tas bort. Filerna du "
-"använder nu rörs inte."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Only older copies of the system are removed. Your own files are not touched."
-msgstr "Bara äldre kopior av systemet tas bort. Dina egna filer rörs inte."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Remove %d restore point"
-msgid_plural "Remove %d restore points"
-msgstr[0] "Ta bort %d återställningspunkt"
-msgstr[1] "Ta bort %d återställningspunkter"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "This restore point does not include /home."
 msgstr "Den här återställningspunkten innehåller inte /home."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Each restore point is a moment the system can go back to. More points reach "
-"further back and take more space; the oldest ones are removed by themselves."
-msgstr ""
-"Varje återställningspunkt är ett ögonblick som systemet kan gå tillbaka "
-"till. Fler punkter når längre bakåt och tar mer utrymme; de äldsta tas bort "
-"av sig själva."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Keeps the last %d update"
-msgid_plural "Keeps the last %d updates"
-msgstr[0] "Behåller senaste %d uppdatering"
-msgstr[1] "Behåller senaste %d uppdateringar"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "for up to %d day"
-msgid_plural "for up to %d days"
-msgstr[0] "i upp till %d dag"
-msgstr[1] "i upp till %d dagar"
-
-#. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%(keeps)s, %(age)s"
-msgstr "%(keeps)s, %(age)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The program manager saves the system right before it installs or updates "
-"programs."
-msgstr ""
-"Programhanteraren sparar systemet precis innan den installerar eller "
-"uppdaterar program."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "One each time the computer starts."
-msgstr "En varje gång datorn startar."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Every hour"
-msgstr "Varje timme"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "For those who change the system all day. Takes more space."
-msgstr "För dig som ändrar systemet hela dagen. Tar mer utrymme."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Every day"
-msgstr "Varje dag"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "One a day. This is what we recommend."
-msgstr "En om dagen. Det här rekommenderar vi."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Every week"
-msgstr "Varje vecka"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keeps the system as it was weeks ago."
-msgstr "Behåller systemet som det var för veckor sedan."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Every month"
-msgstr "Varje månad"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keeps the system as it was months ago."
-msgstr "Behåller systemet som det var för månader sedan."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Include my files (/home)"
-msgstr "Ta med mina filer (/home)"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Restore points also keep documents, photos and downloads, and take much more "
-"space. Going back then brings them back too; you can turn that off when "
-"restoring."
-msgstr ""
-"Återställningspunkter sparar då också dokument, foton och nedladdningar och "
-"tar mycket mer utrymme. När du går tillbaka kommer då även de tillbaka; du "
-"kan stänga av det när du återställer."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Automatic restore points"
-msgstr "Automatiska återställningspunkter"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keep fewer"
-msgstr "Behåll färre"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keep more"
-msgstr "Behåll fler"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
 msgid "Bring the system back to how it was at an earlier moment"
 msgstr "Ta tillbaka systemet till hur det var vid en tidigare tidpunkt"
 
@@ -1157,11 +1170,12 @@ msgstr ""
 #, sh-printf-format
 msgid ""
 "This system has no %s, so the boot loader was not prepared for the restored "
-"system; if it does not start, repair it with biglinux-grub-restore."
+"system; if it does not start, start the computer from the BigLinux USB drive "
+"and open “Restore the installed system”."
 msgstr ""
 "Det här systemet saknar %s, så starthanteraren förbereddes inte för det "
-"återställda systemet; om det inte startar, reparera det med biglinux-grub-"
-"restore."
+"återställda systemet; om det inte startar, starta datorn från USB-enheten "
+"med BigLinux och öppna ”Återställ det installerade systemet”."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1185,11 +1199,12 @@ msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
-"The boot loader may not match the system; if it does not start, repair it "
-"with biglinux-grub-restore."
+"The boot loader may not match the system; if it does not start, start the "
+"computer from the BigLinux USB drive and open “Restore the installed system”."
 msgstr ""
-"Starthanteraren kanske inte passar systemet; om det inte startar, reparera "
-"det med biglinux-grub-restore."
+"Starthanteraren kanske inte passar systemet; om det inte startar, starta "
+"datorn från USB-enheten med BigLinux och öppna ”Återställ det installerade "
+"systemet”."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
@@ -1250,7 +1265,7 @@ msgstr "Efter nästa start är systemet som det var %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
-msgid "What it was until now is kept as restore point %s."
+msgid "The system as it was until now is kept as restore point %s."
 msgstr "Systemet som det var hittills sparas som återställningspunkten %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot

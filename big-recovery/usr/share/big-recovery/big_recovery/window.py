@@ -456,8 +456,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
         children = [
             label(
                 _(
-                    "The program that makes the video card show the image did not "
-                    "start. Choose one way, in this order."
+                    "Use these when the screen stays black or the video card driver "
+                    "did not start. Try them in this order."
                 ),
                 "tile-text",
             ),
@@ -494,8 +494,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
         if any(not running for _name, running in actions.kernels()):
             children.append(
                 choice(
-                    _("Start with an earlier version of the system"),
-                    _("Uses the system core from before the update, for one start."),
+                    _("Start with another system core (kernel)"),
+                    _("Uses another installed version, for one start only."),
                     _("Choose"),
                     lambda: self.nav.push(self.kernel_page()),
                 )
@@ -528,7 +528,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     ),
                 )
             )
-        return page(_("Earlier versions of the system"), *children)
+        return page(_("System cores (kernels)"), *children)
 
     def display_page(self) -> Adw.NavigationPage:
         def reset(
@@ -545,7 +545,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
             threading.Thread(target=work, daemon=True).start()
 
-        title = _("The image is too big, too small or turned")
+        title = _("Too big, too small, rotated or zoomed in")
         return page(
             title,
             choice(
@@ -599,7 +599,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             choice(
                 _("The screen goes black"),
                 _(
-                    "Options for the video card: a start without its driver, an earlier system core, the Driver Manager."
+                    "Options for the video card: a start without its driver, another system core, the Driver Manager."
                 ),
                 _("See options"),
                 lambda: self.nav.push(self.video_page()),

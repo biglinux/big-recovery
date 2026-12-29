@@ -1,3 +1,5 @@
+"""The Free Up Space window, over space.py and the big-free-space command."""
+
 import gettext
 import sys
 

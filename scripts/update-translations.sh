@@ -20,6 +20,7 @@ for program in big-recovery big-btrfs-snapshot big-free-space; do
 	fi
 	extract "$program"/usr/**/*.policy.in
 	extract --language=Desktop "$program"/usr/**/*.desktop.in
+	[[ $program == big-recovery ]] || extract "$program"/usr/share/metainfo/*.metainfo.xml.in
 	for catalog in "locale/$program"/*.po; do
 		msgmerge --quiet --update --backup=none --no-fuzzy-matching --add-location=file "$catalog" "$template"
 		msgattrib --no-obsolete -o "$catalog" "$catalog"

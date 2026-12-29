@@ -35,7 +35,7 @@ def explanation() -> Gtk.Widget:
         (
             1,
             "update.svg",
-            _("Made by themselves"),
+            _("Made automatically"),
             _("Before every update and at the times you choose. Or with “Create now”."),
         ),
         (
@@ -90,10 +90,7 @@ def explanation() -> Gtk.Widget:
         (
             "boot.svg",
             _("If the system does not start"),
-            _(
-                "Restore points also appear in the menu shown when the "
-                "computer turns on."
-            ),
+            _("Restore points also appear in the menu shown when the computer starts."),
         ),
         (
             "files.svg",

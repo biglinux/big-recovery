@@ -344,7 +344,7 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
             button.set_label(
                 _("Free up to %s") % GLib.format_size(total)
                 if total
-                else _("Free space")
+                else _("Free up space")
             )
         for part, size in self.page_sizes.items():
             size.set_label(

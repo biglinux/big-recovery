@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-free-space\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:33-0300\n"
+"POT-Creation-Date: 2026-12-29 20:17-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,6 +20,7 @@ msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Free Up Space"
 msgstr ""
 
@@ -148,7 +149,7 @@ msgid "Free up to %s"
 msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Free space"
+msgid "Free up space"
 msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
@@ -216,6 +217,7 @@ msgid "This folder is empty."
 msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Shows where the space is; you decide what to do by opening the folder."
 msgstr ""
 
@@ -245,6 +247,7 @@ msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "See what takes the disk and remove what programs create again"
 msgstr ""
 
@@ -260,4 +263,10 @@ msgstr ""
 
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "disk;space;storage;clean;cache;trash;"
+msgstr ""
+
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
+msgid ""
+"Frees the space of program installation copies, temporary files and old "
+"system records. Photos, documents and conversations stay."
 msgstr ""

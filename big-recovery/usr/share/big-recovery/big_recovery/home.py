@@ -111,7 +111,7 @@ def problem_text(finding: checks.Finding) -> tuple[str, str]:
             "free": GLib.format_size(detail["free"]),
             "total": GLib.format_size(detail["total"]),
         }
-        return text, _("Free space")
+        return text, _("Free up space")
     if finding.kind == "network":
         return _("No connection"), _("Connect")
     if finding.kind == "update":
@@ -246,7 +246,7 @@ class HomePage(Adw.NavigationPage):
             waits_for = ""
             # An update needs room and a connection.
             if finding.kind == "update" and self.has("disk"):
-                waits_for = _("Free space before continuing.")
+                waits_for = _("Free up space before continuing.")
             elif finding.kind == "update" and self.has("network"):
                 waits_for = _("Connect to the internet first.")
             self.cards[finding.kind].show_problem(

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-free-space\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:27-0300\n"
+"POT-Creation-Date: 2026-12-29 20:11-0300\n"
 "PO-Revision-Date: 2026-11-28 19:06-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -15,6 +15,7 @@ msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Free Up Space"
 msgstr "容量を解放"
 
@@ -149,7 +150,7 @@ msgid "Free up to %s"
 msgstr "最大 %s を解放"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Free space"
+msgid "Free up space"
 msgstr "容量を解放"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
@@ -221,6 +222,7 @@ msgid "This folder is empty."
 msgstr "このフォルダーは空です。"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Shows where the space is; you decide what to do by opening the folder."
 msgstr ""
 "何が容量を使っているかを表示します。どうするかは、フォルダーを開いて判断して"
@@ -251,6 +253,7 @@ msgstr "フォルダー内の割合"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "See what takes the disk and remove what programs create again"
 msgstr ""
 "ディスクを使っているものを確認し、プログラムが再作成するものを削除します"
@@ -270,3 +273,11 @@ msgstr ""
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "disk;space;storage;clean;cache;trash;"
 msgstr "ディスク;容量;ストレージ;クリーンアップ;キャッシュ;ゴミ箱;"
+
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
+msgid ""
+"Frees the space of program installation copies, temporary files and old "
+"system records. Photos, documents and conversations stay."
+msgstr ""
+"プログラムのインストール用コピー、一時ファイル、古いシステム記録が使っている"
+"容量を解放します。写真、ドキュメント、会話は残ります。"

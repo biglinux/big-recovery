@@ -986,7 +986,7 @@ keep_leftovers() {
 run_restore_hooks() {
 	local hook
 	if [[ ! -d $RESTORE_HOOKS ]]; then
-		warn 'This system has no %s, so the boot loader was not prepared for the restored system; if it does not start, repair it with biglinux-grub-restore.' "$RESTORE_HOOKS"
+		warn 'This system has no %s, so the boot loader was not prepared for the restored system; if it does not start, start the computer from the BigLinux USB drive and open “Restore the installed system”.' "$RESTORE_HOOKS"
 		return 0
 	fi
 	for hook in "$RESTORE_HOOKS"/*; do
@@ -1031,7 +1031,7 @@ swap_in() {
 	# The hooks may have written a loader for the restored system before
 	# failing; writing it again from the previous one keeps them matching.
 	if ! run_restore_hooks "$top"; then
-		warn 'The boot loader may not match the system; if it does not start, repair it with biglinux-grub-restore.'
+		warn 'The boot loader may not match the system; if it does not start, start the computer from the BigLinux USB drive and open “Restore the installed system”.'
 	fi
 	warn 'The boot loader could not be prepared for the restored system, so the previous system was put back.'
 	return 1
@@ -1081,7 +1081,7 @@ restore() {
 	load_snapshots
 	link_tags
 	say 'The system will be as it was on %s after the next start.' "$when"
-	say 'What it was until now is kept as restore point %s.' "$before"
+	say 'The system as it was until now is kept as restore point %s.' "$before"
 	# A line named for the tool, which the boot menu's restore window shows.
 	[[ $home_back == yes ]] &&
 		warn '/home also goes back to that moment at the next start; its files as they are now stay in restore point %s.' "$before"
@@ -1210,13 +1210,11 @@ count_sizes() {
 	fi
 }
 
-# Older Timeshift turned quotas on by itself and on again after each restore
-# point. With them every write is counted, and deleting a snapshot stalls the
-# system for seconds. They go only on a btrfs that holds restore points, and
-# when nothing uses them: no snapper configuration, no limit, no group above
-# the one of each subvolume, and full accounting, not the simple mode someone
-# picks on purpose. An inspection that fails changes nothing and returns an
-# error, so the package tries again at its next upgrade.
+# Older Timeshift turned quotas on by itself, and with them deleting a
+# snapshot stalls the system for seconds. They go only where nothing uses
+# them, which a group above a subvolume's own does too. An inspection that
+# fails changes nothing and returns an error, so the package tries again at its
+# next upgrade.
 release_quotas() {
 	local status shown
 	((${#names[@]})) || return 0

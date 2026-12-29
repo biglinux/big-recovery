@@ -19,6 +19,7 @@ for program in big-recovery big-btrfs-snapshot big-free-space; do
 		installed=${copied%.in}
 		case $template in
 		*.desktop.in) msgfmt --desktop --template="$template" -d "locale/$program" -o "$installed" ;;
+		*.metainfo.xml.in) msgfmt --xml --template="$template" -d "locale/$program" -o "$installed" ;;
 		*.policy.in)
 			msgfmt --xml --template="$template" -d "locale/$program" -o "$installed"
 			# msgfmt writes BCP 47 tags (pt-BR, zh-Hans-CN); polkit matches the

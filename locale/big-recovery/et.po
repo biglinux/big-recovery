@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:27-0300\n"
+"POT-Creation-Date: 2026-12-29 20:11-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,298 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "QR code with the link, for a phone camera"
+msgstr "Lingiga QR-kood telefoni kaamera jaoks"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "BigLinux forum"
+msgstr "BigLinuxi foorum"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Create a topic telling what happened. The answers stay saved."
+msgstr "Loo teema ja kirjelda, mis juhtus. Vastused jäävad alles."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Telegram group"
+msgstr "Telegrami grupp"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Talk with the community in real time. Good for quick questions."
+msgstr "Räägi kogukonnaga reaalajas. Sobib kiireteks küsimusteks."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "What to tell"
+msgstr "Mida rääkida"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid ""
+"1. What you did before the problem (for example: updated and turned off)."
+msgstr "1. Mida tegid enne probleemi (näiteks: uuendasid ja lülitasid välja)."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "2. What appears on the screen after you log in."
+msgstr "2. Mis ilmub ekraanile pärast sisselogimist."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "3. The link to the computer's report."
+msgstr "3. Link arvuti aruandele."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Ask for help"
+msgstr "Küsi abi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid ""
+"Use your phone: it does not depend on this computer and works even if this "
+"one has no internet."
+msgstr ""
+"Kasuta telefoni: see ei sõltu sellest arvutist ja töötab ka siis, kui sellel "
+"arvutil internetti pole."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Point the phone's camera, or type:"
+msgstr "Suuna telefoni kaamera või sisesta:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Open in this computer's browser"
+msgstr "Ava selle arvuti brauseris"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Big Hardware Info is not installed."
+msgstr "Big Hardware Info pole paigaldatud."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Computer report"
+msgstr "Arvuti aruanne"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Without serial numbers, MAC or IP addresses."
+msgstr "Ilma seerianumbrite ning MAC- ja IP-aadressideta."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Create the report link"
+msgstr "Loo aruande link"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Save the report to a file"
+msgstr "Salvesta aruanne faili"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Save to a file"
+msgstr "Salvesta faili"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Report saved."
+msgstr "Aruanne salvestatud."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Send the report to filebin.net?"
+msgstr "Kas saata aruanne teenusesse filebin.net?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid ""
+"filebin.net is a public service on the internet: anyone with the link can "
+"open the report, and the service deletes it after 6 days."
+msgstr ""
+"filebin.net on avalik internetiteenus: igaüks, kellel on link, saab aruande "
+"avada, ja teenus kustutab selle 6 päeva pärast."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Cancel"
+msgstr "Loobu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Only show it"
+msgstr "Ainult näita"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "Send"
+msgstr "Saada"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "The report could not be sent."
+msgstr "Aruannet ei õnnestunud saata."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "The report could not be made."
+msgstr "Aruannet ei õnnestunud koostada."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/help.py
+msgid "The report could not be saved."
+msgstr "Aruannet ei õnnestunud salvestada."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Checking…"
+msgstr "Kontrollimine…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#, python-format
+msgid "%(free)s free of %(total)s"
+msgstr "Vaba: %(free)s / %(total)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "The last one finished"
+msgstr "Viimane jõudis lõpuni"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Connected by cable"
+msgstr "Ühendatud kaabliga"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Connected to Wi-Fi"
+msgstr "Ühendatud Wi-Fi-ga"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#: big-recovery/usr/share/big-recovery/big_recovery/panel.py
+msgid "Connected"
+msgstr "Ühendatud"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#, python-format
+msgid "Driver in use: %s"
+msgstr "Kasutusel draiver: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "No problem seen"
+msgstr "Probleeme ei leitud"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#, python-format
+msgid "Only %(free)s free of %(total)s"
+msgstr "Vaba ainult %(free)s / %(total)s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space"
+msgstr "Vabasta ruumi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect"
+msgstr "Ühenda"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "No connection"
+msgstr "Ühendus puudub"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#, python-format
+msgid "Stopped halfway on %s"
+msgstr "Jäi pooleli: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Stopped halfway"
+msgstr "Jäi pooleli"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Continue the update"
+msgstr "Jätka uuendust"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Drawn without the video card driver (safe mode)"
+msgstr "Kuvatakse ilma videokaardi draiverita (turvarežiim)"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See options"
+msgstr "Vaata võimalusi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "The video card driver did not start"
+msgstr "Videokaardi draiver ei käivitunud"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: big-recovery/usr/share/wayland-sessions/big-recovery.desktop.in
+msgid "System Recovery"
+msgstr "Süsteemitaaste"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Checking the computer…"
+msgstr "Arvuti kontrollimine…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Disk space"
+msgstr "Kettaruum"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Update"
+msgstr "Uuendus"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Internet"
+msgstr "Internet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video card"
+msgstr "Videokaart"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "What is happening?"
+msgstr "Mis toimub?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Tools"
+msgstr "Tööriistad"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Free up space before continuing."
+msgstr "Enne jätkamist vabasta ruumi."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Connect to the internet first."
+msgstr "Ühenda kõigepealt internetiga."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "The check found no problems."
+msgstr "Kontroll ei leidnud probleeme."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+#, python-format
+msgid "%d problem found"
+msgid_plural "%d problems found"
+msgstr[0] "Leiti %d probleem"
+msgstr[1] "Leiti %d probleemi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid "Is something else happening?"
+msgstr "Kas juhtub midagi muud?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/home.py
+msgid ""
+"Fix them in the order of the numbers: without free space, the update cannot "
+"finish."
+msgstr ""
+"Paranda need numbrite järjekorras: ilma vaba ruumita ei saa uuendus lõpule "
+"jõuda."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/panel.py
+msgid "Recovery"
+msgstr "Taaste"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/panel.py
+msgid "Recovery panel"
+msgstr "Taastepaneel"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/panel.py
+msgid "Internet by cable"
+msgstr "Internet kaabliga"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/panel.py
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/panel.py
+msgid "No internet"
+msgstr "Internet puudub"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
 msgid "Password"
@@ -30,48 +322,29 @@ msgstr "Wi-Fi parool"
 msgid "Type the password of the network “%s”."
 msgstr "Sisesta võrgu „%s“ parool."
 
-#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Cancel"
-msgstr "Loobu"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect"
-msgstr "Ühenda"
+msgid "Back to login"
+msgstr "Tagasi sisselogimisse"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Square code with the summary, for a phone camera"
-msgstr "Ruudukujuline kood kokkuvõttega telefoni kaamera jaoks"
+msgid "Go back to the login screen?"
+msgstr "Kas minna tagasi sisselogimisekraanile?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#: big-recovery/usr/share/wayland-sessions/big-recovery.desktop.in
-msgid "System Recovery"
-msgstr "Süsteemitaaste"
+msgid "Restart"
+msgstr "Taaskäivita"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Checking the computer…"
-msgstr "Arvuti kontrollimine…"
+msgid "Restart the computer?"
+msgstr "Kas taaskäivitada arvuti?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Disk space"
-msgstr "Kettaruum"
+msgid "Shut down"
+msgstr "Lülita välja"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Update"
-msgstr "Uuendus"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Internet"
-msgstr "Internet"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Video card"
-msgstr "Videokaart"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "What is happening?"
-msgstr "Mis toimub?"
+msgid "Shut down the computer?"
+msgstr "Kas lülitada arvuti välja?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Screen problem"
@@ -98,123 +371,8 @@ msgid "Undoes changes made to the system after that day."
 msgstr "Võtab tagasi süsteemis pärast seda päeva tehtud muudatused."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Ask for help"
-msgstr "Küsi abi"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Forum and Telegram, from your phone."
 msgstr "Foorum ja Telegram sinu telefonist."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Tools"
-msgstr "Tööriistad"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Checking…"
-msgstr "Kontrollimine…"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%d problem found"
-msgid_plural "%d problems found"
-msgstr[0] "Leiti %d probleem"
-msgstr[1] "Leiti %d probleemi"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Fix them in the order of the numbers: without free space, the update cannot "
-"finish."
-msgstr ""
-"Paranda need numbrite järjekorras: ilma vaba ruumita ei saa uuendus lõpule "
-"jõuda."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Is something else happening?"
-msgstr "Kas juhtub midagi muud?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The check found no problems."
-msgstr "Kontroll ei leidnud probleeme."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free space before continuing."
-msgstr "Enne jätkamist vabasta ruumi."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet first."
-msgstr "Ühenda kõigepealt internetiga."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "%(free)s free of %(total)s"
-msgstr "Vaba: %(free)s / %(total)s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The last one finished"
-msgstr "Viimane jõudis lõpuni"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected by cable"
-msgstr "Ühendatud kaabliga"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected to Wi-Fi"
-msgstr "Ühendatud Wi-Fi-ga"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connected"
-msgstr "Ühendatud"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "Driver in use: %s"
-msgstr "Kasutusel draiver: %s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No problem seen"
-msgstr "Probleeme ei leitud"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "Only %(free)s free of %(total)s"
-msgstr "Vaba ainult %(free)s / %(total)s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free space"
-msgstr "Vabasta ruumi"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free Up Space is not installed."
-msgstr "Rakendus „Vabasta ruumi“ pole paigaldatud."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No connection"
-msgstr "Ühendus puudub"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "Stopped halfway on %s"
-msgstr "Jäi pooleli: %s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Stopped halfway"
-msgstr "Jäi pooleli"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Continue the update"
-msgstr "Jätka uuendust"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Drawn without the video card driver (safe mode)"
-msgstr "Kuvatakse ilma videokaardi draiverita (turvarežiim)"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The video card driver did not start"
-msgstr "Videokaardi draiver ei käivitunud"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "See options"
-msgstr "Vaata võimalusi"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "My files"
@@ -225,8 +383,8 @@ msgid "Copy, view or delete files."
 msgstr "Kopeeri, vaata või kustuta faile."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free up space"
-msgstr "Vabasta ruumi"
+msgid "No file manager is installed."
+msgstr "Ühtegi failihaldurit pole paigaldatud."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
@@ -265,10 +423,6 @@ msgid "To show whoever is helping."
 msgstr "Näitamiseks sellele, kes aitab."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Big Hardware Info is not installed."
-msgstr "Big Hardware Info pole paigaldatud."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Control Center"
 msgstr "Juhtimiskeskus"
 
@@ -293,44 +447,12 @@ msgid "No terminal is installed."
 msgstr "Ühtegi terminali pole paigaldatud."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Recovery"
-msgstr "Taaste"
+msgid "Screen reader"
+msgstr "Ekraanilugeja"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Back to login"
-msgstr "Tagasi sisselogimisse"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Go back to the login screen?"
-msgstr "Kas minna tagasi sisselogimisekraanile?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restart"
-msgstr "Taaskäivita"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restart the computer?"
-msgstr "Kas taaskäivitada arvuti?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Shut down"
-msgstr "Lülita välja"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Shut down the computer?"
-msgstr "Kas lülitada arvuti välja?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Internet by cable"
-msgstr "Internet kaabliga"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No internet"
-msgstr "Internet puudub"
+msgid "Turn it on or off, also with Super+Alt+S."
+msgstr "Lülitab selle sisse või välja, ka klahvidega Super+Alt+S."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The programs opened from this screen will be closed."
@@ -341,8 +463,8 @@ msgid "No network settings program is installed."
 msgstr "Ühtegi võrguseadete programmi pole paigaldatud."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No file manager is installed."
-msgstr "Ühtegi failihaldurit pole paigaldatud."
+msgid "Free Up Space is not installed."
+msgstr "Rakendus „Vabasta ruumi“ pole paigaldatud."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen reader (Orca) is not installed."
@@ -350,8 +472,8 @@ msgstr "Ekraanilugejat (Orca) pole paigaldatud."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "The screen reader did not stop: %s"
-msgstr "Ekraanilugeja ei peatunud: %s"
+msgid "The screen reader did not start or stop: %s"
+msgstr "Ekraanilugeja ei käivitunud või ei peatunud: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -371,25 +493,21 @@ msgid "Do not turn off the computer."
 msgstr "Ära lülita arvutit välja."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Recovery panel"
-msgstr "Taastepaneel"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Done"
 msgstr "Valmis"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restart now"
-msgstr "Taaskäivita kohe"
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
+msgid "It did not work"
+msgstr "See ei õnnestunud"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to start"
 msgstr "Tagasi algusesse"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
-msgid "It did not work"
-msgstr "See ei õnnestunud"
+msgid "Restart now"
+msgstr "Taaskäivita kohe"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Show this screen to someone who can help, or try again."
@@ -440,11 +558,11 @@ msgstr "Uuendus jäi poole peal pooleli"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"The program that makes the video card show the image did not start. Choose "
-"one way, in this order."
+"Use these when the screen stays black or the video card driver did not "
+"start. Try them in this order."
 msgstr ""
-"Programm, mis paneb videokaardi pilti näitama, ei käivitunud. Vali üks "
-"võimalus, selles järjekorras."
+"Kasuta neid, kui ekraan jääb mustaks või videokaardi draiver ei käivitunud. "
+"Proovi neid selles järjekorras."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install the video card program again"
@@ -483,12 +601,12 @@ msgid "The next start uses the screen without the video card."
 msgstr "Järgmine käivitus kasutab ekraani ilma videokaardita."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Start with an earlier version of the system"
-msgstr "Käivita süsteemi varasema versiooniga"
+msgid "Start with another system core (kernel)"
+msgstr "Käivita süsteemi teise tuumaga (kernel)"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Uses the system core from before the update, for one start."
-msgstr "Kasutab ühe käivituse jaoks uuendusele eelnenud süsteemi tuuma."
+msgid "Uses another installed version, for one start only."
+msgstr "Kasutab teist paigaldatud versiooni, ainult ühe käivituse jaoks."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose"
@@ -516,12 +634,12 @@ msgid "The next start uses this version."
 msgstr "Järgmine käivitus kasutab seda versiooni."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Earlier versions of the system"
-msgstr "Süsteemi varasemad versioonid"
+msgid "System cores (kernels)"
+msgstr "Süsteemi tuumad (kernelid)"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The image is too big, too small or turned"
-msgstr "Pilt on liiga suur, liiga väike või pööratud"
+msgid "Too big, too small, rotated or zoomed in"
+msgstr "Liiga suur, liiga väike, pööratud või suurendatud"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return the screen to the recommended size"
@@ -579,125 +697,16 @@ msgstr "Ekraan läheb mustaks"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"Options for the video card: a start without its driver, an earlier system "
-"core, the Driver Manager."
+"Options for the video card: a start without its driver, another system core, "
+"the Driver Manager."
 msgstr ""
-"Videokaardi võimalused: käivitus ilma selle draiverita, varasem süsteemi "
-"tuum, Draiverihaldur."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Too big, too small, rotated or zoomed in"
-msgstr "Liiga suur, liiga väike, pööratud või suurendatud"
+"Videokaardi võimalused: käivitus ilma selle draiverita, teine süsteemi tuum, "
+"Draiverihaldur."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Puts resolution, scale, zoom and rotation back to the defaults."
 msgstr ""
 "Taastab eraldusvõime, skaleerimise, suurenduse ja pööramise vaikeväärtused."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "BigLinux forum"
-msgstr "BigLinuxi foorum"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Create a topic telling what happened. The answers stay saved."
-msgstr "Loo teema ja kirjelda, mis juhtus. Vastused jäävad alles."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Telegram group"
-msgstr "Telegrami grupp"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Talk with the community in real time. Good for quick questions."
-msgstr "Räägi kogukonnaga reaalajas. Sobib kiireteks küsimusteks."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "What to tell"
-msgstr "Mida rääkida"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"1. What you did before the problem (for example: updated and turned off)."
-msgstr "1. Mida tegid enne probleemi (näiteks: uuendasid ja lülitasid välja)."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "2. What appears on the screen after you log in."
-msgstr "2. Mis ilmub ekraanile pärast sisselogimist."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "3. The link to the computer's report."
-msgstr "3. Link arvuti aruandele."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Computer report"
-msgstr "Arvuti aruanne"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Without serial numbers, MAC or IP addresses."
-msgstr "Ilma seerianumbrite ning MAC- ja IP-aadressideta."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Create the report link"
-msgstr "Loo aruande link"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save the report to a file"
-msgstr "Salvesta aruanne faili"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save to a file"
-msgstr "Salvesta faili"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Report saved."
-msgstr "Aruanne salvestatud."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The report could not be sent."
-msgstr "Aruannet ei õnnestunud saata."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The report could not be made."
-msgstr "Aruannet ei õnnestunud koostada."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Send the report to filebin.net?"
-msgstr "Kas saata aruanne teenusesse filebin.net?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"filebin.net is a public service on the internet: anyone with the link can "
-"open the report, and the service deletes it after 6 days."
-msgstr ""
-"filebin.net on avalik internetiteenus: igaüks, kellel on link, saab aruande "
-"avada, ja teenus kustutab selle 6 päeva pärast."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Only show it"
-msgstr "Ainult näita"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Send"
-msgstr "Saada"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The report could not be saved."
-msgstr "Aruannet ei õnnestunud salvestada."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Use your phone: it does not depend on this computer and works even if this "
-"one has no internet."
-msgstr ""
-"Kasuta telefoni: see ei sõltu sellest arvutist ja töötab ka siis, kui sellel "
-"arvutil internetti pole."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Point the phone's camera, or type:"
-msgstr "Suuna telefoni kaamera või sisesta:"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Open in this computer's browser"
-msgstr "Ava selle arvuti brauseris"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""

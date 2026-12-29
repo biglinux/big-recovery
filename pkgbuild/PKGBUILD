@@ -3,9 +3,9 @@
 pkgname=big-recovery
 pkgver=$(date +%y.%m.%d)
 pkgrel=$(date +%H%M)
-pkgdesc="System Recovery: fix a computer that does not start its desktop, from the login screen"
+pkgdesc="Fix a computer that does not start its desktop, go back to a btrfs restore point, and free up disk space"
 arch=('any')
-makedepends=('git')
+makedepends=('git' 'appstream')
 license=('GPL-3.0-or-later')
 url="https://github.com/biglinux/big-recovery"
 depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit' 'polkit-gnome' 'pacman'

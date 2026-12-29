@@ -30,7 +30,7 @@ def schedule_text(enabled: dict[str, bool], pamac: dict | None) -> str:
     if pamac and pamac["enabled"]:
         parts.append(_("before every update"))
     if not parts:
-        return _("No restore points are made by themselves")
+        return _("No automatic restore points")
     # TRANSLATORS: %s lists when, e.g. "every day, before every update".
     return _("Automatic: %s") % ", ".join(parts)
 
@@ -128,7 +128,7 @@ class SettingsPage(Gtk.Box):
                 _(
                     "Each restore point is a moment the system can go back to. More "
                     "points reach further back and take more space; the oldest ones "
-                    "are removed by themselves."
+                    "are removed automatically."
                 ),
                 "reach-text",
             )
