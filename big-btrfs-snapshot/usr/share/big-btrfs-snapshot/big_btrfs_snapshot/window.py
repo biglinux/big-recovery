@@ -174,7 +174,7 @@ def read_pamac(done: Callable[[dict | None], None]) -> None:
                     "days": int(config["SnapshotMaxAgeDays"]),
                 }
             )
-        except (ValueError, KeyError, TypeError):
+        except ValueError, KeyError, TypeError:
             done(None)
 
     process.communicate_utf8_async(None, None, finished)
@@ -794,7 +794,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             )
             if count:
                 self.show_sizes(count)
-        except (ValueError, KeyError, TypeError):
+        except ValueError, KeyError, TypeError:
             fresh = False  # a damaged count is counted again
         if fresh:
             return
@@ -2096,7 +2096,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
     def push_page(
         self, title: str, content: Gtk.Widget, width: int
     ) -> Adw.NavigationPage:
-        """Opens a page over the restore points, with a labelled way back."""
+        """Opens a page over the restore points, with a labeled way back."""
         content.set_margin_top(18)
         content.set_margin_bottom(28)
         content.set_margin_start(24)

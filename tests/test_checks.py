@@ -1,12 +1,8 @@
 """System Recovery's checks that read the running system."""
 
-import sys
 import tempfile
 import unittest
 from pathlib import Path
-
-TREE = Path(__file__).resolve().parent.parent / "big-recovery/usr/share/big-recovery"
-sys.path.insert(0, str(TREE))
 
 from big_recovery import checks
 
@@ -30,7 +26,3 @@ class PackageManagerRunning(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             proc = self._proc(Path(tmp), "systemd", "pamac-tray", "kwin_wayland")
             self.assertFalse(checks._package_manager_running(proc))
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -13,8 +13,6 @@ from unittest import mock
 TREE = (
     Path(__file__).resolve().parent.parent / "big-free-space/usr/share/big-free-space"
 )
-sys.path.insert(0, str(TREE))
-
 from big_free_space.space import empty_dir
 
 
@@ -69,7 +67,3 @@ class TestEmptyDir(unittest.TestCase):
         )  # fmt: skip
         self.assertTrue((other / "document").exists())
         self.assertEqual([p.name for p in self.root.iterdir()], ["deep"])
-
-
-if __name__ == "__main__":
-    unittest.main()

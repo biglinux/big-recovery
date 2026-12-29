@@ -294,8 +294,8 @@ def blocks_of_points(
     trees, inside = subvolumes(disk)
     others = 1 << len(points)
     owner = {}
-    for number, pending in enumerate(points):
-        pending = list(pending)
+    for number, point in enumerate(points):
+        pending = list(point)
         while pending:
             subvolume = pending.pop()
             owner[subvolume] = 1 << number

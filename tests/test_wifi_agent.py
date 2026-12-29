@@ -1,14 +1,7 @@
 """The Wi-Fi password rule against NetworkManager's: WPA-PSK takes 8 to 63
 bytes of passphrase or a 64-digit hex key; SAE takes any non-empty one."""
 
-import sys
 import unittest
-from pathlib import Path
-
-sys.path.insert(
-    0,
-    str(Path(__file__).resolve().parent.parent / "big-recovery/usr/share/big-recovery"),
-)
 
 import gi
 
@@ -37,7 +30,3 @@ class TestPasswordRule(unittest.TestCase):
         for key_mgmt, text, accepted in cases:
             with self.subTest(key_mgmt=key_mgmt, size=len(text.encode())):
                 self.assertEqual(password_accepted(key_mgmt, text), accepted)
-
-
-if __name__ == "__main__":
-    unittest.main()

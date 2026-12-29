@@ -252,7 +252,7 @@ as_quotas_count() {
 	done < <(jq -r '.points | to_entries[] | "\(.key + 1) \(.value.frees) \(.value.with_older)"' <<<"$counted")
 	btrfs quota disable "$mnt"
 	untop
-	((k >= 5 && !wrong))
+	((k >= 5 && ! wrong))
 }
 check "sizes counts exactly what btrfs quotas do" as_quotas_count
 # A snapshot inside a restore point shares its blocks, of which it changed some.

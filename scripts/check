@@ -1,0 +1,34 @@
+#!/bin/bash
+# Every check of the project that needs no root and no display. The restore
+# tool's own test, tests/big-btrfs-snapshot-loop-test, runs apart: it needs root
+# on a btrfs system.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+ruff check .
+ruff format --check .
+typos
+mapfile -t shell < <(git grep -lE '^#!/bin/(ba)?sh')
+shellcheck -S warning "${shell[@]}"
+shellcheck -S warning -s bash pkgbuild/big-recovery.install
+shfmt -d "${shell[@]}"
+actionlint
+
+# A skipped test is a missing tool, not a pass.
+results=$(python3 -m pytest -q -rs) || {
+	printf '%s\n' "$results"
+	exit 1
+}
+printf '%s\n' "$results"
+[[ $results != *SKIPPED* ]]
+
+tree=$(mktemp -d)
+trap 'rm -r "$tree"' EXIT
+scripts/install-tree "$tree"
+desktop-file-validate "$tree"/usr/share/applications/*.desktop
+systemd-analyze verify --root="$tree" "$tree"/usr/lib/systemd/system/*
+# The exposure limits are tenths in the file and whole numbers for the option.
+jq -r 'to_entries[] | "\(.key) \(.value * 10)"' systemd-exposure.json |
+	while read -r unit limit; do
+		systemd-analyze security --no-pager --offline=true --root="$tree" --threshold="$limit" "$unit" >/dev/null
+	done

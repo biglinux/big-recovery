@@ -99,10 +99,8 @@ disk check and its tools.
 ## Checks
 
 ```bash
-python3 -m pytest -q tests
-scripts/update-translations.sh   # after changing a string
-shellcheck big-btrfs-snapshot/usr/bin/big-btrfs-snapshot tests/big-btrfs-snapshot-loop-test \
-	big-free-space/usr/bin/big-free-space
+scripts/check                             # what CI runs
+scripts/update-translations.sh            # after changing a string
 sudo tests/big-btrfs-snapshot-loop-test   # as root, on a test machine: a btrfs in a file
 ```
 

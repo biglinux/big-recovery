@@ -158,7 +158,3 @@ class TestRootHelper(unittest.TestCase):
         )
         self.assertEqual(status, 124)
         self.assertTrue((self.pacman / "db.lck").exists())
-
-
-if __name__ == "__main__":
-    unittest.main()

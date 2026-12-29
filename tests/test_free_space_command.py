@@ -175,7 +175,3 @@ class TestPolicy(unittest.TestCase):
                 "allow_active": "auth_admin",
             },
         )
-
-
-if __name__ == "__main__":
-    unittest.main()

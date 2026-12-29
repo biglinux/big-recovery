@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # Arch: what the package is built on.
+    runs-on: ubuntu-24.04
+    container:
+      # Pinned; `pacman -Syu` below brings it up to date.
+      image: archlinux:latest@sha256:d4594bb2300cba11f41c2f27923eb56f63d9988909c402f9c95517d1e362c899
+      # The tests run the root commands inside bubblewrap.
+      options: --privileged
+    timeout-minutes: 15
+    steps:
+      - name: Install the tools and what the programs import
+        run: |
+          pacman -Syu --noconfirm --needed actionlint appstream bubblewrap desktop-file-utils \
+            gettext git gtk4 gtk4-layer-shell jq libadwaita polkit python-gobject \
+            python-pytest ruff shellcheck shfmt systemd typos
+          # A tester with root's rights would pass the permission tests by them.
+          useradd --create-home builder
+          # Mount points of the tests that a container lacks.
+          mkdir -p /run/lock /usr/lib/modules
+          sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check
+        run: |
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+          su builder -c scripts/check

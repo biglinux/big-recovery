@@ -98,12 +98,12 @@ def _last_seen(desktop: Desktop) -> int:
             encoding="utf-8",
             timeout=10,
         )
-    except (OSError, subprocess.TimeoutExpired):
+    except OSError, subprocess.TimeoutExpired:
         return 0
     for line in result.stdout.splitlines():
         try:
             return int(json.loads(line)["__REALTIME_TIMESTAMP"])
-        except (ValueError, KeyError):
+        except ValueError, KeyError:
             continue
     return 0
 

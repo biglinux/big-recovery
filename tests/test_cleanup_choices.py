@@ -2,20 +2,12 @@
 the oldest restore points frees; the expected choices follow the rule in the
 window's design: keep one, keep two, and up to two larger steps."""
 
-import sys
 import unittest
-from pathlib import Path
 
 import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-
-TREE = (
-    Path(__file__).resolve().parent.parent
-    / "big-btrfs-snapshot/usr/share/big-btrfs-snapshot"
-)
-sys.path.insert(0, str(TREE))
 
 from big_btrfs_snapshot.window import cleanup_choices
 
@@ -90,7 +82,3 @@ class CleanupChoices(unittest.TestCase):
             with self.subTest(unfinished=unfinished, empty=empty):
                 order = points(4, unfinished=unfinished, empty=empty)
                 self.assertEqual(cleanup_choices(order, with_older), expected)
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -746,7 +746,7 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, child=clamp)
 
     def page(self, title: str, content: Gtk.Widget, width: int) -> Adw.NavigationPage:
-        """A page over the main one, with a labelled way back."""
+        """A page over the main one, with a labeled way back."""
         view = Adw.ToolbarView(content=self.scroller(content, width))
         header = Adw.HeaderBar(show_back_button=False)
         back = Gtk.Button(

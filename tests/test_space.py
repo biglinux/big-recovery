@@ -14,8 +14,6 @@ from pathlib import Path
 TREE = (
     Path(__file__).resolve().parent.parent / "big-free-space/usr/share/big-free-space"
 )
-sys.path.insert(0, str(TREE))
-
 from big_free_space import space
 
 
@@ -210,7 +208,3 @@ class TestLowSpace(unittest.TestCase):
         ):
             with self.subTest(total=total, free=free):
                 self.assertEqual(space.low_space(total, free), low)
-
-
-if __name__ == "__main__":
-    unittest.main()
