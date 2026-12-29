@@ -202,7 +202,8 @@ class TestLowSpace(unittest.TestCase):
     def test_low_space_limits(self):
         gib = 1024**3
         for total, free, low in (
-            (100 * gib, 2 * gib, True),  # under 3 GiB
+            (100 * gib, 2 * gib, True),  # under both limits
+            (40 * gib, 3 * gib - 1, True),  # under 3 GiB
             (100 * gib, 4 * gib, True),  # under 5 %
             (100 * gib, 6 * gib, False),
             (40 * gib, 3 * gib, False),
