@@ -97,6 +97,7 @@ the three programs:
 for program in big-recovery big-btrfs-snapshot big-free-space; do
     msginit --locale=ca --input="locale/$program/$program.pot" \
         --output-file="locale/$program/ca.po"
+    echo ca >>"locale/$program/LINGUAS"
 done
 ```
 
