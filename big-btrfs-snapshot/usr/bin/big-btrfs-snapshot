@@ -32,6 +32,7 @@ PACMAN_LOCK=var/lib/pacman/db.lck
 TRY_LATER=3
 LOCK=/run/lock/big-btrfs-snapshot.lock
 SETTINGS_LOCK=/run/lock/big-btrfs-snapshot-settings.lock
+SIZES_LOCK=/run/lock/big-btrfs-snapshot-sizes.lock
 RESTORE_HOOKS=/etc/timeshift/restore-hooks.d
 SNAPPER_CONFIGS=/etc/snapper/configs
 GRUB_MENU_SCRIPT=/etc/grub.d/41_snapshots-btrfs
@@ -41,6 +42,8 @@ BROWSE=/run/big-btrfs-snapshot-files
 # The last count of the running system's restore points, readable by everyone.
 SIZES_CACHE=/var/cache/big-btrfs-snapshot/sizes.json
 SIZES_COUNTER=/usr/lib/big-btrfs-snapshot/restore-point-sizes
+# Its status when a restore point is removed while it reads.
+REMOVED_MEANWHILE=3
 NAME_PATTERN='^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}$'
 LEVELS=(boot hourly daily weekly monthly)
 # Timeshift's /home option, in jq; its older key wins where it is still set.
@@ -579,27 +582,28 @@ open_lock() {
 	chmod 600 "$file" || fail 'Could not open %s.' "$file"
 }
 
+# Counts wait for one another here, on descriptor 8, and nothing else does: what
+# a count found may already be the answer to the next (sizes reads $waited_since).
+take_sizes_lock() {
+	open_lock "$SIZES_LOCK"
+	exec 8>&9-
+	if ! flock -n 8; then
+		waited_since=$EPOCHSECONDS
+		flock -w 1800 8 || fail 'Another big-btrfs-snapshot kept working for half an hour; try again when it ends.'
+	fi
+}
+
 take_lock() {
 	open_lock "$LOCK"
 	case $command in
 	scheduled)
 		flock -w 1800 9 || fail 'Another big-btrfs-snapshot kept working for half an hour; the schedule runs again later.'
 		;;
-	sizes)
-		# A count waits for the one running; what it found may already be the
-		# answer (sizes reads $waited_since).
-		if ! flock -n 9; then
-			waited_since=$EPOCHSECONDS
-			flock -w 1800 9 || fail 'Another big-btrfs-snapshot kept working for half an hour; try again when it ends.'
-		fi
-		;;
 	release-quotas)
 		# A package upgrade tries again at the next one.
 		flock -n 9 || fail 'Another big-btrfs-snapshot is already working; try again when it ends.'
 		;;
 	*)
-		# A count of sizes holds the lock while it reads the disk; what a
-		# person starts meanwhile waits for it.
 		flock -w 600 9 || fail 'Another big-btrfs-snapshot kept working for ten minutes; try again when it ends.'
 		;;
 	esac
@@ -1165,12 +1169,18 @@ sizes() {
 }
 
 # Counts into the caller's $counted, and keeps the count of the running system.
+# A count only reads, for minutes on a hard disk, so nothing waits for it; when a
+# restore point is removed meanwhile, those left are counted from the start.
 count_sizes() {
-	counted='{"together": 0, "points": []}'
-	if ((${#names[@]})); then
-		counted=$(count_points "${names[@]}") ||
-			fail 'Could not count the space of the restore points.'
-	fi
+	while :; do
+		exec 9>&-
+		counted='{"together": 0, "points": []}'
+		((${#names[@]})) || break
+		counted=$(count_points "${names[@]}") && break
+		(($? == REMOVED_MEANWHILE)) || fail 'Could not count the space of the restore points.'
+		take_lock
+		load_snapshots
+	done
 	counted=$(jq -c --argjson counted "$EPOCHSECONDS" '{counted: $counted} + .' <<<"$counted") ||
 		fail 'Could not count the space of the restore points.'
 	# Readable by every account: the window shows it without a password.
@@ -1444,6 +1454,7 @@ if [[ $command == restore && $(</proc/self/cgroup) != */big-btrfs-snapshot-resto
 	exec systemd-run --scope --quiet --collect --unit="big-btrfs-snapshot-restore-$$" -- "$0" restore "${arguments[@]}"
 fi
 mount_top "$device"
+[[ $command == sizes ]] && take_sizes_lock
 if [[ $command != @(list|size) ]]; then
 	take_lock
 	end_stopped_count || [[ $command != release-quotas ]] || exit 1

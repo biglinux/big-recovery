@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:26-0300\n"
+"POT-Creation-Date: 2026-12-29 18:43-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -304,14 +304,6 @@ msgstr[2] "%d bodů obnovení"
 msgid "Restore points of the installed system “%s”, not of this live system"
 msgstr "Body obnovení nainstalovaného systému „%s“, ne tohoto live systému"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Available once the space is counted"
-msgstr "Dostupné po spočítání místa"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Remove"
-msgstr "Odstranit"
-
 #. TRANSLATORS: "5 restore points · counting the space…"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -534,6 +526,10 @@ msgid "See files"
 msgstr "Zobrazit soubory"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Remove"
+msgstr "Odstranit"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore"
 msgstr "Obnovit"
 
@@ -683,20 +679,20 @@ msgid "The older restore points are in use until the next restart."
 msgstr "Starší body obnovení se používají až do příštího restartu."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The space of the restore points was not counted; open this window again to "
-"count it."
-msgstr ""
-"Místo bodů obnovení nebylo spočítáno; otevřete toto okno znovu, aby se "
-"spočítalo."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Nothing to free up now"
 msgstr "Teď není co uvolnit"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How many restore points should stay?"
 msgstr "Kolik bodů obnovení má zůstat?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The space of the restore points was not counted; open this window again to "
+"count it."
+msgstr ""
+"Místo bodů obnovení nebylo spočítáno; otevřete toto okno znovu, aby se "
+"spočítalo."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep only the newest restore point"
@@ -1019,17 +1015,17 @@ msgstr "Nepodařilo se otevřít %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
-"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
-"again later."
-msgstr ""
-"Jiný big-btrfs-snapshot pracoval půl hodiny; plán se spustí znovu později."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
 "Another big-btrfs-snapshot kept working for half an hour; try again when it "
 "ends."
 msgstr ""
 "Jiný big-btrfs-snapshot pracoval půl hodiny; zkuste to znovu, až skončí."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
+"again later."
+msgstr ""
+"Jiný big-btrfs-snapshot pracoval půl hodiny; plán se spustí znovu později."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another big-btrfs-snapshot is already working; try again when it ends."

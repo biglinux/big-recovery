@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:26-0300\n"
+"POT-Creation-Date: 2026-12-29 18:43-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -294,14 +294,6 @@ msgstr ""
 "Точки за възстановяване на инсталираната система „%s“, а не на тази Live "
 "система"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Available once the space is counted"
-msgstr "Достъпно, след като мястото бъде изчислено"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Remove"
-msgstr "Премахване"
-
 #. TRANSLATORS: "5 restore points · counting the space…"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -525,6 +517,10 @@ msgid "See files"
 msgstr "Преглед на файловете"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Remove"
+msgstr "Премахване"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore"
 msgstr "Възстановяване"
 
@@ -677,20 +673,20 @@ msgstr ""
 "По-старите точки за възстановяване се използват до следващото рестартиране."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The space of the restore points was not counted; open this window again to "
-"count it."
-msgstr ""
-"Мястото на точките за възстановяване не беше изчислено; отворете отново този "
-"прозорец, за да го изчислите."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Nothing to free up now"
 msgstr "Сега няма какво да се освободи"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How many restore points should stay?"
 msgstr "Колко точки за възстановяване да останат?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The space of the restore points was not counted; open this window again to "
+"count it."
+msgstr ""
+"Мястото на точките за възстановяване не беше изчислено; отворете отново този "
+"прозорец, за да го изчислите."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep only the newest restore point"
@@ -1024,19 +1020,19 @@ msgstr "Не може да се отвори %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
-"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
-"again later."
-msgstr ""
-"Друг процес big-btrfs-snapshot работи половин час; графикът ще се изпълни "
-"отново по-късно."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
 "Another big-btrfs-snapshot kept working for half an hour; try again when it "
 "ends."
 msgstr ""
 "Друг процес big-btrfs-snapshot работи половин час; опитайте отново, когато "
 "приключи."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
+"again later."
+msgstr ""
+"Друг процес big-btrfs-snapshot работи половин час; графикът ще се изпълни "
+"отново по-късно."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another big-btrfs-snapshot is already working; try again when it ends."

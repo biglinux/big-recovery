@@ -56,6 +56,13 @@ class CleanupChoices(unittest.TestCase):
             (4, None, [0.01, 0.02, 0.05], [2, 3]),
             # Nothing past a point whose space was not counted.
             (4, None, [1.5], [1]),
+            # Before any space is counted: half of them, keep two, keep one.
+            (11, None, [], [5, 9, 10]),
+            (4, None, [], [1, 2, 3]),
+            (3, None, [], [1, 2]),
+            (2, None, [], [1]),
+            (11, 7, [], [5]),
+            (11, 0, [], []),
         ]
         for count, in_use, freed, expected in cases:
             order = points(count, in_use)

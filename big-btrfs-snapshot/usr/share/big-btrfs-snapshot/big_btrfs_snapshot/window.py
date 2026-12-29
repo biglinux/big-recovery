@@ -282,11 +282,12 @@ def cleanup_choices(order: list[dict], with_older: dict[str, int]) -> list[int]:
     """How many of the oldest restore points each cleanup choice removes: all
     before the newest whole one or all but one of those, however little that
     frees, and up to two removing less, each freeing at least 1 GB and 10%
-    more than the one before it. Nothing past a point in use."""
+    more than the one before it, or half of them while with_older is empty, the
+    space not counted yet. Nothing past a point in use."""
     most = newest_whole(order)
     reachable: list[int] = []
     for point in order[:most]:
-        frees = with_older.get(point["name"])
+        frees = with_older.get(point["name"], None if with_older else 0)
         if point["in_use"] or frees is None:
             break
         reachable.append(frees)
@@ -297,10 +298,10 @@ def cleanup_choices(order: list[dict], with_older: dict[str, int]) -> list[int]:
             choices.append(removed)
             freed = frees
     choices = choices[-2:]
-    for removed in (most - 1, most):
-        if 0 < removed <= len(reachable):
-            choices.append(removed)
-    return choices
+    if not with_older and most > 2:
+        choices.append(most // 2)
+    choices += (most - 1, most)
+    return [removed for removed in choices if 0 < removed <= len(reachable)]
 
 
 def kind(point: dict) -> tuple[str, str]:
@@ -471,12 +472,13 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.sizes: dict[str, int | None] = {}
         # What removing every restore point frees; None where it was not counted.
         self.together: int | None = None
-        # A count runs as root and holds the tool's lock meanwhile.
         self.counting = False
         # The sizes shown come from a count of other restore points.
         self.stale = False
         # What removing each restore point and all older ones frees.
         self.with_older: dict[str, int] = {}
+        # Shows them in the Free up space dialog while it is open.
+        self.show_cleanup_sizes: Callable[[], None] | None = None
         self.pamac: dict | None = None
         # big-btrfs-snapshot settings: owner, enabled, keep, home and
         # restore_home; empty with settings_error saying why when they cannot
@@ -771,9 +773,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 self.not_available(err)
                 return
             self.show_points(json.loads(out))
-            if self.counting:
-                self.show_counting()
-            elif self.points:
+            if self.points:
                 run(["sizes", "--cached"], self.cached, as_root=False)
 
         run(["list", "--json"], listed)
@@ -808,17 +808,11 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
     def show_row_sizes(self) -> None:
         """Each row's size, dimmed while it is counted again, or a spinner
-        where it was never counted, and its Remove, off while a count holds
-        the lock a removal needs; in place, since rebuilding the list would
+        where it was never counted; in place, since rebuilding the list would
         drop a click on its way."""
-        for name, (size, waiting, remove) in self.size_labels.items():
-            if remove:
-                remove.set_sensitive(not self.counting)
-                remove.set_tooltip_text(
-                    _("Available once the space is counted")
-                    if self.counting
-                    else _("Remove")
-                )
+        if self.show_cleanup_sizes:
+            self.show_cleanup_sizes()
+        for name, (size, waiting) in self.size_labels.items():
             frees = self.sizes.get(name)
             if frees is not None:
                 size.set_label(GLib.format_size(frees))
@@ -836,8 +830,6 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             self.counting_note.set_visible(True)
             # One card at a time: the shared space is said once the count ends.
             self.shared_label.set_visible(False)
-            self.free_button.set_sensitive(False)
-            self.free_button.set_tooltip_text(_("Available once the space is counted"))
             self.total_label.set_label(
                 # TRANSLATORS: "5 restore points · counting the space…"
                 _("%s · counting the space…") % self.count_text()
@@ -860,7 +852,6 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             self.show_row_sizes()
             self.count_spinner.set_visible(False)
             self.counting_note.set_visible(False)
-            self.show_free_button()
             self.total_label.set_label(self.count_text())
         self.toasts.add_toast(Adw.Toast(title=err, timeout=0))
 
@@ -886,7 +877,6 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             return
         self.count_spinner.set_visible(self.counting)
         self.counting_note.set_visible(self.counting)
-        self.show_free_button()
         alone = sum(frees for frees in self.sizes.values() if frees)
         self.shared_label.set_visible(
             not self.counting
@@ -903,19 +893,12 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             % {"points": self.count_text(), "size": GLib.format_size(self.together)}
         )
 
-    def show_free_button(self) -> None:
-        """Free up space opens whenever no count runs."""
-        self.free_button.set_sensitive(not self.counting)
-        self.free_button.set_tooltip_text(None)
-
     def count_text(self) -> str:
         count = len(self.points)
         return ngettext("%d restore point", "%d restore points", count) % count
 
     def build(self) -> None:
-        self.size_labels: dict[
-            str, tuple[Gtk.Label, Adw.Spinner, Gtk.Button | None]
-        ] = {}
+        self.size_labels: dict[str, tuple[Gtk.Label, Adw.Spinner]] = {}
         column = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
             spacing=16,
@@ -947,18 +930,17 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 self.count_text(), "section-meta", wrap=False, valign=Gtk.Align.CENTER
             )
             heading.append(self.total_label)
-            self.free_button = Gtk.Button(
+            free_button = Gtk.Button(
                 child=Adw.ButtonContent(
                     icon_name="edit-clear-all-symbolic", label=_("Free up space")
                 ),
                 css_classes=["pill"],
                 valign=Gtk.Align.CENTER,
-                sensitive=False,
                 # Another system frees its space from itself.
                 visible=self.system is None,
             )
-            self.free_button.connect("clicked", lambda *_: self.free_space_dialog())
-            heading.append(self.free_button)
+            free_button.connect("clicked", lambda *_: self.free_space_dialog())
+            heading.append(free_button)
             column.append(heading)
             self.counting_note = note(
                 _(
@@ -1337,11 +1319,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         remove.connect("clicked", lambda *_: self.delete_dialog(point, moment))
         if self.system is None:
             card.append(remove)
-        self.size_labels[point["name"]] = (
-            size,
-            waiting,
-            None if point["in_use"] else remove,
-        )
+        self.size_labels[point["name"]] = (size, waiting)
         restore = Gtk.Button(
             label=_("Restore"), css_classes=["restore"], valign=Gtk.Align.CENTER
         )
@@ -1564,7 +1542,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             heading=_("Remove the restore point of %s?") % date_time(moment)
         )
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        frees = self.sizes.get(point["name"])
+        # Since a count of other restore points, removing this one may free more.
+        frees = None if self.stale else self.sizes.get(point["name"])
         if frees is not None:
             space = Gtk.Box(spacing=12, css_classes=["info"])
             space.append(art("space.svg", 40))
@@ -1762,13 +1741,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 body = _(
                     "The oldest restore point stays: the newer ones may not start."
                 )
-            elif any(point["in_use"] for point in order[:most]):
-                body = _("The older restore points are in use until the next restart.")
             else:
-                body = _(
-                    "The space of the restore points was not counted; open this "
-                    "window again to count it."
-                )
+                body = _("The older restore points are in use until the next restart.")
             dialog = Adw.AlertDialog(heading=_("Nothing to free up now"), body=body)
             dialog.add_response("close", _("Close"))
             dialog.present(self)
@@ -1792,15 +1766,31 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         texts.append(reassurance)
         intro.append(texts)
         column.append(intro)
+        counting = note(
+            _(
+                "Counting how much space each restore point frees. This can "
+                "take a few minutes."
+            )
+        )
+        column.append(counting)
+        uncounted = note(
+            _(
+                "The space of the restore points was not counted; open this "
+                "window again to count it."
+            )
+        )
+        column.append(uncounted)
 
         rows = Gtk.ListBox(
             css_classes=["boxed-list", "cleanup"], selection_mode=Gtk.SelectionMode.NONE
         )
         # The choice keeping the most restore points that still frees at least
-        # half of what the largest one does.
-        freed = {k: self.with_older[order[k - 1]["name"]] for k in choices}
+        # half of what the largest one does; before the count, the most.
+        freed = {k: self.with_older.get(order[k - 1]["name"], 0) for k in choices}
         chosen = next(k for k in choices if freed[k] >= freed[choices[-1]] / 2)
         selected = {"removed": chosen}
+        # By the newest restore point each choice removes.
+        amounts: dict[str, tuple[Gtk.Box, Gtk.Label]] = {}
         group = None
         # The choice that frees most first, where the eye starts.
         for removed in reversed(choices):
@@ -1846,17 +1836,12 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             amount = Gtk.Box(
                 orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER
             )
-            amount.append(
-                label(
-                    GLib.format_size(freed[removed]),
-                    "freed-number",
-                    wrap=False,
-                    xalign=1,
-                )
-            )
+            size = label("", "freed-number", wrap=False, xalign=1)
+            amount.append(size)
             # TRANSLATORS: under a size in the cleanup choices, "24 GB / freed".
             amount.append(label(_("freed"), "freed-word", wrap=False, xalign=1))
             row.add_suffix(amount)
+            amounts[order[removed - 1]["name"]] = (amount, size)
             rows.append(row)
 
             def picked(button: Gtk.CheckButton, count: int = removed) -> None:
@@ -1901,6 +1886,20 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 % removed
             )
 
+        def show_sizes() -> None:
+            for name, (amount, size) in amounts.items():
+                frees = self.with_older.get(name)
+                size.set_label(GLib.format_size(frees or 0))
+                amount.set_visible(frees is not None)
+            counting.set_visible(self.counting and not self.with_older)
+            uncounted.set_visible(not self.counting and not self.with_older)
+
+        def closed(*_args) -> None:
+            self.show_cleanup_sizes = None
+
+        self.show_cleanup_sizes = show_sizes
+        dialog.connect("closed", closed)
+
         def confirmed(*_args) -> None:
             dialog.close()
             names = [point["name"] for point in order[: selected["removed"]]]
@@ -1908,6 +1907,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
         remove.connect("clicked", confirmed)
         show()
+        show_sizes()
         view = Adw.ToolbarView(content=column)
         view.add_top_bar(Adw.HeaderBar())
         view.add_bottom_bar(buttons)

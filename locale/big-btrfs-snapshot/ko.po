@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:26-0300\n"
+"POT-Creation-Date: 2026-12-29 18:43-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -276,14 +276,6 @@ msgstr[0] "복원 지점 %d개"
 msgid "Restore points of the installed system “%s”, not of this live system"
 msgstr "이 라이브 시스템이 아닌 설치된 시스템 “%s”의 복원 지점"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Available once the space is counted"
-msgstr "공간 계산이 끝나면 사용 가능"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Remove"
-msgstr "제거"
-
 #. TRANSLATORS: "5 restore points · counting the space…"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -497,6 +489,10 @@ msgid "See files"
 msgstr "파일 보기"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Remove"
+msgstr "제거"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore"
 msgstr "복원"
 
@@ -645,19 +641,19 @@ msgid "The older restore points are in use until the next restart."
 msgstr "이전 복원 지점은 다음에 다시 시작할 때까지 사용 중입니다."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The space of the restore points was not counted; open this window again to "
-"count it."
-msgstr ""
-"복원 지점의 공간을 계산하지 못했습니다. 계산하려면 이 창을 다시 여십시오."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Nothing to free up now"
 msgstr "지금은 확보할 공간이 없습니다"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How many restore points should stay?"
 msgstr "복원 지점을 몇 개 남기시겠습니까?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The space of the restore points was not counted; open this window again to "
+"count it."
+msgstr ""
+"복원 지점의 공간을 계산하지 못했습니다. 계산하려면 이 창을 다시 여십시오."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep only the newest restore point"
@@ -966,19 +962,19 @@ msgstr "%s을(를) 열지 못했습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
-"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
-"again later."
-msgstr ""
-"다른 big-btrfs-snapshot이 30분 동안 계속 작업 중이었습니다. 일정은 나중에 다"
-"시 실행됩니다."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
 "Another big-btrfs-snapshot kept working for half an hour; try again when it "
 "ends."
 msgstr ""
 "다른 big-btrfs-snapshot이 30분 동안 계속 작업 중이었습니다. 끝나면 다시 시도"
 "하십시오."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
+"again later."
+msgstr ""
+"다른 big-btrfs-snapshot이 30분 동안 계속 작업 중이었습니다. 일정은 나중에 다"
+"시 실행됩니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another big-btrfs-snapshot is already working; try again when it ends."

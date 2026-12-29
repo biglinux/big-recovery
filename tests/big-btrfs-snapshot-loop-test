@@ -34,6 +34,7 @@ sed -e "s|^CONFIG=.*|CONFIG=$work/big-btrfs-snapshot.conf|" \
 	-e "s|^TIMESHIFT_CRON=.*|TIMESHIFT_CRON=$work/cron|" \
 	-e "s|^LOCK=.*|LOCK=$work/lock|" \
 	-e "s|^SETTINGS_LOCK=.*|SETTINGS_LOCK=$work/settings.lock|" \
+	-e "s|^SIZES_LOCK=.*|SIZES_LOCK=$work/sizes.lock|" \
 	-e "s|^RESTORE_HOOKS=.*|RESTORE_HOOKS=$hooks|" \
 	-e "s|^SNAPPER_CONFIGS=.*|SNAPPER_CONFIGS=$work/snapper|" \
 	-e "s|^BROWSE=.*|BROWSE=$work/browse|" \
@@ -909,7 +910,7 @@ path_refused() { ! "$copy" delete ../x 2>/dev/null; }
 check "rejects a path as a name" path_refused
 
 # Something holding the lock: the package's release of quotas gives way at
-# once, what a person starts waits for it, and so does a second count.
+# once, and what a person starts waits for it.
 flock "$work/lock" sleep 3 &
 holder=$!
 timeout 1 tail -f /dev/null
@@ -917,7 +918,7 @@ release_gives_way() { ! run release-quotas >/dev/null 2>&1; }
 check "release-quotas gives way at once" release_gives_way
 check "a person's command waits for the lock" run create
 wait "$holder"
-flock "$work/lock" sleep 3 &
+flock "$work/sizes.lock" sleep 3 &
 holder=$!
 timeout 1 tail -f /dev/null
 count_waits() {
@@ -926,6 +927,24 @@ count_waits() {
 }
 check "a second count waits for the one running" count_waits
 wait "$holder"
+
+# A count that reads the disk for long: this one starts to read when told to.
+printf '#!/bin/sh\n: >"%s"\nwhile [ -e "%s" ]; do sleep 0.1; done\nexec "%s" "$@"\n' \
+	"$work/reading" "$work/slow-disk" "$tree/lib/big-btrfs-snapshot/restore-point-sizes" >"$work/slow-counter"
+sed -e "s|^SIZES_COUNTER=.*|SIZES_COUNTER=$work/slow-counter|" "$copy" >"$work/slow-count"
+chmod +x "$work/slow-counter" "$work/slow-count"
+run create >/dev/null
+going=$(names | tail -n 1)
+touch "$work/slow-disk"
+"$work/slow-count" sizes --json >"$work/slow.json" &
+count=$!
+timeout 20 sh -c 'until [ -e "$1" ]; do sleep 0.1; done' sh "$work/reading"
+check "a removal does not wait for a count" timeout 20 "$copy" delete "$going"
+check "nor does a new restore point" timeout 20 "$copy" create
+rm "$work/slow-disk"
+check "a count that lost a restore point still ends" wait "$count"
+counts_those_left() { test "$(jq -r '.points[].name' "$work/slow.json")" = "$(names)"; }
+check "with the figures of those left" counts_those_left
 
 # Timeshift copying the system to another disk (rsync mode) leaves the restore
 # points of this btrfs to us, with the schedule of a new system.

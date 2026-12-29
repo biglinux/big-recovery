@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:26-0300\n"
+"POT-Creation-Date: 2026-12-29 18:43-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -277,14 +277,6 @@ msgstr[0] "%d 個還原點"
 msgid "Restore points of the installed system “%s”, not of this live system"
 msgstr "已安裝系統「%s」的還原點，而非此 Live 系統的還原點"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Available once the space is counted"
-msgstr "計算完空間後即可使用"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Remove"
-msgstr "移除"
-
 #. TRANSLATORS: "5 restore points · counting the space…"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -491,6 +483,10 @@ msgid "See files"
 msgstr "檢視檔案"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Remove"
+msgstr "移除"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore"
 msgstr "還原"
 
@@ -637,18 +633,18 @@ msgid "The older restore points are in use until the next restart."
 msgstr "較舊的還原點在下次重新開機前仍在使用。"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The space of the restore points was not counted; open this window again to "
-"count it."
-msgstr "未計算還原點的空間；請重新開啟此視窗進行計算。"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Nothing to free up now"
 msgstr "目前沒有可釋放的空間"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How many restore points should stay?"
 msgstr "要保留幾個還原點？"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The space of the restore points was not counted; open this window again to "
+"count it."
+msgstr "未計算還原點的空間；請重新開啟此視窗進行計算。"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep only the newest restore point"
@@ -944,15 +940,15 @@ msgstr "無法開啟 %s。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
-"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
-"again later."
-msgstr "另一個 big-btrfs-snapshot 已持續執行半小時；排程稍後會再次執行。"
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
 "Another big-btrfs-snapshot kept working for half an hour; try again when it "
 "ends."
 msgstr "另一個 big-btrfs-snapshot 已持續執行半小時；請在它結束後再試一次。"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
+"again later."
+msgstr "另一個 big-btrfs-snapshot 已持續執行半小時；排程稍後會再次執行。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another big-btrfs-snapshot is already working; try again when it ends."

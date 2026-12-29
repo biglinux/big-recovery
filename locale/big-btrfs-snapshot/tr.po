@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:26-0300\n"
+"POT-Creation-Date: 2026-12-29 18:43-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -277,14 +277,6 @@ msgstr[0] "%d geri yükleme noktası"
 msgid "Restore points of the installed system “%s”, not of this live system"
 msgstr "Bu canlı sistemin değil, kurulu “%s” sisteminin geri yükleme noktaları"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Available once the space is counted"
-msgstr "Alan hesaplandığında kullanılabilir"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Remove"
-msgstr "Kaldır"
-
 #. TRANSLATORS: "5 restore points · counting the space…"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -504,6 +496,10 @@ msgid "See files"
 msgstr "Dosyaları gör"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Remove"
+msgstr "Kaldır"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore"
 msgstr "Geri yükle"
 
@@ -653,20 +649,20 @@ msgstr ""
 "Eski geri yükleme noktaları bir sonraki yeniden başlatmaya kadar kullanımda."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The space of the restore points was not counted; open this window again to "
-"count it."
-msgstr ""
-"Geri yükleme noktalarının kapladığı alan hesaplanmadı; hesaplamak için bu "
-"pencereyi yeniden açın."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Nothing to free up now"
 msgstr "Şu anda açılacak yer yok"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How many restore points should stay?"
 msgstr "Kaç geri yükleme noktası kalsın?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The space of the restore points was not counted; open this window again to "
+"count it."
+msgstr ""
+"Geri yükleme noktalarının kapladığı alan hesaplanmadı; hesaplamak için bu "
+"pencereyi yeniden açın."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep only the newest restore point"
@@ -985,19 +981,19 @@ msgstr "%s açılamadı."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
-"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
-"again later."
-msgstr ""
-"Başka bir big-btrfs-snapshot yarım saat boyunca çalışmayı sürdürdü; "
-"zamanlama daha sonra yeniden çalışacak."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
 "Another big-btrfs-snapshot kept working for half an hour; try again when it "
 "ends."
 msgstr ""
 "Başka bir big-btrfs-snapshot yarım saat boyunca çalışmayı sürdürdü; o "
 "bitince yeniden deneyin."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
+"again later."
+msgstr ""
+"Başka bir big-btrfs-snapshot yarım saat boyunca çalışmayı sürdürdü; "
+"zamanlama daha sonra yeniden çalışacak."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another big-btrfs-snapshot is already working; try again when it ends."

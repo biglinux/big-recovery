@@ -72,10 +72,12 @@ all subvolumes from the disk and skips the parts they share; it gives no figures
 during a balance or with metadata in RAID5 or RAID6. Restore points share most
 of what they hold, so removing one frees little of it and the figures do not add
 up. The window's "Free up space" offers to keep the newest few, from those
-figures, and never removes the newest one that holds a whole system. A hard disk
-takes a while to read, so the count of the running system is kept in
-`/var/cache/big-btrfs-snapshot/sizes.json`: the window shows it at once and
-counts again when it misses a restore point or is a day old.
+figures once they are counted, and never removes the newest one that holds a
+whole system. A hard disk takes a while to read, so a count holds up nothing
+else: restore points are taken, removed and restored meanwhile, and one that
+loses a restore point starts over with those left. The count of the running
+system is kept in `/var/cache/big-btrfs-snapshot/sizes.json`: the window shows
+it at once and counts again when it misses a restore point or is a day old.
 
 ## big-free-space
 

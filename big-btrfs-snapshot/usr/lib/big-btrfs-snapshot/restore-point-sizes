@@ -5,9 +5,11 @@ Usage: restore-point-sizes SNAPSHOTS NAME... (as root, oldest name first)
 
 A snapshot shares the tree blocks that did not change since it was taken, so the
 trees of all subvolumes are walked together, from the disk, and only the leaves
-that nothing but restore points reaches are read. A tree block or data extent that nothing but restore points
-reaches is freed with the last of them. Prints JSON: for each name what removing
-it alone and with all older ones frees, and what removing all of them does.
+that nothing but restore points reaches are read. A tree block or data extent
+that nothing but restore points reaches is freed with the last of them. Prints
+JSON: for each name what removing it alone and with all older ones frees, and
+what removing all of them does. Exits with 3 when a restore point is removed
+meanwhile.
 """
 
 import fcntl
@@ -56,6 +58,7 @@ EXTENT = struct.Struct("<QQ")
 READERS = 8
 BATCH = 256
 ATTEMPTS = 5
+REMOVED_MEANWHILE = 3
 
 
 class ChangedError(Exception):
@@ -63,9 +66,11 @@ class ChangedError(Exception):
 
 
 class Disk:
-    """The last committed state of a btrfs, read from its devices."""
+    """The last committed state of a btrfs, read from its devices for as long as
+    the folders of the restore points are there."""
 
-    def __init__(self, mount: int) -> None:
+    def __init__(self, mount: int, folders: list[str]) -> None:
+        self.folders = folders
         devices = {}
         self.chunks = []
         for start, length, stripe_size, copies, stripes in metadata_chunks(mount):
@@ -129,6 +134,9 @@ class Disk:
         order = sorted(wanted)
         with ThreadPoolExecutor(READERS) as readers:
             for first in range(0, len(order), BATCH):
+                # A removal needs the disk, and leaves these figures of no use.
+                if not all(map(os.path.isdir, self.folders)):
+                    sys.exit(REMOVED_MEANWHILE)
                 batch = order[first : first + BATCH]
                 share = partial(self.read, batch, wanted, level)
                 list(readers.map(share, range(READERS)))
@@ -366,11 +374,11 @@ def extents_held_elsewhere(disk: Disk, extents: dict[int, list[int]]) -> set[int
     return held
 
 
-def count(mount: int, points: list[list[int]]) -> dict[int, int]:
+def count(mount: int, folders: list[str], points: list[list[int]]) -> dict[int, int]:
     """Bytes that go with the last of each set of points."""
-    alone, leaves = blocks_of_points(Disk(mount), points)
-    extents = extents_of_leaves(Disk(mount), leaves)
-    held = extents_held_elsewhere(Disk(mount), extents)
+    alone, leaves = blocks_of_points(Disk(mount, folders), points)
+    extents = extents_of_leaves(Disk(mount, folders), leaves)
+    held = extents_held_elsewhere(Disk(mount, folders), extents)
     for extent, (size, reached, _) in extents.items():
         if extent not in held:
             alone[reached] += size
@@ -396,20 +404,19 @@ def refuse_during_balance(mount: int) -> None:
 
 def main() -> None:
     snapshots, *names = sys.argv[1:]
-    points = [
-        [
-            subvolume
-            for part in ("@", "@home")
-            if os.path.isdir(path := f"{snapshots}/{name}/{part}")
-            and (subvolume := subvolume_id(path))
+    folders = [f"{snapshots}/{name}" for name in names]
+    points = []
+    for folder in folders[:]:
+        parts = [
+            part for name in ("@", "@home") if os.path.isdir(part := f"{folder}/{name}")
         ]
-        for name in names
-    ]
+        points.append([number for part in parts if (number := subvolume_id(part))])
+        folders += parts
     mount = os.open(snapshots, os.O_RDONLY | os.O_DIRECTORY)
     refuse_during_balance(mount)
     for _ in range(ATTEMPTS):
         try:
-            alone = count(mount, points)
+            alone = count(mount, folders, points)
             break
         except ChangedError:
             commit(mount)

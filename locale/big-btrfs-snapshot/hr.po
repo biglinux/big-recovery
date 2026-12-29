@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:26-0300\n"
+"POT-Creation-Date: 2026-12-29 18:43-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -305,14 +305,6 @@ msgstr[2] "%d točaka vraćanja"
 msgid "Restore points of the installed system “%s”, not of this live system"
 msgstr "Točke vraćanja instaliranog sustava „%s”, ne ovog live sustava"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Available once the space is counted"
-msgstr "Dostupno kada se izračuna prostor"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Remove"
-msgstr "Ukloni"
-
 #. TRANSLATORS: "5 restore points · counting the space…"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -532,6 +524,10 @@ msgid "See files"
 msgstr "Pogledaj datoteke"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Remove"
+msgstr "Ukloni"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore"
 msgstr "Vrati"
 
@@ -682,20 +678,20 @@ msgid "The older restore points are in use until the next restart."
 msgstr "Starije točke vraćanja u upotrebi su do sljedećeg ponovnog pokretanja."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The space of the restore points was not counted; open this window again to "
-"count it."
-msgstr ""
-"Prostor točaka vraćanja nije izračunan; ponovno otvorite ovaj prozor da "
-"biste ga izračunali."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Nothing to free up now"
 msgstr "Sada nema što osloboditi"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How many restore points should stay?"
 msgstr "Koliko točaka vraćanja treba ostati?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The space of the restore points was not counted; open this window again to "
+"count it."
+msgstr ""
+"Prostor točaka vraćanja nije izračunan; ponovno otvorite ovaj prozor da "
+"biste ga izračunali."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep only the newest restore point"
@@ -1020,18 +1016,18 @@ msgstr "Nije moguće otvoriti %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
+"Another big-btrfs-snapshot kept working for half an hour; try again when it "
+"ends."
+msgstr ""
+"Drugi big-btrfs-snapshot radio je pola sata; pokušajte ponovno kada završi."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
 "Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
 "again later."
 msgstr ""
 "Drugi big-btrfs-snapshot radio je pola sata; raspored će se ponovno "
 "pokrenuti kasnije."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Another big-btrfs-snapshot kept working for half an hour; try again when it "
-"ends."
-msgstr ""
-"Drugi big-btrfs-snapshot radio je pola sata; pokušajte ponovno kada završi."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another big-btrfs-snapshot is already working; try again when it ends."

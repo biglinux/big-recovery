@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:26-0300\n"
+"POT-Creation-Date: 2026-12-29 18:43-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -294,14 +294,6 @@ msgstr ""
 "Σημεία επαναφοράς του εγκατεστημένου συστήματος «%s», όχι αυτού του live "
 "συστήματος"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Available once the space is counted"
-msgstr "Διαθέσιμο μόλις υπολογιστεί ο χώρος"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Remove"
-msgstr "Αφαίρεση"
-
 #. TRANSLATORS: "5 restore points · counting the space…"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
@@ -527,6 +519,10 @@ msgid "See files"
 msgstr "Προβολή αρχείων"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Restore"
 msgstr "Επαναφορά"
 
@@ -679,20 +675,20 @@ msgstr ""
 "Τα παλαιότερα σημεία επαναφοράς είναι σε χρήση έως την επόμενη επανεκκίνηση."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The space of the restore points was not counted; open this window again to "
-"count it."
-msgstr ""
-"Ο χώρος των σημείων επαναφοράς δεν υπολογίστηκε· ανοίξτε ξανά αυτό το "
-"παράθυρο για να υπολογιστεί."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Nothing to free up now"
 msgstr "Δεν υπάρχει τίποτα για απελευθέρωση τώρα"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How many restore points should stay?"
 msgstr "Πόσα σημεία επαναφοράς να μείνουν;"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"The space of the restore points was not counted; open this window again to "
+"count it."
+msgstr ""
+"Ο χώρος των σημείων επαναφοράς δεν υπολογίστηκε· ανοίξτε ξανά αυτό το "
+"παράθυρο για να υπολογιστεί."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep only the newest restore point"
@@ -1021,19 +1017,19 @@ msgstr "Δεν ήταν δυνατό το άνοιγμα του %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
-"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
-"again later."
-msgstr ""
-"Ένα άλλο big-btrfs-snapshot λειτουργούσε επί μισή ώρα· το χρονοδιάγραμμα θα "
-"εκτελεστεί ξανά αργότερα."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
 "Another big-btrfs-snapshot kept working for half an hour; try again when it "
 "ends."
 msgstr ""
 "Ένα άλλο big-btrfs-snapshot λειτουργούσε επί μισή ώρα· δοκιμάστε ξανά όταν "
 "τελειώσει."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
+"again later."
+msgstr ""
+"Ένα άλλο big-btrfs-snapshot λειτουργούσε επί μισή ώρα· το χρονοδιάγραμμα θα "
+"εκτελεστεί ξανά αργότερα."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another big-btrfs-snapshot is already working; try again when it ends."
