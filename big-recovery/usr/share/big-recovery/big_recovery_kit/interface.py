@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gettext
+from collections.abc import Callable
 from functools import partial
 from pathlib import Path
 
@@ -20,6 +21,19 @@ def load_style(path: Path) -> None:
     Gtk.StyleContext.add_provider_for_display(
         Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
     )
+
+
+def weakly(method: Callable[..., None]) -> Callable[..., None]:
+    """A handler for a signal of a child: one that held the method's own widget
+    would keep that widget, and all in it, after it closes."""
+    # The widget's own reference: Python may drop and remake its object for it.
+    widget, function = method.__self__.weak_ref(), method.__func__
+
+    def handle(*args: object) -> None:
+        if (owner := widget()) is not None:
+            function(owner, *args)
+
+    return handle
 
 
 def page(
@@ -43,10 +57,14 @@ def page(
     return result
 
 
-def show_failure(parent: Gtk.Widget, message: str) -> None:
-    dialog = Adw.AlertDialog(heading=_("It did not work"), body=message)
+def show_message(parent: Gtk.Widget, heading: str, body: str) -> None:
+    dialog = Adw.AlertDialog(heading=heading, body=body)
     dialog.add_response("close", _("Close"))
     dialog.present(parent)
+
+
+def show_failure(parent: Gtk.Widget, message: str) -> None:
+    show_message(parent, _("It did not work"), message)
 
 
 def show_about(parent: Gtk.Widget, name: str, icon: str, comments: str) -> None:

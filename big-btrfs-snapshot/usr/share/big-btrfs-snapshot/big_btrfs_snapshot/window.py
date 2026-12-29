@@ -1,6 +1,6 @@
 """The restore points window. Everything it shows and does goes through
 big-btrfs-snapshot, run as root by pkexec except to read the schedule; this
-file only draws and asks. Started from a live system, it restores the systems
+program only draws and asks. Started from a live system, it restores the systems
 installed on the computer's disks instead."""
 
 import gettext
@@ -8,313 +8,32 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
-from gi.repository import Adw, Gio, GLib, GObject, Gtk
+from gi.repository import Adw, Gio, GLib, Gtk
 
-from big_btrfs_snapshot.tool import read_pamac, run, run_steps, started_live
+from big_btrfs_snapshot.explain import explanation
+from big_btrfs_snapshot.live import disk_text, system_name, system_zone, systems_page
+from big_btrfs_snapshot.points import (
+    LITTLE,
+    NOT_COUNTED,
+    cleanup_choices,
+    kind,
+    space_count,
+)
+from big_btrfs_snapshot.removal import (
+    CleanupDialog,
+    RemovalDialog,
+    confirm_removal,
+    nothing_to_free,
+)
+from big_btrfs_snapshot.restore import RestoreDialog, restore_notes
+from big_btrfs_snapshot.schedule import SettingsPage, schedule_text
+from big_btrfs_snapshot.timeline import Timeline
+from big_btrfs_snapshot.tool import read_pamac, run, started_live
+from big_btrfs_snapshot.widgets import Note, art, label
 from big_recovery_kit import commands, interface
 
 _ = gettext.gettext
 ngettext = gettext.ngettext
-
-HERE = Path(__file__).parent
-ART = HERE.parent / "art"
-LEVELS = ("boot", "hourly", "daily", "weekly", "monthly")
-# Timeshift's words for the replaced system a restore keeps.
-BEFORE_RESTORING = "Before restoring '"
-
-
-def system_name(system: dict) -> str:
-    return system["hostname"] or system["name"] or system["device"]
-
-
-def disk_text(system: dict) -> str:
-    return (
-        # TRANSLATORS: "BigLinux, on the KIOXIA disk (220.6 GB)".
-        _("%(system)s, on the %(disk)s disk (%(size)s)")
-        % {
-            "system": system["name"] or _("Linux"),
-            "disk": system["disk"] or system["device"],
-            "size": GLib.format_size(system["size"]),
-        }
-    )
-
-
-def free_space() -> int:
-    """The free space of the running system's disk."""
-    info = Gio.File.new_for_path("/").query_filesystem_info("filesystem::free", None)
-    return info.get_attribute_uint64("filesystem::free")
-
-
-def art(name: str, size: int) -> Gtk.Image:
-    return Gtk.Image(
-        file=str(ART / name),
-        pixel_size=size,
-        accessible_role=Gtk.AccessibleRole.PRESENTATION,
-    )
-
-
-def label(text: str, *classes: str, **props) -> Gtk.Label:
-    props.setdefault("xalign", 0)
-    props.setdefault("wrap", True)
-    return Gtk.Label(label=text, css_classes=list(classes), **props)
-
-
-def note(text: str) -> Gtk.Box:
-    """A hidden information card above the restore points."""
-    card = Gtk.Box(spacing=10, css_classes=["note"], visible=False)
-    card.append(
-        Gtk.Image(
-            icon_name="dialog-information-symbolic",
-            accessible_role=Gtk.AccessibleRole.PRESENTATION,
-        )
-    )
-    card.append(label(text, "note-text", hexpand=True))
-    return card
-
-
-# The time zone the restore points are shown in: this system's, or from a live
-# system the installed system's, so the times are the ones its person saw.
-zone = GLib.TimeZone.new_local()
-
-
-def local(created: int, where: GLib.TimeZone | None = None) -> GLib.DateTime:
-    return GLib.DateTime.new_from_unix_utc(created).to_timezone(where or zone)
-
-
-def system_zone(system: dict) -> GLib.TimeZone:
-    """The installed system's own time zone, else this one's."""
-    if system["timezone"]:
-        try:
-            return GLib.TimeZone.new_identifier(system["timezone"])
-        except TypeError:
-            pass  # GLib knows no zone of that name: this system's stands in
-    return GLib.TimeZone.new_local()
-
-
-def day_title(moment: GLib.DateTime) -> str:
-    today = GLib.DateTime.new_now(moment.get_timezone())
-    days = (
-        today.get_ymd() != moment.get_ymd(),
-        today.add_days(-1).get_ymd() != moment.get_ymd(),
-    )
-    if not days[0]:
-        return _("Today")
-    if not days[1]:
-        return _("Yesterday")
-    # TRANSLATORS: a day heading, strftime format, e.g. "Wednesday, November 25".
-    return moment.format(_("%A, %B %-d"))
-
-
-def when(moment: GLib.DateTime) -> str:
-    """The moment as a person says it: today or yesterday with the time, else the date."""
-    today = GLib.DateTime.new_now(moment.get_timezone())
-    if today.get_ymd() == moment.get_ymd():
-        # TRANSLATORS: %s is a time of day.
-        return _("today, %s") % moment.format("%H:%M")
-    if today.add_days(-1).get_ymd() == moment.get_ymd():
-        # TRANSLATORS: %s is a time of day.
-        return _("yesterday, %s") % moment.format("%H:%M")
-    return date_time(moment)
-
-
-def date_time(moment: GLib.DateTime) -> str:
-    """The date and time alone, for sentences: a translation can then put the
-    preposition its language needs before a date."""
-    # TRANSLATORS: strftime format for a date and time, e.g. "November 25, 22:05".
-    return moment.format(_("%B %-d, %H:%M"))
-
-
-def date(moment: GLib.DateTime) -> str:
-    # TRANSLATORS: strftime format for a date alone, e.g. "November 25".
-    return moment.format(_("%B %-d"))
-
-
-# Below this, removing a restore point is said to free little: the rest of
-# what it holds is kept by other points too.
-LITTLE = 100 * 1000 * 1000
-
-
-def newest_whole(order: list[dict]) -> int:
-    """Where the newest restore point is that holds a whole system. When none
-    does, one that may not start still goes before one without a system."""
-    whole = [k for k, point in enumerate(order) if not point["unfinished"]]
-    if not whole:
-        whole = [k for k, point in enumerate(order) if point["system"]]
-    return whole[-1] if whole else len(order) - 1
-
-
-def cleanup_choices(order: list[dict], with_older: dict[str, int]) -> list[int]:
-    """How many of the oldest restore points each cleanup choice removes: all
-    before the newest whole one or all but one of those, however little that
-    frees, and up to two removing less, each freeing at least 1 GB and 10%
-    more than the one before it, or half of them while with_older is empty, the
-    space not counted yet. Nothing past a point in use."""
-    most = newest_whole(order)
-    reachable: list[int] = []
-    for point in order[:most]:
-        frees = with_older.get(point["name"], None if with_older else 0)
-        if point["in_use"] or frees is None:
-            break
-        reachable.append(frees)
-    choices: list[int] = []
-    freed = 0
-    for removed, frees in enumerate(reachable[: most - 2], start=1):
-        if frees - freed >= 1000**3 and frees >= freed * 1.1:
-            choices.append(removed)
-            freed = frees
-    choices = choices[-2:]
-    if not with_older and most > 2:
-        choices.append(most // 2)
-    choices += (most - 1, most)
-    return [removed for removed in choices if 0 < removed <= len(reachable)]
-
-
-def kind(point: dict) -> tuple[str, str]:
-    """The kind a restore point is drawn as, and its name."""
-    tags = point["tags"]
-    if point["pamac"]:
-        return "update", _("Before updating")
-    if point["comment"].startswith(BEFORE_RESTORING):
-        return "before", _("Before restoring")
-    if "boot" in tags:
-        return "boot", _("At startup")
-    for tag, name in (
-        ("hourly", _("Hourly")),
-        ("daily", _("Daily")),
-        ("weekly", _("Weekly")),
-        ("monthly", _("Monthly")),
-    ):
-        if tag in tags:
-            return "scheduled", name
-    return "manual", _("Created by you")
-
-
-def detail(point: dict, kind_id: str) -> str:
-    """The line under the time, only when it says something the kind does not."""
-    if kind_id == "update" and point.get("counts"):
-        counts = point["counts"]
-        parts = []
-        if counts["upgraded"]:
-            parts.append(
-                ngettext("%d upgraded", "%d upgraded", counts["upgraded"])
-                % counts["upgraded"]
-            )
-        if counts["installed"]:
-            parts.append(
-                ngettext("%d installed", "%d installed", counts["installed"])
-                % counts["installed"]
-            )
-        if counts["removed"]:
-            parts.append(
-                ngettext("%d removed", "%d removed", counts["removed"])
-                % counts["removed"]
-            )
-        return " · ".join(parts)
-    if kind_id == "before":
-        restored = point["comment"].removeprefix(BEFORE_RESTORING).rstrip("'")
-        moment = GLib.DateTime.new_from_iso8601(restored.replace(" ", "T"), zone)
-        # TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
-        return _("Undoes going back to %s") % (
-            date_time(moment) if moment else restored
-        )
-    # A point made by hand that the schedule also tagged keeps its name.
-    if point["comment"] and kind_id not in ("update", "before"):
-        return f"“{point['comment']}”"
-    return ""
-
-
-# Hours between two restore points of each scheduled kind.
-EVERY = {"hourly": 1, "daily": 24, "weekly": 7 * 24, "monthly": 30 * 24}
-
-
-def keep_text(level: str, count: int) -> str:
-    """What keeping count restore points of a kind means."""
-    values = {"count": count}
-    if level == "hourly":
-        return (
-            ngettext(
-                "Keeps %(count)d: back up to %(count)d hour",
-                "Keeps %(count)d: back up to %(count)d hours",
-                count,
-            )
-            % values
-        )
-    if level == "daily":
-        return (
-            ngettext(
-                "Keeps %(count)d: back up to %(count)d day",
-                "Keeps %(count)d: back up to %(count)d days",
-                count,
-            )
-            % values
-        )
-    if level == "weekly":
-        return (
-            ngettext(
-                "Keeps %(count)d: back up to %(count)d week",
-                "Keeps %(count)d: back up to %(count)d weeks",
-                count,
-            )
-            % values
-        )
-    if level == "monthly":
-        return (
-            ngettext(
-                "Keeps %(count)d: back up to %(count)d month",
-                "Keeps %(count)d: back up to %(count)d months",
-                count,
-            )
-            % values
-        )
-    return (
-        ngettext("Keeps the last %d startup", "Keeps the last %d startups", count)
-        % count
-    )
-
-
-def reach_text(enabled: dict[str, bool], keep: dict[str, int]) -> str:
-    """How far back the schedule reaches, from the kind that reaches furthest."""
-    reaching = [level for level in EVERY if enabled[level]]
-    if not reaching:
-        if enabled["boot"]:
-            return (
-                ngettext(
-                    "You can go back up to %d startup",
-                    "You can go back up to %d startups",
-                    keep["boot"],
-                )
-                % keep["boot"]
-            )
-        return _("No restore points on a schedule")
-    level = max(reaching, key=lambda lv: EVERY[lv] * keep[lv])
-    count = keep[level]
-    if level == "hourly":
-        return (
-            ngettext(
-                "You can go back up to %d hour", "You can go back up to %d hours", count
-            )
-            % count
-        )
-    if level == "daily":
-        return (
-            ngettext(
-                "You can go back up to %d day", "You can go back up to %d days", count
-            )
-            % count
-        )
-    if level == "weekly":
-        return (
-            ngettext(
-                "You can go back up to %d week", "You can go back up to %d weeks", count
-            )
-            % count
-        )
-    return (
-        ngettext(
-            "You can go back up to %d month", "You can go back up to %d months", count
-        )
-        % count
-    )
 
 
 class SnapshotsWindow(Adw.ApplicationWindow):
@@ -325,21 +44,15 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             default_width=920,
             default_height=820,
         )
-        interface.load_style(HERE / "style.css")
+        interface.load_style(Path(__file__).with_name("style.css"))
         manager = Adw.StyleManager.get_default()
         manager.connect("notify::dark", lambda *_: self.follow_dark(manager))
         self.follow_dark(manager)
         self.points: list[dict] = []
-        self.sizes: dict[str, int | None] = {}
-        # What removing every restore point frees; None where it was not counted.
-        self.together: int | None = None
+        self.space = NOT_COUNTED
         self.counting = False
-        # The sizes shown come from a count of other restore points.
-        self.stale = False
-        # What removing each restore point and all older ones frees.
-        self.with_older: dict[str, int] = {}
-        # Shows them in the Free up space dialog while it is open.
-        self.show_cleanup_sizes: Callable[[], None] | None = None
+        # The Free up space dialog while it is open.
+        self.cleanup: CleanupDialog | None = None
         self.pamac: dict | None = None
         # big-btrfs-snapshot settings: owner, enabled, keep, home and
         # restore_home; empty with settings_error saying why when they cannot
@@ -351,6 +64,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.browsed = False
         # The installed system chosen from a live system; None for this one.
         self.system: dict | None = None
+        # The time zone the restore points are shown in: from a live system the
+        # installed system's, so the times are the ones its person saw.
+        self.zone = GLib.TimeZone.new_local()
         self.body = Adw.Bin(vexpand=True)
         # From a live system: whose restore points these are, never this one's.
         # Above the page rather than among the top bars, which a theme may
@@ -509,107 +225,13 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                     )
                 )
                 return
-            self.choose_system(systems)
+            self.body.set_child(systems_page(systems, self.open_system))
 
         run(["systems", "--json"], found, other_system=True)
 
-    def choose_system(self, systems: list[dict]) -> None:
-        column = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=14,
-            margin_top=28,
-            margin_bottom=28,
-            margin_start=24,
-            margin_end=24,
-        )
-        column.append(
-            label(
-                _("Which installed system do you want to restore?"),
-                "hero-title",
-                xalign=0.5,
-                justify=Gtk.Justification.CENTER,
-            )
-        )
-        column.append(
-            label(
-                _(
-                    "The computer started from the USB drive, in live mode. Choose "
-                    "the system installed on the computer that should go back to an "
-                    "earlier moment."
-                ),
-                "help-lead",
-                xalign=0.5,
-                justify=Gtk.Justification.CENTER,
-                margin_bottom=8,
-            )
-        )
-        for system in systems:
-            column.append(self.system_card(system))
-        self.body.set_child(
-            Gtk.ScrolledWindow(
-                hscrollbar_policy=Gtk.PolicyType.NEVER,
-                child=Adw.Clamp(maximum_size=680, child=column),
-            )
-        )
-
-    def system_card(self, system: dict) -> Gtk.Widget:
-        """One installed system, in words a person recognizes: the computer's
-        name, the disk it is on and its newest restore point."""
-        count = len(system["points"])
-        newest = local(
-            max(point["created"] for point in system["points"]), system_zone(system)
-        )
-        card = Gtk.Box(spacing=18)
-        card.append(art("hero.svg", 64))
-        texts = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=4,
-            hexpand=True,
-            valign=Gtk.Align.CENTER,
-        )
-        # Text from another disk, so plain text, never markup.
-        texts.append(label(system_name(system), "system-name", use_markup=False))
-        texts.append(label(disk_text(system), "system-text", use_markup=False))
-        texts.append(
-            label(
-                # TRANSLATORS: "10 restore points · newest today, 16:00".
-                _("%(count)s · newest %(when)s")
-                % {
-                    "count": ngettext("%d restore point", "%d restore points", count)
-                    % count,
-                    "when": when(newest),
-                },
-                "system-text",
-            )
-        )
-        card.append(texts)
-        card.append(
-            Gtk.Image(
-                icon_name="go-next-symbolic",
-                accessible_role=Gtk.AccessibleRole.PRESENTATION,
-            )
-        )
-        button = Gtk.Button(child=card, css_classes=["system-card"])
-        button.update_property(
-            [Gtk.AccessibleProperty.LABEL],
-            [
-                " ".join(
-                    child.get_label()
-                    for child in (
-                        texts.get_first_child(),
-                        texts.get_first_child().get_next_sibling(),
-                        texts.get_last_child(),
-                    )
-                )
-            ],
-        )
-        button.connect("clicked", lambda *_: self.open_system(system))
-        return button
-
     def open_system(self, system: dict) -> None:
-        global zone
         self.system = system
-        zone = system_zone(system)
+        self.zone = system_zone(system)
         # The installed system's own /home option starts the restore's switch.
         self.settings = {"restore_home": system["restore_home"]}
         self.settings_error = ""
@@ -623,10 +245,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
     def show_points(self, points: list[dict]) -> None:
         self.points = points
-        self.sizes = {}
-        self.with_older = {}
-        self.together = None
-        self.stale = False
+        self.space = NOT_COUNTED
         self.build()
 
     def read_points(self, pamac: dict | None) -> None:
@@ -638,131 +257,80 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 return
             self.show_points(json.loads(result.out))
             if self.points:
-                run(["sizes", "--cached"], self.cached, as_root=False)
+                run(["sizes", "--cached"], self.show_kept_count, as_root=False)
 
         run(["list", "--json"], listed)
 
-    def cached(self, result: commands.Result) -> None:
+    def show_kept_count(self, result: commands.Result) -> None:
         """Shows the last count at once and counts again where it does not
         match the restore points or is a day old: a slow disk takes a while to
         read."""
-        try:
-            count = json.loads(result.out) if result.ok else None
-            counted = [point["name"] for point in count["points"]] if count else []
-            fresh = (
-                count is not None
-                and counted == [point["name"] for point in self.points]
-                # An older version could keep a count without these.
-                and all(point["with_older"] is not None for point in count["points"])
-                and GLib.get_real_time() // 1_000_000 - count["counted"] < 24 * 3600
-            )
-            if count:
-                self.show_sizes(count)
-        except ValueError, KeyError, TypeError:
-            fresh = False  # a damaged count is counted again
-        if fresh:
-            return
-        # Two reloads close together both find the cache stale; one count.
-        if self.counting:
-            self.show_counting()
-            return
-        self.counting = True
-        self.show_counting()
-        run(["sizes", "--json"], self.sized)
+        fresh = False
+        if result.ok:
+            try:
+                count = json.loads(result.out)
+                self.space = space_count(count, self.points)
+                age = GLib.get_real_time() // 1_000_000 - count["counted"]
+                fresh = self.space.together is not None and age < 24 * 3600
+            except ValueError, KeyError, TypeError:
+                self.space = NOT_COUNTED  # a damaged count is counted again
+        # Two reloads close together both find the count old; one count.
+        start = not fresh and not self.counting
+        self.counting = self.counting or start
+        self.show_space()
+        if start:
+            run(["sizes", "--json"], self.count_ended)
 
-    def show_row_sizes(self) -> None:
-        """Each row's size, dimmed while it is counted again, or a spinner
-        where it was never counted; in place, since rebuilding the list would
-        drop a click on its way."""
-        if self.show_cleanup_sizes:
-            self.show_cleanup_sizes()
-        for name, (size, waiting) in self.size_labels.items():
-            frees = self.sizes.get(name)
-            if frees is not None:
-                size.set_label(GLib.format_size(frees))
-            size.set_visible(frees is not None)
-            waiting.set_visible(frees is None and self.counting)
-            if self.counting or self.stale:
-                size.add_css_class("stale")
-            else:
-                size.remove_css_class("stale")
-
-    def show_counting(self) -> None:
-        self.show_row_sizes()
-        if self.points:
-            self.count_spinner.set_visible(True)
-            self.counting_note.set_visible(True)
-            # One card at a time: the shared space is said once the count ends.
-            self.shared_label.set_visible(False)
-            self.total_label.set_label(
-                # TRANSLATORS: "5 restore points · counting the space…"
-                _("%s · counting the space…") % self.count_text()
-            )
-
-    def sized(self, result: commands.Result) -> None:
+    def count_ended(self, result: commands.Result) -> None:
         self.counting = False
         if result.ok:
-            count = json.loads(result.out)
+            space = space_count(json.loads(result.out), self.points)
             # A restore point taken or removed during the count: the list is
             # read again, and with it the count just kept.
-            if [point["name"] for point in count["points"]] != [
-                point["name"] for point in self.points
-            ]:
+            if space.together is None:
                 self.reload()
                 return
-            self.show_sizes(count)
-            return
-        if self.points:
-            self.show_row_sizes()
-            self.count_spinner.set_visible(False)
-            self.counting_note.set_visible(False)
-            self.total_label.set_label(self.count_text())
-            self.say(result.message)
+            self.space = space
+        self.show_space()
+        if not result.ok and self.points:
+            self.message.say(result.message)
 
-    def show_sizes(self, count: dict) -> None:
-        self.sizes = {point["name"]: point["frees"] for point in count["points"]}
-        # Shared space is counted for the whole set: a count of other restore
-        # points says nothing of it, only of each point alone, dimmed.
-        self.stale = [point["name"] for point in count["points"]] != [
-            point["name"] for point in self.points
-        ]
-        self.with_older = (
-            {}
-            if self.stale
-            else {
-                point["name"]: point["with_older"]
-                for point in count["points"]
-                if point.get("with_older") is not None
-            }
-        )
-        self.together = None if self.stale else count["together"]
-        self.show_row_sizes()
+    def show_space(self) -> None:
+        """What the last count found, wherever it shows."""
+        if self.cleanup:
+            self.cleanup.show_space(self.space, self.counting)
         if not self.points:
             return
+        self.timeline.show_space(self.space, self.counting)
         self.count_spinner.set_visible(self.counting)
         self.counting_note.set_visible(self.counting)
-        alone = sum(frees for frees in self.sizes.values() if frees)
-        self.shared_label.set_visible(
+        together = self.space.together
+        alone = sum(self.space.frees.values())
+        # One card at a time: the shared space is said once the count ends.
+        self.shared_note.set_visible(
             not self.counting
-            and self.together is not None
-            and self.together > alone * 1.1 + LITTLE
+            and together is not None
+            and together > alone * 1.1 + LITTLE
         )
-        if self.together is None:
-            self.total_label.set_label(self.count_text())
-            return
-        self.total_label.set_label(
+        if self.counting:
+            # TRANSLATORS: "5 restore points · counting the space…"
+            text = _("%s · counting the space…") % self.count_text()
+        elif together is None:
+            text = self.count_text()
+        else:
             # TRANSLATORS: "5 restore points · 11.3 GB", the space they take
             # together.
-            _("%(points)s · %(size)s")
-            % {"points": self.count_text(), "size": GLib.format_size(self.together)}
-        )
+            text = _("%(points)s · %(size)s") % {
+                "points": self.count_text(),
+                "size": GLib.format_size(together),
+            }
+        self.total_label.set_label(text)
 
     def count_text(self) -> str:
         count = len(self.points)
         return ngettext("%d restore point", "%d restore points", count) % count
 
     def build(self) -> None:
-        self.size_labels: dict[str, tuple[Gtk.Label, Adw.Spinner]] = {}
         column = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
             spacing=16,
@@ -806,23 +374,31 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             free_button.connect("clicked", lambda *_: self.free_space_dialog())
             heading.append(free_button)
             column.append(heading)
-            self.counting_note = note(
+            self.counting_note = Note(
                 _(
                     "Counting how much space each restore point frees. This can "
                     "take a few minutes."
                 )
             )
             column.append(self.counting_note)
-            self.shared_label = note(
+            self.shared_note = Note(
                 _(
                     "Restore points share files with each other, so the sizes "
                     "below do not add up to the total."
                 )
             )
-            column.append(self.shared_label)
-            self.message = note("")
+            column.append(self.shared_note)
+            self.message = Note()
             column.append(self.message)
-            column.append(self.timeline())
+            here = self.system is None
+            self.timeline = Timeline(
+                self.points,
+                self.zone,
+                self.restore_dialog,
+                self.browse if here else None,
+                self.confirm_removal if here else None,
+            )
+            column.append(self.timeline)
         self.body.set_child(
             Gtk.ScrolledWindow(
                 hscrollbar_policy=Gtk.PolicyType.NEVER,
@@ -887,323 +463,19 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         return box
 
     def schedule_text(self) -> str:
-        """What makes restore points by itself, in one sentence; for another
-        system, which one it is."""
+        """What makes restore points by itself; for another system, which one
+        it is."""
         if self.system is not None:
             return disk_text(self.system)
         if not self.settings:
             return self.settings_error
-        enabled = self.settings["enabled"]
-        names = {
-            "boot": _("at startup"),
-            "hourly": _("every hour"),
-            "daily": _("every day"),
-            "weekly": _("every week"),
-            "monthly": _("every month"),
-        }
-        parts = [names[level] for level in LEVELS if enabled[level]]
-        if self.pamac and self.pamac["enabled"]:
-            parts.append(_("before every update"))
-        if not parts:
-            return _("No restore points are made by themselves")
-        # TRANSLATORS: %s lists when, e.g. "every day, before every update".
-        return _("Automatic: %s") % ", ".join(parts)
+        return schedule_text(self.settings["enabled"], self.pamac)
 
     def explain_page(self) -> None:
-        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
-        top = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL, spacing=8, halign=Gtk.Align.CENTER
-        )
-        top.append(art("hero.svg", 88))
-        top.append(
-            label(
-                _(
-                    "A restore point is a photo of the system: the programs, the "
-                    "updates and the settings of one moment."
-                ),
-                "help-lead",
-                xalign=0.5,
-                justify=Gtk.Justification.CENTER,
-                max_width_chars=58,
-            )
-        )
-        body.append(top)
-
-        body.append(label(_("How to use them"), "group-title", margin_top=4))
-        steps = Gtk.Box(spacing=12, homogeneous=True)
-        for number, icon, title, text in (
-            (
-                1,
-                "update.svg",
-                _("Made by themselves"),
-                _(
-                    "Before every update and at the times you choose. Or with "
-                    "“Create now”."
-                ),
-            ),
-            (
-                2,
-                "problem.svg",
-                _("Something went wrong?"),
-                _(
-                    "For example after an update: choose a moment when the "
-                    "computer worked."
-                ),
-            ),
-            (
-                3,
-                "before.svg",
-                _("Restore and restart"),
-                _(
-                    "Click “Restore” and restart. The system as it is now becomes "
-                    "a restore point, so you can undo it."
-                ),
-            ),
-        ):
-            card = Gtk.Box(
-                orientation=Gtk.Orientation.VERTICAL, spacing=10, css_classes=["step"]
-            )
-            head = Gtk.Box()
-            head.append(art(icon, 40))
-            head.append(Gtk.Box(hexpand=True))
-            head.append(
-                Gtk.Label(
-                    label=str(number),
-                    css_classes=["step-number"],
-                    valign=Gtk.Align.START,
-                )
-            )
-            card.append(head)
-            card.append(label(title, "step-title"))
-            card.append(label(text, "step-text"))
-            steps.append(card)
-        body.append(steps)
-
-        body.append(label(_("Good to know"), "group-title", margin_top=4))
-        facts = Gtk.ListBox(
-            css_classes=["boxed-list"], selection_mode=Gtk.SelectionMode.NONE
-        )
-        for icon, title, text in (
-            (
-                "space.svg",
-                _("Takes little space"),
-                _(
-                    "It is ready in a second, because it keeps only what changes "
-                    "afterwards. If an update replaces 500 MB of programs, the "
-                    "restore point keeps those old 500 MB, not the whole system."
-                ),
-            ),
-            (
-                "boot.svg",
-                _("If the system does not start"),
-                _(
-                    "Restore points also appear in the menu shown when the "
-                    "computer turns on."
-                ),
-            ),
-            (
-                "files.svg",
-                _("Your files"),
-                _(
-                    "Documents, photos and downloads (/home) go back too when the "
-                    "restore point includes them and “Include my files (/home)” is "
-                    "on; the restore window lets you change that each time. If they "
-                    "go back, the files as they are now are kept in a restore point."
-                ),
-            ),
-        ):
-            row = Adw.ActionRow(title=title, subtitle=text, activatable=False)
-            image = art(icon, 36)
-            image.set_valign(Gtk.Align.CENTER)
-            row.add_prefix(image)
-            facts.append(row)
-        body.append(facts)
-
-        callout = Gtk.Box(spacing=14, css_classes=["callout"], margin_top=4)
-        callout.append(
-            Gtk.Image(
-                icon_name="dialog-warning-symbolic",
-                pixel_size=24,
-                valign=Gtk.Align.START,
-                accessible_role=Gtk.AccessibleRole.PRESENTATION,
-            )
-        )
-        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        texts.append(label(_("Not a copy on another disk"), "callout-title"))
-        texts.append(
-            label(
-                _(
-                    "Restore points are on the same disk as the system: if the "
-                    "disk breaks, they are lost with it. Keep copies of important "
-                    "files on another disk."
-                ),
-                "callout-text",
-            )
-        )
-        callout.append(texts)
-        body.append(callout)
-        self.push_page(_("How restore points work"), body, 760)
-
-    def timeline(self) -> Gtk.Widget:
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        ordered = self.points[::-1]  # newest first
-        heading = None
-        for index, point in enumerate(ordered):
-            moment = local(point["created"])
-            title = day_title(moment)
-            if title != heading:
-                heading = title
-                row = Gtk.Box(spacing=12)
-                # Not expanding: the heading takes the width, the rail keeps 24 px,
-                # and the window's spare height stays below the list.
-                line = Gtk.Box(width_request=24, hexpand=False, vexpand=False)
-                if index:
-                    line.append(
-                        Gtk.Box(
-                            css_classes=["rail-line"],
-                            vexpand=True,
-                            hexpand=True,
-                            halign=Gtk.Align.CENTER,
-                        )
-                    )
-                row.append(line)
-                row.append(
-                    label(
-                        title,
-                        "day",
-                        margin_top=8,
-                        margin_bottom=4,
-                        hexpand=True,
-                    )
-                )
-                box.append(row)
-            box.append(
-                self.point_row(point, moment, index == 0, index == len(ordered) - 1)
-            )
-        return box
-
-    def point_row(
-        self, point: dict, moment: GLib.DateTime, first: bool, last: bool
-    ) -> Gtk.Widget:
-        kind_id, kind_name = kind(point)
-        # Both segments expand, so the node stays level with the card's middle;
-        # the rail itself does not, or the rows would share the spare height.
-        rail = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL, width_request=24, vexpand=False
-        )
-        rail.append(
-            Gtk.Box(
-                css_classes=[] if first else ["rail-line"],
-                vexpand=True,
-                halign=Gtk.Align.CENTER,
-            )
-        )
-        rail.append(
-            Gtk.Box(css_classes=["rail-node", kind_id], halign=Gtk.Align.CENTER)
-        )
-        rail.append(
-            Gtk.Box(
-                css_classes=[] if last else ["rail-line"],
-                vexpand=True,
-                halign=Gtk.Align.CENTER,
-            )
-        )
-        card = Gtk.Box(
-            spacing=14,
-            css_classes=["point"],
-            hexpand=True,
-            margin_top=3,
-            margin_bottom=3,
-        )
-        card.append(art(f"{kind_id}.svg", 40))
-        texts = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=3,
-            hexpand=True,
-            valign=Gtk.Align.CENTER,
-        )
-        head = Gtk.Box(spacing=10)
-        head.append(label(moment.format("%H:%M"), "point-time", wrap=False))
-        head.append(
-            Gtk.Label(
-                label=kind_name,
-                css_classes=["point-kind", kind_id],
-                valign=Gtk.Align.CENTER,
-            )
-        )
-        texts.append(head)
-        text = detail(point, kind_id)
-        if text:
-            texts.append(label(text, "point-text"))
-        chips = []
-        if point["home"]:
-            chips.append((_("With /home"), "chip"))
-        if point["in_use"]:
-            chips.append((_("In use until restart"), "chip live"))
-        if chips:
-            chip_box = Gtk.Box(spacing=6, margin_top=4)
-            for chip, css in chips:
-                chip_box.append(Gtk.Label(label=chip, css_classes=css.split()))
-            texts.append(chip_box)
-        card.append(texts)
-        frees = self.sizes.get(point["name"])
-        size = label(
-            GLib.format_size(frees or 0), "size", wrap=False, valign=Gtk.Align.CENTER
-        )
-        size.set_tooltip_text(_("The space only this restore point takes"))
-        size.set_visible(frees is not None)
-        card.append(size)
-        waiting = Adw.Spinner(
-            width_request=16,
-            height_request=16,
-            valign=Gtk.Align.CENTER,
-            visible=False,
-            tooltip_text=_("Counting the space…"),
-        )
-        waiting.update_property(
-            [Gtk.AccessibleProperty.LABEL], [_("Counting the space…")]
-        )
-        card.append(waiting)
-        files = Gtk.Button(
-            icon_name="folder-open-symbolic",
-            css_classes=["flat", "circular"],
-            valign=Gtk.Align.CENTER,
-            tooltip_text=_("See files"),
-        )
-        files.update_property([Gtk.AccessibleProperty.LABEL], [_("See files")])
-        files.connect("clicked", lambda *_: self.browse(point))
-        if self.system is None:
-            card.append(files)
-        remove = Gtk.Button(
-            icon_name="user-trash-symbolic",
-            css_classes=["flat", "circular", "remove"],
-            valign=Gtk.Align.CENTER,
-            tooltip_text=_("Remove"),
-            sensitive=not point["in_use"],
-        )
-        remove.update_property([Gtk.AccessibleProperty.LABEL], [_("Remove")])
-        remove.connect("clicked", lambda *_: self.delete_dialog(point, moment))
-        if self.system is None:
-            card.append(remove)
-        self.size_labels[point["name"]] = (size, waiting)
-        restore = Gtk.Button(
-            label=_("Restore"), css_classes=["restore"], valign=Gtk.Align.CENTER
-        )
-        restore.connect("clicked", lambda *_: self.restore_dialog(point, moment))
-        card.append(restore)
-        row = Gtk.Box(spacing=12)
-        row.append(rail)
-        row.append(card)
-        return row
+        self.push_page(_("How restore points work"), explanation(), 760)
 
     def fail(self, message: str) -> None:
         interface.show_failure(self, message)
-
-    def say(self, text: str) -> None:
-        """Shows a note over the restore points until they are read again."""
-        self.message.get_last_child().set_label(text)
-        self.message.set_visible(True)
-        self.message.announce(text, Gtk.AccessibleAnnouncementPriority.MEDIUM)
 
     def changed(self, result: commands.Result) -> None:
         """Shows what a change made. Without the password nothing changed, and
@@ -1235,569 +507,68 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         dialog.present(self)
 
     def restore_dialog(self, point: dict, moment: GLib.DateTime) -> None:
-        dialog = Adw.Dialog(content_width=560)
-        view = Adw.ToolbarView()
-        view.add_top_bar(Adw.HeaderBar(show_title=False))
-        body = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=14,
-            margin_start=28,
-            margin_end=28,
-            margin_bottom=24,
-        )
-        picture = Gtk.Picture.new_for_filename(str(ART / "restore-dialog.svg"))
-        # At its intrinsic 260x118: shrinkable, it would ask the dialog's whole width.
-        picture.set_can_shrink(False)
-        picture.set_valign(Gtk.Align.START)
-        picture.set_accessible_role(Gtk.AccessibleRole.PRESENTATION)
-        names = Gtk.Box(homogeneous=True, valign=Gtk.Align.START, margin_top=120)
-        # The picture is not mirrored for right-to-left languages, so its names stay
-        # in the same order under it.
-        names.set_direction(Gtk.TextDirection.LTR)
-        # The first letter in capitals; str.capitalize would lower the others.
-        moment_text = when(moment)
-        moment_text = moment_text[:1].upper() + moment_text[1:]
-        # Translated dates can be longer than the picture's half: they wrap.
-        names.append(
-            label(
-                moment_text, "art-label", xalign=0.5, justify=Gtk.Justification.CENTER
-            )
-        )
-        names.append(
-            label(_("Now"), "art-label", xalign=0.5, justify=Gtk.Justification.CENTER)
-        )
-        overlay = Gtk.Overlay(child=picture)
-        overlay.add_overlay(names)
-        overlay.set_measure_overlay(names, True)
-        body.append(
-            Adw.Clamp(maximum_size=260, tightening_threshold=260, child=overlay)
-        )
-        body.append(
-            label(
-                # TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
-                _("Go back to %s?") % date_time(moment),
-                "dialog-title",
-                xalign=0.5,
-                justify=Gtk.Justification.CENTER,
-            )
-        )
-        facts = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL, spacing=8, halign=Gtk.Align.CENTER
-        )
-        for icon, text in (
-            ("object-select-symbolic", _("System and programs go back to that moment")),
-            ("document-save-symbolic", _("The system as it is now is kept")),
-            ("system-reboot-symbolic", _("It takes effect after a restart")),
-        ):
-            row = Gtk.Box(spacing=10, css_classes=["fact"])
-            row.append(Gtk.Image(icon_name=icon))
-            row.append(label(text))
-            facts.append(row)
-        body.append(facts)
-        # On when the /home option is on, here or in Timeshift; off when the
-        # settings could not be read, as the tool does then.
-        home = Gtk.Switch(
-            valign=Gtk.Align.CENTER, active=self.settings.get("restore_home", False)
-        )
-        if point["home"]:
-            choice = Gtk.Box(
-                orientation=Gtk.Orientation.VERTICAL,
-                spacing=4,
-                css_classes=["home-choice"],
-            )
-            top = Gtk.Box(spacing=10)
-            top.append(
-                label(
-                    _("Also bring back my files"),
-                    hexpand=True,
-                    valign=Gtk.Align.CENTER,
-                )
-            )
-            top.append(home)
-            home.update_property(
-                [Gtk.AccessibleProperty.LABEL], [_("Also bring back my files")]
-            )
-            choice.append(top)
-            kept = label(
-                _("The files as they are now are kept in a restore point"),
-                "point-text",
-            )
-            # True only while /home is going back.
-            home.bind_property(
-                "active", kept, "visible", GObject.BindingFlags.SYNC_CREATE
-            )
-            choice.append(kept)
-            body.append(choice)
-        buttons = Gtk.Box(spacing=12, homogeneous=True, margin_top=8)
-        cancel = Gtk.Button(label=_("Cancel"), css_classes=["pill"])
-        cancel.connect("clicked", lambda *_: dialog.close())
-        go = Gtk.Button(label=_("Apply"), css_classes=["pill", "suggested-action"])
-        buttons.append(cancel)
-        buttons.append(go)
-        body.append(buttons)
+        RestoreDialog(
+            point,
+            moment,
+            # On when the /home option is on, here or in Timeshift; off when the
+            # settings could not be read, as the tool does then.
+            self.settings.get("restore_home", False),
+            None if self.system is None else self.system["device"],
+            lambda result: self.restored(point, result),
+        ).present(self)
 
-        def start(*_args) -> None:
-            go.set_sensitive(False)
-            cancel.set_sensitive(False)
-            go.set_child(Adw.Spinner())
-
-            def restored(result: commands.Result) -> None:
-                if result.cancelled:
-                    go.set_label(_("Apply"))
-                    go.set_sensitive(True)
-                    cancel.set_sensitive(True)
-                    return
-                dialog.close()
-                # The restore hooks print what they left to do on stdout, in
-                # lines named for their package; stderr is the tool's own.
-                notes = "\n\n".join(
-                    [
-                        *(
-                            line
-                            for line in result.out.splitlines()
-                            if line.startswith("grub-btrfs-timeshift: ")
-                        ),
-                        *(
-                            line.removeprefix("big-btrfs-snapshot: ")
-                            for line in result.message.splitlines()
-                        ),
-                    ]
-                )
-                if not result.ok:
-                    self.fail(notes)
-                    # Reading the points again would ask for the password
-                    # again where it was refused, and always for another system.
-                    if self.system is None and result.ran:
-                        self.reload()
-                    return
-                if self.system is not None:
-                    # Nothing on this live system shows that it is pending.
-                    notes = "\n\n".join(
-                        [
-                            _(
-                                "Restart the computer and start it from its disk, "
-                                "without the live system."
-                            ),
-                            *([notes] if notes else []),
-                        ]
-                    )
-                if notes:
-                    left = Adw.AlertDialog(
-                        heading=_("Read this before you restart")
-                        if point["unfinished"]
-                        else _("Restart to use the restored system."),
-                        body=notes,
-                    )
-                    left.add_response("close", _("Close"))
-                    left.present(self)
-                if self.system is None:
-                    self.reload()
-
-            home_option = []
-            if point["home"]:
-                home_option = ["--home" if home.get_active() else "--no-home"]
-            device = [] if self.system is None else ["--device", self.system["device"]]
-            run(
-                ["restore", point["name"], *home_option, *device],
-                restored,
-                other_system=self.system is not None,
+    def restored(self, point: dict, result: commands.Result) -> None:
+        notes = restore_notes(result)
+        if not result.ok:
+            self.fail(notes)
+        elif self.system is not None:
+            # Nothing on this live system shows that it is pending.
+            restart = _(
+                "Restart the computer and start it from its disk, "
+                "without the live system."
             )
-
-        go.connect("clicked", start)
-        view.set_content(
-            Gtk.ScrolledWindow(
-                child=body,
-                propagate_natural_height=True,
-                hscrollbar_policy=Gtk.PolicyType.NEVER,
+            notes = f"{restart}\n\n{notes}" if notes else restart
+        if result.ok and notes:
+            interface.show_message(
+                self,
+                _("Read this before you restart")
+                if point["unfinished"]
+                else _("Restart to use the restored system."),
+                notes,
             )
-        )
-        dialog.set_child(view)
-        dialog.present(self)
+        # Reading the points again would ask for the password again where it
+        # was refused, and always for another system.
+        if self.system is None and result.ran:
+            self.reload()
 
-    def delete_dialog(self, point: dict, moment: GLib.DateTime) -> None:
-        dialog = Adw.AlertDialog(
-            # TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
-            heading=_("Remove the restore point of %s?") % date_time(moment)
-        )
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    def confirm_removal(self, point: dict, moment: GLib.DateTime) -> None:
         # Since a count of other restore points, removing this one may free more.
-        frees = None if self.stale else self.sizes.get(point["name"])
-        if frees is not None:
-            space = Gtk.Box(spacing=12, css_classes=["info"])
-            space.append(art("space.svg", 40))
-            space.append(
-                label(
-                    _("Frees %s") % GLib.format_size(frees)
-                    if frees >= LITTLE
-                    else _("Frees little"),
-                    "big-number",
-                    wrap=False,
-                    valign=Gtk.Align.CENTER,
-                )
-            )
-            box.append(space)
-            if frees < LITTLE:
-                box.append(
-                    label(
-                        _("Other restore points keep the same files."),
-                        "point-text",
-                        xalign=0.5,
-                    )
-                )
-        box.append(label(_("This cannot be undone."), "point-text", xalign=0.5))
-        dialog.set_extra_child(box)
-        dialog.add_response("cancel", _("Cancel"))
-        dialog.add_response("delete", _("Remove"))
-        dialog.set_response_appearance("delete", Adw.ResponseAppearance.DESTRUCTIVE)
-
-        def answered(_dialog: Adw.AlertDialog, response: str) -> None:
-            if response == "delete":
-                self.removal_dialog([point["name"]])
-
-        dialog.connect("response", answered)
-        dialog.present(self)
-
-    def removal_dialog(self, names: list[str]) -> None:
-        """Removes the restore points `names`, showing each step: the
-        removal, the boot menu, and the space btrfs frees after it."""
-        before = free_space()
-        count = len(names)
-        dialog = Adw.Dialog(
-            title=_("Removing restore points"), content_width=520, can_close=False
+        counted = self.space.together is not None
+        confirm_removal(
+            self,
+            moment,
+            self.space.frees[point["name"]] if counted else None,
+            lambda: self.remove([point["name"]]),
         )
-        column = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=14,
-            margin_top=6,
-            margin_bottom=24,
-            margin_start=28,
-            margin_end=28,
-        )
-        steps: dict[str, tuple[Gtk.Stack, Gtk.Label, Gtk.Label]] = {}
-        for key, text in (
-            (
-                "remove",
-                ngettext(
-                    "Removing %d restore point", "Removing %d restore points", count
-                )
-                % count,
-            ),
-            ("boot-menu", _("Updating the boot menu")),
-            ("freeing", _("Freeing the space on the disk")),
-        ):
-            state = Gtk.Stack(valign=Gtk.Align.START, margin_top=2)
-            state.add_named(Gtk.Box(width_request=20, height_request=20), "waiting")
-            state.add_named(Adw.Spinner(width_request=20, height_request=20), "busy")
-            state.add_named(
-                Gtk.Image(icon_name="object-select-symbolic", css_classes=["success"]),
-                "done",
-            )
-            state.add_named(
-                Gtk.Image(icon_name="dialog-error-symbolic", css_classes=["error"]),
-                "failed",
-            )
-            title = label(text, "step-title", "dim-label")
-            note = label("", "step-text", visible=False)
-            texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-            texts.append(title)
-            texts.append(note)
-            row = Gtk.Box(spacing=12)
-            row.append(state)
-            row.append(texts)
-            column.append(row)
-            steps[key] = (state, title, note)
-        outcome = label("", "freed-number", visible=False, margin_top=6)
-        problem = label("", "note-text", "error", visible=False)
-        hint = label(
-            _("You can close this: the disk goes on freeing the space."),
-            "step-text",
-            visible=False,
-            margin_top=6,
-        )
-        column.append(hint)
-        column.append(outcome)
-        column.append(problem)
-        close = Gtk.Button(
-            label=_("Close"),
-            css_classes=["pill", "suggested-action"],
-            sensitive=False,
-            margin_bottom=20,
-            margin_start=28,
-            margin_end=28,
-        )
-        close.connect("clicked", lambda *_: dialog.close())
-        current = {"key": "", "removed": 0, "ticking": False, "closed": False}
-        dialog.connect("closed", lambda *_: current.update(closed=True))
 
-        def begin(key: str) -> None:
-            if current["key"]:
-                end(current["key"])
-            current["key"] = key
-            state, title, _note = steps[key]
-            state.set_visible_child_name("busy")
-            title.remove_css_class("dim-label")
-
-        def end(key: str) -> None:
-            # A restore point that stays (in use) is said once the run ends.
-            stayed = key == "remove" and current["removed"] < count
-            steps[key][0].set_visible_child_name("failed" if stayed else "done")
-
-        def show_freed() -> bool:
-            if current["key"] != "freeing" or current["closed"]:
-                current["ticking"] = False
-                return GLib.SOURCE_REMOVE
-            # The space shows as free at each btrfs commit, so it grows in steps.
-            freed = free_space() - before
-            note = steps["freeing"][2]
-            # TRANSLATORS: "12.3 GB freed so far", while btrfs frees it.
-            note.set_label(_("%s freed so far") % GLib.format_size(max(0, freed)))
-            note.set_visible(freed > 0)
-            return GLib.SOURCE_CONTINUE
-
-        def step(line: dict) -> None:
-            if "removed" in line:
-                current["removed"] += 1
-                note = steps["remove"][2]
-                note.set_label(
-                    # TRANSLATORS: "3 of 8" restore points removed.
-                    _("%(done)d of %(all)d")
-                    % {"done": current["removed"], "all": count}
-                )
-                note.set_visible(count > 1)
-            elif line.get("step") in steps:
-                begin(line["step"])
-                if line["step"] == "freeing" and not current["ticking"]:
-                    current["ticking"] = True
-                    show_freed()
-                    GLib.timeout_add_seconds(1, show_freed)
-                    # The restore points are gone and the menu is right; on a
-                    # large disk btrfs may take minutes more to free the space.
-                    hint.set_visible(True)
-                    dialog.set_can_close(True)
-                    close.set_sensitive(True)
-                    self.reload()
-
-        def finished(result: commands.Result) -> None:
-            if result.cancelled:
-                dialog.set_can_close(True)
-                dialog.close()
-                return
-            # The list was read again when the freeing began.
-            reloaded = current["key"] == "freeing"
-            if current["key"]:
-                end(current["key"])
-            current["key"] = ""
-            freed = free_space() - before
-            hint.set_visible(False)
-            steps["freeing"][2].set_visible(False)
-            # A step that did not work warns without failing the removal.
-            problem.set_label(result.message)
-            problem.set_visible(bool(result.message))
-            if result.ok:
-                dialog.set_title(_("Restore points removed"))
-                # TRANSLATORS: "98.4 GB freed", once the removal ended.
-                outcome.set_label(_("%s freed") % GLib.format_size(max(0, freed)))
-                outcome.set_visible(freed > 0)
-            else:
-                dialog.set_title(_("It did not work"))
-            dialog.set_can_close(True)
-            close.set_sensitive(True)
-            close.grab_focus()
-            if result.ran and not reloaded:
-                self.reload()
-
-        begin("remove")
-        view = Adw.ToolbarView(content=column)
-        view.add_top_bar(Adw.HeaderBar(show_end_title_buttons=False))
-        view.add_bottom_bar(close)
-        dialog.set_child(view)
-        dialog.present(self)
-        run_steps(["delete", *names], step, finished)
+    def remove(self, names: list[str]) -> None:
+        RemovalDialog(names, self.reload).start(self)
 
     def free_space_dialog(self) -> None:
-        # Oldest first, the order the count grouped them in.
-        order = self.points
-        choices = cleanup_choices(order, self.with_older)
+        choices = cleanup_choices(self.points, self.space.with_older)
         if not choices:
-            most = newest_whole(order)
-            if len(order) < 2:
-                body = _("Only the newest restore point is left, and it always stays.")
-            elif most < 1:
-                body = _(
-                    "The oldest restore point stays: the newer ones may not start."
-                )
-            else:
-                body = _("The older restore points are in use until the next restart.")
-            dialog = Adw.AlertDialog(heading=_("Nothing to free up now"), body=body)
-            dialog.add_response("close", _("Close"))
-            dialog.present(self)
+            interface.show_message(
+                self, _("Nothing to free up now"), nothing_to_free(self.points)
+            )
             return
-        dialog = Adw.Dialog(title=_("Free up space"), content_width=680)
-        column = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=18,
-            margin_top=6,
-            margin_bottom=24,
-            margin_start=28,
-            margin_end=28,
-        )
-        intro = Gtk.Box(spacing=18)
-        intro.append(art("space.svg", 64))
-        texts = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL, spacing=4, valign=Gtk.Align.CENTER
-        )
-        texts.append(label(_("How many restore points should stay?"), "dialog-title"))
-        reassurance = label("", "note-text")
-        texts.append(reassurance)
-        intro.append(texts)
-        column.append(intro)
-        counting = note(
-            _(
-                "Counting how much space each restore point frees. This can "
-                "take a few minutes."
-            )
-        )
-        column.append(counting)
-        uncounted = note(
-            _(
-                "The space of the restore points was not counted; open this "
-                "window again to count it."
-            )
-        )
-        column.append(uncounted)
+        self.cleanup = CleanupDialog(self.points, choices, self.zone, self.remove)
+        self.cleanup.choose(self.space)
+        self.cleanup.show_space(self.space, self.counting)
+        self.cleanup.connect("closed", self.cleanup_closed)
+        self.cleanup.present(self)
 
-        rows = Gtk.ListBox(
-            css_classes=["boxed-list", "cleanup"], selection_mode=Gtk.SelectionMode.NONE
-        )
-        # The choice keeping the most restore points that still frees at least
-        # half of what the largest one does; before the count, the most.
-        freed = {k: self.with_older.get(order[k - 1]["name"], 0) for k in choices}
-        chosen = next(k for k in choices if freed[k] >= freed[choices[-1]] / 2)
-        selected = {"removed": chosen}
-        # By the newest restore point each choice removes.
-        amounts: dict[str, tuple[Gtk.Box, Gtk.Label]] = {}
-        group = None
-        # The choice that frees most first, where the eye starts.
-        for removed in reversed(choices):
-            kept = len(order) - removed
-            first = date(local(order[0]["created"]))
-            last = date(local(order[removed - 1]["created"]))
-            if kept == 1:
-                title = _("Keep only the newest restore point")
-            else:
-                title = (
-                    ngettext(
-                        "Keep the %d newest restore point",
-                        "Keep the %d newest restore points",
-                        kept,
-                    )
-                    % kept
-                )
-            if removed == 1:
-                # TRANSLATORS: %s is a date, e.g. "November 25".
-                subtitle = _("Removes the restore point of %s") % first
-            elif first == last:
-                subtitle = ngettext(
-                    # TRANSLATORS: "Removes 2 restore points of November 25"
-                    "Removes %(count)d restore point of %(date)s",
-                    "Removes %(count)d restore points of %(date)s",
-                    removed,
-                ) % {"count": removed, "date": first}
-            else:
-                subtitle = ngettext(
-                    # TRANSLATORS: "Removes 8 restore points, from November 1 to November 6"
-                    "Removes %(count)d restore point, from %(first)s to %(last)s",
-                    "Removes %(count)d restore points, from %(first)s to %(last)s",
-                    removed,
-                ) % {"count": removed, "first": first, "last": last}
-            check = Gtk.CheckButton(
-                group=group, active=removed == chosen, valign=Gtk.Align.CENTER
-            )
-            group = group or check
-            row = Adw.ActionRow(
-                title=title, subtitle=subtitle, activatable_widget=check
-            )
-            row.add_prefix(check)
-            amount = Gtk.Box(
-                orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER
-            )
-            size = label("", "freed-number", wrap=False, xalign=1)
-            amount.append(size)
-            # TRANSLATORS: under a size in the cleanup choices, "24 GB / freed".
-            amount.append(label(_("freed"), "freed-word", wrap=False, xalign=1))
-            row.add_suffix(amount)
-            amounts[order[removed - 1]["name"]] = (amount, size)
-            rows.append(row)
-
-            def picked(button: Gtk.CheckButton, count: int = removed) -> None:
-                if button.get_active():
-                    selected["removed"] = count
-                    show()
-
-            check.connect("toggled", picked)
-        column.append(rows)
-
-        cancel = Gtk.Button(label=_("Cancel"), css_classes=["pill"])
-        cancel.connect("clicked", lambda *_: dialog.close())
-        remove = Gtk.Button(css_classes=["pill", "destructive-action"])
-        buttons = Gtk.Box(
-            spacing=12,
-            homogeneous=True,
-            margin_bottom=20,
-            margin_start=28,
-            margin_end=28,
-        )
-        buttons.append(cancel)
-        buttons.append(remove)
-
-        def show() -> None:
-            removed = selected["removed"]
-            if any(point["home"] for point in order[:removed]):
-                reassurance.set_label(
-                    _(
-                        "Older copies of the system and of personal folders are "
-                        "removed. The files you use now are not touched."
-                    )
-                )
-            else:
-                reassurance.set_label(
-                    _(
-                        "Only older copies of the system are removed. Your own files "
-                        "are not touched."
-                    )
-                )
-            remove.set_label(
-                ngettext("Remove %d restore point", "Remove %d restore points", removed)
-                % removed
-            )
-
-        def show_sizes() -> None:
-            for name, (amount, size) in amounts.items():
-                frees = self.with_older.get(name)
-                size.set_label(GLib.format_size(frees or 0))
-                amount.set_visible(frees is not None)
-            counting.set_visible(self.counting and not self.with_older)
-            uncounted.set_visible(not self.counting and not self.with_older)
-
-        def closed(*_args) -> None:
-            self.show_cleanup_sizes = None
-
-        self.show_cleanup_sizes = show_sizes
-        dialog.connect("closed", closed)
-
-        def confirmed(*_args) -> None:
-            dialog.close()
-            names = [point["name"] for point in order[: selected["removed"]]]
-            self.removal_dialog(names)
-
-        remove.connect("clicked", confirmed)
-        show()
-        show_sizes()
-        view = Adw.ToolbarView(content=column)
-        view.add_top_bar(Adw.HeaderBar())
-        view.add_bottom_bar(buttons)
-        dialog.set_child(view)
-        dialog.present(self)
+    def cleanup_closed(self, _dialog: Adw.Dialog) -> None:
+        self.cleanup = None
 
     def browse(self, point: dict) -> None:
         def opened(result: commands.Result) -> None:
@@ -1811,7 +582,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 self, None, None
             )
             if not point["home"]:
-                self.say(_("This restore point does not include /home."))
+                self.message.say(_("This restore point does not include /home."))
 
         run(["browse", point["name"]], opened)
 
@@ -1819,163 +590,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         if not self.settings:
             self.fail(self.settings_error)
             return
-        enabled = dict(self.settings["enabled"])
-        keep = dict(self.settings["keep"])
-        home = self.settings["home"]
-        pamac = self.pamac
-        column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        intro = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL, spacing=6, css_classes=["reach-card"]
+        page = self.push_page(
+            _("Configure"), SettingsPage(self.settings, self.pamac, self.changes), 920
         )
-        reach = label("", "reach-title")
-        intro.append(reach)
-        intro.append(
-            label(
-                _(
-                    "Each restore point is a moment the system can go back to. More "
-                    "points reach further back and take more space; the oldest ones "
-                    "are removed by themselves."
-                ),
-                "reach-text",
-            )
-        )
-        column.append(intro)
-
-        def show_reach() -> None:
-            reach.set_label(reach_text(enabled, keep))
-
-        cards = Gtk.FlowBox(
-            homogeneous=True,
-            max_children_per_line=2,
-            selection_mode=Gtk.SelectionMode.NONE,
-            column_spacing=12,
-            row_spacing=12,
-        )
-        if pamac:
-
-            def update_hint(count: int) -> str:
-                keeps = (
-                    ngettext(
-                        "Keeps the last %d update", "Keeps the last %d updates", count
-                    )
-                    % count
-                )
-                # Pamac keeps them without an age limit when it says 0 days.
-                if not pamac["days"]:
-                    return keeps
-                age = (
-                    ngettext("for up to %d day", "for up to %d days", pamac["days"])
-                    % pamac["days"]
-                )
-                # TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
-                return _("%(keeps)s, %(age)s") % {"keeps": keeps, "age": age}
-
-            cards.append(
-                self.kind_card(
-                    "update",
-                    _("Before updating"),
-                    _(
-                        "The program manager saves the system right before it "
-                        "installs or updates programs."
-                    ),
-                    "update.svg",
-                    pamac["enabled"],
-                    pamac["keep"],
-                    50,
-                    update_hint,
-                    lambda _on, _count: None,
-                )
-            )
-        for level, title, text, icon in (
-            (
-                "boot",
-                _("At startup"),
-                _("One each time the computer starts."),
-                "boot.svg",
-            ),
-            (
-                "hourly",
-                _("Every hour"),
-                _("For those who change the system all day. Takes more space."),
-                "scheduled.svg",
-            ),
-            (
-                "daily",
-                _("Every day"),
-                _("One a day. This is what we recommend."),
-                "scheduled.svg",
-            ),
-            (
-                "weekly",
-                _("Every week"),
-                _("Keeps the system as it was weeks ago."),
-                "scheduled.svg",
-            ),
-            (
-                "monthly",
-                _("Every month"),
-                _("Keeps the system as it was months ago."),
-                "scheduled.svg",
-            ),
-        ):
-
-            def toggled(on: bool, count: int, lv: str = level) -> None:
-                enabled[lv] = on
-                keep[lv] = count
-                show_reach()
-
-            cards.append(
-                self.kind_card(
-                    level,
-                    title,
-                    text,
-                    icon,
-                    enabled[level],
-                    keep[level],
-                    # A larger count kept in Timeshift's settings stays reachable.
-                    max(99, keep[level]),
-                    lambda count, lv=level: keep_text(lv, count),
-                    toggled,
-                )
-            )
-
-        column.append(label(_("Your files"), "section", margin_top=8))
-        files = Gtk.Box(spacing=14, css_classes=["kind-card"])
-        files.append(art("files.svg", 40))
-        texts = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=2,
-            hexpand=True,
-            valign=Gtk.Align.CENTER,
-        )
-        title = label(_("Include my files (/home)"), "kind-title")
-        texts.append(title)
-        texts.append(
-            label(
-                _(
-                    "Restore points also keep documents, photos and downloads, and "
-                    "take much more space. Going back then brings them back too; you "
-                    "can turn that off when restoring."
-                ),
-                "kind-text",
-            )
-        )
-        files.append(texts)
-        switch = Gtk.Switch(active=home, valign=Gtk.Align.CENTER)
-        switch.update_property([Gtk.AccessibleProperty.LABEL], [title.get_label()])
-        switch.connect(
-            "notify::active",
-            lambda sw, _p: self.changes.__setitem__(
-                "home", "yes" if sw.get_active() else "no"
-            ),
-        )
-        files.append(switch)
-        column.append(files)
-
-        column.append(label(_("Automatic restore points"), "section", margin_top=8))
-        column.append(cards)
-        show_reach()
-        page = self.push_page(_("Configure"), column, 920)
         page.connect("hidden", lambda *_: self.save_settings(None))
 
     def push_page(
@@ -1996,94 +613,11 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.nav.push(page)
         return page
 
-    def kind_card(
-        self,
-        kind_id: str,
-        title: str,
-        text: str,
-        icon: str,
-        on: bool,
-        count: int,
-        most: int,
-        hint: Callable[[int], str],
-        changed: Callable[[bool, int], None],
-    ) -> Gtk.Widget:
-        """One kind of automatic restore point: on or off, and how many to keep."""
-        card = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL, spacing=10, css_classes=["kind-card"]
-        )
-        head = Gtk.Box(spacing=12)
-        head.append(art(icon, 40))
-        titles = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=2,
-            hexpand=True,
-            valign=Gtk.Align.CENTER,
-        )
-        heading = label(title, "kind-title", max_width_chars=24)
-        titles.append(heading)
-        titles.append(label(text, "kind-text", max_width_chars=24))
-        head.append(titles)
-        switch = Gtk.Switch(active=on, valign=Gtk.Align.START)
-        switch.update_property([Gtk.AccessibleProperty.LABEL], [title])
-        head.append(switch)
-        card.append(head)
-
-        # The row takes the height the tallest card in the row leaves, its
-        # contents centered in it.
-        foot = Gtk.Box(spacing=8, css_classes=["kind-foot"], sensitive=on, vexpand=True)
-        meaning = label(hint(count), "kind-hint", hexpand=True, max_width_chars=20)
-        meaning.set_valign(Gtk.Align.CENTER)
-        foot.append(meaning)
-        number = Gtk.Label(
-            label=str(count), width_chars=2, css_classes=["numeric", "heading"]
-        )
-        fewer = Gtk.Button(
-            icon_name="list-remove-symbolic",
-            css_classes=["circular", "flat"],
-            valign=Gtk.Align.CENTER,
-            tooltip_text=_("Keep fewer"),
-        )
-        more = Gtk.Button(
-            icon_name="list-add-symbolic",
-            css_classes=["circular", "flat"],
-            valign=Gtk.Align.CENTER,
-            tooltip_text=_("Keep more"),
-        )
-
-        def save() -> None:
-            current = int(number.get_label())
-            self.changes[kind_id] = "yes" if switch.get_active() else "no"
-            self.changes[f"{kind_id}-keep"] = str(current)
-            changed(switch.get_active(), current)
-
-        def step(delta: int) -> None:
-            current = min(most, max(1, int(number.get_label()) + delta))
-            number.set_label(str(current))
-            meaning.set_label(hint(current))
-            fewer.set_sensitive(current > 1)
-            more.set_sensitive(current < most)
-            save()
-
-        def toggled(*_args) -> None:
-            foot.set_sensitive(switch.get_active())
-            save()
-
-        fewer.set_sensitive(count > 1)
-        more.set_sensitive(count < most)
-        fewer.connect("clicked", lambda *_: step(-1))
-        more.connect("clicked", lambda *_: step(1))
-        switch.connect("notify::active", toggled)
-        for widget in (fewer, number, more):
-            foot.append(widget)
-        card.append(foot)
-        return card
-
     def save_settings(self, then: Callable[[], None] | None) -> None:
         if not self.changes:
             return
         words = [f"{key}={value}" for key, value in self.changes.items()]
-        self.changes = {}
+        self.changes.clear()
 
         def saved(result: commands.Result) -> None:
             if then is None:

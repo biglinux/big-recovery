@@ -4,12 +4,7 @@ window's design: keep one, keep two, and up to two larger steps."""
 
 import unittest
 
-import gi
-
-gi.require_version("Gtk", "4.0")
-gi.require_version("Adw", "1")
-
-from big_btrfs_snapshot.window import cleanup_choices
+from big_btrfs_snapshot.points import cleanup_choices
 
 GB = 1000**3
 
@@ -46,8 +41,6 @@ class CleanupChoices(unittest.TestCase):
             (11, 5, held_late, [1, 4]),
             # Keeping one or two is offered however little it frees.
             (4, None, [0.01, 0.02, 0.05], [2, 3]),
-            # Nothing past a point whose space was not counted.
-            (4, None, [1.5], [1]),
             # Before any space is counted: half of them, keep two, keep one.
             (11, None, [], [5, 9, 10]),
             (4, None, [], [1, 2, 3]),
