@@ -26,9 +26,9 @@ jobs:
     steps:
       - name: Install the tools and what the programs import
         run: |
-          pacman -Syu --noconfirm --needed actionlint appstream bubblewrap desktop-file-utils \
-            gettext git gtk4 gtk4-layer-shell jq libadwaita polkit python-gobject \
-            python-pytest ruff shellcheck shfmt systemd typos
+          pacman -Syu --noconfirm --needed actionlint adwaita-icon-theme appstream breeze-icons \
+            bubblewrap desktop-file-utils gettext git gtk4 gtk4-layer-shell jq libadwaita polkit \
+            python-gobject python-pytest ruff shellcheck shfmt systemd typos
           # A tester with root's rights would pass the permission tests by them.
           useradd --create-home builder
           # Mount points of the tests that a container lacks.

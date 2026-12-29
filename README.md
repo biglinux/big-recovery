@@ -9,11 +9,12 @@ The package has three programs:
 | Program | What it does | Where it opens |
 |---|---|---|
 | System Recovery | Finds what is wrong and fixes it: a full disk, no internet, an interrupted update, a video driver that did not start | The login screen |
-| Restore Points (Snapshots) | Saves the system every day and brings a saved one back. It needs the system on a btrfs disk | The applications menu or the Control Center |
-| Free Up Space | Removes what programs create again and shows what takes the disk | The applications menu |
+| Restore Points (Snapshots) | Saves the system every day and brings a saved one back. It needs the system on a btrfs disk | BigLinux's Control Center |
+| Free Up Space | Removes what programs create again and shows what takes the disk | BigLinux's Control Center |
 
 They are made for [BigLinux](https://www.biglinux.com.br/), with KDE Plasma, GNOME or
-BigDesktop, and speak 30 languages.
+BigDesktop, and speak 30 languages. Where there is no Control Center, the last two are in the
+applications menu.
 
 ## Install
 

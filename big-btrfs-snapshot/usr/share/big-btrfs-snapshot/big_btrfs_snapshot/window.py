@@ -421,7 +421,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         summary = Gtk.Box(spacing=8, css_classes=["hero-sub"])
         summary.append(
             Gtk.Image(
-                icon_name="emblem-synchronizing-symbolic"
+                icon_name="view-refresh-symbolic"
                 if self.system is None
                 else "drive-harddisk-symbolic",
                 accessible_role=Gtk.AccessibleRole.PRESENTATION,

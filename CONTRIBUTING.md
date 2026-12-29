@@ -53,8 +53,8 @@ install it in a virtual machine.
 ## Test
 
 ```sh
-sudo pacman -S --needed actionlint appstream bubblewrap desktop-file-utils gettext jq \
-    python-pytest ruff shellcheck shfmt typos
+sudo pacman -S --needed actionlint adwaita-icon-theme appstream breeze-icons bubblewrap \
+    desktop-file-utils gettext jq python-pytest ruff shellcheck shfmt typos
 scripts/check
 ```
 

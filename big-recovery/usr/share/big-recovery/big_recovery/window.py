@@ -192,7 +192,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 self.open_free_space,
             ),
             Entry(
-                "system-software-install-symbolic",
+                "view-grid-symbolic",
                 _("Programs"),
                 _("Install or remove programs."),
                 lambda: self.launch(
@@ -200,7 +200,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 ),
             ),
             Entry(
-                "video-display-symbolic",
+                "computer-symbolic",
                 _("Drivers"),
                 _("Video, Wi-Fi and printer."),
                 lambda: self.launch(
@@ -209,7 +209,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 ),
             ),
             Entry(
-                "computer-symbolic",
+                "help-about-symbolic",
                 _("Computer information"),
                 _("To show whoever is helping."),
                 lambda: self.launch(
@@ -380,7 +380,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 button, action = _("Restart now"), lambda: self.power("Reboot")
             result = page(
                 title,
-                chip("emblem-ok-symbolic", "green"),
+                chip("object-select-symbolic", "green"),
                 choice(title, success, button, action, primary=True),
             )
         else:

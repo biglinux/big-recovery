@@ -63,7 +63,7 @@ class CheckCard(Gtk.Box):
 
     def show_ok(self, fact: str) -> None:
         self.show_mark(
-            Gtk.Image(icon_name="emblem-ok-symbolic", css_classes=["check-ok"])
+            Gtk.Image(icon_name="object-select-symbolic", css_classes=["check-ok"])
         )
         self.result.set_label(fact)
 
@@ -169,9 +169,9 @@ class HomePage(Adw.NavigationPage):
         column.append(self.order)
         self.cards = {
             "disk": CheckCard("drive-harddisk-symbolic", _("Disk space")),
-            "update": CheckCard("software-update-available-symbolic", _("Update")),
+            "update": CheckCard("view-refresh-symbolic", _("Update")),
             "network": CheckCard("network-wired-symbolic", _("Internet")),
-            "video": CheckCard("video-display-symbolic", _("Video card")),
+            "video": CheckCard("computer-symbolic", _("Video card")),
         }
         checks_row, checks_pairs = pairs(list(self.cards.values()))
         checks_row.set_margin_top(12)

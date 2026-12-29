@@ -166,6 +166,6 @@ class Panel(Gtk.Box):
             "802-3-ethernet": ("network-wired-symbolic", _("Internet by cable")),
             "802-11-wireless": ("network-wireless-symbolic", _("Wi-Fi")),
             "": ("network-offline-symbolic", _("No internet")),
-        }.get(kind, ("network-transmit-receive-symbolic", _("Connected")))
+        }.get(kind, ("network-workgroup-symbolic", _("Connected")))
         self.network_icon.set_from_icon_name(icon)
         self.network_label.set_label(text)
