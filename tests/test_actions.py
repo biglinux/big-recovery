@@ -6,6 +6,9 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import gi
+
+gi.require_version("Gdk", "4.0")
 from big_recovery import actions
 from big_recovery.desktop import BIGDESKTOP
 

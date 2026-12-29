@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import threading
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from gi.repository import GLib
 
@@ -25,6 +25,7 @@ class Result:
     status: int
     out: str
     err: str
+    through_pkexec: bool = False
 
     @property
     def ok(self) -> bool:
@@ -32,16 +33,23 @@ class Result:
 
     @property
     def cancelled(self) -> bool:
-        return self.status == PKEXEC_DISMISSED
+        return self.through_pkexec and self.status == PKEXEC_DISMISSED
 
     @property
     def ran(self) -> bool:
-        return self.status not in (-1, PKEXEC_DISMISSED, PKEXEC_NOT_AUTHORIZED)
+        return self.status != -1 and not self.refused
+
+    @property
+    def refused(self) -> bool:
+        return self.through_pkexec and self.status in (
+            PKEXEC_DISMISSED,
+            PKEXEC_NOT_AUTHORIZED,
+        )
 
     @property
     def message(self) -> str:
         """What to tell the person when it did not work."""
-        if self.status in (PKEXEC_DISMISSED, PKEXEC_NOT_AUTHORIZED):
+        if self.refused:
             return gettext.dgettext(
                 "big-recovery",
                 "This needs the password of an administrator of this computer.",
@@ -55,7 +63,7 @@ def run(argv: list[str], done: Callable[[Result], None]) -> None:
     run_lines(
         argv,
         output.append,
-        lambda result: done(Result(result.status, "\n".join(output), result.err)),
+        lambda result: done(replace(result, out="\n".join(output))),
     )
 
 
@@ -67,6 +75,8 @@ def run_lines(
 ) -> None:
     """Runs argv, hands on_line each line it prints as it comes, then done its
     result; with merge_errors its error lines come among the others."""
+
+    through_pkexec = argv[0] == "pkexec"
 
     def work() -> None:
         with tempfile.TemporaryFile() as errors:
@@ -80,13 +90,13 @@ def run_lines(
                     errors="replace",
                 )
             except OSError as error:
-                GLib.idle_add(done, Result(-1, "", str(error)))
+                GLib.idle_add(done, Result(-1, "", str(error), through_pkexec))
                 return
             with process:
                 for line in process.stdout:
                     GLib.idle_add(on_line, line.rstrip("\n"))
             errors.seek(0)
             message = errors.read().decode(errors="replace").strip()
-        GLib.idle_add(done, Result(process.returncode, "", message))
+        GLib.idle_add(done, Result(process.returncode, "", message, through_pkexec))
 
     threading.Thread(target=work, daemon=True).start()
