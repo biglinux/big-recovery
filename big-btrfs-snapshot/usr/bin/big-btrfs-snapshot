@@ -1560,7 +1560,7 @@ scheduled | prune)
 	link_tags
 	# This runs every hour, and restore points change about once a day: here,
 	# in Timeshift or in Pamac.
-	[[ $(stat -c %y "$snapshots") == "$(stat -c %y "$GRUB_SNAPSHOT_MENU" 2>/dev/null)" ]] || refresh_boot_menu
+	[[ ! -d $snapshots || $(stat -c %y "$snapshots") == "$(stat -c %y "$GRUB_SNAPSHOT_MENU" 2>/dev/null)" ]] || refresh_boot_menu
 	exit "$status"
 	;;
 esac

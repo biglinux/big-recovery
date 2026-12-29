@@ -375,7 +375,8 @@ def extents_held_elsewhere(disk: Disk, extents: dict[int, list[int]]) -> set[int
 
 
 def count(mount: int, folders: list[str], points: list[list[int]]) -> dict[int, int]:
-    """Bytes that go with the last of each set of points."""
+    """Bytes that go with the last of each set of points. Each step starts from
+    the newest state: on a disk in use, an older one is soon written over."""
     alone, leaves = blocks_of_points(Disk(mount, folders), points)
     extents = extents_of_leaves(Disk(mount, folders), leaves)
     held = extents_held_elsewhere(Disk(mount, folders), extents)
@@ -410,7 +411,10 @@ def main() -> None:
         parts = [
             part for name in ("@", "@home") if os.path.isdir(part := f"{folder}/{name}")
         ]
-        points.append([number for part in parts if (number := subvolume_id(part))])
+        try:
+            points.append([number for part in parts if (number := subvolume_id(part))])
+        except FileNotFoundError:
+            sys.exit(REMOVED_MEANWHILE)
         folders += parts
     mount = os.open(snapshots, os.O_RDONLY | os.O_DIRECTORY)
     refuse_during_balance(mount)

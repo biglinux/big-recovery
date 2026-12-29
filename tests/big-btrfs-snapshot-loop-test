@@ -99,8 +99,9 @@ schedule() { run settings | jq -c "$1"; }
 printf '#!/bin/sh\n' >"$work/timeshift"
 chmod +x "$work/timeshift"
 check "Timeshift's schedule is the one shown" test "$(schedule '[.owner, .enabled.daily, .keep.daily, .home]')" = '["timeshift",true,2,true]'
-run scheduled >/dev/null
+said=$(run scheduled 2>&1)
 check "scheduled leaves the restore points to Timeshift" test -z "$(names)"
+check "and has nothing to say of a disk without any" test -z "$said"
 check "and leaves Timeshift's settings as they were" cmp -s "$work/timeshift.json" "$work/timeshift.json.before"
 mkdir "$work/cron"
 touch "$work/cron/timeshift-boot"
