@@ -5,53 +5,6 @@
 # must have its /usr/lib/modules/RELEASE/vmlinuz.
 set -u
 export LC_ALL=C
-lock=/var/lib/pacman/db.lck
-# Shared by big-recovery's root-helper and big-free-space's command.
-unlock_guard=/run/lock/big-recovery-pacman-unlock.lock
-
-# kept: the same function as big-free-space's command; each privileged
-# command stays one file, the one its polkit action names.
-# Stops when another program changes packages: pacman or pamac's libalpm keep
-# the lock open while they work, and auto-unlock-pacman holds it as a plain
-# file while it rebuilds the keyring. Otherwise a lock left behind by an
-# interrupted update goes: it stops every later pacman.
-release_stale_lock() {
-	local umask_before state job
-	# Held until this command exits, so a second run waits for the pacman
-	# this one starts instead of failing on its lock. Only root may open the
-	# guard: flock needs no write access, so a readable file lets any
-	# account hold it.
-	umask_before=$(umask)
-	umask 077
-	exec 8>>"$unlock_guard" || {
-		echo "cannot open $unlock_guard" >&2
-		exit 1
-	}
-	umask "$umask_before"
-	flock -w 60 8 || {
-		echo "another program is changing the system" >&2
-		exit 3
-	}
-	[[ -e $lock ]] || return 0
-	# A oneshot unit reads "activating" while it works, never "active", and
-	# "inactive" with a Job while its start still waits in the queue.
-	state=$(systemctl show --property=ActiveState --value auto-unlock-pacman.service 2>/dev/null)
-	job=$(systemctl show --property=Job --value auto-unlock-pacman.service 2>/dev/null)
-	case $job:$state in
-	: | :inactive | :failed) ;;
-	*)
-		echo "another program is changing the system" >&2
-		exit 3
-		;;
-	esac
-	# While the lock exists nobody else can take it (O_EXCL): only a holder
-	# found now matters.
-	if [[ -n $(find /proc/[0-9]*/fd -lname "$lock" -print -quit 2>/dev/null) ]]; then
-		echo "another program is changing the system" >&2
-		exit 3
-	fi
-	rm -f "$lock"
-}
 
 # Runs a command as a system service outside the login session, with shutdown
 # blocked, and shows its output; the work goes on to the end even when the
@@ -100,7 +53,8 @@ kernel_entry() {
 
 case ${1-} in
 finish-update)
-	release_stale_lock
+	# shellcheck source=big-recovery/usr/lib/big-recovery/release-stale-lock
+	. /usr/lib/big-recovery/release-stale-lock && release_stale_lock || exit 1
 	# The hooks an interrupted update never ran (initramfs, boot menu) run
 	# even when -Syu fails; the result is the first failure.
 	# shellcheck disable=SC2016 # expanded by the sh -c that runs it

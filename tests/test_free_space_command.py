@@ -9,7 +9,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-TREE = Path(__file__).resolve().parent.parent / "big-free-space/usr"
+ROOT = Path(__file__).resolve().parent.parent
+TREE = ROOT / "big-free-space/usr"
+LIB = ROOT / "big-recovery/usr/lib/big-recovery"
 COMMAND = TREE / "bin/big-free-space"
 POLICY = TREE / "share/polkit-1/actions/br.com.biglinux.free-space.policy.in"
 STUB = '#!/bin/sh\nprintf "%s\\n" "$(basename "$0") $*" >> "$CALLS"\n'
@@ -45,7 +47,8 @@ class TestFreeSpaceCommand(unittest.TestCase):
         command = before + command
         uid = ["--setenv", "PKEXEC_UID", pkexec_uid] if pkexec_uid else []
         result = subprocess.run(
-            ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+            ["bwrap", "--ro-bind", "/", "/", "--overlay-src", "/usr/lib", "--tmp-overlay", "/usr/lib",
+             "--ro-bind", LIB, "/usr/lib/big-recovery", "--dev", "/dev", "--proc", "/proc",
              "--tmpfs", "/tmp", "--bind", self.run_lock, "/run/lock", "--bind", self.pacman, "/var/lib/pacman",
              "--bind", self.dir, self.dir,
              "--unsetenv", "PKEXEC_UID", *uid,

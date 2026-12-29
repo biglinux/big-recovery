@@ -10,8 +10,10 @@ ruff format --check .
 typos
 mapfile -t shell < <(git grep -lE '^#!/bin/(ba)?sh')
 shellcheck -S warning "${shell[@]}"
-shellcheck -S warning -s bash pkgbuild/big-recovery.install
-shfmt -d "${shell[@]}"
+# These two are sourced and have no first line that names the shell.
+sourced=(big-recovery/usr/lib/big-recovery/release-stale-lock pkgbuild/big-recovery.install)
+shellcheck -S warning -s bash "${sourced[@]}"
+shfmt -d "${shell[@]}" "${sourced[@]}"
 actionlint
 
 # A skipped test is a missing tool, not a pass.

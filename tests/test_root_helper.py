@@ -8,10 +8,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-HELPER = (
-    Path(__file__).resolve().parent.parent
-    / "big-recovery/usr/lib/big-recovery/root-helper"
-)
+LIB = Path(__file__).resolve().parent.parent / "big-recovery/usr/lib/big-recovery"
+HELPER = LIB / "root-helper"
 UUID = "13def7cf-03d2-4c33-b2c6-56d292b22a54"
 GRUB_CFG = f"""\
 menuentry 'BigLinux' $menuentry_id_option 'gnulinux-simple-{UUID}' {{
@@ -72,7 +70,8 @@ class TestRootHelper(unittest.TestCase):
             command = f"exec 3< /var/lib/pacman/db.lck; {command}"
         command = before + command
         result = subprocess.run(
-            ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+            ["bwrap", "--ro-bind", "/", "/", "--overlay-src", "/usr/lib", "--tmp-overlay", "/usr/lib",
+             "--ro-bind", LIB, "/usr/lib/big-recovery", "--dev", "/dev", "--proc", "/proc",
              "--tmpfs", "/tmp", "--tmpfs", "/run/lock", "--bind", self.boot, "/boot",
              "--bind", self.modules, "/usr/lib/modules",
              "--bind", self.pacman, "/var/lib/pacman",
