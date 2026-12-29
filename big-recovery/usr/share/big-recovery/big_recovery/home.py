@@ -141,7 +141,7 @@ def tool_button(tool: Entry) -> Gtk.Button:
 class HomePage(Adw.NavigationPage):
     """Everything on it can be used at once: the cards of the checks fill in as
     each one finishes. `fixes` has what fixes each kind of problem, `ways` four
-    entries and `tools` up to eight; `connected` hears the connection's type."""
+    entries and `tools` eight; `connected` hears the connection's type."""
 
     def __init__(
         self,
@@ -191,8 +191,6 @@ class HomePage(Adw.NavigationPage):
             tools_box.append(row)
         for index, tool in enumerate(tools):
             tool_rows[index // 4].append(tool_button(tool))
-        # The free place keeps the second row's columns as wide as the first's.
-        tool_rows[1].append(Gtk.Box())
         column.append(tools_box)
         scroller = Gtk.ScrolledWindow(
             hscrollbar_policy=Gtk.PolicyType.NEVER,

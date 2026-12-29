@@ -11,6 +11,7 @@ from gi.repository import Gio, Gtk
 from gi.repository import Gtk4LayerShell as LayerShell
 
 from big_recovery import desktop, kwin
+from big_recovery.widgets import on_keys
 
 _ = gettext.gettext
 
@@ -21,18 +22,6 @@ class Exit(NamedTuple):
     icon: str
     text: str
     run: Callable[[], None]
-
-
-def on_keys(widget: Gtk.Widget, keys: str, run: Callable[..., bool]) -> None:
-    """Runs on these keys wherever the focus is in the widget's window."""
-    controller = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
-    controller.add_shortcut(
-        Gtk.Shortcut(
-            trigger=Gtk.ShortcutTrigger.parse_string(keys),
-            action=Gtk.CallbackAction.new(run),
-        )
-    )
-    widget.add_controller(controller)
 
 
 class Panel(Gtk.Box):
@@ -118,7 +107,7 @@ class Panel(Gtk.Box):
         strip.present()
         return strip
 
-    def enter(self, *_args: object) -> bool:
+    def enter(self) -> None:
         """Takes the keyboard until the person leaves the bar."""
         # KWin and big-compositor read a panel's keyboard mode when it maps, so
         # the panel maps again.
@@ -126,9 +115,8 @@ class Panel(Gtk.Box):
         self.strip.set_visible(False)
         self.strip.set_visible(True)
         self.child_focus(Gtk.DirectionType.TAB_FORWARD)
-        return True
 
-    def leave(self, *_args: object) -> bool:
+    def leave(self) -> None:
         """Gives the keyboard back to the main window and brings it up."""
         if self.strip is not None:
             # The token is asked for while the panel still holds the keyboard,
@@ -137,7 +125,6 @@ class Panel(Gtk.Box):
             self.main.set_startup_id(context.get_startup_notify_id(None, []))
             LayerShell.set_keyboard_mode(self.strip, LayerShell.KeyboardMode.ON_DEMAND)
             self.main.present()
-        return True
 
     def close(self) -> None:
         """The session ends with the application's last window."""

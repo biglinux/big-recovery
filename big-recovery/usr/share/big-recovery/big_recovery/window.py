@@ -16,7 +16,7 @@ from big_recovery import actions, checks, desktop, wifi_agent
 from big_recovery.help import help_page
 from big_recovery.home import Entry, HomePage
 from big_recovery.panel import Exit, Panel
-from big_recovery.widgets import chip, choice, label, page
+from big_recovery.widgets import chip, choice, label, on_keys, page
 from big_recovery_kit import commands, interface
 
 _ = gettext.gettext
@@ -75,6 +75,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
         )
         if self.panel.strip is None:
             root.append(self.panel)
+        else:
+            on_keys(self.panel.strip, "<Super><Alt>s", self.toggle_screen_reader)
+        on_keys(self, "<Super><Alt>s", self.toggle_screen_reader)
         narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 700sp"))
         for text in self.panel.exit_labels:
             narrow.add_setter(text, "visible", False)
@@ -231,6 +234,12 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     _("No terminal is installed."),
                 ),
             ),
+            Entry(
+                "preferences-desktop-accessibility-symbolic",
+                _("Screen reader"),
+                _("Turn it on or off, also with Super+Alt+S."),
+                self.toggle_screen_reader,
+            ),
         )
 
     def confirm(self, heading: str, action: str, run: Callable[[], None]) -> None:
@@ -267,38 +276,25 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.launch((("big-free-space-gtk",),), _("Free Up Space is not installed."))
 
     def toggle_screen_reader(self) -> None:
+        """Until the session ends: the next login keeps the person's choice."""
         if shutil.which("orca") is None:
             self.fail(_("The screen reader (Orca) is not installed."))
             return
-        settings = Gio.Settings.new("org.gnome.desktop.a11y.applications")
-        enabled = not settings.get_boolean("screen-reader-enabled")
-        settings.set_boolean("screen-reader-enabled", enabled)
-        if enabled:
-            desktop.launch((("orca", "--replace"),))
-            return
-        # Nothing watches the key outside GNOME Shell, so Orca is asked to quit.
-        Gio.bus_get_sync(Gio.BusType.SESSION).call(
-            "org.gnome.Orca1.Service",
-            "/org/gnome/Orca1/Service",
-            "org.gnome.Orca1.Service",
-            "Quit",
-            None,
-            None,
-            Gio.DBusCallFlags.NO_AUTO_START,
-            -1,
-            None,
-            self._screen_reader_quit_done,
-        )
 
-    def _screen_reader_quit_done(
-        self, bus: Gio.DBusConnection, result: Gio.AsyncResult
-    ) -> None:
-        try:
-            bus.call_finish(result)
-        except GLib.Error as error:
-            # Orca not running is the state asked for.
-            if not error.matches(Gio.DBusError.quark(), Gio.DBusError.SERVICE_UNKNOWN):
-                self.fail(_("The screen reader did not stop: %s") % error.message)
+        def switch(active: commands.Result) -> None:
+            verb = "stop" if active.ok else "start"
+            commands.run(["systemctl", "--user", verb, "orca.service"], switched)
+
+        def switched(result: commands.Result) -> None:
+            if not result.ok:
+                self.panel.leave()  # the shortcut also works in the bar
+                self.fail(
+                    _("The screen reader did not start or stop: %s") % result.message
+                )
+
+        commands.run(
+            ["systemctl", "--user", "--quiet", "is-active", "orca.service"], switch
+        )
 
     def power(self, method: str) -> None:
         bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)

@@ -175,3 +175,20 @@ def named_button(text: str, name: str, *classes: str) -> Gtk.Button:
     button = Gtk.Button(child=Gtk.Label(label=text), css_classes=list(classes))
     button.update_property([Gtk.AccessibleProperty.LABEL], [name])
     return button
+
+
+def on_keys(widget: Gtk.Widget, keys: str, run: Callable[[], None]) -> None:
+    """Runs on these keys wherever the focus is in the widget's window."""
+
+    def pressed(*_args: object) -> bool:
+        run()
+        return True
+
+    controller = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
+    controller.add_shortcut(
+        Gtk.Shortcut(
+            trigger=Gtk.ShortcutTrigger.parse_string(keys),
+            action=Gtk.CallbackAction.new(pressed),
+        )
+    )
+    widget.add_controller(controller)
