@@ -1,5 +1,5 @@
-"""Windows of programs opened from the recovery screen, brought to the front
-by KWin. Mutter and big-compositor offer other programs no way to do it."""
+"""Brings windows of programs opened from the recovery screen to the front with
+KWin. Mutter and big-compositor offer other programs no way to do it."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ from pathlib import Path
 
 from gi.repository import Gio, GLib
 
-KWIN = "org.kde.KWin"
-KWIN_SCRIPT = """
+NAME = "org.kde.KWin"
+SCRIPT = """
 for (const window of workspace.windowList()) {
     if (window.pid === %d) {
         workspace.activeWindow = window;
@@ -27,34 +27,34 @@ def _call(
     )
 
 
-def kwin_running() -> bool:
+def running() -> bool:
     return _call(
         "org.freedesktop.DBus",
         "/org/freedesktop/DBus",
         "org.freedesktop.DBus",
         "NameHasOwner",
-        GLib.Variant("(s)", (KWIN,)),
+        GLib.Variant("(s)", (NAME,)),
     ).unpack()[0]
 
 
-def raise_kwin(pid: int) -> None:
-    """Activate the window of process pid through a KWin script."""
+def raise_window(pid: int) -> None:
+    """Activates the first window of a process through a KWin script."""
     name = f"big-recovery-raise-{pid}"
     with tempfile.NamedTemporaryFile(
         "w", suffix=".js", delete=False, encoding="utf-8"
     ) as script:
-        script.write(KWIN_SCRIPT % pid)
+        script.write(SCRIPT % pid)
     try:
         number = _call(
-            KWIN,
+            NAME,
             "/Scripting",
             "org.kde.kwin.Scripting",
             "loadScript",
             GLib.Variant("(ss)", (script.name, name)),
         ).unpack()[0]
-        _call(KWIN, f"/Scripting/Script{number}", "org.kde.kwin.Script", "run", None)
+        _call(NAME, f"/Scripting/Script{number}", "org.kde.kwin.Script", "run", None)
         _call(
-            KWIN,
+            NAME,
             "/Scripting",
             "org.kde.kwin.Scripting",
             "unloadScript",

@@ -37,8 +37,8 @@ class TestCommands(unittest.TestCase):
         self.assertTrue(result.ok)
 
     def test_other_encoding_kept(self):
-        lines, result = self.run_shell(r"printf 'caf\351\nend\n'; printf '\377' >&2")
-        self.assertEqual(lines, ["caf\N{REPLACEMENT CHARACTER}", "end"])
+        lines, result = self.run_shell(r"printf 'tom\351\nend\n'; printf '\377' >&2")
+        self.assertEqual(lines, ["tom\N{REPLACEMENT CHARACTER}", "end"])
         self.assertEqual(result.err, "\N{REPLACEMENT CHARACTER}")
 
     def test_password_answers(self):
