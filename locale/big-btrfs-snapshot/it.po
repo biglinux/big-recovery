@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:13-0300\n"
+"POT-Creation-Date: 2026-12-29 19:27-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -521,14 +521,6 @@ msgid "Restore"
 msgstr "Ripristina"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "It did not work"
-msgstr "Non ha funzionato"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Close"
-msgstr "Chiudi"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Create a restore point now?"
 msgstr "Creare un punto di ripristino ora?"
 
@@ -582,6 +574,10 @@ msgstr "Riavvia il computer e avvialo dal suo disco, senza il sistema live."
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Read this before you restart"
 msgstr "Leggi prima di riavviare"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Close"
+msgstr "Chiudi"
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -650,6 +646,10 @@ msgstr "Punti di ripristino rimossi"
 #, python-format
 msgid "%s freed"
 msgstr "%s liberati"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "It did not work"
+msgstr "Non ha funzionato"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Only the newest restore point is left, and it always stays."
@@ -836,10 +836,6 @@ msgstr ""
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Automatic restore points"
 msgstr "Punti di ripristino automatici"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Back"
-msgstr "Indietro"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Keep fewer"

@@ -25,10 +25,6 @@ USER_CACHE = Path(GLib.get_user_cache_dir())
 TRASH = Path(GLib.get_user_data_dir()) / "Trash"
 PACKAGE_SUFFIX = re.compile(r"-(x86_64|any|i686|aarch64)\.pkg\.tar\.[a-z0-9]+$")
 JOURNAL_KEEP_SECONDS = 7 * 24 * 3600
-# kept: the same limits as big-recovery's disk check, which opens this
-# program when the disk is below them.
-LOW_SPACE_BYTES = 3 * 1024**3
-LOW_SPACE_FRACTION = 0.05
 
 
 @dataclass(frozen=True)
@@ -244,10 +240,6 @@ def files_size(home: list[Entry], cleanup: Cleanup) -> int:
         return 0
     files = sum(e.size for e in home if e.path != USER_CACHE) - cleanup.home_trash
     return max(0, files)
-
-
-def low_space(total: int, free: int) -> bool:
-    return free < LOW_SPACE_BYTES or free < total * LOW_SPACE_FRACTION
 
 
 def empty_dir(path: Path) -> None:

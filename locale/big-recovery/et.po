@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:13-0300\n"
+"POT-Creation-Date: 2026-12-29 19:27-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -39,10 +39,6 @@ msgstr "Loobu"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect"
 msgstr "Ühenda"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Back"
-msgstr "Tagasi"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
@@ -391,16 +387,13 @@ msgid "Back to start"
 msgstr "Tagasi algusesse"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
 msgid "It did not work"
 msgstr "See ei õnnestunud"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Show this screen to someone who can help, or try again."
 msgstr "Näita seda ekraani kellelegi, kes saab aidata, või proovi uuesti."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "This needs the password of an administrator of this computer."
-msgstr "Selleks on vaja selle arvuti administraatori parooli."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -527,10 +520,6 @@ msgid "Earlier versions of the system"
 msgstr "Süsteemi varasemad versioonid"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen returns to the recommended size at the next login."
-msgstr "Ekraan naaseb järgmisel sisselogimisel soovitatud suurusele."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The image is too big, too small or turned"
 msgstr "Pilt on liiga suur, liiga väike või pööratud"
 
@@ -547,6 +536,10 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return to recommended"
 msgstr "Taasta soovitatud"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen returns to the recommended size at the next login."
+msgstr "Ekraan naaseb järgmisel sisselogimisel soovitatud suurusele."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose a desktop layout"
@@ -655,6 +648,10 @@ msgid "Save to a file"
 msgstr "Salvesta faili"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "Aruanne salvestatud."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be sent."
 msgstr "Aruannet ei õnnestunud saata."
 
@@ -681,10 +678,6 @@ msgstr "Ainult näita"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send"
 msgstr "Saada"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Report saved."
-msgstr "Aruanne salvestatud."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be saved."
@@ -729,6 +722,18 @@ msgstr "Taastepunkte pole paigaldatud."
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points also appear in the menu shown when the computer starts."
 msgstr "Taastepunktid on näha ka menüüs, mis ilmub arvuti käivitumisel."
+
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/commands.py
+msgid "This needs the password of an administrator of this computer."
+msgstr "Selleks on vaja selle arvuti administraatori parooli."
+
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
+msgid "Back"
+msgstr "Tagasi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
+msgid "Close"
+msgstr "Sulge"
 
 #: big-recovery/usr/share/polkit-1/actions/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"

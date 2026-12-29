@@ -5,7 +5,6 @@ of the cleanup goes through big-free-space, run as root by pkexec."""
 import gettext
 import os
 import shutil
-import subprocess
 import threading
 from collections.abc import Callable
 from pathlib import Path
@@ -17,6 +16,8 @@ from gi.repository import Adw, Gio, GioUnix, GLib, GObject, Gtk, Pango
 
 from big_free_space import space
 from big_free_space.ring import UsageRing
+from big_recovery_kit import commands, interface
+from big_recovery_kit.low_space import low_space
 
 _ = gettext.gettext
 ngettext = gettext.ngettext
@@ -32,10 +33,6 @@ PARTS = ("packages", "cache", "journal")
 SYSTEM_PARTS = ("packages", "journal")
 # The largest items a folder page lists; the others are summed in one line.
 SHOWN_ITEMS = 100
-# pkexec's own exit statuses: the person closed the password dialog, or the
-# password was not an administrator's.
-PKEXEC_DISMISSED = 126
-PKEXEC_NOT_AUTHORIZED = 127
 
 
 def display_name(path: Path) -> str:
@@ -78,11 +75,7 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
             width_request=360,
             height_request=360,
         )
-        provider = Gtk.CssProvider()
-        provider.load_from_path(str(HERE / "style.css"))
-        Gtk.StyleContext.add_provider_for_display(
-            self.get_display(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
-        )
+        interface.load_style(HERE / "style.css")
         self.part_texts = {
             "packages": (
                 _("Program installation copies"),
@@ -101,8 +94,8 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
         self.usage = shutil.disk_usage(ROOT)
         self.cleanup: space.Cleanup | None = None
         self.home: list[space.Entry] | None = None
-        # Each measuring has its number; a result from an older one is dropped.
-        self.generation = 0
+        # Set to end the measuring under way, whose results are then dropped.
+        self.measuring = threading.Event()
         # The widgets of the open "What will be removed" page.
         self.page_sizes: dict[str, Gtk.Label] = {}
         self.page_button: Gtk.Button | None = None
@@ -215,8 +208,8 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
         """Reads the disk again: its total and free space at once, then the
         cleanup's sizes, then the rest of the home folder, each shown as it
         arrives."""
-        self.generation += 1
-        generation = self.generation
+        self.measuring.set()
+        ended = self.measuring = threading.Event()
         self.usage = shutil.disk_usage(ROOT)
         self.cleanup = None
         self.home = None
@@ -224,21 +217,21 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
 
         def work() -> None:
             cleanup = space.measure_cleanup(ROOT)
-            GLib.idle_add(self.measured, generation, cleanup, None)
+            GLib.idle_add(self.measured, ended, cleanup, None)
             home = space.folder_sizes(
-                space.HOME, threading.Event(), {space.USER_CACHE: cleanup.cache}
+                space.HOME, ended, {space.USER_CACHE: cleanup.cache}
             )
-            GLib.idle_add(self.measured, generation, cleanup, home)
+            GLib.idle_add(self.measured, ended, cleanup, home)
 
         threading.Thread(target=work, daemon=True).start()
 
     def measured(
         self,
-        generation: int,
+        ended: threading.Event,
         cleanup: space.Cleanup,
         home: list[space.Entry] | None,
     ) -> None:
-        if generation != self.generation:
+        if ended.is_set():
             return
         self.cleanup = cleanup
         self.home = home
@@ -308,7 +301,7 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
     def show_cleanup(self) -> None:
         usage, cleanup = self.usage, self.cleanup
         total = sum(self.part_size(p) for p in self.chosen_parts())
-        if space.low_space(usage.total, usage.free):
+        if low_space(usage.total, usage.free):
             self.sentence.set_label(
                 _("The disk is almost full. Photos, documents and conversations stay.")
             )
@@ -405,18 +398,18 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
             heading=_("Free up to %s?") % GLib.format_size(total),
             prefer_wide_layout=True,
         )
-        listed = Gtk.Grid(column_spacing=24, row_spacing=6, halign=Gtk.Align.CENTER)
-        for index, part in enumerate(parts):
-            listed.attach(
+        listed = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=6, halign=Gtk.Align.CENTER
+        )
+        for part in parts:
+            line = Gtk.Box(spacing=24)
+            line.append(
                 Gtk.Label(
                     label=self.part_texts[part][0], xalign=0, wrap=True, hexpand=True
-                ),
-                0,
-                index,
-                1,
-                1,
+                )
             )
-            listed.attach(size_label(self.part_size(part)), 1, index, 1, 1)
+            line.append(size_label(self.part_size(part)))
+            listed.append(line)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         box.append(listed)
         box.append(
@@ -507,44 +500,20 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
             usage = shutil.disk_usage(ROOT)
             GLib.idle_add(self.show_result, freed, usage.free, usage.total)
 
-        def root_done(status: int, err: str) -> None:
-            if status == PKEXEC_DISMISSED:
+        def system_done(result: commands.Result) -> None:
+            if result.cancelled:
                 progress.set_can_pop(True)
                 self.nav.pop()
                 return
-            if status == PKEXEC_NOT_AUTHORIZED:
-                self.clean_failed(
-                    _("This needs the password of an administrator of this computer.")
-                )
-                return
-            if status != 0:
-                self.clean_failed(err)
+            if not result.ok:
+                self.clean_failed(result.message)
                 return
             threading.Thread(target=user_part, daemon=True).start()
 
         if system:
-            self.run_root(system, root_done)
+            commands.run(["pkexec", CLI, *system], system_done)
         else:
             threading.Thread(target=user_part, daemon=True).start()
-
-    def run_root(self, parts: list[str], done: Callable[[int, str], None]) -> None:
-        """Runs big-free-space as root and hands done its exit status, -1 when
-        it did not run to its end, and its error output."""
-        try:
-            process = Gio.Subprocess.new(
-                ["pkexec", CLI, *parts],
-                Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_PIPE,
-            )
-        except GLib.Error as error:
-            done(-1, error.message)
-            return
-
-        def finished(proc: Gio.Subprocess, result: Gio.AsyncResult) -> None:
-            _ok, _out, err = proc.communicate_utf8_finish(result)
-            status = proc.get_exit_status() if proc.get_if_exited() else -1
-            done(status, (err or "").strip())
-
-        process.communicate_utf8_async(None, None, finished)
 
     def clean_failed(self, message: str) -> None:
         self.nav.replace([self.main])
@@ -746,18 +715,7 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, child=clamp)
 
     def page(self, title: str, content: Gtk.Widget, width: int) -> Adw.NavigationPage:
-        """A page over the main one, with a labeled way back."""
-        view = Adw.ToolbarView(content=self.scroller(content, width))
-        header = Adw.HeaderBar(show_back_button=False)
-        back = Gtk.Button(
-            child=Adw.ButtonContent(icon_name="go-previous-symbolic", label=_("Back")),
-            action_name="navigation.pop",
-        )
-        header.pack_start(back)
-        view.add_top_bar(header)
-        page = Adw.NavigationPage(title=title, child=view)
-        page.bind_property("can-pop", back, "visible", GObject.BindingFlags.SYNC_CREATE)
-        return page
+        return interface.page(title, self.scroller(content, width))
 
     def push_page(
         self, title: str, content: Gtk.Widget, width: int = 600
@@ -774,29 +732,12 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
                 self.fail(error.message)
 
     def fail(self, message: str) -> None:
-        dialog = Adw.AlertDialog(heading=_("It did not work"), body=message)
-        dialog.add_response("close", _("Close"))
-        dialog.present(self)
+        interface.show_failure(self, message)
 
     def about_dialog(self) -> None:
-        dialog = Adw.AboutDialog(
-            application_name=_("Free Up Space"),
-            application_icon="big-free-space",
-            developer_name="BigLinux",
-            website="https://www.biglinux.com.br",
-            issue_url="https://github.com/biglinux/big-recovery/issues",
-            license_type=Gtk.License.GPL_3_0,
-            comments=_("See what takes the disk and remove what programs create again"),
+        interface.show_about(
+            self,
+            _("Free Up Space"),
+            "big-free-space",
+            _("See what takes the disk and remove what programs create again"),
         )
-        # The package's version is the build date; running from a checkout
-        # there is no package and the dialog shows none.
-        result = subprocess.run(
-            ["pacman", "-Q", "big-recovery"],
-            capture_output=True,
-            check=False,
-            encoding="utf-8",
-            timeout=5,
-        )
-        if result.returncode == 0:
-            dialog.set_version(result.stdout.split()[-1])
-        dialog.present(self)

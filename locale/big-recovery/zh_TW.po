@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:13-0300\n"
+"POT-Creation-Date: 2026-12-29 19:27-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -40,10 +40,6 @@ msgstr "取消"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect"
 msgstr "連線"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Back"
-msgstr "返回"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
@@ -389,16 +385,13 @@ msgid "Back to start"
 msgstr "返回開始"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
 msgid "It did not work"
 msgstr "沒有成功"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Show this screen to someone who can help, or try again."
 msgstr "請把這個畫面給能幫忙的人看，或再試一次。"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "This needs the password of an administrator of this computer."
-msgstr "需要這台電腦系統管理員的密碼。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -518,10 +511,6 @@ msgid "Earlier versions of the system"
 msgstr "系統的較早版本"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen returns to the recommended size at the next login."
-msgstr "下次登入時，螢幕會恢復為建議大小。"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The image is too big, too small or turned"
 msgstr "畫面太大、太小或被旋轉"
 
@@ -536,6 +525,10 @@ msgstr "移除桌面已儲存的解析度、縮放比例、旋轉和放大設定
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return to recommended"
 msgstr "恢復為建議設定"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen returns to the recommended size at the next login."
+msgstr "下次登入時，螢幕會恢復為建議大小。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose a desktop layout"
@@ -642,6 +635,10 @@ msgid "Save to a file"
 msgstr "儲存為檔案"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "報告已儲存。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be sent."
 msgstr "無法傳送報告。"
 
@@ -668,10 +665,6 @@ msgstr "只顯示"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send"
 msgstr "傳送"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Report saved."
-msgstr "報告已儲存。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be saved."
@@ -712,6 +705,18 @@ msgstr "未安裝還原點程式。"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore points also appear in the menu shown when the computer starts."
 msgstr "還原點也會出現在電腦開機時顯示的選單中。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/commands.py
+msgid "This needs the password of an administrator of this computer."
+msgstr "需要這台電腦系統管理員的密碼。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
+msgid "Back"
+msgstr "返回"
+
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
+msgid "Close"
+msgstr "關閉"
 
 #: big-recovery/usr/share/polkit-1/actions/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:13-0300\n"
+"POT-Creation-Date: 2026-12-29 19:27-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -39,10 +39,6 @@ msgstr "Cancelar"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect"
 msgstr "Conectar"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Back"
-msgstr "Atrás"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Square code with the summary, for a phone camera"
@@ -393,6 +389,7 @@ msgid "Back to start"
 msgstr "Volver al principio"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
 msgid "It did not work"
 msgstr "No funcionó"
 
@@ -400,10 +397,6 @@ msgstr "No funcionó"
 msgid "Show this screen to someone who can help, or try again."
 msgstr ""
 "Muestre esta pantalla a alguien que pueda ayudar, o inténtelo de nuevo."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "This needs the password of an administrator of this computer."
-msgstr "Se necesita la contraseña de un administrador de este equipo."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -531,11 +524,6 @@ msgid "Earlier versions of the system"
 msgstr "Versiones anteriores del sistema"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen returns to the recommended size at the next login."
-msgstr ""
-"La pantalla vuelve al tamaño recomendado en el próximo inicio de sesión."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The image is too big, too small or turned"
 msgstr "La imagen está demasiado grande, demasiado pequeña o girada"
 
@@ -552,6 +540,11 @@ msgstr ""
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return to recommended"
 msgstr "Volver a lo recomendado"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen returns to the recommended size at the next login."
+msgstr ""
+"La pantalla vuelve al tamaño recomendado en el próximo inicio de sesión."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose a desktop layout"
@@ -661,6 +654,10 @@ msgid "Save to a file"
 msgstr "Guardar en un archivo"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Report saved."
+msgstr "Informe guardado."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be sent."
 msgstr "No se pudo enviar el informe."
 
@@ -687,10 +684,6 @@ msgstr "Solo mostrarlo"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send"
 msgstr "Enviar"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Report saved."
-msgstr "Informe guardado."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be saved."
@@ -737,6 +730,18 @@ msgid "Restore points also appear in the menu shown when the computer starts."
 msgstr ""
 "Los puntos de restauración también aparecen en el menú que se muestra al "
 "iniciar el equipo."
+
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/commands.py
+msgid "This needs the password of an administrator of this computer."
+msgstr "Se necesita la contraseña de un administrador de este equipo."
+
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
+msgid "Back"
+msgstr "Atrás"
+
+#: big-recovery/usr/share/big-recovery/big_recovery_kit/interface.py
+msgid "Close"
+msgstr "Cerrar"
 
 #: big-recovery/usr/share/polkit-1/actions/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"

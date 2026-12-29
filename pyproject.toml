@@ -10,6 +10,11 @@ pythonpath = [
 
 [tool.ruff]
 target-version = "py314"
+src = [
+    "big-recovery/usr/share/big-recovery",
+    "big-btrfs-snapshot/usr/share/big-btrfs-snapshot",
+    "big-free-space/usr/share/big-free-space",
+]
 extend-include = ["**/restore-point-sizes"]
 
 [tool.ruff.lint]
@@ -48,6 +53,9 @@ extend-select = [
     "UP",
     "TID251",
 ]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"gi.repository.Gio.Subprocess".msg = "big_recovery_kit.commands runs programs: its callback always comes, with pkexec's own answers told apart."
 
 [tool.typos.default]
 locale = "en-us"

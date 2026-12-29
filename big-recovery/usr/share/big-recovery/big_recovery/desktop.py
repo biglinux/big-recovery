@@ -7,6 +7,7 @@ names the desktop of the last login, the one that may have just failed.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 from collections.abc import Callable
@@ -109,6 +110,11 @@ def _last_seen(desktop: Desktop) -> int:
 
 
 def last_desktop() -> Desktop:
+    """The desktop of the last login; the session script hands on its answer."""
+    known = os.environ.get("BIG_RECOVERY_DESKTOP")
+    for desktop in DESKTOPS:
+        if desktop.name == known:
+            return desktop
     seen = {desktop: _last_seen(desktop) for desktop in DESKTOPS}
     newest = max(seen, key=seen.get)
     if seen[newest]:

@@ -14,10 +14,7 @@ from pathlib import Path
 
 from gi.repository import Gio, GLib
 
-# A root file system with less than this free fails package updates and
-# leaves the desktop unable to save its state.
-LOW_SPACE_BYTES = 3 * 1024**3
-LOW_SPACE_FRACTION = 0.05
+from big_recovery_kit.low_space import low_space
 
 PACMAN_LOG = Path("/var/log/pacman.log")
 PACMAN_LOCK = Path("/var/lib/pacman/db.lck")
@@ -47,49 +44,39 @@ class Finding:
 
 def disk(path: str = "/") -> Finding | None:
     usage = shutil.disk_usage(path)
-    if usage.free >= LOW_SPACE_BYTES and usage.free / usage.total >= LOW_SPACE_FRACTION:
+    if not low_space(usage.total, usage.free):
         return None
     return Finding("disk", {"total": usage.total, "free": usage.free})
 
 
-def network() -> Finding | None:
-    try:
-        bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
-        reply = bus.call_sync(
-            "org.freedesktop.NetworkManager",
-            "/org/freedesktop/NetworkManager",
-            "org.freedesktop.DBus.Properties",
-            "Get",
-            GLib.Variant("(ss)", ("org.freedesktop.NetworkManager", "State")),
-            GLib.VariantType("(v)"),
-            Gio.DBusCallFlags.NONE,
-            3000,
-        )
-    except GLib.Error:
-        return None  # no NetworkManager to ask
-    connected = reply.unpack()[0] == NM_CONNECTED_GLOBAL
-    return None if connected else Finding("network", {})
-
-
-def connection_type() -> str:
-    """NetworkManager's type of the connection in use ("802-3-ethernet",
-    "802-11-wireless", ...), or "" when there is none or no NetworkManager."""
+def _network_manager(name: str) -> int | str | None:
+    """A property of NetworkManager, None where there is none to ask."""
     try:
         reply = Gio.bus_get_sync(Gio.BusType.SYSTEM).call_sync(
             "org.freedesktop.NetworkManager",
             "/org/freedesktop/NetworkManager",
             "org.freedesktop.DBus.Properties",
             "Get",
-            GLib.Variant(
-                "(ss)", ("org.freedesktop.NetworkManager", "PrimaryConnectionType")
-            ),
+            GLib.Variant("(ss)", ("org.freedesktop.NetworkManager", name)),
             GLib.VariantType("(v)"),
             Gio.DBusCallFlags.NONE,
             3000,
         )
     except GLib.Error:
-        return ""
+        return None
     return reply.unpack()[0]
+
+
+def network() -> Finding | None:
+    if _network_manager("State") in (None, NM_CONNECTED_GLOBAL):
+        return None
+    return Finding("network", {})
+
+
+def connection_type() -> str:
+    """NetworkManager's type of the connection in use ("802-3-ethernet",
+    "802-11-wireless", ...), or "" when there is none or no NetworkManager."""
+    return _network_manager("PrimaryConnectionType") or ""
 
 
 def _package_manager_running(proc: Path = PROC) -> bool:

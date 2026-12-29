@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-free-space\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
-"POT-Creation-Date: 2026-12-29 19:13-0300\n"
+"POT-Creation-Date: 2026-12-29 19:27-0300\n"
 "PO-Revision-Date: 2026-11-28 19:06-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -198,10 +198,6 @@ msgid "Freeing space…"
 msgstr "正在释放空间…"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "This needs the password of an administrator of this computer."
-msgstr "需要这台计算机管理员的密码。"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #, python-format
 msgid "Freed %s"
 msgstr "已释放 %s"
@@ -245,18 +241,6 @@ msgstr "在文件管理器中打开"
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 msgid "Share of the folder"
 msgstr "占文件夹的比例"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Back"
-msgstr "返回"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "It did not work"
-msgstr "没有成功"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Close"
-msgstr "关闭"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in

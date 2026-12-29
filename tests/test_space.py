@@ -15,6 +15,7 @@ TREE = (
     Path(__file__).resolve().parent.parent / "big-free-space/usr/share/big-free-space"
 )
 from big_free_space import space
+from big_recovery_kit.low_space import low_space
 
 
 def du(path: Path) -> int:
@@ -207,4 +208,4 @@ class TestLowSpace(unittest.TestCase):
             (40 * gib, 3 * gib, False),
         ):
             with self.subTest(total=total, free=free):
-                self.assertEqual(space.low_space(total, free), low)
+                self.assertEqual(low_space(total, free), low)

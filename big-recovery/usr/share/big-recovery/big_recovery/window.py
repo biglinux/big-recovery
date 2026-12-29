@@ -4,14 +4,16 @@ from __future__ import annotations
 
 import gettext
 import shutil
+import subprocess
 import threading
 from collections.abc import Callable
 from pathlib import Path
 
-from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
+from gi.repository import Adw, Gio, GLib, Gtk
 from gi.repository import Gtk4LayerShell as LayerShell
 
 from big_recovery import actions, checks, desktop, wifi_agent, windows
+from big_recovery_kit import commands, interface
 
 _ = gettext.gettext
 ngettext = gettext.ngettext
@@ -21,7 +23,8 @@ ART = Path(__file__).parent.parent / "art"
 # The checks in the order their fixes come: an update needs room and a
 # connection; the video driver comes last.
 FIX_ORDER = ("disk", "network", "update", "video")
-Step = Callable[[Callable[[bool], None], Callable[[str], None]], None]
+# Takes what to call with its outcome and with each line it prints.
+Step = Callable[[Callable[[bool | None], None], Callable[[str], None]], None]
 
 
 def label(
@@ -118,27 +121,14 @@ def page(
         vexpand=True,
         child=Adw.Clamp(maximum_size=1120, child=column),
     )
-    view = Adw.ToolbarView(content=scroller)
-    header = Adw.HeaderBar(
-        show_end_title_buttons=False,
-        show_start_title_buttons=False,
-        show_back_button=False,
-    )
-    back = Gtk.Button(
-        child=Adw.ButtonContent(icon_name="go-previous-symbolic", label=_("Back")),
-        action_name="navigation.pop",
-    )
-    header.pack_start(back)
-    view.add_top_bar(header)
+    content = scroller
     if breakpoints:
-        adaptive = Adw.BreakpointBin(child=view, width_request=360, height_request=300)
+        content = Adw.BreakpointBin(
+            child=scroller, width_request=360, height_request=300
+        )
         for breakpoint in breakpoints:
-            adaptive.add_breakpoint(breakpoint)
-        result = Adw.NavigationPage(title=title, child=adaptive)
-    else:
-        result = Adw.NavigationPage(title=title, child=view)
-    result.bind_property("can-pop", back, "visible", GObject.BindingFlags.SYNC_CREATE)
-    return result
+            content.add_breakpoint(breakpoint)
+    return interface.page(title, content, window_buttons=False)
 
 
 def choice(
@@ -229,18 +219,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
             width_request=360,
             height_request=360,
         )
-        provider = Gtk.CssProvider()
-        provider.load_from_path(str(STYLE))
-        Gtk.StyleContext.add_provider_for_display(
-            Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
-        )
+        interface.load_style(STYLE)
         self.desktop = desktop.last_desktop()
         self.findings: list[checks.Finding] = []
-        self.nav = Adw.NavigationView()
-        self.toasts = Adw.ToastOverlay(child=self.nav, vexpand=True)
+        self.nav = Adw.NavigationView(vexpand=True)
         self.network_label = Gtk.Label()
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, css_classes=["page"])
-        root.append(self.toasts)
+        root.append(self.nav)
         self.busy = False
         self.dock_box = self.dock()
         # A panel of its own keeps maximized windows above it; Mutter offers
@@ -290,7 +275,12 @@ class RecoveryWindow(Adw.ApplicationWindow):
         _signal: str,
         parameters: GLib.Variant,
     ) -> None:
-        self.update_network_icon()
+        threading.Thread(
+            target=lambda: GLib.idle_add(
+                self.show_connection, checks.connection_type()
+            ),
+            daemon=True,
+        ).start()
         self.network_changed = True
         self.refresh_if_home()
 
@@ -439,6 +429,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
             self.findings.sort(key=lambda f: FIX_ORDER.index(f.kind))
         self.pending_checks -= 1
         self.fill_check(kind, finding, fact)
+        if kind == "network":
+            self.show_connection(fact)
         # Problem numbers and what waits for what change with each finding.
         for other in FIX_ORDER:
             if other != kind and self.has(other):
@@ -681,7 +673,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
         dock.append(self.running)
         dock.append(Gtk.Box(hexpand=True))
         self.network_icon = Gtk.Image()
-        self.update_network_icon()
         dock.append(button(self.network_icon, self.network_label, self.open_network))
         dock.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
         dock.append(
@@ -750,8 +741,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
     def go_home(self) -> None:
         self.nav.pop_to_tag("home")
 
-    def update_network_icon(self) -> None:
-        kind = checks.connection_type()
+    def show_connection(self, kind: str) -> None:
+        """The connection in the dock, by NetworkManager's name for its type."""
         self.network_icon.set_from_icon_name(
             {
                 "802-3-ethernet": "network-wired-symbolic",
@@ -788,18 +779,18 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
     # Launchers -------------------------------------------------------------
 
-    def toast(self, text: str) -> None:
-        self.toasts.add_toast(Adw.Toast(title=text, timeout=5))
+    def fail(self, message: str) -> None:
+        interface.show_failure(self, message)
 
     def launch(self, commands: tuple[tuple[str, ...], ...], missing: str) -> None:
         if not desktop.launch(commands, self.program_started, self.program_ended):
-            self.toast(missing)
+            self.fail(missing)
 
     def open_network(self) -> None:
         if not desktop.open_network(
             self.desktop, self.program_started, self.program_ended
         ):
-            self.toast(_("No network settings program is installed."))
+            self.fail(_("No network settings program is installed."))
 
     def open_files(self) -> None:
         self.launch(
@@ -808,7 +799,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
     def toggle_screen_reader(self) -> None:
         if shutil.which("orca") is None:
-            self.toast(_("The screen reader (Orca) is not installed."))
+            self.fail(_("The screen reader (Orca) is not installed."))
             return
         settings = Gio.Settings.new("org.gnome.desktop.a11y.applications")
         enabled = not settings.get_boolean("screen-reader-enabled")
@@ -838,7 +829,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         except GLib.Error as error:
             # Orca not running is the state asked for.
             if not error.matches(Gio.DBusError.quark(), Gio.DBusError.SERVICE_UNKNOWN):
-                self.toast(_("The screen reader did not stop: %s") % error.message)
+                self.fail(_("The screen reader did not stop: %s") % error.message)
 
     def power(self, method: str) -> None:
         bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
@@ -859,17 +850,16 @@ class RecoveryWindow(Adw.ApplicationWindow):
         try:
             bus.call_finish(result)
         except GLib.Error as error:
-            self.toast(_("The computer refused: %s") % error.message)
+            self.fail(_("The computer refused: %s") % error.message)
 
     # Progress and result ---------------------------------------------------
 
-    def run_steps(
-        self, title: str, steps: list[Step], success: str, restart: bool = False
+    def run_step(
+        self, title: str, step: Step, success: str, restart: bool = False
     ) -> None:
-        """Run the steps one after the other on a page that cannot be left,
-        with the dock and the window's closing held, then show the result. A
-        step reports True, False when it failed, or None when the person
-        cancelled the password dialog."""
+        """Run the step on a page that cannot be left, with the dock and the
+        window's closing held, then show the result. A step reports True, False
+        when it failed, or None when the person cancelled the password dialog."""
         spinner = Adw.Spinner(
             width_request=40, height_request=40, halign=Gtk.Align.START
         )
@@ -887,29 +877,26 @@ class RecoveryWindow(Adw.ApplicationWindow):
         warning = label(_("Do not turn off the computer."), "tile-title")
         progress = page(title, spinner, current, warning, details)
         progress.set_can_pop(False)
-        self.nav.push(progress)
-        self.set_busy(True)
 
         def add(line: str) -> None:
             buffer = log.get_buffer()
             buffer.insert(buffer.get_end_iter(), line + "\n")
             current.set_label(line[:120])
 
-        def run(index: int, ok: bool | None) -> None:
+        def done(ok: bool | None) -> None:
+            self.set_busy(False)
             if ok is None:
-                self.set_busy(False)
                 progress.set_can_pop(True)
                 self.nav.pop()
                 return
-            if not ok or index == len(steps):
-                self.set_busy(False)
-                self.show_result(
-                    ok, success, log.get_buffer().get_property("text"), restart
-                )
-                return
-            steps[index](lambda result: run(index + 1, result), add)
+            self.show_result(
+                ok, success, log.get_buffer().get_property("text"), restart
+            )
 
-        run(0, True)
+        # Begun earlier, a quick step would replace the page while it slides in.
+        progress.connect("shown", lambda *_: step(done, add))
+        self.set_busy(True)
+        self.nav.push(progress)
 
     def panel_window(self, app: Adw.Application) -> Gtk.Window:
         """The dock as a panel along the bottom edge that windows leave free.
@@ -1022,18 +1009,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.run_checks()
 
     def root_step(self, args: list[str]) -> Step:
-        def step(done: Callable[[bool], None], line: Callable[[str], None]) -> None:
-            def finished(status: int) -> None:
-                if status == actions.PKEXEC_DISMISSED:
-                    done(None)
-                    return
-                if status == actions.PKEXEC_NOT_AUTHORIZED:
-                    line(
-                        _(
-                            "This needs the password of an administrator of this computer."
-                        )
-                    )
-                done(status == 0)
+        def step(
+            done: Callable[[bool | None], None], line: Callable[[str], None]
+        ) -> None:
+            def finished(result: commands.Result) -> None:
+                if result.message:
+                    line(result.message)
+                done(None if result.cancelled else result.ok)
 
             actions.run_root(args, line, finished)
 
@@ -1070,9 +1052,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     "internet."
                 ),
                 _("Finish update"),
-                lambda: self.run_steps(
+                lambda: self.run_step(
                     _("Finishing the update"),
-                    [self.root_step(["finish-update"])],
+                    self.root_step(["finish-update"]),
                     _("The update is finished. Restart the computer to use it."),
                     restart=True,
                 ),
@@ -1112,9 +1094,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
                         "The image is slower, for this one start only. Restarts the computer."
                     ),
                     _("Prepare"),
-                    lambda: self.run_steps(
+                    lambda: self.run_step(
                         _("Preparing the next start"),
-                        [self.root_step(["next-boot-safe-graphics"])],
+                        self.root_step(["next-boot-safe-graphics"]),
                         _("The next start uses the screen without the video card."),
                         restart=True,
                     ),
@@ -1149,9 +1131,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     _("System core %s") % name,
                     _("Used for the next start only. Restarts the computer."),
                     _("Use"),
-                    lambda k=name: self.run_steps(
+                    lambda k=name: self.run_step(
                         _("Preparing the next start"),
-                        [self.root_step(["next-boot-kernel", k])],
+                        self.root_step(["next-boot-kernel", k]),
                         _("The next start uses this version."),
                         restart=True,
                     ),
@@ -1160,17 +1142,19 @@ class RecoveryWindow(Adw.ApplicationWindow):
         return page(_("Earlier versions of the system"), *children)
 
     def display_page(self) -> Adw.NavigationPage:
-        def reset() -> None:
-            try:
-                actions.reset_display(self.desktop)
-            except (OSError, GLib.Error) as error:
-                self.show_result(False, "", str(error))
-                return
-            self.show_result(
-                True,
-                _("The screen returns to the recommended size at the next login."),
-                "",
-            )
+        def reset(
+            done: Callable[[bool | None], None], line: Callable[[str], None]
+        ) -> None:
+            def work() -> None:
+                try:
+                    actions.reset_display(self.desktop)
+                except (OSError, subprocess.SubprocessError) as error:
+                    GLib.idle_add(line, str(error))
+                    GLib.idle_add(done, False)
+                    return
+                GLib.idle_add(done, True)
+
+            threading.Thread(target=work, daemon=True).start()
 
         title = _("The image is too big, too small or turned")
         return page(
@@ -1182,7 +1166,11 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     "desktop."
                 ),
                 _("Return to recommended"),
-                reset,
+                lambda: self.run_step(
+                    title,
+                    reset,
+                    _("The screen returns to the recommended size at the next login."),
+                ),
                 primary=True,
             ),
         )
@@ -1294,18 +1282,19 @@ class RecoveryWindow(Adw.ApplicationWindow):
         buttons.append(save)
         buttons.append(waiting)
         texts.append(buttons)
+        outcome = label(_("Report saved."), "help-box-text", visible=False)
+        texts.append(outcome)
         report.append(texts)
         code_box = Gtk.Box(valign=Gtk.Align.CENTER)
         report.append(code_box)
 
-        def uploaded(process: Gio.Subprocess, result: Gio.AsyncResult) -> None:
-            ok, out, err = process.communicate_utf8_finish(result)
+        def uploaded(result: commands.Result) -> None:
             create.set_sensitive(True)
             waiting.set_visible(False)
-            if not (ok and process.get_successful() and out.strip()):
-                self.toast(err.strip() or _("The report could not be sent."))
+            url = result.out.strip()
+            if not (result.ok and url):
+                self.fail(result.message or _("The report could not be sent."))
                 return
-            url = out.strip()
             link.set_label(url.removeprefix("https://"))
             link.set_visible(True)
             child = code_box.get_first_child()
@@ -1326,10 +1315,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
             folder.mkdir(exist_ok=True)
             path = folder / "big-hardware-info.html"
 
-            def saved(process: Gio.Subprocess, result: Gio.AsyncResult) -> None:
-                ok, _out, err = process.communicate_utf8_finish(result)
-                if not (ok and process.get_successful()):
-                    self.toast(err.strip() or _("The report could not be made."))
+            def saved(result: commands.Result) -> None:
+                if not result.ok:
+                    self.fail(result.message or _("The report could not be made."))
                     return
                 Gtk.FileLauncher.new(Gio.File.new_for_path(str(path))).launch(
                     self, None, None
@@ -1369,14 +1357,18 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     path = dialog.save_finish(result).get_path()
                 except GLib.Error:
                     return  # the person cancelled the dialog
-                self.run_report(
-                    ["--save-report", path],
-                    lambda p, r: self.toast(
-                        _("Report saved.")
-                        if p.communicate_utf8_finish(r)[0] and p.get_successful()
-                        else _("The report could not be saved.")
-                    ),
-                )
+
+                def saved(result: commands.Result) -> None:
+                    if not result.ok:
+                        self.fail(result.message or _("The report could not be saved."))
+                        return
+                    outcome.set_visible(True)
+                    outcome.announce(
+                        outcome.get_label(), Gtk.AccessibleAnnouncementPriority.MEDIUM
+                    )
+
+                outcome.set_visible(False)
+                self.run_report(["--save-report", path], saved)
 
             Gtk.FileDialog(initial_name="big-hardware-info.html").save(
                 self, None, chosen
@@ -1432,15 +1424,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
         card.append(texts)
         return card
 
-    def run_report(self, args: list[str], done) -> None:
-        if not shutil.which("big-hardware-info"):
-            self.toast(_("Big Hardware Info is not installed."))
-            return
-        process = Gio.Subprocess.new(
-            ["big-hardware-info", *args],
-            Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
-        )
-        process.communicate_utf8_async(None, None, done)
+    def run_report(
+        self, args: list[str], done: Callable[[commands.Result], None]
+    ) -> None:
+        if shutil.which("big-hardware-info"):
+            commands.run(["big-hardware-info", *args], done)
+        else:
+            done(commands.Result(-1, "", _("Big Hardware Info is not installed.")))
 
     def restore_page(self) -> Adw.NavigationPage:
         children = [

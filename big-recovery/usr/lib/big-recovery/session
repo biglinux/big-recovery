@@ -56,6 +56,7 @@ run() {
 }
 
 desktop=$(/usr/bin/big-recovery --desktop)
+export BIG_RECOVERY_DESKTOP=$desktop
 # The login screen keeps this session for the next login; the desktop that
 # brought the person here is the one to return to. GDM reads it from
 # AccountsService, where an empty value is its default session.

@@ -5,128 +5,22 @@ installed on the computer's disks instead."""
 
 import gettext
 import json
-import subprocess
 from collections.abc import Callable
 from pathlib import Path
 
-from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
+from gi.repository import Adw, Gio, GLib, GObject, Gtk
+
+from big_btrfs_snapshot.tool import read_pamac, run, run_steps, started_live
+from big_recovery_kit import commands, interface
 
 _ = gettext.gettext
 ngettext = gettext.ngettext
 
-CLI = "/usr/bin/big-btrfs-snapshot"
-# The tool for another installed system's disk, under a polkit action that asks
-# for the password every time.
-OTHER_SYSTEM = "/usr/lib/big-btrfs-snapshot/other-system"
 HERE = Path(__file__).parent
 ART = HERE.parent / "art"
 LEVELS = ("boot", "hourly", "daily", "weekly", "monthly")
 # Timeshift's words for the replaced system a restore keeps.
 BEFORE_RESTORING = "Before restoring '"
-
-
-def run(
-    args: list[str],
-    done: Callable[[bool, str, str], None],
-    as_root: bool = True,
-    other_system: bool = False,
-) -> None:
-    """Runs big-btrfs-snapshot, as root unless told otherwise, and hands done
-    its success and output; with other_system, for another system's disk."""
-    if other_system:
-        command = ["pkexec", OTHER_SYSTEM, *args]
-    elif as_root:
-        command = ["pkexec", CLI, *args]
-    else:
-        command = [CLI, *args]
-    process = Gio.Subprocess.new(
-        command,
-        Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
-    )
-
-    def finished(proc: Gio.Subprocess, result: Gio.AsyncResult) -> None:
-        try:
-            _ok, out, err = proc.communicate_utf8_finish(result)
-        except GLib.Error as error:
-            # Output that is not UTF-8, such as a damaged settings line quoted
-            # in a message.
-            done(False, "", error.message)
-            return
-        message = err.strip().removeprefix("big-btrfs-snapshot: ")
-        done(proc.get_successful(), out, message)
-
-    process.communicate_utf8_async(None, None, finished)
-
-
-def run_steps(
-    args: list[str], step: Callable[[dict], None], done: Callable[[bool, str], None]
-) -> None:
-    """Runs big-btrfs-snapshot as root with --json, hands step each line it
-    prints as it comes, then done its success and error message."""
-    process = Gio.Subprocess.new(
-        ["pkexec", CLI, *args, "--json"],
-        Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
-    )
-    errors = Gio.MemoryOutputStream.new_resizable()
-    # Standard output, standard error and the exit, in any order.
-    pending = 3
-
-    def one_ended() -> None:
-        nonlocal pending
-        pending -= 1
-        if pending:
-            return
-        message = bytes(errors.steal_as_bytes().get_data()).decode(errors="replace")
-        done(
-            process.get_successful(),
-            message.strip().removeprefix("big-btrfs-snapshot: "),
-        )
-
-    def spliced(stream: Gio.MemoryOutputStream, result: Gio.AsyncResult) -> None:
-        try:
-            stream.splice_finish(result)
-        except GLib.Error:
-            pass  # the message is lost; the exit status still tells
-        one_ended()
-
-    def read(stream: Gio.DataInputStream, result: Gio.AsyncResult) -> None:
-        try:
-            line, _length = stream.read_line_finish_utf8(result)
-        except GLib.Error:
-            line = None
-        if line is None:
-            one_ended()
-            return
-        try:
-            parsed = json.loads(line)
-        except ValueError:
-            parsed = None  # a line meant for a person
-        if isinstance(parsed, dict):
-            step(parsed)
-        stream.read_line_async(GLib.PRIORITY_DEFAULT, None, read)
-
-    def exited(proc: Gio.Subprocess, result: Gio.AsyncResult) -> None:
-        proc.wait_finish(result)
-        one_ended()
-
-    errors.splice_async(
-        process.get_stderr_pipe(),
-        Gio.OutputStreamSpliceFlags.CLOSE_SOURCE
-        | Gio.OutputStreamSpliceFlags.CLOSE_TARGET,
-        GLib.PRIORITY_DEFAULT,
-        None,
-        spliced,
-    )
-    Gio.DataInputStream.new(process.get_stdout_pipe()).read_line_async(
-        GLib.PRIORITY_DEFAULT, None, read
-    )
-    process.wait_async(None, exited)
-
-
-def started_live() -> bool:
-    """Whether this is the live system: the ISO's boot loader names its
-    image on the kernel command line."""
-    return "misobasedir=" in Path("/proc/cmdline").read_text()
 
 
 def system_name(system: dict) -> str:
@@ -149,35 +43,6 @@ def free_space() -> int:
     """The free space of the running system's disk."""
     info = Gio.File.new_for_path("/").query_filesystem_info("filesystem::free", None)
     return info.get_attribute_uint64("filesystem::free")
-
-
-def read_pamac(done: Callable[[dict | None], None]) -> None:
-    """Pamac's restore point before each update, as its configuration says;
-    None where Pamac is missing or has no such setting."""
-    try:
-        process = Gio.Subprocess.new(
-            ["pamac", "config", "--json"],
-            Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE,
-        )
-    except GLib.Error:
-        done(None)
-        return
-
-    def finished(proc: Gio.Subprocess, result: Gio.AsyncResult) -> None:
-        _ok, out, _err = proc.communicate_utf8_finish(result)
-        try:
-            config = json.loads(out)["configuration"]
-            done(
-                {
-                    "enabled": config["SnapshotEnabled"] == "true",
-                    "keep": int(config["SnapshotMaxCount"]),
-                    "days": int(config["SnapshotMaxAgeDays"]),
-                }
-            )
-        except ValueError, KeyError, TypeError:
-            done(None)
-
-    process.communicate_utf8_async(None, None, finished)
 
 
 def art(name: str, size: int) -> Gtk.Image:
@@ -460,11 +325,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             default_width=920,
             default_height=820,
         )
-        provider = Gtk.CssProvider()
-        provider.load_from_path(str(HERE / "style.css"))
-        Gtk.StyleContext.add_provider_for_display(
-            Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
-        )
+        interface.load_style(HERE / "style.css")
         manager = Adw.StyleManager.get_default()
         manager.connect("notify::dark", lambda *_: self.follow_dark(manager))
         self.follow_dark(manager)
@@ -490,7 +351,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.browsed = False
         # The installed system chosen from a live system; None for this one.
         self.system: dict | None = None
-        self.toasts = Adw.ToastOverlay(vexpand=True)
+        self.body = Adw.Bin(vexpand=True)
         # From a live system: whose restore points these are, never this one's.
         # Above the page rather than among the top bars, which a theme may
         # paint as the header bar: this one stays the warning color.
@@ -500,7 +361,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.system_banner.connect("button-clicked", lambda *_: self.find_systems())
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         page.append(self.system_banner)
-        page.append(self.toasts)
+        page.append(self.body)
         self.view = Adw.ToolbarView(content=page)
         header = Adw.HeaderBar()
         menu = Gio.Menu()
@@ -550,8 +411,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             return False
         self.browsed = False
 
-        def closed(ok: bool, _out: str, err: str) -> None:
-            if ok:
+        def closed(result: commands.Result) -> None:
+            if result.ok:
                 self.close()
                 return
             # Still in use, or the password was refused: the read-only
@@ -561,7 +422,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 body=_(
                     "%s\n\nThe restore point closes by itself when the computer restarts."
                 )
-                % err,
+                % result.message,
             )
             dialog.add_response("cancel", _("Cancel"))
             dialog.add_response("close", _("Close anyway"))
@@ -580,7 +441,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         return True
 
     def show_loading(self) -> None:
-        self.toasts.set_child(
+        self.body.set_child(
             Adw.StatusPage(child=Adw.Spinner(width_request=32, height_request=32))
         )
 
@@ -591,9 +452,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
         # A settings file that cannot be read must not keep a person from the
         # restore points themselves.
-        def read(ok: bool, out: str, err: str) -> None:
-            self.settings = json.loads(out) if ok else {}
-            self.settings_error = "" if ok else err
+        def read(result: commands.Result) -> None:
+            self.settings = json.loads(result.out) if result.ok else {}
+            self.settings_error = "" if result.ok else result.message
             read_pamac(self.read_points)
 
         run(["settings"], read, as_root=False)
@@ -602,22 +463,25 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         page = Adw.StatusPage(
             icon_name="dialog-warning-symbolic",
             title=_("Restore points are not available"),
-            description=err,
+            description=GLib.markup_escape_text(err),
+            child=self.try_again_button(),
         )
-        if started_live():
-            page.set_child(self.try_again_button())
-        self.toasts.set_child(page)
+        self.body.set_child(page)
 
     def try_again_button(self) -> Gtk.Widget:
-        """Back to the systems on the disks: from the live system a refused
-        password or a disk unlocked since is answered by looking again."""
+        """A refused password, or a disk unlocked since, is answered by
+        looking again."""
         button = Gtk.Button(
             label=_("Look again"),
             css_classes=["pill", "suggested-action"],
             halign=Gtk.Align.CENTER,
         )
-        button.connect("clicked", lambda *_: self.find_systems())
+        button.connect("clicked", lambda *_: self.look_again())
         return button
+
+    def look_again(self) -> None:
+        self.show_loading()
+        self.reload()
 
     def find_systems(self) -> None:
         """From a live system: the systems installed on the disks, to choose
@@ -626,13 +490,13 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.system_banner.set_revealed(False)
         self.show_loading()
 
-        def found(ok: bool, out: str, err: str) -> None:
-            if not ok:
-                self.not_available(err)
+        def found(result: commands.Result) -> None:
+            if not result.ok:
+                self.not_available(result.message)
                 return
-            systems = json.loads(out)
+            systems = json.loads(result.out)
             if not systems:
-                self.toasts.set_child(
+                self.body.set_child(
                     Adw.StatusPage(
                         icon_name="drive-harddisk-symbolic",
                         title=_("No installed system has restore points"),
@@ -681,7 +545,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         )
         for system in systems:
             column.append(self.system_card(system))
-        self.toasts.set_child(
+        self.body.set_child(
             Gtk.ScrolledWindow(
                 hscrollbar_policy=Gtk.PolicyType.NEVER,
                 child=Adw.Clamp(maximum_size=680, child=column),
@@ -768,22 +632,22 @@ class SnapshotsWindow(Adw.ApplicationWindow):
     def read_points(self, pamac: dict | None) -> None:
         self.pamac = pamac
 
-        def listed(ok: bool, out: str, err: str) -> None:
-            if not ok:
-                self.not_available(err)
+        def listed(result: commands.Result) -> None:
+            if not result.ok:
+                self.not_available(result.message)
                 return
-            self.show_points(json.loads(out))
+            self.show_points(json.loads(result.out))
             if self.points:
                 run(["sizes", "--cached"], self.cached, as_root=False)
 
         run(["list", "--json"], listed)
 
-    def cached(self, ok: bool, out: str, _err: str) -> None:
+    def cached(self, result: commands.Result) -> None:
         """Shows the last count at once and counts again where it does not
         match the restore points or is a day old: a slow disk takes a while to
         read."""
         try:
-            count = json.loads(out) if ok else None
+            count = json.loads(result.out) if result.ok else None
             counted = [point["name"] for point in count["points"]] if count else []
             fresh = (
                 count is not None
@@ -835,10 +699,10 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 _("%s · counting the space…") % self.count_text()
             )
 
-    def sized(self, ok: bool, out: str, err: str) -> None:
+    def sized(self, result: commands.Result) -> None:
         self.counting = False
-        if ok:
-            count = json.loads(out)
+        if result.ok:
+            count = json.loads(result.out)
             # A restore point taken or removed during the count: the list is
             # read again, and with it the count just kept.
             if [point["name"] for point in count["points"]] != [
@@ -853,7 +717,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             self.count_spinner.set_visible(False)
             self.counting_note.set_visible(False)
             self.total_label.set_label(self.count_text())
-        self.toasts.add_toast(Adw.Toast(title=err, timeout=0))
+            self.say(result.message)
 
     def show_sizes(self, count: dict) -> None:
         self.sizes = {point["name"]: point["frees"] for point in count["points"]}
@@ -956,8 +820,10 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 )
             )
             column.append(self.shared_label)
+            self.message = note("")
+            column.append(self.message)
             column.append(self.timeline())
-        self.toasts.set_child(
+        self.body.set_child(
             Gtk.ScrolledWindow(
                 hscrollbar_policy=Gtk.PolicyType.NEVER,
                 child=Adw.Clamp(maximum_size=920, child=column),
@@ -1330,15 +1196,22 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         row.append(card)
         return row
 
-    def fail(self, err: str) -> None:
-        dialog = Adw.AlertDialog(heading=_("It did not work"), body=err)
-        dialog.add_response("close", _("Close"))
-        dialog.present(self)
+    def fail(self, message: str) -> None:
+        interface.show_failure(self, message)
 
-    def done_reload(self, ok: bool, _out: str, err: str) -> None:
-        if not ok:
-            self.fail(err)
-        self.reload()
+    def say(self, text: str) -> None:
+        """Shows a note over the restore points until they are read again."""
+        self.message.get_last_child().set_label(text)
+        self.message.set_visible(True)
+        self.message.announce(text, Gtk.AccessibleAnnouncementPriority.MEDIUM)
+
+    def changed(self, result: commands.Result) -> None:
+        """Shows what a change made. Without the password nothing changed, and
+        reading the restore points again would ask for it again."""
+        if not (result.ok or result.cancelled):
+            self.fail(result.message)
+        if result.ran:
+            self.reload()
 
     def create_dialog(self) -> None:
         dialog = Adw.AlertDialog(heading=_("Create a restore point now?"))
@@ -1355,7 +1228,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 comment = entry.get_text().strip()
                 run(
                     ["create", *(["--comment", comment] if comment else [])],
-                    self.done_reload,
+                    self.changed,
                 )
 
         dialog.connect("response", answered)
@@ -1468,7 +1341,12 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             cancel.set_sensitive(False)
             go.set_child(Adw.Spinner())
 
-            def restored(ok: bool, out: str, err: str) -> None:
+            def restored(result: commands.Result) -> None:
+                if result.cancelled:
+                    go.set_label(_("Apply"))
+                    go.set_sensitive(True)
+                    cancel.set_sensitive(True)
+                    return
                 dialog.close()
                 # The restore hooks print what they left to do on stdout, in
                 # lines named for their package; stderr is the tool's own.
@@ -1476,20 +1354,20 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                     [
                         *(
                             line
-                            for line in out.splitlines()
+                            for line in result.out.splitlines()
                             if line.startswith("grub-btrfs-timeshift: ")
                         ),
                         *(
                             line.removeprefix("big-btrfs-snapshot: ")
-                            for line in err.splitlines()
+                            for line in result.message.splitlines()
                         ),
                     ]
                 )
-                if not ok:
+                if not result.ok:
                     self.fail(notes)
-                    # Reading another system's points again would ask for the
-                    # password again, so its list stays as it was read.
-                    if self.system is None:
+                    # Reading the points again would ask for the password
+                    # again where it was refused, and always for another system.
+                    if self.system is None and result.ran:
                         self.reload()
                     return
                 if self.system is not None:
@@ -1699,7 +1577,13 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                     close.set_sensitive(True)
                     self.reload()
 
-        def finished(ok: bool, err: str) -> None:
+        def finished(result: commands.Result) -> None:
+            if result.cancelled:
+                dialog.set_can_close(True)
+                dialog.close()
+                return
+            # The list was read again when the freeing began.
+            reloaded = current["key"] == "freeing"
             if current["key"]:
                 end(current["key"])
             current["key"] = ""
@@ -1707,9 +1591,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             hint.set_visible(False)
             steps["freeing"][2].set_visible(False)
             # A step that did not work warns without failing the removal.
-            problem.set_label(err)
-            problem.set_visible(bool(err))
-            if ok:
+            problem.set_label(result.message)
+            problem.set_visible(bool(result.message))
+            if result.ok:
                 dialog.set_title(_("Restore points removed"))
                 # TRANSLATORS: "98.4 GB freed", once the removal ended.
                 outcome.set_label(_("%s freed") % GLib.format_size(max(0, freed)))
@@ -1719,7 +1603,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             dialog.set_can_close(True)
             close.set_sensitive(True)
             close.grab_focus()
-            self.reload()
+            if result.ran and not reloaded:
+                self.reload()
 
         begin("remove")
         view = Adw.ToolbarView(content=column)
@@ -1915,18 +1800,18 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         dialog.present(self)
 
     def browse(self, point: dict) -> None:
-        def opened(ok: bool, out: str, err: str) -> None:
-            if not ok:
-                self.fail(err)
+        def opened(result: commands.Result) -> None:
+            if result.cancelled:
+                return
+            if not result.ok:
+                self.fail(result.message)
                 return
             self.browsed = True
-            Gtk.FileLauncher.new(Gio.File.new_for_path(out.strip())).launch(
+            Gtk.FileLauncher.new(Gio.File.new_for_path(result.out)).launch(
                 self, None, None
             )
             if not point["home"]:
-                self.toasts.add_toast(
-                    Adw.Toast(title=_("This restore point does not include /home."))
-                )
+                self.say(_("This restore point does not include /home."))
 
         run(["browse", point["name"]], opened)
 
@@ -2101,23 +1986,13 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         content.set_margin_bottom(28)
         content.set_margin_start(24)
         content.set_margin_end(24)
-        view = Adw.ToolbarView(
-            content=Gtk.ScrolledWindow(
+        page = interface.page(
+            title,
+            Gtk.ScrolledWindow(
                 hscrollbar_policy=Gtk.PolicyType.NEVER,
                 child=Adw.Clamp(maximum_size=width, child=content),
-            )
+            ),
         )
-        header = Adw.HeaderBar(show_back_button=False)
-        header.pack_start(
-            Gtk.Button(
-                child=Adw.ButtonContent(
-                    icon_name="go-previous-symbolic", label=_("Back")
-                ),
-                action_name="navigation.pop",
-            )
-        )
-        view.add_top_bar(header)
-        page = Adw.NavigationPage(title=title, child=view)
         self.nav.push(page)
         return page
 
@@ -2210,38 +2085,27 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         words = [f"{key}={value}" for key, value in self.changes.items()]
         self.changes = {}
 
-        def saved(ok: bool, out: str, err: str) -> None:
+        def saved(result: commands.Result) -> None:
             if then is None:
-                self.done_reload(ok, out, err)
-            elif ok:
+                self.changed(result)
+            elif result.ok:
                 then()
-            else:
-                self.fail(err)
+            elif not result.cancelled:
+                self.fail(result.message)
 
         run(["set", *words], saved)
 
     def about_dialog(self) -> None:
-        dialog = Adw.AboutDialog(
-            application_name=_("Restore Points (Snapshots)"),
-            application_icon="big-btrfs-snapshot",
-            developer_name="BigLinux",
-            website="https://www.biglinux.com.br",
-            issue_url="https://github.com/biglinux/big-recovery/issues",
-            license_type=Gtk.License.GPL_3_0,
-            comments=_("Bring the system back to how it was at an earlier moment"),
+        interface.show_about(
+            self,
+            _("Restore Points (Snapshots)"),
+            "big-btrfs-snapshot",
+            _("Bring the system back to how it was at an earlier moment"),
         )
-        # The package's version is the build date; running from a checkout
-        # there is no package and the dialog shows none.
-        result = subprocess.run(
-            ["pacman", "-Q", "big-recovery"],
-            capture_output=True,
-            check=False,
-            encoding="utf-8",
-            timeout=5,
-        )
-        if result.returncode == 0:
-            dialog.set_version(result.stdout.split()[-1])
-        dialog.present(self)
 
     def restart(self) -> None:
-        Gio.Subprocess.new(["systemctl", "reboot"], Gio.SubprocessFlags.NONE)
+        def answered(result: commands.Result) -> None:
+            if not result.ok:
+                self.fail(result.message)
+
+        commands.run(["systemctl", "reboot"], answered)
