@@ -440,11 +440,9 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
     def open_snapshots(self) -> None:
         try:
             app = Gio.AppInfo.create_from_commandline(
-                SNAPSHOTS_WINDOW,
-                None,
-                Gio.AppInfoCreateFlags.SUPPORTS_STARTUP_NOTIFICATION,
+                SNAPSHOTS_WINDOW, None, Gio.AppInfoCreateFlags.NONE
             )
-            app.launch([], self.get_display().get_app_launch_context())
+            app.launch([], commands.launch_context())
         except GLib.Error as error:
             self.fail(error.message)
 

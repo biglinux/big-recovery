@@ -13,7 +13,9 @@ import subprocess
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from gi.repository import Gdk, Gio, GioUnix, GLib
+from gi.repository import Gio, GioUnix, GLib
+
+from big_recovery_kit.commands import launch_context
 
 
 @dataclass(frozen=True)
@@ -156,7 +158,7 @@ def launch(
         None,
         Gio.AppInfoCreateFlags.NONE,
     )
-    context = Gdk.Display.get_default().get_app_launch_context()
+    context = launch_context()
     for assignment in assignments:
         name, value = assignment.split("=", 1)
         context.setenv(name, value)

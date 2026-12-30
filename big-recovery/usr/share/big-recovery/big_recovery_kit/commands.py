@@ -10,12 +10,22 @@ import threading
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 
-from gi.repository import GLib
+from gi.repository import Gdk, Gio, GLib
 
 # pkexec's own exit statuses: the person closed the password dialog, or the
 # password was not an administrator's. The program did not run in either.
 PKEXEC_DISMISSED = 126
 PKEXEC_NOT_AUTHORIZED = 127
+
+
+def launch_context() -> Gio.AppLaunchContext:
+    """With the token that lets the started program's window come to the front.
+    GIO asks for one only with startup notification, which GDK takes from a
+    desktop file: these commands have none, and it would warn at each start."""
+    context = Gdk.Display.get_default().get_app_launch_context()
+    if token := context.get_startup_notify_id(None, []):
+        context.setenv("XDG_ACTIVATION_TOKEN", token)
+    return context
 
 
 @dataclass(frozen=True)
