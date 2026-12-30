@@ -768,55 +768,15 @@ last_change() {
 		sort -n | tail -n 1
 }
 
-# Takes the restore points that are gone out of the boot menu; right after a
-# removal the generator waits many seconds for btrfs to write. The menu keeps its
-# date, so the next run of this tool's schedule has the generator write it again.
-# Leaves it as it was and fails where that is not enough: a restore point changed
-# after it was written, grub-btrfs, which has a limit, did not list them all, or
-# no entry is left.
-shorten_boot_menu() {
-	local left menu
-	[[ -n $(find "$GRUB_SNAPSHOT_MENU" ! -newermt now 2>/dev/null) ]] || return 1
-	[[ -z $(find "$snapshots"/*/info.json -newer "$GRUB_SNAPSHOT_MENU" ! -newermt now 2>/dev/null) ]] || return 1
-	# As the generator lists them: the @ a first restore set aside is no snapshot.
-	left=$(btrfs subvolume list -s "$top") || return 1
-	# An entry is known by its kernel line: a title can name another restore point.
-	menu=$(awk '
-		NR == FNR { left[substr($0, index($0, " path ") + 6)]; next }
-		/^submenu / { inside = 1; entry = path = "" }
-		!inside { print; next }
-		{ entry = entry $0 "\n" }
-		$1 == "linux" && match($0, /subvol="[^"]+"/) { path = substr($0, RSTART + 8, RLENGTH - 9) }
-		$0 == "}" {
-			if (path == "") exit 1
-			inside = 0
-			listed[path]
-			if (path in left) { printf "%s", entry; kept = 1 }
-		}
-		END {
-			if (inside || !kept) exit 1
-			for (path in left)
-				if (path ~ /^timeshift-btrfs\/snapshots\/[^\/]+\/@$/ && !(path in listed)) exit 1
-		}
-	' - "$GRUB_SNAPSHOT_MENU" <<<"$left") || return 1
-	printf '%s\n' "$menu" >"$GRUB_SNAPSHOT_MENU.new" &&
-		touch -r "$GRUB_SNAPSHOT_MENU" "$GRUB_SNAPSHOT_MENU.new" &&
-		mv -f "$GRUB_SNAPSHOT_MENU.new" "$GRUB_SNAPSHOT_MENU" && return 0
-	rm -f "$GRUB_SNAPSHOT_MENU.new"
-	return 1
-}
-
 # grub-btrfs's daemon follows only snapshots taken while Timeshift runs. Its
 # generator writes the list grub.cfg loads, which a system has no copy of
 # until its first restore point. The list gets the date of their last change,
-# read before it is written: while the two are equal, the list is right. After a
-# removal, $1 is "removed" and taking entries out is tried first.
+# read before it is written: while the two are equal, the list is right.
 refresh_boot_menu() {
 	local read_at
 	[[ $running_system == yes && -x $GRUB_MENU_SCRIPT ]] || return 0
 	grep -qs snapshots-btrfs "$GRUB_CONFIG" || return 0
 	[[ $(findmnt -no FSROOT /) == /timeshift-btrfs/* ]] && return 0
-	[[ ${1-} == removed ]] && shorten_boot_menu && return 0
 	read_at=$(last_change)
 	if "$GRUB_MENU_SCRIPT" >/dev/null 2>&1 9>&-; then
 		[[ -z $read_at ]] || touch -c -d "@$read_at" "$GRUB_SNAPSHOT_MENU"
@@ -1569,7 +1529,7 @@ delete)
 	load_snapshots
 	link_tags
 	progress boot-menu 'Updating the boot menu…'
-	refresh_boot_menu removed
+	refresh_boot_menu
 	# btrfs frees the blocks after the command returns, and while it does
 	# the disk is busy; the space shows as free once a commit follows. The
 	# restore points are settled by then, so others need not wait.
