@@ -19,7 +19,7 @@ if [[ ${1-} == --inner ]]; then
 	# Whoever uses the screen reader has it here from the first page: Plasma
 	# and BigDesktop keep that choice in its unit, GNOME in a key.
 	if systemctl --user --quiet is-enabled orca.service 2>/dev/null ||
-		[[ $(gsettings get org.gnome.desktop.a11y.applications screen-reader-enabled 2>/dev/null) == true ]]; then
+		[[ $BIG_RECOVERY_DESKTOP == gnome && $(gsettings get org.gnome.desktop.a11y.applications screen-reader-enabled 2>/dev/null) == true ]]; then
 		timeout 10 systemctl --user start orca.service
 	fi
 	exec /usr/bin/big-recovery
