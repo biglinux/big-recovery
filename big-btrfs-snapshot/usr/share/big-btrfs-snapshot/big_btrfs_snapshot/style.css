@@ -10,6 +10,9 @@
 .section-sub { font-size: 13px; opacity: 0.65; }
 .section-meta { font-size: 13px; opacity: 0.65; font-feature-settings: "tnum"; }
 .hero-sub { font-size: 14px; opacity: 0.75; }
+/* Insensitive only while it says that a restore point is on its way. */
+.create { --disabled-opacity: 1; }
+.create label { font-weight: 700; }
 .day { font-size: 13px; font-weight: 700; opacity: 0.6; letter-spacing: 0.3px;
   text-transform: uppercase; }
 

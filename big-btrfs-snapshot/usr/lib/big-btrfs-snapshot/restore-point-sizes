@@ -419,11 +419,13 @@ def main() -> None:
     mount = os.open(snapshots, os.O_RDONLY | os.O_DIRECTORY)
     refuse_during_balance(mount)
     for _ in range(ATTEMPTS):
+        # Until its removal is on the disk, a subvolume seems to hold its data.
+        commit(mount)
         try:
             alone = count(mount, folders, points)
             break
         except ChangedError:
-            commit(mount)
+            continue
     else:
         sys.exit("The disk changed too much while it was counted.")
     refuse_during_balance(mount)

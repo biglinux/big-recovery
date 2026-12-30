@@ -51,6 +51,8 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.points: list[dict] = []
         self.space = NOT_COUNTED
         self.counting = False
+        self.creating = False
+        self.reloads = 0
         # The Free up space dialog while it is open.
         self.cleanup: CleanupDialog | None = None
         self.pamac: dict | None = None
@@ -165,15 +167,27 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         if started_live():
             self.find_systems()
             return
+        self.reloads += 1
 
         # A settings file that cannot be read must not keep a person from the
         # restore points themselves.
         def read(result: commands.Result) -> None:
             self.settings = json.loads(result.out) if result.ok else {}
             self.settings_error = "" if result.ok else result.message
-            read_pamac(self.read_points)
+            read_pamac(self.unless_outdated(self.read_points))
 
-        run(["settings"], read, as_root=False)
+        run(["settings"], self.unless_outdated(read), as_root=False)
+
+    def unless_outdated[T](self, show: Callable[[T], None]) -> Callable[[T], None]:
+        """Drops an answer that comes after another reload began: it may lack the
+        change that reload is for."""
+        asked = self.reloads
+
+        def answered(answer: T) -> None:
+            if asked == self.reloads:
+                show(answer)
+
+        return answered
 
     def not_available(self, err: str) -> None:
         page = Adw.StatusPage(
@@ -259,7 +273,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             if self.points:
                 run(["sizes", "--cached"], self.show_kept_count, as_root=False)
 
-        run(["list", "--json"], listed)
+        run(["list", "--json"], self.unless_outdated(listed))
 
     def show_kept_count(self, result: commands.Result) -> None:
         """Shows the last count at once and counts again where it does not
@@ -430,31 +444,24 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         summary.append(label(self.schedule_text(), hexpand=True))
         texts.append(summary)
         buttons = Gtk.Box(spacing=10, margin_top=6, homogeneous=True)
+        actions = []
+        # Restore points of another system are taken and scheduled there; the
+        # banner above changes which one.
         if self.system is None:
-            actions = (
-                (
-                    "list-add-symbolic",
-                    _("Create now"),
-                    ["pill", "suggested-action"],
-                    self.create_dialog,
-                ),
-                (
-                    "emblem-system-symbolic",
-                    _("Configure"),
-                    ["pill"],
-                    self.settings_page,
-                ),
+            self.create_button = Gtk.Button(
+                css_classes=["pill", "suggested-action", "create"]
             )
-        else:
-            # Restore points are taken and scheduled by the installed system;
-            # the banner above changes which one.
-            actions = ()
-        for icon, text, css, action in (
-            *actions,
-            ("help-about-symbolic", _("How it works"), ["pill"], self.explain_page),
-        ):
+            self.create_button.connect("clicked", lambda *_: self.create_dialog())
+            self.show_creating()
+            buttons.append(self.create_button)
+            actions.append(
+                ("emblem-system-symbolic", _("Configure"), self.settings_page)
+            )
+        actions.append(("help-about-symbolic", _("How it works"), self.explain_page))
+        for icon, text, action in actions:
             button = Gtk.Button(
-                child=Adw.ButtonContent(icon_name=icon, label=text), css_classes=css
+                child=Adw.ButtonContent(icon_name=icon, label=text),
+                css_classes=["pill"],
             )
             button.connect("clicked", lambda _b, act=action: act())
             buttons.append(button)
@@ -497,14 +504,41 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
         def answered(_dialog: Adw.AlertDialog, response: str) -> None:
             if response == "create":
-                comment = entry.get_text().strip()
-                run(
-                    ["create", *(["--comment", comment] if comment else [])],
-                    self.changed,
-                )
+                self.create(entry.get_text().strip())
 
         dialog.connect("response", answered)
         dialog.present(self)
+
+    def create(self, comment: str) -> None:
+        self.creating = True
+        self.show_creating()
+        self.announce(_("Creating…"), Gtk.AccessibleAnnouncementPriority.MEDIUM)
+        run(["create", *(["--comment", comment] if comment else [])], self.created)
+
+    def created(self, result: commands.Result) -> None:
+        self.creating = False
+        # Otherwise the button is ready again once the new list shows.
+        if not result.ran:
+            self.show_creating()
+            if self.create_button.get_mapped():
+                self.create_button.grab_focus()
+        self.changed(result)
+
+    def show_creating(self) -> None:
+        """What the button to create a restore point says: that it can be
+        pressed, or that one is on its way."""
+        if self.creating:
+            face = Gtk.Box(spacing=8, halign=Gtk.Align.CENTER)
+            face.append(Adw.Spinner())
+            # TRANSLATORS: on the button "Create now", while the restore point is
+            # being created.
+            face.append(Gtk.Label(label=_("Creating…")))
+        else:
+            face = Adw.ButtonContent(
+                icon_name="list-add-symbolic", label=_("Create now")
+            )
+        self.create_button.set_child(face)
+        self.create_button.set_sensitive(not self.creating)
 
     def restore_dialog(self, point: dict, moment: GLib.DateTime) -> None:
         RestoreDialog(
