@@ -51,6 +51,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.points: list[dict] = []
         self.space = NOT_COUNTED
         self.counting = False
+        self.creating = False
         # The Free up space dialog while it is open.
         self.cleanup: CleanupDialog | None = None
         self.pamac: dict | None = None
@@ -430,31 +431,24 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         summary.append(label(self.schedule_text(), hexpand=True))
         texts.append(summary)
         buttons = Gtk.Box(spacing=10, margin_top=6, homogeneous=True)
+        actions = []
+        # Restore points of another system are taken and scheduled there; the
+        # banner above changes which one.
         if self.system is None:
-            actions = (
-                (
-                    "list-add-symbolic",
-                    _("Create now"),
-                    ["pill", "suggested-action"],
-                    self.create_dialog,
-                ),
-                (
-                    "emblem-system-symbolic",
-                    _("Configure"),
-                    ["pill"],
-                    self.settings_page,
-                ),
+            self.create_button = Gtk.Button(
+                css_classes=["pill", "suggested-action", "create"]
             )
-        else:
-            # Restore points are taken and scheduled by the installed system;
-            # the banner above changes which one.
-            actions = ()
-        for icon, text, css, action in (
-            *actions,
-            ("help-about-symbolic", _("How it works"), ["pill"], self.explain_page),
-        ):
+            self.create_button.connect("clicked", lambda *_: self.create_dialog())
+            self.show_creating()
+            buttons.append(self.create_button)
+            actions.append(
+                ("emblem-system-symbolic", _("Configure"), self.settings_page)
+            )
+        actions.append(("help-about-symbolic", _("How it works"), self.explain_page))
+        for icon, text, action in actions:
             button = Gtk.Button(
-                child=Adw.ButtonContent(icon_name=icon, label=text), css_classes=css
+                child=Adw.ButtonContent(icon_name=icon, label=text),
+                css_classes=["pill"],
             )
             button.connect("clicked", lambda _b, act=action: act())
             buttons.append(button)
@@ -497,14 +491,41 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
         def answered(_dialog: Adw.AlertDialog, response: str) -> None:
             if response == "create":
-                comment = entry.get_text().strip()
-                run(
-                    ["create", *(["--comment", comment] if comment else [])],
-                    self.changed,
-                )
+                self.create(entry.get_text().strip())
 
         dialog.connect("response", answered)
         dialog.present(self)
+
+    def create(self, comment: str) -> None:
+        self.creating = True
+        self.show_creating()
+        self.announce(_("Creating…"), Gtk.AccessibleAnnouncementPriority.MEDIUM)
+        run(["create", *(["--comment", comment] if comment else [])], self.created)
+
+    def created(self, result: commands.Result) -> None:
+        self.creating = False
+        # Otherwise the button is ready again once the new list shows.
+        if not result.ran:
+            self.show_creating()
+            if self.create_button.get_mapped():
+                self.create_button.grab_focus()
+        self.changed(result)
+
+    def show_creating(self) -> None:
+        """What the button to create a restore point says: that it can be
+        pressed, or that one is on its way."""
+        if self.creating:
+            face = Gtk.Box(spacing=8, halign=Gtk.Align.CENTER)
+            face.append(Adw.Spinner())
+            # TRANSLATORS: on the button "Create now", while the restore point is
+            # being created.
+            face.append(Gtk.Label(label=_("Creating…")))
+        else:
+            face = Adw.ButtonContent(
+                icon_name="list-add-symbolic", label=_("Create now")
+            )
+        self.create_button.set_child(face)
+        self.create_button.set_sensitive(not self.creating)
 
     def restore_dialog(self, point: dict, moment: GLib.DateTime) -> None:
         RestoreDialog(
