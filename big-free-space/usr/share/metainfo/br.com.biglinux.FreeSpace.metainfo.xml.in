@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>br.com.biglinux.FreeSpace</id>
+  <launchable type="desktop-id">br.com.biglinux.FreeSpace.desktop</launchable>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Free Up Space</name>
+  <summary>See what takes the disk and remove what programs create again</summary>
+  <description>
+    <p>Frees the space of program installation copies, temporary files and old system records. Photos, documents and conversations stay.</p>
+    <p>Shows where the space is; you decide what to do by opening the folder.</p>
+  </description>
+  <developer id="br.com.biglinux">
+    <name translate="no">BigLinux Team</name>
+  </developer>
+  <url type="homepage">https://github.com/biglinux/big-recovery</url>
+  <url type="bugtracker">https://github.com/biglinux/big-recovery/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/biglinux/big-recovery/main/docs/screenshots/free-up-space.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <translation type="gettext">big-free-space</translation>
+  <provides>
+    <binary>big-free-space-gtk</binary>
+    <binary>big-free-space</binary>
+  </provides>
+</component>

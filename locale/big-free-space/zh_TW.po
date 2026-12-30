@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: big-free-space\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:08-0300\n"
+"Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
+"POT-Creation-Date: 2026-12-29 20:11-0300\n"
 "PO-Revision-Date: 2026-11-28 19:06-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -14,7 +14,8 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Free Up Space"
 msgstr "釋放空間"
 
@@ -146,7 +147,7 @@ msgid "Free up to %s"
 msgstr "釋放最多 %s"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Free space"
+msgid "Free up space"
 msgstr "釋放空間"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
@@ -198,10 +199,6 @@ msgid "Freeing space…"
 msgstr "正在釋放空間…"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "This needs the password of an administrator of this computer."
-msgstr "需要這台電腦系統管理員的密碼。"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #, python-format
 msgid "Freed %s"
 msgstr "已釋放 %s"
@@ -220,6 +217,7 @@ msgid "This folder is empty."
 msgstr "此資料夾是空的。"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Shows where the space is; you decide what to do by opening the folder."
 msgstr "顯示空間被什麼佔用；開啟資料夾後由您決定如何處理。"
 
@@ -247,32 +245,28 @@ msgid "Share of the folder"
 msgstr "佔資料夾的比例"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Back"
-msgstr "返回"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "It did not work"
-msgstr "沒有成功"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Close"
-msgstr "關閉"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "See what takes the disk and remove what programs create again"
 msgstr "查看佔用磁碟的內容，並移除程式會重新建立的檔案"
 
-#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+#: big-free-space/usr/share/polkit-1/actions/br.com.biglinux.free-space.policy.in
 msgid "Free up space on the system"
 msgstr "釋放系統空間"
 
-#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+#: big-free-space/usr/share/polkit-1/actions/br.com.biglinux.free-space.policy.in
 msgid ""
 "Program installation copies and system records belong to the whole system, "
 "so an administrator password is needed."
 msgstr "程式安裝副本和系統記錄屬於整個系統，因此需要系統管理員密碼。"
 
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "disk;space;storage;clean;cache;trash;"
 msgstr "磁碟;空間;儲存;清理;快取;垃圾桶;"
+
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
+msgid ""
+"Frees the space of program installation copies, temporary files and old "
+"system records. Photos, documents and conversations stay."
+msgstr ""
+"釋放程式安裝副本、暫存檔和舊的系統記錄所佔用的空間。相片、文件和對話會保留。"

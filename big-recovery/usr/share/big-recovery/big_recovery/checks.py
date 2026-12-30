@@ -14,10 +14,7 @@ from pathlib import Path
 
 from gi.repository import Gio, GLib
 
-# A root file system with less than this free fails package updates and
-# leaves the desktop unable to save its state.
-LOW_SPACE_BYTES = 3 * 1024**3
-LOW_SPACE_FRACTION = 0.05
+from big_recovery_kit.low_space import low_space
 
 PACMAN_LOG = Path("/var/log/pacman.log")
 PACMAN_LOCK = Path("/var/lib/pacman/db.lck")
@@ -39,7 +36,7 @@ NM_CONNECTED_GLOBAL = 70
 
 @dataclass(frozen=True)
 class Finding:
-    """One problem, in the order its fix has to come."""
+    """One problem a check found."""
 
     kind: str  # disk, network, update, video
     detail: dict
@@ -47,53 +44,39 @@ class Finding:
 
 def disk(path: str = "/") -> Finding | None:
     usage = shutil.disk_usage(path)
-    if usage.free >= LOW_SPACE_BYTES and usage.free / usage.total >= LOW_SPACE_FRACTION:
+    if not low_space(usage.total, usage.free):
         return None
-    return Finding(
-        "disk", {"used": usage.used, "total": usage.total, "free": usage.free}
-    )
+    return Finding("disk", {"total": usage.total, "free": usage.free})
 
 
-def network() -> Finding | None:
-    try:
-        bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
-        reply = bus.call_sync(
-            "org.freedesktop.NetworkManager",
-            "/org/freedesktop/NetworkManager",
-            "org.freedesktop.DBus.Properties",
-            "Get",
-            GLib.Variant("(ss)", ("org.freedesktop.NetworkManager", "State")),
-            GLib.VariantType("(v)"),
-            Gio.DBusCallFlags.NONE,
-            3000,
-        )
-    except GLib.Error:
-        return None  # no NetworkManager to ask
-    state = reply.unpack()[0]
-    return (
-        None if state == NM_CONNECTED_GLOBAL else Finding("network", {"state": state})
-    )
-
-
-def connection_type() -> str:
-    """NetworkManager's type of the connection in use ("802-3-ethernet",
-    "802-11-wireless", ...), or "" when there is none or no NetworkManager."""
+def _network_manager(name: str) -> int | str | None:
+    """A property of NetworkManager, None where there is none to ask."""
     try:
         reply = Gio.bus_get_sync(Gio.BusType.SYSTEM).call_sync(
             "org.freedesktop.NetworkManager",
             "/org/freedesktop/NetworkManager",
             "org.freedesktop.DBus.Properties",
             "Get",
-            GLib.Variant(
-                "(ss)", ("org.freedesktop.NetworkManager", "PrimaryConnectionType")
-            ),
+            GLib.Variant("(ss)", ("org.freedesktop.NetworkManager", name)),
             GLib.VariantType("(v)"),
             Gio.DBusCallFlags.NONE,
             3000,
         )
     except GLib.Error:
-        return ""
+        return None
     return reply.unpack()[0]
+
+
+def network() -> Finding | None:
+    if _network_manager("State") in (None, NM_CONNECTED_GLOBAL):
+        return None
+    return Finding("network", {})
+
+
+def connection_type() -> str:
+    """NetworkManager's type of the connection in use ("802-3-ethernet",
+    "802-11-wireless", ...), or "" when there is none or no NetworkManager."""
+    return _network_manager("PrimaryConnectionType") or ""
 
 
 def _package_manager_running(proc: Path = PROC) -> bool:
@@ -161,11 +144,7 @@ def update(log: Path = PACMAN_LOG, lock: Path = PACMAN_LOCK) -> Finding | None:
         return None
     return Finding(
         "update",
-        {
-            "stale_lock": stale_lock,
-            "interrupted": interrupted,
-            "started": last_transaction_time(tail),
-        },
+        {"interrupted": interrupted, "started": last_transaction_time(tail)},
     )
 
 
@@ -190,17 +169,6 @@ def video_driver(drm: Path = DRM) -> str:
 
 def video() -> Finding | None:
     safe = SAFE_VIDEO.exists()
-    fallback = NVIDIA_FALLBACK.exists()
-    firmware = _firmware_only()
-    if not (safe or fallback or firmware):
-        return None
-    return Finding(
-        "video",
-        {"safe_video": safe, "nvidia_fallback": fallback, "firmware_only": firmware},
-    )
-
-
-def all_findings() -> list[Finding]:
-    """Every problem found, in the order to fix them: space first (an update
-    needs it), then the connection, the update, and the video driver."""
-    return [f for f in (disk(), network(), update(), video()) if f is not None]
+    if safe or NVIDIA_FALLBACK.exists() or _firmware_only():
+        return Finding("video", {"safe_video": safe})
+    return None

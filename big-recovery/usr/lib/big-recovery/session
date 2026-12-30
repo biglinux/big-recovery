@@ -16,6 +16,12 @@ if [[ ${1-} == --inner ]]; then
 	# pkexec asks for the password through this agent. KDE's reports a
 	# cancelled dialog as a failed password, which pkexec cannot tell apart.
 	/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+	# Whoever uses the screen reader has it here from the first page: Plasma
+	# and BigDesktop keep that choice in its unit, GNOME in a key.
+	if systemctl --user --quiet is-enabled orca.service 2>/dev/null ||
+		[[ $BIG_RECOVERY_DESKTOP == gnome && $(gsettings get org.gnome.desktop.a11y.applications screen-reader-enabled 2>/dev/null) == true ]]; then
+		timeout 10 systemctl --user start orca.service
+	fi
 	exec /usr/bin/big-recovery
 fi
 
@@ -56,6 +62,7 @@ run() {
 }
 
 desktop=$(/usr/bin/big-recovery --desktop)
+export BIG_RECOVERY_DESKTOP=$desktop
 # The login screen keeps this session for the next login; the desktop that
 # brought the person here is the one to return to. GDM reads it from
 # AccountsService, where an empty value is its default session.
@@ -107,6 +114,8 @@ gnome)
 	rm -rf -- "$BIG_RECOVERY_KWIN_CONFIG"
 	;;
 esac
+# Orca's unit would start it again and again once the screen is gone.
+systemctl --user stop orca.service 2>/dev/null
 # Plasma Login shows no login screen again after a session that ended with
 # an error, which leaves a black screen: the failure goes to the session log.
 if ((status != 0)); then

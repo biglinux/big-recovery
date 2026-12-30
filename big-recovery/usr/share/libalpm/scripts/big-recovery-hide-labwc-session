@@ -11,7 +11,7 @@ session=/usr/share/wayland-sessions/labwc.desktop
 [ -f "$session" ] || exit 0
 login=$(pacman -Q plasma-login-manager 2>/dev/null) && login=${login#* }
 if [ -n "$login" ] && [ "$(vercmp "$login" 6.9)" -lt 0 ]; then
-    rm -f "$session"
-    exit 0
+	rm -f "$session"
+	exit 0
 fi
 grep -qx 'NoDisplay=true' "$session" || sed -i '/^\[Desktop Entry\]$/a NoDisplay=true' "$session"

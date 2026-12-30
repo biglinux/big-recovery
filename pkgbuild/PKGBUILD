@@ -3,7 +3,7 @@
 pkgname=big-recovery
 pkgver=$(date +%y.%m.%d)
 pkgrel=$(date +%H%M)
-pkgdesc="System Recovery: fix a computer that does not start its desktop, from the login screen"
+pkgdesc="Fix a computer that does not start its desktop, go back to a btrfs restore point, and free up disk space"
 arch=('any')
 makedepends=('git')
 license=('GPL-3.0-or-later')
@@ -20,11 +20,12 @@ optdepends=(
     'orca: screen reader'
 )
 install=big-recovery.install
-# The build-package workflow exports the branch it builds (dev-* for testing).
-source=("git+${url}.git#branch=${BIGLINUX_GIT_BRANCH:-main}")
+# The build-package workflow exports the branch it builds (dev-* for testing). To
+# build a local checkout: BIGLINUX_GIT_URL=file:///path/to/checkout.
+source=("${pkgname}::git+${BIGLINUX_GIT_URL:-${url}.git}#branch=${BIGLINUX_GIT_BRANCH:-main}")
 md5sums=('SKIP')
 
 package() {
     cd "${srcdir}/${pkgname}"
-    cp -a big-recovery/usr big-btrfs-snapshot/usr big-free-space/usr "${pkgdir}/"
+    scripts/install-tree "${pkgdir}"
 }

@@ -1,0 +1,32 @@
+#!/bin/bash
+# Installs the three programs under DESTDIR: their files as they are, and the
+# translations, password prompts and menu entries made from locale/.
+set -euo pipefail
+shopt -s globstar
+dest=$(realpath "$1")
+cd "$(dirname "$0")/.."
+
+for program in big-recovery big-btrfs-snapshot big-free-space; do
+	cp -a "$program/usr" "$dest/"
+	for catalog in "locale/$program"/*.po; do
+		language=${catalog##*/}
+		messages=$dest/usr/share/locale/${language%.po}/LC_MESSAGES
+		mkdir -p "$messages"
+		msgfmt --check -o "$messages/$program.mo" "$catalog"
+	done
+	for template in "$program"/usr/**/*.in; do
+		copied=$dest/${template#"$program"/}
+		installed=${copied%.in}
+		case $template in
+		*.desktop.in) msgfmt --desktop --template="$template" -d "locale/$program" -o "$installed" ;;
+		*.metainfo.xml.in) msgfmt --xml --template="$template" -d "locale/$program" -o "$installed" ;;
+		*.policy.in)
+			msgfmt --xml --template="$template" -d "locale/$program" -o "$installed"
+			# msgfmt writes BCP 47 tags (pt-BR, zh-Hans-CN); polkit matches the
+			# locale's own name (pt_BR, zh_CN).
+			sed -i -E 's/xml:lang="([a-z]+)(-[A-Z][a-z]{3})?-([A-Z]+)"/xml:lang="\1_\3"/' "$installed"
+			;;
+		esac
+		rm "$copied"
+	done
+done

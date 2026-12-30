@@ -7,12 +7,15 @@ names the desktop of the last login, the one that may have just failed.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from gi.repository import Gdk, Gio, GioUnix, GLib
+from gi.repository import Gio, GioUnix, GLib
+
+from big_recovery_kit.commands import launch_context
 
 
 @dataclass(frozen=True)
@@ -98,17 +101,22 @@ def _last_seen(desktop: Desktop) -> int:
             encoding="utf-8",
             timeout=10,
         )
-    except (OSError, subprocess.TimeoutExpired):
+    except OSError, subprocess.TimeoutExpired:
         return 0
     for line in result.stdout.splitlines():
         try:
             return int(json.loads(line)["__REALTIME_TIMESTAMP"])
-        except (ValueError, KeyError):
+        except ValueError, KeyError:
             continue
     return 0
 
 
 def last_desktop() -> Desktop:
+    """The desktop of the last login; the session script hands on its answer."""
+    known = os.environ.get("BIG_RECOVERY_DESKTOP")
+    for desktop in DESKTOPS:
+        if desktop.name == known:
+            return desktop
     seen = {desktop: _last_seen(desktop) for desktop in DESKTOPS}
     newest = max(seen, key=seen.get)
     if seen[newest]:
@@ -150,7 +158,7 @@ def launch(
         None,
         Gio.AppInfoCreateFlags.NONE,
     )
-    context = Gdk.Display.get_default().get_app_launch_context()
+    context = launch_context()
     for assignment in assignments:
         name, value = assignment.split("=", 1)
         context.setenv(name, value)

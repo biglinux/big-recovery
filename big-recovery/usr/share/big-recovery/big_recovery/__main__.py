@@ -35,7 +35,7 @@ def main() -> int:
             None,
         ) or RecoveryWindow(application)
         # Fullscreen would cover the panel; without one the window fills the screen.
-        if window.panel is None:
+        if window.panel.strip is None:
             window.fullscreen()
         else:
             window.maximize()

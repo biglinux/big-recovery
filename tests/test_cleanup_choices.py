@@ -1,23 +1,9 @@
-"""Which cleanup choices Free up space offers, from the space each prefix of
-the oldest restore points frees; the expected choices follow the rule in the
-window's design: keep one, keep two, and up to two larger steps."""
+"""The choices "Free up space" offers: keep one, keep two, and up to two larger
+steps, or half of them while the space is not counted."""
 
-import sys
 import unittest
-from pathlib import Path
 
-import gi
-
-gi.require_version("Gtk", "4.0")
-gi.require_version("Adw", "1")
-
-TREE = (
-    Path(__file__).resolve().parent.parent
-    / "big-btrfs-snapshot/usr/share/big-btrfs-snapshot"
-)
-sys.path.insert(0, str(TREE))
-
-from big_btrfs_snapshot.window import cleanup_choices
+from big_btrfs_snapshot.points import cleanup_choices
 
 GB = 1000**3
 
@@ -54,8 +40,13 @@ class CleanupChoices(unittest.TestCase):
             (11, 5, held_late, [1, 4]),
             # Keeping one or two is offered however little it frees.
             (4, None, [0.01, 0.02, 0.05], [2, 3]),
-            # Nothing past a point whose space was not counted.
-            (4, None, [1.5], [1]),
+            # Before any space is counted: half of them, keep two, keep one.
+            (11, None, [], [5, 9, 10]),
+            (4, None, [], [1, 2, 3]),
+            (3, None, [], [1, 2]),
+            (2, None, [], [1]),
+            (11, 7, [], [5]),
+            (11, 0, [], []),
         ]
         for count, in_use, freed, expected in cases:
             order = points(count, in_use)
@@ -83,7 +74,3 @@ class CleanupChoices(unittest.TestCase):
             with self.subTest(unfinished=unfinished, empty=empty):
                 order = points(4, unfinished=unfinished, empty=empty)
                 self.assertEqual(cleanup_choices(order, with_older), expected)
-
-
-if __name__ == "__main__":
-    unittest.main()

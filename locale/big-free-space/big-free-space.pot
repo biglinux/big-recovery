@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
+# This file is distributed under the same license as the big-free-space package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:48-0300\n"
+"Project-Id-Version: big-free-space\n"
+"Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
+"POT-Creation-Date: 2026-12-29 20:17-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,8 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Free Up Space"
 msgstr ""
 
@@ -148,7 +149,7 @@ msgid "Free up to %s"
 msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Free space"
+msgid "Free up space"
 msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
@@ -198,10 +199,6 @@ msgid "Freeing space…"
 msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "This needs the password of an administrator of this computer."
-msgstr ""
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #, python-format
 msgid "Freed %s"
 msgstr ""
@@ -220,6 +217,7 @@ msgid "This folder is empty."
 msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Shows where the space is; you decide what to do by opening the folder."
 msgstr ""
 
@@ -248,32 +246,27 @@ msgid "Share of the folder"
 msgstr ""
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Back"
-msgstr ""
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "It did not work"
-msgstr ""
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Close"
-msgstr ""
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "See what takes the disk and remove what programs create again"
 msgstr ""
 
-#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+#: big-free-space/usr/share/polkit-1/actions/br.com.biglinux.free-space.policy.in
 msgid "Free up space on the system"
 msgstr ""
 
-#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+#: big-free-space/usr/share/polkit-1/actions/br.com.biglinux.free-space.policy.in
 msgid ""
 "Program installation copies and system records belong to the whole system, "
 "so an administrator password is needed."
 msgstr ""
 
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "disk;space;storage;clean;cache;trash;"
+msgstr ""
+
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
+msgid ""
+"Frees the space of program installation copies, temporary files and old "
+"system records. Photos, documents and conversations stay."
 msgstr ""

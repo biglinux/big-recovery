@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:47-0300\n"
+"Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
+"POT-Creation-Date: 2026-12-29 20:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,84 +18,209 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : n>10 && n%10==0 ? "
 "2 : 3);\n"
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
+msgid ""
+"A restore point is a photo of the system: the programs, the updates and the "
+"settings of one moment."
+msgstr ""
+"נקודת שחזור היא צילום של המערכת: התוכנות, העדכונים וההגדרות של רגע אחד."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "How to use them"
+msgstr "איך משתמשים בהן"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Made automatically"
+msgstr "נוצרות אוטומטית"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Before every update and at the times you choose. Or with “Create now”."
+msgstr "לפני כל עדכון ובזמנים שבחרת. או עם „יצירה עכשיו”."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Something went wrong?"
+msgstr "משהו השתבש?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "For example after an update: choose a moment when the computer worked."
+msgstr "למשל אחרי עדכון: יש לבחור רגע שבו המחשב עבד."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Restore and restart"
+msgstr "שחזור והפעלה מחדש"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid ""
+"Click “Restore” and restart. The system as it is now becomes a restore "
+"point, so you can undo it."
+msgstr ""
+"יש ללחוץ על „שחזור” ולהפעיל מחדש. המערכת במצבה הנוכחי הופכת לנקודת שחזור, כך "
+"שאפשר לבטל את השחזור."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Good to know"
+msgstr "טוב לדעת"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Takes little space"
+msgstr "תופסת מעט מקום"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
+msgid ""
+"It is ready in a second, because it keeps only what changes afterwards. If "
+"an update replaces 500 MB of programs, the restore point keeps those old 500 "
+"MB, not the whole system."
+msgstr ""
+"היא מוכנה תוך שנייה, כי היא שומרת רק את מה שמשתנה אחר כך. אם עדכון מחליף 500 "
+"MB של תוכנות, נקודת השחזור שומרת את 500 ה־MB הישנים האלה, ולא את המערכת כולה."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "If the system does not start"
+msgstr "אם המערכת לא עולה"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
+msgid "Restore points also appear in the menu shown when the computer starts."
+msgstr "נקודות השחזור מופיעות גם בתפריט שמוצג כשהמחשב מופעל."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Your files"
+msgstr "הקבצים שלך"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid ""
+"Documents, photos and downloads (/home) go back too when the restore point "
+"includes them and “Include my files (/home)” is on; the restore window lets "
+"you change that each time. If they go back, the files as they are now are "
+"kept in a restore point."
+msgstr ""
+"מסמכים, תמונות והורדות (‎/home) חוזרים גם הם כשנקודת השחזור כוללת אותם "
+"והאפשרות „הכללת הקבצים שלי (‎/home)” פעילה; בחלון השחזור אפשר לשנות זאת בכל "
+"פעם. אם הם חוזרים, הקבצים במצבם הנוכחי נשמרים בנקודת שחזור."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid "Not a copy on another disk"
+msgstr "זה לא עותק בדיסק אחר"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/explain.py
+msgid ""
+"Restore points are on the same disk as the system: if the disk breaks, they "
+"are lost with it. Keep copies of important files on another disk."
+msgstr ""
+"נקודות השחזור נמצאות באותו דיסק של המערכת: אם הדיסק מתקלקל, הן אובדות יחד "
+"איתו. כדאי לשמור עותקים של קבצים חשובים בדיסק אחר."
+
 #. TRANSLATORS: "BigLinux, on the KIOXIA disk (220.6 GB)".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
 #, python-format
 msgid "%(system)s, on the %(disk)s disk (%(size)s)"
 msgstr "%(system)s, בדיסק %(disk)s (%(size)s)"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
 msgid "Linux"
 msgstr "Linux"
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
+msgid "Which installed system do you want to restore?"
+msgstr "איזו מערכת מותקנת לשחזר?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
+msgid ""
+"The computer started from the USB drive, in live mode. Choose the system "
+"installed on the computer that should go back to an earlier moment."
+msgstr ""
+"המחשב הופעל מכונן ה־USB, במצב Live. יש לבחור את המערכת המותקנת במחשב שצריכה "
+"לחזור לרגע מוקדם יותר."
+
+#. TRANSLATORS: "10 restore points · newest today, 16:00".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
+#, python-format
+msgid "%(count)s · newest %(when)s"
+msgstr "%(count)s · החדשה ביותר: %(when)s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/live.py
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#, python-format
+msgid "%d restore point"
+msgid_plural "%d restore points"
+msgstr[0] "%d נקודת שחזור"
+msgstr[1] "%d נקודות שחזור"
+msgstr[2] "%d נקודות שחזור"
+msgstr[3] "%d נקודות שחזור"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Today"
 msgstr "היום"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Yesterday"
 msgstr "אתמול"
 
 #. TRANSLATORS: a day heading, strftime format, e.g. "Wednesday, November 25".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "%A, %B %-d"
 msgstr "יום %A, %-d ב%B"
 
 #. TRANSLATORS: %s is a time of day.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "today, %s"
 msgstr "היום, %s"
 
 #. TRANSLATORS: %s is a time of day.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "yesterday, %s"
 msgstr "אתמול, %s"
 
 #. TRANSLATORS: strftime format for a date and time, e.g. "November 25, 22:05".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "%B %-d, %H:%M"
 msgstr "%-d ב%B, %H:%M"
 
 #. TRANSLATORS: strftime format for a date alone, e.g. "November 25".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "%B %-d"
 msgstr "%-d ב%B"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 msgid "Before updating"
 msgstr "לפני עדכון"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Before restoring"
 msgstr "לפני שחזור"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 msgid "At startup"
 msgstr "בהפעלה"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Hourly"
 msgstr "כל שעה"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Daily"
 msgstr "כל יום"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Weekly"
 msgstr "כל שבוע"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Monthly"
 msgstr "כל חודש"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 msgid "Created by you"
 msgstr "נוצרה על ידך"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "%d upgraded"
 msgid_plural "%d upgraded"
@@ -104,7 +229,7 @@ msgstr[1] "%d עודכנו"
 msgstr[2] "%d עודכנו"
 msgstr[3] "%d עודכנו"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "%d installed"
 msgid_plural "%d installed"
@@ -113,7 +238,7 @@ msgstr[1] "%d הותקנו"
 msgstr[2] "%d הותקנו"
 msgstr[3] "%d הותקנו"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "%d removed"
 msgid_plural "%d removed"
@@ -123,12 +248,270 @@ msgstr[2] "%d הוסרו"
 msgstr[3] "%d הוסרו"
 
 #. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/points.py
 #, python-format
 msgid "Undoes going back to %s"
 msgstr "מבטלת את החזרה למצב של %s"
 
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Remove the restore point of %s?"
+msgstr "להסיר את נקודת השחזור של %s?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Frees %s"
+msgstr "מפנה %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Frees little"
+msgstr "מפנה מעט"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Other restore points keep the same files."
+msgstr "נקודות שחזור אחרות שומרות את אותם הקבצים."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "This cannot be undone."
+msgstr "אי אפשר לבטל את הפעולה הזו."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Cancel"
+msgstr "ביטול"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "Remove"
+msgstr "הסרה"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Removing restore points"
+msgstr "הסרת נקודות שחזור"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Removing %d restore point"
+msgid_plural "Removing %d restore points"
+msgstr[0] "מסירים %d נקודת שחזור"
+msgstr[1] "מסירים %d נקודות שחזור"
+msgstr[2] "מסירים %d נקודות שחזור"
+msgstr[3] "מסירים %d נקודות שחזור"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Updating the boot menu"
+msgstr "עדכון תפריט האתחול"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Freeing the space on the disk"
+msgstr "פינוי המקום בדיסק"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "You can close this: the disk goes on freeing the space."
+msgstr "אפשר לסגור את זה: הדיסק ממשיך לפנות את המקום."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Close"
+msgstr "סגירה"
+
+#. TRANSLATORS: "3 of 8" restore points removed.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "%(done)d of %(all)d"
+msgstr "%(done)d מתוך %(all)d"
+
+#. TRANSLATORS: "12.3 GB freed so far", while btrfs frees it.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "%s freed so far"
+msgstr "פונו %s עד עכשיו"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Restore points removed"
+msgstr "נקודות השחזור הוסרו"
+
+#. TRANSLATORS: "98.4 GB freed", once the removal ended.
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "%s freed"
+msgstr "פונו %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "It did not work"
+msgstr "זה לא הצליח"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Only the newest restore point is left, and it always stays."
+msgstr "נשארה רק נקודת השחזור החדשה ביותר, והיא תמיד נשמרת."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "The oldest restore point stays: the newer ones may not start."
+msgstr "נקודת השחזור הישנה ביותר נשמרת: ייתכן שהחדשות יותר לא יעלו."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "The older restore points are in use until the next restart."
+msgstr "נקודות השחזור הישנות יותר בשימוש עד להפעלה מחדש הבאה."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Free up space"
+msgstr "פינוי מקום"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "How many restore points should stay?"
+msgstr "כמה נקודות שחזור להשאיר?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid ""
+"Counting how much space each restore point frees. This can take a few "
+"minutes."
+msgstr "מתבצעת ספירה של המקום שכל נקודת שחזור מפנה. זה יכול להימשך כמה דקות."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid ""
+"The space of the restore points was not counted; open this window again to "
+"count it."
+msgstr ""
+"המקום של נקודות השחזור לא נספר; יש לפתוח שוב את החלון הזה כדי לספור אותו."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "Keep only the newest restore point"
+msgstr "השארת נקודת השחזור החדשה ביותר בלבד"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Keep the %d newest restore point"
+msgid_plural "Keep the %d newest restore points"
+msgstr[0] "השארת %d נקודת השחזור החדשה ביותר"
+msgstr[1] "השארת %d נקודות השחזור החדשות ביותר"
+msgstr[2] "השארת %d נקודות השחזור החדשות ביותר"
+msgstr[3] "השארת %d נקודות השחזור החדשות ביותר"
+
+#. TRANSLATORS: %s is a date, e.g. "November 25".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Removes the restore point of %s"
+msgstr "תוסר נקודת השחזור של %s"
+
+#. TRANSLATORS: "Removes 2 restore points of November 25"
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Removes %(count)d restore point of %(date)s"
+msgid_plural "Removes %(count)d restore points of %(date)s"
+msgstr[0] "תוסר %(count)d נקודת שחזור של %(date)s"
+msgstr[1] "יוסרו %(count)d נקודות שחזור של %(date)s"
+msgstr[2] "יוסרו %(count)d נקודות שחזור של %(date)s"
+msgstr[3] "יוסרו %(count)d נקודות שחזור של %(date)s"
+
+#. TRANSLATORS: "Removes 8 restore points, from November 1 to November 6"
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Removes %(count)d restore point, from %(first)s to %(last)s"
+msgid_plural "Removes %(count)d restore points, from %(first)s to %(last)s"
+msgstr[0] "תוסר %(count)d נקודת שחזור, מ־%(first)s עד %(last)s"
+msgstr[1] "יוסרו %(count)d נקודות שחזור, מ־%(first)s עד %(last)s"
+msgstr[2] "יוסרו %(count)d נקודות שחזור, מ־%(first)s עד %(last)s"
+msgstr[3] "יוסרו %(count)d נקודות שחזור, מ־%(first)s עד %(last)s"
+
+#. TRANSLATORS: under a size in the cleanup choices, "24 GB / freed".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid "freed"
+msgstr "יתפנו"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid ""
+"Older copies of the system and of personal folders are removed. The files "
+"you use now are not touched."
+msgstr ""
+"יוסרו עותקים ישנים יותר של המערכת ושל התיקיות האישיות. הקבצים שבשימוש כעת לא "
+"ישתנו."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+msgid ""
+"Only older copies of the system are removed. Your own files are not touched."
+msgstr "יוסרו רק עותקים ישנים יותר של המערכת. הקבצים האישיים שלך לא ישתנו."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/removal.py
+#, python-format
+msgid "Remove %d restore point"
+msgid_plural "Remove %d restore points"
+msgstr[0] "הסרת %d נקודת שחזור"
+msgstr[1] "הסרת %d נקודות שחזור"
+msgstr[2] "הסרת %d נקודות שחזור"
+msgstr[3] "הסרת %d נקודות שחזור"
+
+#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+#, python-format
+msgid "Go back to %s?"
+msgstr "לחזור למצב של %s?"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "System and programs go back to that moment"
+msgstr "המערכת והתוכנות חוזרות לאותו רגע"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "The system as it is now is kept"
+msgstr "המערכת במצבה הנוכחי נשמרת"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "It takes effect after a restart"
+msgstr "נכנס לתוקף אחרי הפעלה מחדש"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "Apply"
+msgstr "החלה"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "Now"
+msgstr "עכשיו"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "Also bring back my files"
+msgstr "להחזיר גם את הקבצים שלי"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/restore.py
+msgid "The files as they are now are kept in a restore point"
+msgstr "הקבצים במצבם הנוכחי נשמרים בנקודת שחזור"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "at startup"
+msgstr "בהפעלה"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "every hour"
+msgstr "כל שעה"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "every day"
+msgstr "כל יום"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "every week"
+msgstr "כל שבוע"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "every month"
+msgstr "כל חודש"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "before every update"
+msgstr "לפני כל עדכון"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "No automatic restore points"
+msgstr "אין נקודות שחזור אוטומטיות"
+
+#. TRANSLATORS: %s lists when, e.g. "every day, before every update".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "Automatic: %s"
+msgstr "אוטומטית: %s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d hour"
 msgid_plural "Keeps %(count)d: back up to %(count)d hours"
@@ -137,7 +520,7 @@ msgstr[1] "%(count)d נשמרות: אפשר לחזור עד %(count)d שעות �
 msgstr[2] "%(count)d נשמרות: אפשר לחזור עד %(count)d שעות אחורה"
 msgstr[3] "%(count)d נשמרות: אפשר לחזור עד %(count)d שעות אחורה"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d day"
 msgid_plural "Keeps %(count)d: back up to %(count)d days"
@@ -146,7 +529,7 @@ msgstr[1] "%(count)d נשמרות: אפשר לחזור עד %(count)d ימים �
 msgstr[2] "%(count)d נשמרות: אפשר לחזור עד %(count)d ימים אחורה"
 msgstr[3] "%(count)d נשמרות: אפשר לחזור עד %(count)d ימים אחורה"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d week"
 msgid_plural "Keeps %(count)d: back up to %(count)d weeks"
@@ -155,7 +538,7 @@ msgstr[1] "%(count)d נשמרות: אפשר לחזור עד %(count)d שבועו
 msgstr[2] "%(count)d נשמרות: אפשר לחזור עד %(count)d שבועות אחורה"
 msgstr[3] "%(count)d נשמרות: אפשר לחזור עד %(count)d שבועות אחורה"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps %(count)d: back up to %(count)d month"
 msgid_plural "Keeps %(count)d: back up to %(count)d months"
@@ -164,7 +547,7 @@ msgstr[1] "%(count)d נשמרות: אפשר לחזור עד %(count)d חודשי
 msgstr[2] "%(count)d נשמרות: אפשר לחזור עד %(count)d חודשים אחורה"
 msgstr[3] "%(count)d נשמרות: אפשר לחזור עד %(count)d חודשים אחורה"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "Keeps the last %d startup"
 msgid_plural "Keeps the last %d startups"
@@ -173,20 +556,11 @@ msgstr[1] "נשמרות %d ההפעלות האחרונות"
 msgstr[2] "נשמרות %d ההפעלות האחרונות"
 msgstr[3] "נשמרות %d ההפעלות האחרונות"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "You can go back up to %d startup"
-msgid_plural "You can go back up to %d startups"
-msgstr[0] "אפשר לחזור עד %d הפעלה אחורה"
-msgstr[1] "אפשר לחזור עד %d הפעלות אחורה"
-msgstr[2] "אפשר לחזור עד %d הפעלות אחורה"
-msgstr[3] "אפשר לחזור עד %d הפעלות אחורה"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 msgid "No restore points on a schedule"
 msgstr "אין נקודות שחזור מתוזמנות"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "You can go back up to %d hour"
 msgid_plural "You can go back up to %d hours"
@@ -195,7 +569,7 @@ msgstr[1] "אפשר לחזור עד %d שעות אחורה"
 msgstr[2] "אפשר לחזור עד %d שעות אחורה"
 msgstr[3] "אפשר לחזור עד %d שעות אחורה"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "You can go back up to %d day"
 msgid_plural "You can go back up to %d days"
@@ -204,7 +578,7 @@ msgstr[1] "אפשר לחזור עד %d ימים אחורה"
 msgstr[2] "אפשר לחזור עד %d ימים אחורה"
 msgstr[3] "אפשר לחזור עד %d ימים אחורה"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "You can go back up to %d week"
 msgid_plural "You can go back up to %d weeks"
@@ -213,7 +587,7 @@ msgstr[1] "אפשר לחזור עד %d שבועות אחורה"
 msgstr[2] "אפשר לחזור עד %d שבועות אחורה"
 msgstr[3] "אפשר לחזור עד %d שבועות אחורה"
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
 #, python-format
 msgid "You can go back up to %d month"
 msgid_plural "You can go back up to %d months"
@@ -222,8 +596,141 @@ msgstr[1] "אפשר לחזור עד %d חודשים אחורה"
 msgstr[2] "אפשר לחזור עד %d חודשים אחורה"
 msgstr[3] "אפשר לחזור עד %d חודשים אחורה"
 
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "You can go back up to %d startup"
+msgid_plural "You can go back up to %d startups"
+msgstr[0] "אפשר לחזור עד %d הפעלה אחורה"
+msgstr[1] "אפשר לחזור עד %d הפעלות אחורה"
+msgstr[2] "אפשר לחזור עד %d הפעלות אחורה"
+msgstr[3] "אפשר לחזור עד %d הפעלות אחורה"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid ""
+"Each restore point is a moment the system can go back to. More points reach "
+"further back and take more space; the oldest ones are removed automatically."
+msgstr ""
+"כל נקודת שחזור היא רגע שהמערכת יכולה לחזור אליו. יותר נקודות מגיעות רחוק "
+"יותר אחורה ותופסות יותר מקום; הישנות ביותר מוסרות אוטומטית."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Automatic restore points"
+msgstr "נקודות שחזור אוטומטיות"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "One each time the computer starts."
+msgstr "אחת בכל פעם שהמחשב מופעל."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Every hour"
+msgstr "כל שעה"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "For those who change the system all day. Takes more space."
+msgstr "למי שמשנה את המערכת כל היום. תופס יותר מקום."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Every day"
+msgstr "כל יום"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "One a day. This is what we recommend."
+msgstr "אחת ביום. זו ההמלצה שלנו."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Every week"
+msgstr "כל שבוע"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Keeps the system as it was weeks ago."
+msgstr "שומר את המערכת כפי שהייתה לפני שבועות."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Every month"
+msgstr "כל חודש"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Keeps the system as it was months ago."
+msgstr "שומר את המערכת כפי שהייתה לפני חודשים."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Include my files (/home)"
+msgstr "הכללת הקבצים שלי (‎/home)"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid ""
+"Restore points also keep documents, photos and downloads, and take much more "
+"space. Going back then brings them back too; you can turn that off when "
+"restoring."
+msgstr ""
+"נקודות השחזור שומרות גם מסמכים, תמונות והורדות, ותופסות הרבה יותר מקום. חזרה "
+"לנקודה מחזירה אז גם אותם; אפשר לכבות את זה בעת השחזור."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "Keeps the last %d update"
+msgid_plural "Keeps the last %d updates"
+msgstr[0] "נשמר %d עדכון אחרון"
+msgstr[1] "נשמרים %d העדכונים האחרונים"
+msgstr[2] "נשמרים %d העדכונים האחרונים"
+msgstr[3] "נשמרים %d העדכונים האחרונים"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "for up to %d day"
+msgid_plural "for up to %d days"
+msgstr[0] "למשך עד %d יום"
+msgstr[1] "למשך עד %d ימים"
+msgstr[2] "למשך עד %d ימים"
+msgstr[3] "למשך עד %d ימים"
+
+#. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+#, python-format
+msgid "%(keeps)s, %(age)s"
+msgstr "%(keeps)s, %(age)s"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid ""
+"The program manager saves the system right before it installs or updates "
+"programs."
+msgstr "מנהל התוכנות שומר את המערכת רגע לפני שהוא מתקין או מעדכן תוכנות."
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Keep fewer"
+msgstr "לשמור פחות"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/schedule.py
+msgid "Keep more"
+msgstr "לשמור יותר"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "With /home"
+msgstr "כולל ‎/home"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "In use until restart"
+msgstr "בשימוש עד להפעלה מחדש"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "The space only this restore point takes"
+msgstr "המקום שרק נקודת השחזור הזו תופסת"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "Counting the space…"
+msgstr "ספירת המקום…"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "See files"
+msgstr "הצגת קבצים"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/timeline.py
+msgid "Restore"
+msgstr "שחזור"
+
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
 msgid "Restore Points (Snapshots)"
 msgstr "נקודות שחזור (תמונות מצב)"
 
@@ -259,10 +766,6 @@ msgstr ""
 "נקודת השחזור תיסגר מעצמה כשהמחשב יופעל מחדש."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Cancel"
-msgstr "ביטול"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Close anyway"
 msgstr "סגירה בכל זאת"
 
@@ -286,46 +789,11 @@ msgstr ""
 "באף דיסק במחשב הזה אין מערכת על btrfs עם נקודות שחזור. המערכות שבדיסק מוצפן "
 "מוצגות אחרי שחרור הנעילה שלו."
 
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Which installed system do you want to restore?"
-msgstr "איזו מערכת מותקנת לשחזר?"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The computer started from the USB drive, in live mode. Choose the system "
-"installed on the computer that should go back to an earlier moment."
-msgstr ""
-"המחשב הופעל מכונן ה־USB, במצב Live. יש לבחור את המערכת המותקנת במחשב שצריכה "
-"לחזור לרגע מוקדם יותר."
-
-#. TRANSLATORS: "10 restore points · newest today, 16:00".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%(count)s · newest %(when)s"
-msgstr "%(count)s · החדשה ביותר: %(when)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%d restore point"
-msgid_plural "%d restore points"
-msgstr[0] "%d נקודת שחזור"
-msgstr[1] "%d נקודות שחזור"
-msgstr[2] "%d נקודות שחזור"
-msgstr[3] "%d נקודות שחזור"
-
 #. TRANSLATORS: %s is the installed system's computer name.
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 #, python-format
 msgid "Restore points of the installed system “%s”, not of this live system"
 msgstr "נקודות השחזור של המערכת המותקנת „%s”, לא של מערכת ה־Live הזו"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Available once the space is counted"
-msgstr "יהיה זמין אחרי ספירת המקום"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Remove"
-msgstr "הסרה"
 
 #. TRANSLATORS: "5 restore points · counting the space…"
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -353,16 +821,6 @@ msgid "Saved restore points"
 msgstr "נקודות שחזור שמורות"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Free up space"
-msgstr "פינוי מקום"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Counting how much space each restore point frees. This can take a few "
-"minutes."
-msgstr "מתבצעת ספירה של המקום שכל נקודת שחזור מפנה. זה יכול להימשך כמה דקות."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restore points share files with each other, so the sizes below do not add up "
 "to the total."
@@ -387,166 +845,8 @@ msgid "How it works"
 msgstr "איך זה עובד"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "at startup"
-msgstr "בהפעלה"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "every hour"
-msgstr "כל שעה"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "every day"
-msgstr "כל יום"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "every week"
-msgstr "כל שבוע"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "every month"
-msgstr "כל חודש"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "before every update"
-msgstr "לפני כל עדכון"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "No restore points are made by themselves"
-msgstr "אין נקודות שחזור שנוצרות מעצמן"
-
-#. TRANSLATORS: %s lists when, e.g. "every day, before every update".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Automatic: %s"
-msgstr "אוטומטית: %s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"A restore point is a photo of the system: the programs, the updates and the "
-"settings of one moment."
-msgstr ""
-"נקודת שחזור היא צילום של המערכת: התוכנות, העדכונים וההגדרות של רגע אחד."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "How to use them"
-msgstr "איך משתמשים בהן"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Made by themselves"
-msgstr "נוצרות מעצמן"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Before every update and at the times you choose. Or with “Create now”."
-msgstr "לפני כל עדכון ובזמנים שבחרת. או עם „יצירה עכשיו”."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Something went wrong?"
-msgstr "משהו השתבש?"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "For example after an update: choose a moment when the computer worked."
-msgstr "למשל אחרי עדכון: יש לבחור רגע שבו המחשב עבד."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Restore and restart"
-msgstr "שחזור והפעלה מחדש"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Click “Restore” and restart. The system as it is now becomes a restore "
-"point, so you can undo it."
-msgstr ""
-"יש ללחוץ על „שחזור” ולהפעיל מחדש. המערכת במצבה הנוכחי הופכת לנקודת שחזור, כך "
-"שאפשר לבטל את השחזור."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Good to know"
-msgstr "טוב לדעת"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Takes little space"
-msgstr "תופסת מעט מקום"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"It is ready in a second, because it keeps only what changes afterwards. If "
-"an update replaces 500 MB of programs, the restore point keeps those old 500 "
-"MB, not the whole system."
-msgstr ""
-"היא מוכנה תוך שנייה, כי היא שומרת רק את מה שמשתנה אחר כך. אם עדכון מחליף 500 "
-"MB של תוכנות, נקודת השחזור שומרת את 500 ה־MB הישנים האלה, ולא את המערכת כולה."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "If the system does not start"
-msgstr "אם המערכת לא עולה"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Restore points also appear in the menu shown when the computer turns on."
-msgstr "נקודות השחזור מופיעות גם בתפריט שמוצג כשהמחשב נדלק."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Your files"
-msgstr "הקבצים שלך"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Documents, photos and downloads (/home) go back too when the restore point "
-"includes them and “Include my files (/home)” is on; the restore window lets "
-"you change that each time. If they go back, the files as they are now are "
-"kept in a restore point."
-msgstr ""
-"מסמכים, תמונות והורדות (‎/home) חוזרים גם הם כשנקודת השחזור כוללת אותם "
-"והאפשרות „הכללת הקבצים שלי (‎/home)” פעילה; בחלון השחזור אפשר לשנות זאת בכל "
-"פעם. אם הם חוזרים, הקבצים במצבם הנוכחי נשמרים בנקודת שחזור."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Not a copy on another disk"
-msgstr "זה לא עותק בדיסק אחר"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Restore points are on the same disk as the system: if the disk breaks, they "
-"are lost with it. Keep copies of important files on another disk."
-msgstr ""
-"נקודות השחזור נמצאות באותו דיסק של המערכת: אם הדיסק מתקלקל, הן אובדות יחד "
-"איתו. כדאי לשמור עותקים של קבצים חשובים בדיסק אחר."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "How restore points work"
 msgstr "איך נקודות שחזור עובדות"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "With /home"
-msgstr "כולל ‎/home"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "In use until restart"
-msgstr "בשימוש עד להפעלה מחדש"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The space only this restore point takes"
-msgstr "המקום שרק נקודת השחזור הזו תופסת"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Counting the space…"
-msgstr "ספירת המקום…"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "See files"
-msgstr "הצגת קבצים"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Restore"
-msgstr "שחזור"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "It did not work"
-msgstr "זה לא הצליח"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Close"
-msgstr "סגירה"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Create a restore point now?"
@@ -561,40 +861,6 @@ msgid "Create"
 msgstr "יצירה"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Now"
-msgstr "עכשיו"
-
-#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Go back to %s?"
-msgstr "לחזור למצב של %s?"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "System and programs go back to that moment"
-msgstr "המערכת והתוכנות חוזרות לאותו רגע"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The system as it is now is kept"
-msgstr "המערכת במצבה הנוכחי נשמרת"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "It takes effect after a restart"
-msgstr "נכנס לתוקף אחרי הפעלה מחדש"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Also bring back my files"
-msgstr "להחזיר גם את הקבצים שלי"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The files as they are now are kept in a restore point"
-msgstr "הקבצים במצבם הנוכחי נשמרים בנקודת שחזור"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Apply"
-msgstr "החלה"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid ""
 "Restart the computer and start it from its disk, without the live system."
 msgstr "יש להפעיל מחדש את המחשב ולהפעיל אותו מהדיסק שלו, בלי מערכת ה־Live."
@@ -603,286 +869,17 @@ msgstr "יש להפעיל מחדש את המחשב ולהפעיל אותו מה�
 msgid "Read this before you restart"
 msgstr "יש לקרוא לפני ההפעלה מחדש"
 
-#. TRANSLATORS: %s is a date and time, e.g. "November 25, 22:05".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Remove the restore point of %s?"
-msgstr "להסיר את נקודת השחזור של %s?"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Frees %s"
-msgstr "מפנה %s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Frees little"
-msgstr "מפנה מעט"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Other restore points keep the same files."
-msgstr "נקודות שחזור אחרות שומרות את אותם הקבצים."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "This cannot be undone."
-msgstr "אי אפשר לבטל את הפעולה הזו."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Removing restore points"
-msgstr "הסרת נקודות שחזור"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Removing %d restore point"
-msgid_plural "Removing %d restore points"
-msgstr[0] "מסירים %d נקודת שחזור"
-msgstr[1] "מסירים %d נקודות שחזור"
-msgstr[2] "מסירים %d נקודות שחזור"
-msgstr[3] "מסירים %d נקודות שחזור"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Updating the boot menu"
-msgstr "עדכון תפריט האתחול"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Freeing the space on the disk"
-msgstr "פינוי המקום בדיסק"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "You can close this: the disk goes on freeing the space."
-msgstr "אפשר לסגור את זה: הדיסק ממשיך לפנות את המקום."
-
-#. TRANSLATORS: "12.3 GB freed so far", while btrfs frees it.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%s freed so far"
-msgstr "פונו %s עד עכשיו"
-
-#. TRANSLATORS: "3 of 8" restore points removed.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%(done)d of %(all)d"
-msgstr "%(done)d מתוך %(all)d"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Restore points removed"
-msgstr "נקודות השחזור הוסרו"
-
-#. TRANSLATORS: "98.4 GB freed", once the removal ended.
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%s freed"
-msgstr "פונו %s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Only the newest restore point is left, and it always stays."
-msgstr "נשארה רק נקודת השחזור החדשה ביותר, והיא תמיד נשמרת."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The oldest restore point stays: the newer ones may not start."
-msgstr "נקודת השחזור הישנה ביותר נשמרת: ייתכן שהחדשות יותר לא יעלו."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Another program keeps quotas on this disk, so what removing several restore "
-"points frees is not counted."
-msgstr ""
-"תוכנה אחרת מחזיקה מכסות בדיסק הזה, ולכן המקום שמתפנה בהסרת כמה נקודות שחזור "
-"אינו נספר."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "The older restore points are in use until the next restart."
-msgstr "נקודות השחזור הישנות יותר בשימוש עד להפעלה מחדש הבאה."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The space of the restore points was not counted; open this window again to "
-"count it."
-msgstr ""
-"המקום של נקודות השחזור לא נספר; יש לפתוח שוב את החלון הזה כדי לספור אותו."
-
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Nothing to free up now"
 msgstr "אין מה לפנות כרגע"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "How many restore points should stay?"
-msgstr "כמה נקודות שחזור להשאיר?"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keep only the newest restore point"
-msgstr "השארת נקודת השחזור החדשה ביותר בלבד"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Keep the %d newest restore point"
-msgid_plural "Keep the %d newest restore points"
-msgstr[0] "השארת %d נקודת השחזור החדשה ביותר"
-msgstr[1] "השארת %d נקודות השחזור החדשות ביותר"
-msgstr[2] "השארת %d נקודות השחזור החדשות ביותר"
-msgstr[3] "השארת %d נקודות השחזור החדשות ביותר"
-
-#. TRANSLATORS: %s is a date, e.g. "November 25".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Removes the restore point of %s"
-msgstr "תוסר נקודת השחזור של %s"
-
-#. TRANSLATORS: "Removes 2 restore points of November 25"
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Removes %(count)d restore point of %(date)s"
-msgid_plural "Removes %(count)d restore points of %(date)s"
-msgstr[0] "תוסר %(count)d נקודת שחזור של %(date)s"
-msgstr[1] "יוסרו %(count)d נקודות שחזור של %(date)s"
-msgstr[2] "יוסרו %(count)d נקודות שחזור של %(date)s"
-msgstr[3] "יוסרו %(count)d נקודות שחזור של %(date)s"
-
-#. TRANSLATORS: "Removes 8 restore points, from November 1 to November 6"
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Removes %(count)d restore point, from %(first)s to %(last)s"
-msgid_plural "Removes %(count)d restore points, from %(first)s to %(last)s"
-msgstr[0] "תוסר %(count)d נקודת שחזור, מ־%(first)s עד %(last)s"
-msgstr[1] "יוסרו %(count)d נקודות שחזור, מ־%(first)s עד %(last)s"
-msgstr[2] "יוסרו %(count)d נקודות שחזור, מ־%(first)s עד %(last)s"
-msgstr[3] "יוסרו %(count)d נקודות שחזור, מ־%(first)s עד %(last)s"
-
-#. TRANSLATORS: under a size in the cleanup choices, "24 GB / freed".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "freed"
-msgstr "יתפנו"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Older copies of the system and of personal folders are removed. The files "
-"you use now are not touched."
-msgstr ""
-"יוסרו עותקים ישנים יותר של המערכת ושל התיקיות האישיות. הקבצים שבשימוש כעת לא "
-"ישתנו."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Only older copies of the system are removed. Your own files are not touched."
-msgstr "יוסרו רק עותקים ישנים יותר של המערכת. הקבצים האישיים שלך לא ישתנו."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Remove %d restore point"
-msgid_plural "Remove %d restore points"
-msgstr[0] "הסרת %d נקודת שחזור"
-msgstr[1] "הסרת %d נקודות שחזור"
-msgstr[2] "הסרת %d נקודות שחזור"
-msgstr[3] "הסרת %d נקודות שחזור"
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "This restore point does not include /home."
 msgstr "נקודת השחזור הזו לא כוללת את ‎/home."
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Each restore point is a moment the system can go back to. More points reach "
-"further back and take more space; the oldest ones are removed by themselves."
-msgstr ""
-"כל נקודת שחזור היא רגע שהמערכת יכולה לחזור אליו. יותר נקודות מגיעות רחוק "
-"יותר אחורה ותופסות יותר מקום; הישנות ביותר מוסרות מעצמן."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "Keeps the last %d update"
-msgid_plural "Keeps the last %d updates"
-msgstr[0] "נשמר %d עדכון אחרון"
-msgstr[1] "נשמרים %d העדכונים האחרונים"
-msgstr[2] "נשמרים %d העדכונים האחרונים"
-msgstr[3] "נשמרים %d העדכונים האחרונים"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "for up to %d day"
-msgid_plural "for up to %d days"
-msgstr[0] "למשך עד %d יום"
-msgstr[1] "למשך עד %d ימים"
-msgstr[2] "למשך עד %d ימים"
-msgstr[3] "למשך עד %d ימים"
-
-#. TRANSLATORS: e.g. "Keeps the last 5 updates, for up to 30 days".
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#, python-format
-msgid "%(keeps)s, %(age)s"
-msgstr "%(keeps)s, %(age)s"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"The program manager saves the system right before it installs or updates "
-"programs."
-msgstr "מנהל התוכנות שומר את המערכת רגע לפני שהוא מתקין או מעדכן תוכנות."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "One each time the computer starts."
-msgstr "אחת בכל פעם שהמחשב מופעל."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Every hour"
-msgstr "כל שעה"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "For those who change the system all day. Takes more space."
-msgstr "למי שמשנה את המערכת כל היום. תופס יותר מקום."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Every day"
-msgstr "כל יום"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "One a day. This is what we recommend."
-msgstr "אחת ביום. זו ההמלצה שלנו."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Every week"
-msgstr "כל שבוע"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keeps the system as it was weeks ago."
-msgstr "שומר את המערכת כפי שהייתה לפני שבועות."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Every month"
-msgstr "כל חודש"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keeps the system as it was months ago."
-msgstr "שומר את המערכת כפי שהייתה לפני חודשים."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Include my files (/home)"
-msgstr "הכללת הקבצים שלי (‎/home)"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid ""
-"Restore points also keep documents, photos and downloads, and take much more "
-"space. Going back then brings them back too; you can turn that off when "
-"restoring."
-msgstr ""
-"נקודות השחזור שומרות גם מסמכים, תמונות והורדות, ותופסות הרבה יותר מקום. חזרה "
-"לנקודה מחזירה אז גם אותם; אפשר לכבות את זה בעת השחזור."
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Automatic restore points"
-msgstr "נקודות שחזור אוטומטיות"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Back"
-msgstr "חזרה"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keep fewer"
-msgstr "לשמור פחות"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Keep more"
-msgstr "לשמור יותר"
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/metainfo/br.com.biglinux.BtrfsSnapshot.metainfo.xml.in
 msgid "Bring the system back to how it was at an earlier moment"
 msgstr "החזרת המערכת למצב שבו הייתה ברגע מוקדם יותר"
 
@@ -907,8 +904,7 @@ msgid ""
 "                                      is on, in these settings or in "
 "Timeshift\n"
 "  size NAME [--json] [--device DEV]   the disk space removing NAME frees\n"
-"  sizes [--json] [--device DEV]       the same for every restore point, from "
-"quotas\n"
+"  sizes [--json] [--device DEV]       the same for every restore point\n"
 "  browse NAME [--device DEV]          open the files of NAME read-only; "
 "prints where\n"
 "  unbrowse                            close every restore point browse "
@@ -943,7 +939,7 @@ msgstr ""
 "                                      והאפשרות /home של אותה מערכת פעילה\n"
 "                                      בהגדרות האלה או ב־Timeshift\n"
 "  size NAME [--json] [--device DEV]   המקום בדיסק שהסרת NAME מפנה\n"
-"  sizes [--json] [--device DEV]       אותו דבר לכל נקודת שחזור, לפי המכסות\n"
+"  sizes [--json] [--device DEV]       אותו דבר לכל נקודת שחזור\n"
 "  browse NAME [--device DEV]          פתיחת הקבצים של NAME לקריאה בלבד; "
 "מדפיס איפה\n"
 "  unbrowse                            סגירת כל מה ש־browse פתח\n"
@@ -1024,16 +1020,16 @@ msgstr "לא ניתן לפתוח את %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
+"Another big-btrfs-snapshot kept working for half an hour; try again when it "
+"ends."
+msgstr "תהליך big-btrfs-snapshot אחר עבד במשך חצי שעה; יש לנסות שוב כשיסתיים."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
 "Another big-btrfs-snapshot kept working for half an hour; the schedule runs "
 "again later."
 msgstr ""
 "תהליך big-btrfs-snapshot אחר עבד במשך חצי שעה; התזמון ירוץ שוב מאוחר יותר."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Another big-btrfs-snapshot kept working for half an hour; try again when it "
-"ends."
-msgstr "תהליך big-btrfs-snapshot אחר עבד במשך חצי שעה; יש לנסות שוב כשיסתיים."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Another big-btrfs-snapshot is already working; try again when it ends."
@@ -1161,10 +1157,12 @@ msgstr "שחזור שנעצר באמצע השאיר מערכת מאחור; הי�
 #, sh-printf-format
 msgid ""
 "This system has no %s, so the boot loader was not prepared for the restored "
-"system; if it does not start, repair it with biglinux-grub-restore."
+"system; if it does not start, start the computer from the BigLinux USB drive "
+"and open “Restore the installed system”."
 msgstr ""
 "במערכת הזו אין %s, ולכן מנהל האתחול לא הוכן למערכת המשוחזרת; אם המערכת לא "
-"עולה, יש לתקן אותה עם biglinux-grub-restore."
+"עולה, יש להפעיל את המחשב מכונן ה־USB של BigLinux ולפתוח את „שחזור המערכת "
+"המותקנת”."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1187,11 +1185,11 @@ msgstr ""
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
-"The boot loader may not match the system; if it does not start, repair it "
-"with biglinux-grub-restore."
+"The boot loader may not match the system; if it does not start, start the "
+"computer from the BigLinux USB drive and open “Restore the installed system”."
 msgstr ""
-"ייתכן שמנהל האתחול לא תואם למערכת; אם המערכת לא עולה, יש לתקן אותה עם "
-"biglinux-grub-restore."
+"ייתכן שמנהל האתחול לא תואם למערכת; אם המערכת לא עולה, יש להפעיל את המחשב "
+"מכונן ה־USB של BigLinux ולפתוח את „שחזור המערכת המותקנת”."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid ""
@@ -1250,7 +1248,7 @@ msgstr "אחרי ההפעלה הבאה המערכת תהיה כפי שהייתה
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
-msgid "What it was until now is kept as restore point %s."
+msgid "The system as it was until now is kept as restore point %s."
 msgstr "המצב שהיה עד עכשיו נשמר כנקודת השחזור %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
@@ -1283,52 +1281,26 @@ msgid "Removing %s frees about %s."
 msgstr "הסרת %s תפנה בערך %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Removing all of them frees %s."
-msgstr "הסרת כולן מפנה %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not create %s."
-msgstr "לא ניתן ליצור את %s."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not tell whether quotas are on; nothing was changed."
-msgstr "לא ניתן לדעת אם המכסות פעילות; שום דבר לא השתנה."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not count the space of the restore points."
-msgstr "לא ניתן לחשב את המקום של נקודות השחזור."
+msgid "Could not read the quota groups."
+msgstr "לא ניתן לקרוא את קבוצות המכסות."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not read the quota status."
 msgstr "לא ניתן לקרוא את מצב המכסות."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid ""
-"Quotas on this disk use simple accounting, which does not tell what removing "
-"a restore point frees."
-msgstr ""
-"המכסות בדיסק הזה משתמשות בספירה פשוטה, שלא מראה כמה מקום יתפנה בהסרת נקודת "
-"שחזור."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "The count is not up to date yet; try again in a few minutes."
-msgstr "הספירה עדיין לא מעודכנת; יש לנסות שוב בעוד כמה דקות."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not turn quotas off again on %s; the next count will."
-msgstr "לא ניתן לכבות שוב את המכסות ב־%s; הספירה הבאה תכבה אותן."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-msgid "Could not read the quota groups."
-msgstr "לא ניתן לקרוא את קבוצות המכסות."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
 msgid "Could not turn quotas off on %s."
 msgstr "לא ניתן לכבות את המכסות ב־%s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Removing all of them frees %s."
+msgstr "הסרת כולן מפנה %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid "Could not count the space of the restore points."
+msgstr "לא ניתן לחשב את המקום של נקודות השחזור."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1339,6 +1311,11 @@ msgstr "כובו ב־%s מכסות btrfs ששום דבר לא השתמש בהן.
 #, sh-printf-format
 msgid "%s is open from another disk; close it with unbrowse first."
 msgstr "%s פתוח מדיסק אחר; יש לסגור אותו קודם עם unbrowse."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not create %s."
+msgstr "לא ניתן ליצור את %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1457,25 +1434,25 @@ msgstr "לא ניתן להמתין לפינוי המקום."
 msgid "Name the one restore point to bring back."
 msgstr "יש לציין נקודת שחזור אחת בלבד להחזרה."
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Manage restore points"
 msgstr "ניהול נקודות שחזור"
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid ""
 "Restore points belong to the whole system, so an administrator password is "
 "needed."
 msgstr "נקודות השחזור שייכות לכל המערכת, ולכן נדרשת סיסמת מנהל."
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Restore another installed system"
 msgstr "שחזור מערכת מותקנת אחרת"
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.btrfs-snapshot.policy.in
+#: big-btrfs-snapshot/usr/share/polkit-1/actions/br.com.biglinux.btrfs-snapshot.policy.in
 msgid "Restoring a system on another disk needs an administrator password."
 msgstr "שחזור מערכת בדיסק אחר דורש סיסמת מנהל."
 
-#: locale/big-btrfs-snapshot/br.com.biglinux.BtrfsSnapshot.desktop.in
+#: big-btrfs-snapshot/usr/share/applications/br.com.biglinux.BtrfsSnapshot.desktop.in
 msgid "snapshot;timeshift;backup;restore;btrfs;"
 msgstr ""
 "snapshot;timeshift;backup;restore;btrfs;תמונת מצב;גיבוי;שחזור;נקודת שחזור;"

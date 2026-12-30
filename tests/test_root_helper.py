@@ -8,10 +8,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-HELPER = (
-    Path(__file__).resolve().parent.parent
-    / "big-recovery/usr/lib/big-recovery/root-helper"
-)
+LIB = Path(__file__).resolve().parent.parent / "big-recovery/usr/lib/big-recovery"
+HELPER = LIB / "root-helper"
 UUID = "13def7cf-03d2-4c33-b2c6-56d292b22a54"
 GRUB_CFG = f"""\
 menuentry 'BigLinux' $menuentry_id_option 'gnulinux-simple-{UUID}' {{
@@ -49,6 +47,7 @@ class TestRootHelper(unittest.TestCase):
             "journalctl",
             "systemd-run",
             "mkinitcpio",
+            "update-grub",
         ):
             (self.stubs / name).write_text(STUB)
             (self.stubs / name).chmod(0o755)
@@ -72,7 +71,8 @@ class TestRootHelper(unittest.TestCase):
             command = f"exec 3< /var/lib/pacman/db.lck; {command}"
         command = before + command
         result = subprocess.run(
-            ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+            ["bwrap", "--ro-bind", "/", "/", "--overlay-src", "/usr/lib", "--tmp-overlay", "/usr/lib",
+             "--ro-bind", LIB, "/usr/lib/big-recovery", "--dev", "/dev", "--proc", "/proc",
              "--tmpfs", "/tmp", "--tmpfs", "/run/lock", "--bind", self.boot, "/boot",
              "--bind", self.modules, "/usr/lib/modules",
              "--bind", self.pacman, "/var/lib/pacman",
@@ -140,6 +140,20 @@ class TestRootHelper(unittest.TestCase):
             (0, f"grub-reboot gnulinux-6.1.0-1 x64-advanced-{UUID}"),
         )
 
+    def test_update_finished_after_stale_lock(self):
+        """What the interrupted update never ran runs even when pacman fails."""
+        (self.pacman / "db.lck").touch()
+        run = f'{STUB}while [ "$1" != sh ]; do shift; done\nexec "$@"\n'
+        (self.stubs / "systemd-run").write_text(run)
+        (self.stubs / "pacman").write_text(f"{STUB}exit 1\n")
+        status, calls = self.run_helper("finish-update")
+        self.assertEqual(status, 1)
+        self.assertFalse((self.pacman / "db.lck").exists())
+        self.assertEqual(
+            [c for c in calls if c.startswith(("pacman", "mkinitcpio", "update"))],
+            ["pacman -Syu --noconfirm", "mkinitcpio -P", "update-grub "],
+        )
+
     def test_keyring_rebuild_keeps_its_lock(self):
         (self.pacman / "db.lck").touch()
         # A oneshot unit at work reads "activating", and is-active exits 3.
@@ -158,7 +172,3 @@ class TestRootHelper(unittest.TestCase):
         )
         self.assertEqual(status, 124)
         self.assertTrue((self.pacman / "db.lck").exists())
-
-
-if __name__ == "__main__":
-    unittest.main()

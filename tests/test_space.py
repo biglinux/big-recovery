@@ -14,9 +14,8 @@ from pathlib import Path
 TREE = (
     Path(__file__).resolve().parent.parent / "big-free-space/usr/share/big-free-space"
 )
-sys.path.insert(0, str(TREE))
-
 from big_free_space import space
+from big_recovery_kit.low_space import low_space
 
 
 def du(path: Path) -> int:
@@ -71,8 +70,9 @@ class TestSizes(unittest.TestCase):
     @unittest.skipUnless(shutil.which("bwrap"), "needs bwrap")
     def test_other_filesystem_skipped(self):
         """A filesystem mounted inside the tree is not counted."""
-        (self.tree / "mnt").mkdir()
+        # Without the folder: the mount hides it, and on ext4 it takes a block.
         expected = du(self.tree)
+        (self.tree / "mnt").mkdir()
         probe = (
             "import os, sys; sys.path.insert(0, sys.argv[1]);"
             "from pathlib import Path; from big_free_space import space;"
@@ -203,14 +203,11 @@ class TestLowSpace(unittest.TestCase):
     def test_low_space_limits(self):
         gib = 1024**3
         for total, free, low in (
-            (100 * gib, 2 * gib, True),  # under 3 GiB
+            (100 * gib, 2 * gib, True),  # under both limits
+            (40 * gib, 3 * gib - 1, True),  # under 3 GiB
             (100 * gib, 4 * gib, True),  # under 5 %
             (100 * gib, 6 * gib, False),
             (40 * gib, 3 * gib, False),
         ):
             with self.subTest(total=total, free=free):
-                self.assertEqual(space.low_space(total, free), low)
-
-
-if __name__ == "__main__":
-    unittest.main()
+                self.assertEqual(low_space(total, free), low)

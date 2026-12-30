@@ -25,10 +25,6 @@ USER_CACHE = Path(GLib.get_user_cache_dir())
 TRASH = Path(GLib.get_user_data_dir()) / "Trash"
 PACKAGE_SUFFIX = re.compile(r"-(x86_64|any|i686|aarch64)\.pkg\.tar\.[a-z0-9]+$")
 JOURNAL_KEEP_SECONDS = 7 * 24 * 3600
-# kept: the same limits as big-recovery's disk check, which opens this
-# program when the disk is below them.
-LOW_SPACE_BYTES = 3 * 1024**3
-LOW_SPACE_FRACTION = 0.05
 
 
 @dataclass(frozen=True)
@@ -246,10 +242,6 @@ def files_size(home: list[Entry], cleanup: Cleanup) -> int:
     return max(0, files)
 
 
-def low_space(total: int, free: int) -> bool:
-    return free < LOW_SPACE_BYTES or free < total * LOW_SPACE_FRACTION
-
-
 def empty_dir(path: Path) -> None:
     """Delete what a directory holds, keeping the directory itself. What a
     running program writes into it meanwhile stays: this window's own
@@ -266,7 +258,13 @@ def empty_dir(path: Path) -> None:
     # directory is emptied.
     if not path.is_dir(follow_symlinks=False):
         return
+    folder = path.resolve()
+    entries, _time = GioUnix.mount_entries_get()
+    mounts = [Path(entry.get_mount_path()) for entry in entries]
     for entry in path.iterdir():
+        # What is mounted in there, such as a cloud drive, is not this folder's.
+        if any(mount.is_relative_to(folder / entry.name) for mount in mounts):
+            continue
         if entry.is_dir() and not entry.is_symlink():
             shutil.rmtree(entry, onexc=written_meanwhile)
         else:

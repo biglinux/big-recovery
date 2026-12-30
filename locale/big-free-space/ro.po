@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: big-free-space\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:08-0300\n"
+"Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
+"POT-Creation-Date: 2026-12-29 20:11-0300\n"
 "PO-Revision-Date: 2026-11-28 19:06-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -15,7 +15,8 @@ msgstr ""
 "20)) ? 1 : 2);\n"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Free Up Space"
 msgstr "Eliberează spațiu"
 
@@ -152,7 +153,7 @@ msgid "Free up to %s"
 msgstr "Eliberează până la %s"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Free space"
+msgid "Free up space"
 msgstr "Eliberează spațiu"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
@@ -207,12 +208,6 @@ msgid "Freeing space…"
 msgstr "Se eliberează spațiu…"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "This needs the password of an administrator of this computer."
-msgstr ""
-"Pentru aceasta este nevoie de parola unui administrator al acestui "
-"calculator."
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #, python-format
 msgid "Freed %s"
 msgstr "S-au eliberat %s"
@@ -231,6 +226,7 @@ msgid "This folder is empty."
 msgstr "Acest dosar este gol."
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Shows where the space is; you decide what to do by opening the folder."
 msgstr "Arată unde este ocupat spațiul; decideți ce faceți deschizând dosarul."
 
@@ -260,28 +256,17 @@ msgid "Share of the folder"
 msgstr "Partea din dosar"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Back"
-msgstr "Înapoi"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "It did not work"
-msgstr "Nu a funcționat"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Close"
-msgstr "Închide"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "See what takes the disk and remove what programs create again"
 msgstr ""
 "Vedeți ce ocupă spațiu pe disc și eliminați ce programele creează din nou"
 
-#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+#: big-free-space/usr/share/polkit-1/actions/br.com.biglinux.free-space.policy.in
 msgid "Free up space on the system"
 msgstr "Eliberează spațiu în sistem"
 
-#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+#: big-free-space/usr/share/polkit-1/actions/br.com.biglinux.free-space.policy.in
 msgid ""
 "Program installation copies and system records belong to the whole system, "
 "so an administrator password is needed."
@@ -289,6 +274,15 @@ msgstr ""
 "Copiile de instalare ale programelor și jurnalele sistemului aparțin "
 "întregului sistem, așa că este necesară parola unui administrator."
 
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "disk;space;storage;clean;cache;trash;"
 msgstr "disc;spațiu;stocare;curățare;curăță;cache;coș de gunoi;"
+
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
+msgid ""
+"Frees the space of program installation copies, temporary files and old "
+"system records. Photos, documents and conversations stay."
+msgstr ""
+"Eliberează spațiul ocupat de copiile de instalare ale programelor, fișierele "
+"temporare și jurnalele vechi ale sistemului. Fotografiile, documentele și "
+"conversațiile rămân."

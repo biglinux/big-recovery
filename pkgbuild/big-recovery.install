@@ -13,34 +13,60 @@ enable_schedule_once() {
 	return 0
 }
 
-# Quotas older Timeshift left on are turned off once, when nothing uses them.
-# Only on a running system: in a build chroot / is not the disk it will run
-# from, and the next upgrade there does it.
-release_quotas_once() {
-	marker=/var/lib/big-btrfs-snapshot/quotas-released
+# Runs a step until it succeeds once. Only on a running system: in a build
+# chroot / is not the disk it will run from, and the next upgrade there does it.
+once_running() {
+	marker=/var/lib/big-btrfs-snapshot/$1
 	[ -e "$marker" ] && return 0
 	[ -d /run/systemd/system ] || return 0
 	# arch-chroot shares the host's /run: an offline upgrade waits for the
 	# system it installs into to start.
 	systemd-detect-virt --chroot >/dev/null 2>&1 && return 0
 	mkdir -p "${marker%/*}"
-	# An upgrade run through pkexec passes PKEXEC_UID on, which the command
-	# refuses so the window cannot ask for it.
-	env -u PKEXEC_UID big-btrfs-snapshot release-quotas && : >"$marker"
+	"$2" && : >"$marker"
 	return 0
 }
 
+# Quotas older Timeshift left on are turned off when nothing uses them. An
+# upgrade run through pkexec passes PKEXEC_UID on, which the command refuses so
+# the window cannot ask for it.
+release_quotas() {
+	env -u PKEXEC_UID big-btrfs-snapshot release-quotas
+}
+
+# Versions that counted sizes with quotas left them on when a count was
+# stopped, and kept figures this version does not read.
+end_quota_counts() {
+	rm -f /var/cache/big-btrfs-snapshot/sizes.json
+	env -u PKEXEC_UID big-btrfs-snapshot release-quotas --stopped-count
+}
+
+# A user cannot write bytecode under /usr/share, so without it here every start
+# compiles the program again. It is not in the package: a window once run as
+# root left files of the same names, and pacman stops an upgrade that finds them.
+bytecode() {
+	for modules in big-recovery/big_recovery big-recovery/big_recovery_kit \
+		big-btrfs-snapshot/big_btrfs_snapshot big-free-space/big_free_space; do
+		rm -rf "/usr/share/$modules/__pycache__"
+		[ "$1" = remove ] || python3 -m compileall -q "/usr/share/$modules"
+	done
+}
+
 post_install() {
+	bytecode compile
 	enable_schedule_once
-	release_quotas_once
+	once_running quotas-released release_quotas
 }
 
 post_upgrade() {
+	bytecode compile
 	enable_schedule_once
-	release_quotas_once
+	once_running quotas-released release_quotas
+	once_running stopped-count-ended end_quota_counts
 }
 
 pre_remove() {
+	bytecode remove
 	if [ -d /run/systemd/system ]; then
 		systemctl disable --now big-btrfs-snapshot.timer
 	fi

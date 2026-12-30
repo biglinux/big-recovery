@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: big-free-space\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:08-0300\n"
+"Report-Msgid-Bugs-To: https://github.com/biglinux/big-recovery/issues\n"
+"POT-Creation-Date: 2026-12-29 20:11-0300\n"
 "PO-Revision-Date: 2026-11-28 19:06-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -14,7 +14,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Free Up Space"
 msgstr "Losa pláss"
 
@@ -150,7 +151,7 @@ msgid "Free up to %s"
 msgstr "Losa allt að %s"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Free space"
+msgid "Free up space"
 msgstr "Losa pláss"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
@@ -204,10 +205,6 @@ msgid "Freeing space…"
 msgstr "Losar pláss…"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "This needs the password of an administrator of this computer."
-msgstr "Til þess þarf lykilorð kerfisstjóra á þessari tölvu."
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
 #, python-format
 msgid "Freed %s"
 msgstr "%s losað"
@@ -226,6 +223,7 @@ msgid "This folder is empty."
 msgstr "Þessi mappa er tóm."
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "Shows where the space is; you decide what to do by opening the folder."
 msgstr ""
 "Sýnir hvar plássið fer; þú ákveður hvað á að gera með því að opna möppuna."
@@ -255,28 +253,17 @@ msgid "Share of the folder"
 msgstr "Hlutfall af möppunni"
 
 #: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Back"
-msgstr "Til baka"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "It did not work"
-msgstr "Það tókst ekki"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-msgid "Close"
-msgstr "Loka"
-
-#: big-free-space/usr/share/big-free-space/big_free_space/window.py
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
 msgid "See what takes the disk and remove what programs create again"
 msgstr ""
 "Sjáðu hvað tekur pláss á diskinum og fjarlægðu það sem forrit búa aftur til"
 
-#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+#: big-free-space/usr/share/polkit-1/actions/br.com.biglinux.free-space.policy.in
 msgid "Free up space on the system"
 msgstr "Losa pláss á kerfinu"
 
-#: locale/big-free-space/br.com.biglinux.free-space.policy.in
+#: big-free-space/usr/share/polkit-1/actions/br.com.biglinux.free-space.policy.in
 msgid ""
 "Program installation copies and system records belong to the whole system, "
 "so an administrator password is needed."
@@ -284,6 +271,14 @@ msgstr ""
 "Uppsetningareintök forrita og kerfisannálar tilheyra öllu kerfinu og því "
 "þarf lykilorð kerfisstjóra."
 
-#: locale/big-free-space/br.com.biglinux.FreeSpace.desktop.in
+#: big-free-space/usr/share/applications/br.com.biglinux.FreeSpace.desktop.in
 msgid "disk;space;storage;clean;cache;trash;"
 msgstr "diskur;pláss;geymsla;hreinsa;hreinsun;skyndiminni;rusl;"
+
+#: big-free-space/usr/share/metainfo/br.com.biglinux.FreeSpace.metainfo.xml.in
+msgid ""
+"Frees the space of program installation copies, temporary files and old "
+"system records. Photos, documents and conversations stay."
+msgstr ""
+"Losar plássið sem uppsetningareintök forrita, bráðabirgðaskrár og gamlir "
+"kerfisannálar taka. Myndir, skjöl og samtöl verða áfram."

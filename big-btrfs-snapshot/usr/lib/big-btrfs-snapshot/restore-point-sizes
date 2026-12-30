@@ -1,0 +1,446 @@
+#!/usr/bin/python3 -I
+"""What removing restore points of a mounted btrfs frees, without quotas.
+
+Usage: restore-point-sizes SNAPSHOTS NAME... (as root, oldest name first)
+
+A snapshot shares the tree blocks that did not change since it was taken, so the
+trees of all subvolumes are walked together, from the disk, and only the leaves
+that nothing but restore points reaches are read. A tree block or data extent
+that nothing but restore points reaches is freed with the last of them. Prints
+JSON: for each name what removing it alone and with all older ones frees, and
+what removing all of them does. Exits with 3 when a restore point is removed
+meanwhile.
+"""
+
+import fcntl
+import json
+import mmap
+import os
+import struct
+import sys
+from bisect import bisect_left, bisect_right
+from collections import defaultdict
+from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
+from uuid import UUID
+
+# linux/btrfs.h
+IOC_TREE_SEARCH_V2 = 0xC0709411
+IOC_INO_LOOKUP = 0xD0009412
+IOC_DEV_INFO = 0xD000941E
+IOC_FS_INFO = 0x8400941F
+IOC_START_SYNC = 0x80089418
+IOC_WAIT_SYNC = 0x40089416
+SEARCH_KEY = struct.Struct("<7Q4I4QQ")
+SEARCH_ITEM = struct.Struct("<QQQII")
+
+# linux/btrfs_tree.h
+MAGIC = b"_BHRfS_M"
+SUPER_OFFSET = 65536
+ROOT_TREE, EXTENT_TREE, CHUNK_TREE, TOP_SUBVOLUME = 1, 2, 3, 5
+FIRST_SUBVOLUME, LAST_SUBVOLUME = 256, 2**64 - 256
+SUBVOLUME_INODE = 256
+EXTENT_DATA, ROOT_ITEM, ROOT_REF, EXTENT_ITEM, CHUNK_ITEM = 108, 132, 156, 168, 228
+METADATA = 1 << 2
+RAID0, RAID10, RAID56 = 1 << 3, 1 << 6, 1 << 7 | 1 << 8
+# Length, owner, stripe size, type, three sizes, stripes, copies in RAID10.
+CHUNK = struct.Struct("<4Q3IHH")
+HEADER = struct.Struct("<48xQ24xQ8xIB")  # address, generation, items, level
+HEADER_SIZE = 101
+POINTER = struct.Struct("<QBQQQ")
+ITEM = struct.Struct("<QBQII")
+# In a file extent item: where its layout is, then its address and size on disk.
+EXTENT_LAYOUT = 20
+INLINE = 0
+EXTENT = struct.Struct("<QQ")
+
+READERS = 8
+BATCH = 256
+ATTEMPTS = 5
+REMOVED_MEANWHILE = 3
+
+
+class ChangedError(Exception):
+    """What was read is not the state looked for: a commit replaced it or is due."""
+
+
+class Disk:
+    """The last committed state of a btrfs, read from its devices for as long as
+    the folders of the restore points are there."""
+
+    def __init__(self, mount: int, folders: list[str]) -> None:
+        self.folders = folders
+        devices = {}
+        self.chunks = []
+        for start, length, stripe_size, copies, stripes in metadata_chunks(mount):
+            for device, _ in stripes:
+                if device not in devices:
+                    devices[device] = open_device(mount, device)
+            on_disk = [(devices[device], offset) for device, offset in stripes]
+            self.chunks.append((start, length, stripe_size, copies, on_disk))
+        self.starts = [chunk[0] for chunk in self.chunks]
+        # A seed device keeps the superblock it had when it became one.
+        superblock = max(
+            (read_superblock(d) for d in devices.values() if d is not None),
+            key=lambda block: struct.unpack_from("<Q", block, 72),
+        )
+        generation, root = struct.unpack_from("<QQ", superblock, 72)
+        (self.nodesize,) = struct.unpack_from("<I", superblock, 148)
+        self.buffer = memoryview(mmap.mmap(-1, BATCH * self.nodesize))
+        self.root_tree = (root, generation, superblock[198])
+
+    def copies(self, address: int) -> Iterator[tuple[int, int]]:
+        """Device and offset of each copy of a block, but of a missing disk."""
+        chunk = self.chunks[bisect_right(self.starts, address) - 1]
+        start, length, stripe_size, copies, stripes = chunk
+        if not start <= address < start + length:
+            raise ChangedError
+        number, inside = divmod(address - start, stripe_size)
+        row, column = divmod(number, len(stripes) // copies)
+        for device, offset in stripes[column * copies : (column + 1) * copies]:
+            if device is not None:
+                yield device, offset + row * stripe_size + inside
+
+    def read(
+        self, batch: list[int], wanted: dict[int, int], level: int, reader: int
+    ) -> None:
+        """Reads one reader's share of a batch, each block into its place."""
+        for slot in range(reader, len(batch), READERS):
+            address = batch[slot]
+            block = self.block(slot)
+            for device, offset in self.copies(address):
+                try:
+                    os.preadv(device, [block], offset)
+                except OSError:
+                    continue  # the next copy, as btrfs does
+                found, generation, _, found_level = HEADER.unpack_from(block)
+                if (found, generation, found_level) == (
+                    address,
+                    wanted[address],
+                    level,
+                ):
+                    break
+            else:
+                raise ChangedError
+
+    def block(self, slot: int) -> memoryview:
+        return self.buffer[slot * self.nodesize : (slot + 1) * self.nodesize]
+
+    def blocks(
+        self, wanted: dict[int, int], level: int
+    ) -> Iterator[tuple[int, memoryview, int]]:
+        """Address, bytes and item count of each block of {address: generation}."""
+        order = sorted(wanted)
+        with ThreadPoolExecutor(READERS) as readers:
+            for first in range(0, len(order), BATCH):
+                # A removal needs the disk, and leaves these figures of no use.
+                if not all(map(os.path.isdir, self.folders)):
+                    sys.exit(REMOVED_MEANWHILE)
+                batch = order[first : first + BATCH]
+                share = partial(self.read, batch, wanted, level)
+                list(readers.map(share, range(READERS)))
+                for slot, address in enumerate(batch):
+                    block = self.block(slot)
+                    yield address, block, HEADER.unpack_from(block)[2]
+
+    def leaves(
+        self, tree: tuple[int, int, int], wanted: list[int] | None = None
+    ) -> Iterator[tuple[memoryview, int]]:
+        """Bytes and item count of the leaves of a tree, or of those that can
+        hold the sorted object ids wanted."""
+        address, generation, level = tree
+        here = {address: (generation, 0, 2**64)}
+        for depth in range(level, 0, -1):
+            below = {}
+            nodes = {node: entry[0] for node, entry in here.items()}
+            for node, block, count in self.blocks(nodes, depth):
+                children = list(pointers(block, count))
+                ends = [child[0] for child in children[1:]] + [here[node][2]]
+                for (first, _, _, child, born), last in zip(
+                    children, ends, strict=True
+                ):
+                    if wanted is None or bisect_left(wanted, first) < bisect_right(
+                        wanted, last
+                    ):
+                        below[child] = (born, first, last)
+            here = below
+        leaves = {leaf: entry[0] for leaf, entry in here.items()}
+        for _, block, count in self.blocks(leaves, 0):
+            yield block, count
+
+
+def pointers(block: memoryview, count: int) -> Iterator[tuple[int, int, int, int, int]]:
+    """Object id, type and offset of the first key below each child of a node,
+    then the child's address and generation."""
+    return POINTER.iter_unpack(block[HEADER_SIZE : HEADER_SIZE + count * POINTER.size])
+
+
+def items(block: memoryview, count: int) -> Iterator[tuple[int, int, int, int, int]]:
+    """Object id, type and offset of the key of each item of a leaf, then where
+    its data is, counted from the end of the header, and its size."""
+    return ITEM.iter_unpack(block[HEADER_SIZE : HEADER_SIZE + count * ITEM.size])
+
+
+def metadata_chunks(
+    mount: int,
+) -> Iterator[tuple[int, int, int, int, list[tuple[int, int]]]]:
+    """Address, length, stripe size, copies of each stripe, and device and
+    offset of the stripes, for each chunk of tree blocks."""
+    size = 65536
+    low = 0
+    while True:
+        search = bytearray(SEARCH_KEY.size + size)
+        SEARCH_KEY.pack_into(
+            search,
+            0,
+            *(CHUNK_TREE, 256, 256, low, 2**64 - 1, 0, 2**64 - 1),
+            *(CHUNK_ITEM, CHUNK_ITEM, 2**32 - 1, 0),
+            *(0, 0, 0, 0, size),
+        )
+        fcntl.ioctl(mount, IOC_TREE_SEARCH_V2, search)
+        (count,) = struct.unpack_from("<I", search, 64)
+        if not count:
+            return
+        at = SEARCH_KEY.size
+        for _ in range(count):
+            _, _, start, _, item_size = SEARCH_ITEM.unpack_from(search, at)
+            at += SEARCH_ITEM.size
+            length, _, stripe_size, kind, _, _, _, stripes, copies = CHUNK.unpack_from(
+                search, at
+            )
+            if kind & METADATA:
+                if kind & RAID56:
+                    sys.exit("The metadata of this btrfs is in RAID5 or RAID6.")
+                if not kind & RAID10:
+                    copies = 1 if kind & RAID0 else stripes
+                yield (
+                    start,
+                    length,
+                    stripe_size,
+                    copies,
+                    [
+                        struct.unpack_from("<QQ", search, at + CHUNK.size + 32 * n)
+                        for n in range(stripes)
+                    ],
+                )
+            at += item_size
+            low = start + 1
+
+
+def open_device(mount: int, device: int) -> int | None:
+    """None for a missing disk, which has no path."""
+    info = bytearray(4096)
+    struct.pack_into("<Q", info, 0, device)
+    fcntl.ioctl(mount, IOC_DEV_INFO, info)
+    path = bytes(info[3072:]).split(b"\0")[0]
+    # Past the page cache, which the btrfs above does not write through.
+    return os.open(path, os.O_RDONLY | os.O_DIRECT) if path else None
+
+
+def read_superblock(device: int) -> mmap.mmap:
+    block = mmap.mmap(-1, 4096)
+    os.preadv(device, [block], SUPER_OFFSET)
+    if block[64:72] != MAGIC:
+        raise ChangedError
+    return block
+
+
+def subvolume_id(path: str) -> int | None:
+    """None for a folder that is no subvolume."""
+    lookup = bytearray(4096)
+    struct.pack_into("<QQ", lookup, 0, 0, FIRST_SUBVOLUME)
+    folder = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        if os.fstat(folder).st_ino != SUBVOLUME_INODE:
+            return None
+        fcntl.ioctl(folder, IOC_INO_LOOKUP, lookup)
+    finally:
+        os.close(folder)
+    return struct.unpack_from("<Q", lookup)[0]
+
+
+def subvolumes(
+    disk: Disk,
+) -> tuple[dict[int, tuple[int, int, int]], dict[int, list[int]]]:
+    """Trees of the subvolumes and of the extents, and the subvolumes created
+    inside each one."""
+    trees = {}
+    inside = defaultdict(list)
+    for block, count in disk.leaves(disk.root_tree):
+        for objectid, kind, offset, at, _ in items(block, count):
+            if kind == ROOT_REF:
+                inside[objectid].append(offset)
+            elif kind == ROOT_ITEM and (
+                objectid in {EXTENT_TREE, TOP_SUBVOLUME}
+                or FIRST_SUBVOLUME <= objectid <= LAST_SUBVOLUME
+            ):
+                data = block[HEADER_SIZE + at :]
+                generation, _, address = struct.unpack_from("<QQQ", data, 160)
+                (references,) = struct.unpack_from("<I", data, 216)
+                # One being deleted still holds the data it shared.
+                if not references:
+                    raise ChangedError
+                trees[objectid] = (address, generation, data[238])
+    return trees, inside
+
+
+def blocks_of_points(
+    disk: Disk, points: list[list[int]]
+) -> tuple[dict[int, int], dict[int, list[int]]]:
+    """Bytes of the tree blocks nothing but restore points reaches, by the set
+    of points that does (bit N for points[N]), and the leaves among them:
+    {address: [generation, set]}."""
+    trees, inside = subvolumes(disk)
+    others = 1 << len(points)
+    owner = {}
+    for number, point in enumerate(points):
+        pending = list(point)
+        while pending:
+            subvolume = pending.pop()
+            owner[subvolume] = 1 << number
+            pending += inside[subvolume]
+    if not trees.keys() >= owner.keys():
+        raise ChangedError
+    levels = defaultdict(dict)
+    for subvolume, (address, generation, level) in trees.items():
+        if subvolume != EXTENT_TREE:
+            levels[level].setdefault(address, [generation, 0])[1] |= owner.get(
+                subvolume, others
+            )
+    for level in range(max(levels), 0, -1):
+        here, below = levels[level], levels[level - 1]
+        # The points' blocks first: a leaf only others reach is not kept.
+        for ours in (True, False):
+            wanted = {
+                address: entry[0]
+                for address, entry in here.items()
+                if (entry[1] != others) is ours
+            }
+            for address, block, count in disk.blocks(wanted, level):
+                reached = here[address][1]
+                for _, _, _, child, generation in pointers(block, count):
+                    if entry := below.get(child):
+                        entry[1] |= reached
+                    elif ours or level > 1:
+                        below[child] = [generation, reached]
+    alone = defaultdict(int)
+    for here in levels.values():
+        for _, reached in here.values():
+            if reached < others:
+                alone[reached] += disk.nodesize
+    return alone, {
+        address: entry for address, entry in levels[0].items() if entry[1] < others
+    }
+
+
+def extents_of_leaves(disk: Disk, leaves: dict[int, list[int]]) -> dict[int, list[int]]:
+    """The data extents of leaves: {address: [size, set of points, references]}."""
+    extents = {}
+    for address, block, count in disk.blocks(
+        {address: entry[0] for address, entry in leaves.items()}, 0
+    ):
+        reached = leaves[address][1]
+        for _, kind, _, at, _ in items(block, count):
+            if kind != EXTENT_DATA or block[HEADER_SIZE + at + EXTENT_LAYOUT] == INLINE:
+                continue
+            extent, size = EXTENT.unpack_from(
+                block, HEADER_SIZE + at + EXTENT_LAYOUT + 1
+            )
+            if not extent:  # a hole
+                continue
+            if entry := extents.get(extent):
+                entry[1] |= reached
+                entry[2] += 1
+            else:
+                extents[extent] = [size, reached, 1]
+    return extents
+
+
+def extents_held_elsewhere(disk: Disk, extents: dict[int, list[int]]) -> set[int]:
+    """Those with more references than the restore points' leaves hold."""
+    trees, _ = subvolumes(disk)
+    held = set()
+    found = 0
+    for block, count in disk.leaves(trees[EXTENT_TREE], sorted(extents)):
+        for extent, kind, _, at, _ in items(block, count):
+            if kind == EXTENT_ITEM and (entry := extents.get(extent)):
+                found += 1
+                (references,) = struct.unpack_from("<Q", block, HEADER_SIZE + at)
+                if references != entry[2]:
+                    held.add(extent)
+    if found != len(extents):
+        raise ChangedError
+    return held
+
+
+def count(mount: int, folders: list[str], points: list[list[int]]) -> dict[int, int]:
+    """Bytes that go with the last of each set of points. Each step starts from
+    the newest state: on a disk in use, an older one is soon written over."""
+    alone, leaves = blocks_of_points(Disk(mount, folders), points)
+    extents = extents_of_leaves(Disk(mount, folders), leaves)
+    held = extents_held_elsewhere(Disk(mount, folders), extents)
+    for extent, (size, reached, _) in extents.items():
+        if extent not in held:
+            alone[reached] += size
+    return alone
+
+
+def commit(mount: int) -> None:
+    """Has the disk take the last changes to subvolumes; file data may wait."""
+    transaction = bytearray(8)
+    fcntl.ioctl(mount, IOC_START_SYNC, transaction)
+    fcntl.ioctl(mount, IOC_WAIT_SYNC, transaction)
+
+
+def refuse_during_balance(mount: int) -> None:
+    """A balance holds references of its own to what it moves."""
+    info = bytearray(1024)
+    fcntl.ioctl(mount, IOC_FS_INFO, info)
+    path = f"/sys/fs/btrfs/{UUID(bytes=bytes(info[16:32]))}/exclusive_operation"
+    with open(path, encoding="ascii") as file:
+        if (operation := file.read().strip()) != "none":
+            sys.exit(f"The disk is busy with: {operation}.")
+
+
+def main() -> None:
+    snapshots, *names = sys.argv[1:]
+    folders = [f"{snapshots}/{name}" for name in names]
+    points = []
+    for folder in folders[:]:
+        parts = [
+            part for name in ("@", "@home") if os.path.isdir(part := f"{folder}/{name}")
+        ]
+        try:
+            points.append([number for part in parts if (number := subvolume_id(part))])
+        except FileNotFoundError:
+            sys.exit(REMOVED_MEANWHILE)
+        folders += parts
+    mount = os.open(snapshots, os.O_RDONLY | os.O_DIRECTORY)
+    refuse_during_balance(mount)
+    for _ in range(ATTEMPTS):
+        try:
+            alone = count(mount, folders, points)
+            break
+        except ChangedError:
+            commit(mount)
+    else:
+        sys.exit("The disk changed too much while it was counted.")
+    refuse_during_balance(mount)
+    counted = [
+        {
+            "name": name,
+            "frees": alone.get(1 << number, 0),
+            "with_older": sum(
+                size for reached, size in alone.items() if reached < 2 << number
+            ),
+        }
+        for number, name in enumerate(names)
+    ]
+    json.dump({"together": sum(alone.values()), "points": counted}, sys.stdout)
+
+
+try:
+    main()
+except OSError as error:
+    sys.exit(str(error))
