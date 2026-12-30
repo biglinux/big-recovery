@@ -1,6 +1,7 @@
 """big-btrfs-snapshot as the window runs it, and Pamac's part of the settings."""
 
 import json
+import sys
 from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
@@ -8,13 +9,23 @@ from pathlib import Path
 from big_recovery_kit import commands
 
 CLI = "/usr/bin/big-btrfs-snapshot"
+# What each message of the tool starts with.
+NAME = "big-btrfs-snapshot: "
 # The tool for another installed system's disk, under a polkit action that asks
 # for the password every time.
 OTHER_SYSTEM = "/usr/lib/big-btrfs-snapshot/other-system"
 
 
-def _without_name(result: commands.Result) -> commands.Result:
-    return replace(result, err=result.err.removeprefix("big-btrfs-snapshot: "))
+def _own_words(result: commands.Result) -> commands.Result:
+    """The tool speaks the person's language and the programs it runs may not:
+    theirs goes to the journal when the tool said what happened."""
+    lines = result.err.splitlines()
+    own = [line.removeprefix(NAME) for line in lines if line.startswith(NAME)]
+    if not own:
+        return result
+    if len(own) < len(lines):
+        print(result.err, file=sys.stderr)
+    return replace(result, err="\n".join(own))
 
 
 def run(
@@ -31,7 +42,7 @@ def run(
         command = ["pkexec", CLI, *args]
     else:
         command = [CLI, *args]
-    commands.run(command, lambda result: done(_without_name(result)))
+    commands.run(command, lambda result: done(_own_words(result)))
 
 
 def run_steps(
@@ -53,7 +64,7 @@ def run_steps(
     commands.run_lines(
         ["pkexec", CLI, *args, "--json"],
         read,
-        lambda result: done(_without_name(result)),
+        lambda result: done(_own_words(result)),
     )
 
 

@@ -21,11 +21,7 @@ def restore_notes(result: commands.Result) -> str:
         for line in result.out.splitlines()
         if line.startswith("grub-btrfs-timeshift: ")
     )
-    own = (
-        line.removeprefix("big-btrfs-snapshot: ")
-        for line in result.message.splitlines()
-    )
-    return "\n\n".join([*hooks, *own])
+    return "\n\n".join([*hooks, *result.message.splitlines()])
 
 
 class RestoreDialog(Adw.Dialog):
