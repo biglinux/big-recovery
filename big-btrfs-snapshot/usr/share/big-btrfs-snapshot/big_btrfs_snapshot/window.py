@@ -517,6 +517,10 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
     def created(self, result: commands.Result) -> None:
         self.creating = False
+        if result.ok:
+            self.announce(
+                _("Restore point created."), Gtk.AccessibleAnnouncementPriority.MEDIUM
+            )
         # Otherwise the button is ready again once the new list shows.
         if not result.ran:
             self.show_creating()
