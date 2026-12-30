@@ -1,4 +1,4 @@
-"""Every symbolic icon the windows name is drawn in each desktop's icon theme."""
+"""Every symbolic icon the windows name is drawn in GNOME's icon theme and Plasma's."""
 
 import re
 import unittest

@@ -13,8 +13,7 @@ The package has three programs:
 | Free Up Space | Removes what programs create again and shows what takes the disk | BigLinux's Control Center |
 
 They are made for [BigLinux](https://www.biglinux.com.br/), with KDE Plasma, GNOME or
-BigDesktop, and speak 30 languages. Where there is no Control Center, the last two are in the
-applications menu.
+BigDesktop. Where there is no Control Center, the last two are in the applications menu.
 
 ## Install
 
@@ -36,7 +35,7 @@ nothing it found explains the problem, choose what is happening: a problem on th
 or on the desktop. **Go back to an earlier day** opens the restore points, and **Ask for
 help** shows a code to open on your phone.
 
-`Super+Alt+S` turns the screen reader on.
+`Super+Alt+S` turns the screen reader on and off.
 
 ### Go back to a restore point
 
