@@ -130,6 +130,10 @@ about it.
 The command runs it only when a restore point changed: it gives the list the date of the last
 change, and any later one makes the two differ.
 
+Removing a restore point only takes its entry out of the list, whatever its date: `update-grub`
+writes it too. The generator calls `grub-probe`, which waits for btrfs to write what is due, and
+right after a removal that takes many seconds.
+
 ### Sizes
 
 `restore-point-sizes` counts what removing each restore point frees. It does not use btrfs
