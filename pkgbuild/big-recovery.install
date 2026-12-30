@@ -35,8 +35,15 @@ release_quotas() {
 }
 
 # Versions that counted sizes with quotas left them on when a count was
-# stopped, and kept figures this version does not read.
+# stopped, and kept figures this version does not read. A count of theirs still
+# running keeps every removal waiting for its lock, for minutes. The btrfs
+# command it runs inherited that lock, so both are stopped.
 end_quota_counts() {
+	if counts=$(pgrep -u 0 -d, -f '^/bin/bash /usr/bin/big-btrfs-snapshot sizes'); then
+		kill ${counts//,/ } $(pgrep -P "$counts") 2>/dev/null
+		# It turns its quotas off before it ends.
+		flock -w 60 /run/lock/big-btrfs-snapshot.lock true
+	fi
 	rm -f /var/cache/big-btrfs-snapshot/sizes.json
 	env -u PKEXEC_UID big-btrfs-snapshot release-quotas --stopped-count
 }
@@ -61,8 +68,8 @@ post_install() {
 post_upgrade() {
 	bytecode compile
 	enable_schedule_once
-	once_running quotas-released release_quotas
 	once_running stopped-count-ended end_quota_counts
+	once_running quotas-released release_quotas
 }
 
 pre_remove() {
