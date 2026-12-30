@@ -1010,9 +1010,11 @@ run_restore_hooks() {
 }
 
 # Puts a copy of $part from $source in place of the one at the top, in one
-# rename, and leaves the one it replaced at $top/$part.restoring.
+# rename, and moves the one it replaced to the folder $3, recorded with the
+# comment $4. That folder is then a complete restore point, so the boot menu the
+# hooks write offers the replaced system.
 swap_in() {
-	local source=$1 part=$2 restoring=$top/$2.restoring
+	local source=$1 part=$2 replaced=$3/$2 restoring=$top/$2.restoring
 	btrfs subvolume snapshot "$source/$part" "$restoring" >/dev/null || {
 		warn 'Could not copy %s from the restore point; nothing was changed.' "$part"
 		return 1
@@ -1024,15 +1026,25 @@ swap_in() {
 		warn 'Could not put %s in place; nothing was changed.' "$part"
 		return 1
 	fi
+	if ! mv -T "$restoring" "$replaced"; then
+		mv --exchange -T "$restoring" "$top/$part" ||
+			fail 'Could not keep the replaced system; it is at %s and will be kept as a restore point by the next restore.' "$restoring"
+		btrfs subvolume delete "$restoring" >/dev/null
+		warn 'Could not put %s in place; nothing was changed.' "$part"
+		return 1
+	fi
+	write_info "$3" "$(name_time "${3##*/}")" ondemand "$4" ||
+		warn 'Could not write the record of %s.' "${3##*/}"
 	# On disk before the hooks write the boot loader for it.
 	sync -f "$top"
 	[[ $part == @ ]] || return 0
 	run_restore_hooks "$source" && return 0
-	if ! mv --exchange -T "$restoring" "$top/@"; then
-		fail 'The boot loader could not be prepared and putting the previous system back failed: @ holds the restored system and %s the previous one.' "$restoring"
+	if ! mv --exchange -T "$replaced" "$top/@"; then
+		fail 'The boot loader could not be prepared and putting the previous system back failed: @ holds the restored system and %s the previous one.' "$replaced"
 	fi
+	# At the top again, a copy that cannot be deleted is kept by the next restore.
+	mv -T "$replaced" "$restoring" && btrfs subvolume delete "$restoring" >/dev/null
 	sync -f "$top"
-	btrfs subvolume delete "$restoring" >/dev/null
 	# The hooks may have written a loader for the restored system before
 	# failing; writing it again from the previous one keeps them matching.
 	if ! run_restore_hooks "$top"; then
@@ -1043,7 +1055,7 @@ swap_in() {
 }
 
 restore() {
-	local name=$1 with_home=$2 source=$snapshots/$1 before part when home_back=no
+	local name=$1 with_home=$2 source=$snapshots/$1 before comment part when home_back=no
 	[[ -d $source/@ && ! -L $source/@ ]] || fail '%s has no system to restore.' "$name"
 	[[ $with_home == no || (-d $source/@home && ! -L $source/@home) ]] || fail '%s has no /home to restore.' "$name"
 	if [[ $running_system == yes ]] && packages_changing; then
@@ -1054,18 +1066,19 @@ restore() {
 	trap '' INT TERM HUP PIPE
 	keep_leftovers
 	when=$(date -d "@${created[$name]}" '+%Y-%m-%d %H:%M:%S')
+	comment="Before restoring '$when'"
 	# Where the replaced system goes, claimed before anything changes.
 	before=$(reserve_name) || fail 'Could not create a folder under %s; nothing was changed.' "$snapshots"
 	# Timeshift's cleanup removes a folder with no record, which this one would
 	# be while the boot loader is reinstalled; one with a comment it keeps.
-	if ! write_info "$snapshots/$before" "$(name_time "$before")" ondemand "Before restoring '$when'"; then
+	if ! write_info "$snapshots/$before" "$(name_time "$before")" ondemand "$comment"; then
 		rm -f "$snapshots/$before/info.json.new"
 		rmdir "$snapshots/$before"
 		fail 'Could not write the record of %s; nothing was changed.' "$before"
 	fi
 	for part in @ @home; do
 		[[ $part == @ || ($with_home == yes && -d $source/@home) ]] || continue
-		if ! swap_in "$source" "$part"; then
+		if ! swap_in "$source" "$part" "$snapshots/$before" "$comment"; then
 			[[ $part == @home ]] && {
 				warn '/home stays as it is; the system was restored.'
 				break
@@ -1074,15 +1087,8 @@ restore() {
 			rmdir "$snapshots/$before"
 			exit 1
 		fi
-		mv -T "$top/$part.restoring" "$snapshots/$before/$part" ||
-			fail 'Could not keep the replaced system; it is at %s and will be kept as a restore point by the next restore.' "$top/$part.restoring"
 		[[ $part == @home ]] && home_back=yes
 	done
-	sync -f "$top"
-
-	# The record again, now listing the subvolumes the restore moved in.
-	write_info "$snapshots/$before" "$(name_time "$before")" ondemand "Before restoring '$when'" ||
-		warn 'Could not write the record of %s.' "$before"
 	load_snapshots
 	link_tags
 	say 'The system will be as it was on %s after the next start.' "$when"
