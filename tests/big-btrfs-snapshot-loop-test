@@ -876,10 +876,11 @@ cat >"$work/menu-script" <<EOF
 echo written >>"$work/menus"
 {
 	echo "menuentry 'Back' { configfile grub.cfg }"
-	btrfs subvolume list -s "$work/held" | sed -n 's|.* path timeshift-btrfs/snapshots/\([^/]*\)/@\$|\1|p' | while read -r name; do
-		echo "submenu '\$name' --class snapshot {"
+	btrfs subvolume list -s "$work/held" | sed -nE 's#.* path (.*/(@|snapshot))\$#\1#p' | while read -r path; do
+		name=\${path%/*}
+		echo "submenu '\${name##*/}' --class snapshot {"
 		echo "    menuentry 'linux' {"
-		echo "        linux /timeshift-btrfs/snapshots/\$name/@/boot/vmlinuz"
+		echo "        linux \"/\$path/boot/vmlinuz\" root=UUID=x rootflags=subvol=\"\$path\""
 		echo "    }"
 		echo "}"
 	done
@@ -929,10 +930,9 @@ menus_after_removal() {
 	wc -l <"$work/menus"
 }
 check "a removal shortens the boot menu without its generator" test "$(menus_after_removal)" = "$before"
-check "and the schedule finds it right" test "$(menus_after_schedule)" = "$before"
 cp "$work/grub-btrfs.cfg" "$work/shortened.cfg"
-"$work/menu-script"
-check "as the generator writes it" cmp -s "$work/shortened.cfg" "$work/grub-btrfs.cfg"
+check "which the schedule has write it once" test "$(menus_after_schedule) $(menus_after_schedule)" = "$((before + 1)) $((before + 1))"
+check "and writes the same" cmp -s "$work/shortened.cfg" "$work/grub-btrfs.cfg"
 before=$(menus_after_schedule)
 touch "$work/grub-btrfs.cfg"
 check "nor does it need it after update-grub wrote the menu" test "$(menus_after_removal)" = "$before"
@@ -945,14 +945,23 @@ date=$(stat -c %y "$work/grub-btrfs.cfg")
 sed -i "/^submenu '$(names | head -n 1)'/,/^}/d" "$work/grub-btrfs.cfg"
 touch -d "$date" "$work/grub-btrfs.cfg"
 check "and so is one that lacks a restore point left" test "$(menus_after_removal)" = $((before + 1))
+run create >/dev/null
+before=$(menus_after_schedule)
+sed -i "s|^submenu '$(names | head -n 1)|& timeshift-btrfs/snapshots/$(names | tail -n 1)/@|" "$work/grub-btrfs.cfg"
+check "an entry whose title names the one removed stays" test \
+	"$(menus_after_removal) $(grep -c '^submenu' "$work/grub-btrfs.cfg")" = "$before $(names | wc -l)"
 top
 first=$mnt/timeshift-btrfs/snapshots/2020-01-01_00-00-00
 mkdir "$first"
 btrfs subvolume create "$first/@" >/dev/null
 cp "$(printf '%s\n' "$mnt"/timeshift-btrfs/snapshots/*/info.json | tail -n 1)" "$first/info.json"
+# Another program's snapshot, inside that system.
+mkdir "$first/@/7"
+btrfs subvolume snapshot "$mnt/@" "$first/@/7/snapshot" >/dev/null
 untop
 before=$(menus_after_schedule)
 check "but not one that lacks the system a first restore set aside" test "$(menus_after_removal)" = "$before"
+check "and another program's snapshot inside it stays" grep -q "^submenu '7'" "$work/grub-btrfs.cfg"
 run delete "${first##*/}" >/dev/null
 
 # Timeshift and Pamac do not wait for the tool: this one acts during a removal.
@@ -974,6 +983,9 @@ check "a restore point another program removes meanwhile goes too" test "$(grep 
 check "without the generator" test "$(wc -l <"$work/menus")" = "$before"
 meanwhile 'touch "$1"/*/info.json'
 check "one it changes needs the generator" test "$(wc -l <"$work/menus")" = $((before + 1))
+mapfile -t all < <(names)
+"$work/with-menu" delete "${all[@]}" >/dev/null
+check "and so does a menu with none left" test "$(wc -l <"$work/menus")" = $((before + 2))
 
 # The restore point the schedule takes counts at once: with two dailies older
 # than the two days kept, only the newer old one stays beside it.

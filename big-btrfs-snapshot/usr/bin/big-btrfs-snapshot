@@ -769,31 +769,38 @@ last_change() {
 }
 
 # Takes the restore points that are gone out of the boot menu; right after a
-# removal the generator waits many seconds for btrfs to write. Leaves the menu as
-# it was and fails where that is not enough: a restore point changed after it was
-# written, or grub-btrfs, which has a limit, did not list them all.
+# removal the generator waits many seconds for btrfs to write. The menu keeps its
+# date, so the next run of this tool's schedule has the generator write it again.
+# Leaves it as it was and fails where that is not enough: a restore point changed
+# after it was written, grub-btrfs, which has a limit, did not list them all, or
+# no entry is left.
 shorten_boot_menu() {
-	local changed_at left menu
-	changed_at=$(last_change)
-	[[ -n $changed_at && -n $(find "$GRUB_SNAPSHOT_MENU" ! -newermt now 2>/dev/null) &&
-	-z $(find "$snapshots"/*/info.json -newer "$GRUB_SNAPSHOT_MENU" ! -newermt now 2>/dev/null) ]] || return 1
+	local left menu
+	[[ -n $(find "$GRUB_SNAPSHOT_MENU" ! -newermt now 2>/dev/null) ]] || return 1
+	[[ -z $(find "$snapshots"/*/info.json -newer "$GRUB_SNAPSHOT_MENU" ! -newermt now 2>/dev/null) ]] || return 1
 	# As the generator lists them: the @ a first restore set aside is no snapshot.
-	left=$(btrfs subvolume list -s "$top" | grep -o 'timeshift-btrfs/snapshots/[^/]*/@$' | sort)
-	menu=$(left=$'\n'$left$'\n' awk '
-		/^submenu / { inside = 1; entry = point = "" }
+	left=$(btrfs subvolume list -s "$top") || return 1
+	# An entry is known by its kernel line: a title can name another restore point.
+	menu=$(awk '
+		NR == FNR { left[substr($0, index($0, " path ") + 6)]; next }
+		/^submenu / { inside = 1; entry = path = "" }
 		!inside { print; next }
 		{ entry = entry $0 "\n" }
-		point == "" && match($0, "timeshift-btrfs/snapshots/[^/]+/@") {
-			point = substr($0, RSTART, RLENGTH)
-		}
+		$1 == "linux" && match($0, /subvol="[^"]+"/) { path = substr($0, RSTART + 8, RLENGTH - 9) }
 		$0 == "}" {
+			if (path == "") exit 1
 			inside = 0
-			if (point == "" || index(ENVIRON["left"], "\n" point "\n")) printf "%s", entry
+			listed[path]
+			if (path in left) { printf "%s", entry; kept = 1 }
 		}
-	' "$GRUB_SNAPSHOT_MENU") || return 1
-	[[ -n $left && $left == "$(grep -o 'timeshift-btrfs/snapshots/[^/]*/@' <<<"$menu" | sort -u)" ]] || return 1
+		END {
+			if (inside || !kept) exit 1
+			for (path in left)
+				if (path ~ /^timeshift-btrfs\/snapshots\/[^\/]+\/@$/ && !(path in listed)) exit 1
+		}
+	' - "$GRUB_SNAPSHOT_MENU" <<<"$left") || return 1
 	printf '%s\n' "$menu" >"$GRUB_SNAPSHOT_MENU.new" &&
-		touch -d "@$changed_at" "$GRUB_SNAPSHOT_MENU.new" &&
+		touch -r "$GRUB_SNAPSHOT_MENU" "$GRUB_SNAPSHOT_MENU.new" &&
 		mv -f "$GRUB_SNAPSHOT_MENU.new" "$GRUB_SNAPSHOT_MENU" && return 0
 	rm -f "$GRUB_SNAPSHOT_MENU.new"
 	return 1
