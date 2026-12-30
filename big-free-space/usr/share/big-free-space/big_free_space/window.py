@@ -26,7 +26,7 @@ CLI = "/usr/bin/big-free-space"
 HERE = Path(__file__).parent
 ART = HERE.parent / "art"
 ROOT = Path("/")
-SNAPSHOTS_APP = "br.com.biglinux.BtrfsSnapshot.desktop"
+SNAPSHOTS_WINDOW = "big-btrfs-snapshot-gtk"
 # The cleanup's parts in the order they are listed; packages and journal are
 # the words big-free-space takes.
 PARTS = ("packages", "cache", "journal")
@@ -172,12 +172,8 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
 
     def review_group(self) -> Adw.PreferencesGroup:
         review = Adw.PreferencesGroup(title=_("Review before deleting"))
-        try:
-            snapshots = GioUnix.DesktopAppInfo.new(SNAPSHOTS_APP)
-        except TypeError:  # PyGObject's answer when it is not installed
-            snapshots = None
         root_entry, _time = GioUnix.MountEntry.for_(str(ROOT))
-        if snapshots and root_entry and root_entry.get_fs_type() == "btrfs":
+        if root_entry and root_entry.get_fs_type() == "btrfs":
             points = Adw.ActionRow(
                 title=_("Old restore points"),
                 subtitle=_("Choose which to remove in Restore Points"),
@@ -185,7 +181,7 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
             )
             points.add_prefix(tile("document-open-recent-symbolic", "points"))
             points.add_suffix(Gtk.Image(icon_name="go-next-symbolic"))
-            points.connect("activated", lambda *_: self.open_snapshots(snapshots))
+            points.connect("activated", lambda *_: self.open_snapshots())
             review.add(points)
         self.trash_row = Adw.ActionRow(title=_("Trash"))
         self.trash_row.add_prefix(tile("user-trash-symbolic", "trash"))
@@ -441,8 +437,13 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
         dialog.connect("response", answered)
         dialog.present(self)
 
-    def open_snapshots(self, app: GioUnix.DesktopAppInfo) -> None:
+    def open_snapshots(self) -> None:
         try:
+            app = Gio.AppInfo.create_from_commandline(
+                SNAPSHOTS_WINDOW,
+                None,
+                Gio.AppInfoCreateFlags.SUPPORTS_STARTUP_NOTIFICATION,
+            )
             app.launch([], self.get_display().get_app_launch_context())
         except GLib.Error as error:
             self.fail(error.message)
