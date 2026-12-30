@@ -767,6 +767,8 @@ check "a restore goes on without systemd-run" test $? -eq 0
 top
 btrfs subvolume create "$mnt/@.restoring" >/dev/null
 echo leftover >"$mnt/@.restoring/marker"
+mkdir "$mnt/timeshift-btrfs/snapshots/2000-01-01_00-00-00"
+: >"$mnt/timeshift-btrfs/snapshots/2000-01-01_00-00-00/info.json"
 untop
 run restore "$first" >/dev/null
 check "restore after an interrupted one succeeds" test $? -eq 0
@@ -778,6 +780,9 @@ leftover_kept() {
 	return "$found"
 }
 check "the leftover is kept as a restore point" leftover_kept
+top
+check "and the empty folder it had claimed is gone" test ! -e "$mnt/timeshift-btrfs/snapshots/2000-01-01_00-00-00"
+untop
 
 # Links are never followed: a link where a restore point's @ should be is
 # skipped, and the target it points to stays.

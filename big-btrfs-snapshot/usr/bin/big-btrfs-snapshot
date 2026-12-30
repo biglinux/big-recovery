@@ -971,9 +971,17 @@ scheduled() {
 }
 
 # A subvolume left at the top by a restore that stopped midway is a system
-# someone may need: it becomes a restore point, never deleted.
+# someone may need: it becomes a restore point, never deleted. The folder that
+# restore had claimed holds no system, and its record can be cut short.
 keep_leftovers() {
-	local part name
+	local part name dir other
+	for dir in "$snapshots"/*/; do
+		dir=${dir%/}
+		[[ ${dir##*/} =~ $NAME_PATTERN && ! -L $dir && (-f $dir/info.json || -f $dir/info.json.new) ]] || continue
+		other=$(find "$dir" -mindepth 1 ! -name info.json ! -name info.json.new -print -quit) && [[ -z $other ]] || continue
+		rm -f "$dir/info.json" "$dir/info.json.new"
+		rmdir "$dir"
+	done
 	for part in @ @home; do
 		[[ -e $top/$part.restoring ]] || continue
 		name=$(reserve_name) || fail 'Could not create a folder under %s.' "$snapshots"
@@ -1006,6 +1014,9 @@ run_restore_hooks() {
 			TS_SNAPSHOT_PATH=$1 exec "$hook"
 		) 9>&- || return 1
 	done
+	# The computer can lose power right after this: the loader on the EFI
+	# partition needs the modules and the menu the hooks wrote here.
+	sync -f "$top"
 	return 0
 }
 
@@ -1541,7 +1552,8 @@ delete)
 	# restore points are settled by then, so others need not wait.
 	exec 9>&-
 	progress freeing 'Freeing the space…'
-	{ btrfs subvolume sync "$top" >/dev/null && btrfs filesystem sync "$top"; } ||
+	# The first commit starts the cleaning, which otherwise waits up to 30 s.
+	{ btrfs filesystem sync "$top" && btrfs subvolume sync "$top" >/dev/null && btrfs filesystem sync "$top"; } ||
 		warn 'Could not wait for the space to be freed.'
 	exit "$status"
 	;;
