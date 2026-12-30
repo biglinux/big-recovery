@@ -52,6 +52,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.space = NOT_COUNTED
         self.counting = False
         self.creating = False
+        self.reloads = 0
         # The Free up space dialog while it is open.
         self.cleanup: CleanupDialog | None = None
         self.pamac: dict | None = None
@@ -166,15 +167,27 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         if started_live():
             self.find_systems()
             return
+        self.reloads += 1
 
         # A settings file that cannot be read must not keep a person from the
         # restore points themselves.
         def read(result: commands.Result) -> None:
             self.settings = json.loads(result.out) if result.ok else {}
             self.settings_error = "" if result.ok else result.message
-            read_pamac(self.read_points)
+            read_pamac(self.unless_outdated(self.read_points))
 
-        run(["settings"], read, as_root=False)
+        run(["settings"], self.unless_outdated(read), as_root=False)
+
+    def unless_outdated[T](self, show: Callable[[T], None]) -> Callable[[T], None]:
+        """Drops an answer that comes after another reload began: it may lack the
+        change that reload is for."""
+        asked = self.reloads
+
+        def answered(answer: T) -> None:
+            if asked == self.reloads:
+                show(answer)
+
+        return answered
 
     def not_available(self, err: str) -> None:
         page = Adw.StatusPage(
@@ -260,7 +273,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             if self.points:
                 run(["sizes", "--cached"], self.show_kept_count, as_root=False)
 
-        run(["list", "--json"], listed)
+        run(["list", "--json"], self.unless_outdated(listed))
 
     def show_kept_count(self, result: commands.Result) -> None:
         """Shows the last count at once and counts again where it does not
