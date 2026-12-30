@@ -70,8 +70,9 @@ class TestSizes(unittest.TestCase):
     @unittest.skipUnless(shutil.which("bwrap"), "needs bwrap")
     def test_other_filesystem_skipped(self):
         """A filesystem mounted inside the tree is not counted."""
-        (self.tree / "mnt").mkdir()
+        # Without the folder: the mount hides it, and on ext4 it takes a block.
         expected = du(self.tree)
+        (self.tree / "mnt").mkdir()
         probe = (
             "import os, sys; sys.path.insert(0, sys.argv[1]);"
             "from pathlib import Path; from big_free_space import space;"
