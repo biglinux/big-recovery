@@ -719,7 +719,6 @@ set_tags() {
 	tags[$name]=${list[*]}
 	write_record "$snapshots/$name/info.json" --arg tags "${tags[$name]}" '.tags = $tags' \
 		"$snapshots/$name/info.json" || warn 'Could not change the kinds of %s.' "$name"
-	touch "$snapshots"
 }
 
 # What Timeshift lists a snapshot by; the subvolumes are the ones present.
@@ -744,7 +743,7 @@ write_info() {
 			comments: $comments, live: "false", type: "btrfs",
 			subvolumes: ((if $root then {"@": ["@", "-1", "0", "0", $uuid]} else {} end)
 				+ if $home then {"@home": ["@home", "-1", "0", "0", $uuid]} else {} end)
-		}' && touch "$snapshots"
+		}'
 }
 
 # Timeshift keeps one symlink per kind; recreated whole after every change.
@@ -762,15 +761,17 @@ link_tags() {
 	done
 }
 
-# When a restore point last came, went or had its kind or comment changed.
+# When a restore point last came, went or had its kind or comment changed. A
+# date still to come, left by a clock that was ahead, would hide later changes.
 last_change() {
-	stat -c %.Y "$snapshots" "$snapshots"/*/info.json 2>/dev/null | sort -n | tail -n 1
+	find "$snapshots" "$snapshots"/*/info.json -maxdepth 0 ! -newermt now -printf '%T@\n' 2>/dev/null |
+		sort -n | tail -n 1
 }
 
 # grub-btrfs's daemon follows only snapshots taken while Timeshift runs. Its
 # generator writes the list grub.cfg loads, which a system has no copy of
-# until its first restore point. The list gets the date restore points had
-# before it was written: while the two are equal, the list is right.
+# until its first restore point. The list gets the date of their last change,
+# read before it is written: while the two are equal, the list is right.
 refresh_boot_menu() {
 	local read_at
 	[[ $running_system == yes && -x $GRUB_MENU_SCRIPT ]] || return 0
@@ -778,7 +779,7 @@ refresh_boot_menu() {
 	[[ $(findmnt -no FSROOT /) == /timeshift-btrfs/* ]] && return 0
 	read_at=$(last_change)
 	if "$GRUB_MENU_SCRIPT" >/dev/null 2>&1 9>&-; then
-		touch -c -d "@$read_at" "$GRUB_SNAPSHOT_MENU"
+		[[ -z $read_at ]] || touch -c -d "@$read_at" "$GRUB_SNAPSHOT_MENU"
 	else
 		warn 'The boot menu was not updated.'
 	fi
@@ -1564,7 +1565,7 @@ scheduled | prune)
 	link_tags
 	# This runs every hour, and restore points change about once a day: here,
 	# in Timeshift or in Pamac.
-	[[ ! -d $snapshots || $(last_change) == "$(stat -c %.Y "$GRUB_SNAPSHOT_MENU" 2>/dev/null)" ]] || refresh_boot_menu
+	[[ ! -d $snapshots || $(last_change) == "$(find "$GRUB_SNAPSHOT_MENU" -printf '%T@' 2>/dev/null)" ]] || refresh_boot_menu
 	exit "$status"
 	;;
 esac

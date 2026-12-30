@@ -38,7 +38,8 @@ refuses.
 `big_recovery_kit`, in System Recovery's directory, is in the module path of the three:
 
 - `commands.py` runs a program without blocking the window and tells pkexec's own answers
-  (cancelled, not allowed) from the program's. Ruff refuses `Gio.Subprocess`, whose callback can be lost.
+  (cancelled, not allowed) from the program's. Ruff refuses `Gio.Subprocess`, whose callback
+  can be lost.
 - `interface.py` holds the widgets and texts the windows show alike.
 - `low_space.py` says when the disk is too full.
 

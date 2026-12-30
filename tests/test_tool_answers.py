@@ -33,17 +33,15 @@ class ToolAnswers(unittest.TestCase):
 
     def test_own_words_shown(self) -> None:
         own = "big-btrfs-snapshot: "
-        for printed, shown in (
-            (f"{own}Falhou.", "Falhou."),
-            (
-                f"ERROR: busy\n{own}Falhou.\n{own}Tente depois.",
-                "Falhou.\nTente depois.",
-            ),
-            ("ERROR: busy", "ERROR: busy"),
-            ("", ""),
+        mixed = f"ERROR: busy\n{own}Falhou.\n{own}Tente depois."
+        for printed, shown, kept in (
+            (f"{own}Falhou.", "Falhou.", ""),
+            (mixed, "Falhou.\nTente depois.", f"{mixed}\n"),
+            ("ERROR: busy", "ERROR: busy", ""),
+            ("", "", ""),
         ):
             with self.subTest(printed=printed):
                 with contextlib.redirect_stderr(io.StringIO()) as journal:
                     words = tool._own_words(Result(1, "", printed, True))
                 self.assertEqual(words.err, shown)
-                self.assertEqual("ERROR" in journal.getvalue(), "\n" in printed)
+                self.assertEqual(journal.getvalue(), kept)

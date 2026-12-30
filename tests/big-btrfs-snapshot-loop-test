@@ -52,12 +52,14 @@ grep -q "device=$loop" "$copy" || {
 	exit 2
 }
 swap_loop=
+several=()
 cleanup() {
 	umount -R "$work/browse" 2>/dev/null
 	umount "$mnt" 2>/dev/null
 	umount "$work/held" 2>/dev/null
 	losetup -d "$disk"
 	[[ -z $swap_loop ]] || losetup -d "$swap_loop"
+	[[ ${#several[@]} == 0 ]] || losetup -d "${several[@]}"
 	rm -rf "$work"
 }
 trap cleanup EXIT
@@ -288,13 +290,13 @@ untop
 check "and right after a removal" as_quotas_count
 # The counter reads the metadata from the disks, wherever a profile puts it.
 on_several_disks() {
-	local profile=$1 disks=$2 images=() made=() loop copy=$work/several wrong=0 i before
+	local profile=$1 disks=$2 made=() loop copy=$work/several wrong=0 i before
 	for ((i = 0; i < disks; i++)); do
 		truncate -s 3G "$work/$profile-$i.img"
-		images+=("$(losetup --find --show "$work/$profile-$i.img")")
+		several+=("$(losetup --find --show "$work/$profile-$i.img")")
 	done
-	loop=${images[0]}
-	mkfs.btrfs -q -d single -m "$profile" "${images[@]}"
+	loop=${several[0]}
+	mkfs.btrfs -q -d single -m "$profile" "${several[@]}"
 	udevadm settle
 	sed "s|device=$first_loop$|device=$loop|" "$work/big-btrfs-snapshot" >"$copy"
 	chmod +x "$copy"
@@ -313,14 +315,15 @@ on_several_disks() {
 	if [[ $profile == raid1 ]]; then
 		before=$(run sizes --json | jq -c .points)
 		mapfile -t made < <(jq -r '.[].name' <<<"$before")
-		btrfs device scan --forget "${images[1]}"
-		losetup -d "${images[1]}"
+		btrfs device scan --forget "${several[1]}"
+		losetup -d "${several[1]}"
 		mount -o subvolid=5,degraded,ro "$loop" "$mnt"
 		[[ $("$tree/lib/big-btrfs-snapshot/restore-point-sizes" "$mnt/timeshift-btrfs/snapshots" "${made[@]}" | jq -c .points) == "$before" ]] || wrong=1
 		untop
-		unset 'images[1]'
+		unset 'several[1]'
 	fi
-	losetup -d "${images[@]}"
+	losetup -d "${several[@]}"
+	several=()
 	rm "$work/$profile"-*.img
 	return "$wrong"
 }
@@ -892,8 +895,16 @@ for info in "$mnt"/timeshift-btrfs/snapshots/*/info.json; do
 done
 untop
 check "or edits the comment of one" test "$(menus_after_schedule)" = 4
+top
+touch -d tomorrow "$(printf '%s\n' "$mnt"/timeshift-btrfs/snapshots/*/info.json | head -n 1)"
+untop
+before=$(menus_after_schedule)
+top
+touch "$info"
+untop
+check "or edits it after a clock that was ahead" test "$(menus_after_schedule)" = $((before + 1))
 : >"$work/grub-btrfs.cfg"
-check "or writes the boot menu, which may miss the last change" test "$(menus_after_schedule)" = 5
+check "or writes the boot menu, which may miss the last change" test "$(menus_after_schedule)" = 6
 
 # The restore point the schedule takes counts at once: with two dailies older
 # than the two days kept, only the newer old one stays beside it.
