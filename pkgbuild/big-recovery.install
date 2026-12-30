@@ -41,18 +41,32 @@ end_quota_counts() {
 	env -u PKEXEC_UID big-btrfs-snapshot release-quotas --stopped-count
 }
 
+# A user cannot write bytecode under /usr/share, so without it here every start
+# compiles the program again. It is not in the package: a window once run as
+# root left files of the same names, and pacman stops an upgrade that finds them.
+bytecode() {
+	for modules in big-recovery/big_recovery big-recovery/big_recovery_kit \
+		big-btrfs-snapshot/big_btrfs_snapshot big-free-space/big_free_space; do
+		rm -rf "/usr/share/$modules/__pycache__"
+		[ "$1" = remove ] || python3 -m compileall -q "/usr/share/$modules"
+	done
+}
+
 post_install() {
+	bytecode compile
 	enable_schedule_once
 	once_running quotas-released release_quotas
 }
 
 post_upgrade() {
+	bytecode compile
 	enable_schedule_once
 	once_running quotas-released release_quotas
 	once_running stopped-count-ended end_quota_counts
 }
 
 pre_remove() {
+	bytecode remove
 	if [ -d /run/systemd/system ]; then
 		systemctl disable --now big-btrfs-snapshot.timer
 	fi

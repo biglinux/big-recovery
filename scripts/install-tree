@@ -30,7 +30,3 @@ for program in big-recovery big-btrfs-snapshot big-free-space; do
 		rm "$copied"
 	done
 done
-
-# A user cannot write bytecode under /usr/share, so without it here every start
-# compiles the program again.
-python3 -m compileall -q -s "$dest" -p / "$dest"/usr/share/big-*/
