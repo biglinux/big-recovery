@@ -286,6 +286,48 @@ btrfs subvolume delete "$mnt/timeshift-btrfs/snapshots/$removed/"{@,@home} >/dev
 rm -r "$mnt/timeshift-btrfs/snapshots/$removed"
 untop
 check "and right after a removal" as_quotas_count
+# The counter reads the metadata from the disks, wherever a profile puts it.
+on_several_disks() {
+	local profile=$1 disks=$2 images=() made=() loop copy=$work/several wrong=0 i before
+	for ((i = 0; i < disks; i++)); do
+		truncate -s 3G "$work/$profile-$i.img"
+		images+=("$(losetup --find --show "$work/$profile-$i.img")")
+	done
+	loop=${images[0]}
+	mkfs.btrfs -q -d single -m "$profile" "${images[@]}"
+	udevadm settle
+	sed "s|device=$first_loop$|device=$loop|" "$work/big-btrfs-snapshot" >"$copy"
+	chmod +x "$copy"
+	top
+	btrfs subvolume create "$mnt/@" "$mnt/@home" >/dev/null
+	mkdir -p "$mnt/@/many" "$mnt/@home/many" "$mnt/@/var/lib/pacman"
+	for i in {1..3000}; do head -c 5000 /dev/urandom >"$mnt/@/many/$i"; done
+	cp -a --reflink=always "$mnt/@/many/." "$mnt/@home/many/"
+	untop
+	for i in 7 11 13 17 19; do
+		run create >/dev/null
+		top && rm -f $(seq -f "$mnt/@/many/%.0f" "$i" "$i" 3000) $(seq -f "$mnt/@home/many/%.0f" "$i" "$i" 3000) && untop
+	done
+	sync
+	as_quotas_count || wrong=1
+	if [[ $profile == raid1 ]]; then
+		before=$(run sizes --json | jq -c .points)
+		mapfile -t made < <(jq -r '.[].name' <<<"$before")
+		btrfs device scan --forget "${images[1]}"
+		losetup -d "${images[1]}"
+		mount -o subvolid=5,degraded,ro "$loop" "$mnt"
+		[[ $("$tree/lib/big-btrfs-snapshot/restore-point-sizes" "$mnt/timeshift-btrfs/snapshots" "${made[@]}" | jq -c .points) == "$before" ]] || wrong=1
+		untop
+		unset 'images[1]'
+	fi
+	losetup -d "${images[@]}"
+	rm "$work/$profile"-*.img
+	return "$wrong"
+}
+first_loop=$loop
+check "and on two disks, or with one of them missing" on_several_disks raid1 2
+check "and with metadata in stripes" on_several_disks raid0 2
+check "and with copies of stripes" on_several_disks raid10 4
 quotas_on() {
 	top && btrfs quota status --is-enabled "$mnt"
 	local on=$?
@@ -844,8 +886,14 @@ run create >/dev/null
 check "and writes it again when a kind changes" test "$(menus_after_schedule)" = 2
 run create >/dev/null
 check "or another program takes a restore point" test "$(menus_after_schedule)" = 3
+top
+for info in "$mnt"/timeshift-btrfs/snapshots/*/info.json; do
+	jq '.comments = "edited in Timeshift"' "$info" >"$work/info.json" && cat "$work/info.json" >"$info"
+done
+untop
+check "or edits the comment of one" test "$(menus_after_schedule)" = 4
 : >"$work/grub-btrfs.cfg"
-check "or writes the boot menu, which may miss the last change" test "$(menus_after_schedule)" = 4
+check "or writes the boot menu, which may miss the last change" test "$(menus_after_schedule)" = 5
 
 # The restore point the schedule takes counts at once: with two dailies older
 # than the two days kept, only the newer old one stays beside it.

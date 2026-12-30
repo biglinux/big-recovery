@@ -38,7 +38,7 @@ refuses.
 `big_recovery_kit`, in System Recovery's directory, is in the module path of the three:
 
 - `commands.py` runs a program without blocking the window and tells pkexec's own answers
-  (cancelled, not allowed) from the program's. Ruff refuses `Gio.Subprocess` anywhere else.
+  (cancelled, not allowed) from the program's. Ruff refuses `Gio.Subprocess`, whose callback can be lost.
 - `interface.py` holds the widgets and texts the windows show alike.
 - `low_space.py` says when the disk is too full.
 
@@ -88,9 +88,9 @@ has it on at the desktop. The button and `Super+Alt+S` change this session only.
 ### The command
 
 `big-btrfs-snapshot` takes, lists, prunes and restores. It is a single Bash file over
-`btrfs-progs`, `jq` and what every system has: a restore is needed most after an update
-that broke the system, and such an update can break Python too. The same file works from a live system,
-with `--device`.
+`btrfs-progs`, `jq` and what every system has: a restore is needed most after an update that
+broke the system, and such an update can break Python too. The same file works from a live
+system, with `--device`.
 
 A restore point is a btrfs snapshot in Timeshift's layout:
 
@@ -126,8 +126,8 @@ about it.
 ### The boot menu
 
 `grub-btrfs` writes the list of restore points the boot menu shows, which takes seconds.
-The command runs it only when a restore point changed: it gives the list the date the
-folder of restore points had, and any later change to the folder makes the two differ.
+The command runs it only when a restore point changed: it gives the list the date of the last
+change, and any later one makes the two differ.
 
 ### Sizes
 
@@ -140,8 +140,8 @@ restore points reaches.
 - A count blocks nothing. When a restore point is removed meanwhile, the count starts over
   with those left.
 - During a balance, or with metadata in RAID5 or RAID6, there are no figures.
-- The last count is kept in `/var/cache/big-btrfs-snapshot/sizes.json`. The window shows it
-  at once, and counts again when a restore point is missing from it or it is a day old.
+- The last count is kept in `/var/cache/big-btrfs-snapshot/space.json`. The window shows it
+  at once, and counts again when it is of other restore points or a day old.
 
 ### The window
 

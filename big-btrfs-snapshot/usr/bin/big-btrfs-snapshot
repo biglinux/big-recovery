@@ -42,7 +42,7 @@ GRUB_SNAPSHOT_MENU=/boot/grub/grub-btrfs.cfg
 # Where browse mounts restore points for a file manager to open.
 BROWSE=/run/big-btrfs-snapshot-files
 # The last count of the running system's restore points, readable by everyone.
-SIZES_CACHE=/var/cache/big-btrfs-snapshot/sizes.json
+SIZES_CACHE=/var/cache/big-btrfs-snapshot/space.json
 SIZES_COUNTER=/usr/lib/big-btrfs-snapshot/restore-point-sizes
 # Its status when a restore point is removed while it reads.
 REMOVED_MEANWHILE=3
@@ -762,19 +762,23 @@ link_tags() {
 	done
 }
 
+# When a restore point last came, went or had its kind or comment changed.
+last_change() {
+	stat -c %.Y "$snapshots" "$snapshots"/*/info.json 2>/dev/null | sort -n | tail -n 1
+}
+
 # grub-btrfs's daemon follows only snapshots taken while Timeshift runs. Its
 # generator writes the list grub.cfg loads, which a system has no copy of
-# until its first restore point. The list gets the date the folder of restore
-# points had before it was written, and every change to a restore point renews
-# that date: while the two are equal, the list is right.
+# until its first restore point. The list gets the date restore points had
+# before it was written: while the two are equal, the list is right.
 refresh_boot_menu() {
 	local read_at
 	[[ $running_system == yes && -x $GRUB_MENU_SCRIPT ]] || return 0
 	grep -qs snapshots-btrfs "$GRUB_CONFIG" || return 0
 	[[ $(findmnt -no FSROOT /) == /timeshift-btrfs/* ]] && return 0
-	read_at=$(stat -c %y "$snapshots")
+	read_at=$(last_change)
 	if "$GRUB_MENU_SCRIPT" >/dev/null 2>&1 9>&-; then
-		touch -c -d "$read_at" "$GRUB_SNAPSHOT_MENU"
+		touch -c -d "@$read_at" "$GRUB_SNAPSHOT_MENU"
 	else
 		warn 'The boot menu was not updated.'
 	fi
@@ -1097,7 +1101,6 @@ count_points() {
 	btrfs subvolume sync "$top" >/dev/null && "$SIZES_COUNTER" "$snapshots" "$@"
 }
 
-# What removing a restore point frees.
 size() {
 	local name=$1 json=$2 counted
 	counted=$(count_points "$name") || fail 'Could not measure %s.' "$name"
@@ -1472,7 +1475,8 @@ mount_top "$device"
 [[ $command == sizes ]] && take_sizes_lock
 if [[ $command != @(list|size) ]]; then
 	take_lock
-	end_stopped_count || [[ $command != release-quotas ]] || exit 1
+	# Another system does it itself: its snapper settings are not read here.
+	[[ -n $device ]] || end_stopped_count || [[ $command != release-quotas ]] || exit 1
 	[[ $stopped_count == yes ]] && exit 0
 fi
 [[ $command == @(create|scheduled|prune) ]] && load_config
@@ -1560,7 +1564,7 @@ scheduled | prune)
 	link_tags
 	# This runs every hour, and restore points change about once a day: here,
 	# in Timeshift or in Pamac.
-	[[ ! -d $snapshots || $(stat -c %y "$snapshots") == "$(stat -c %y "$GRUB_SNAPSHOT_MENU" 2>/dev/null)" ]] || refresh_boot_menu
+	[[ ! -d $snapshots || $(last_change) == "$(stat -c %.Y "$GRUB_SNAPSHOT_MENU" 2>/dev/null)" ]] || refresh_boot_menu
 	exit "$status"
 	;;
 esac
