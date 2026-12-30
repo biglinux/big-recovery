@@ -22,6 +22,7 @@ class PointCard(Gtk.Box):
             margin_top=3,
             margin_bottom=3,
         )
+        self.moment_text = f"{day_title(moment)}, {moment.format('%H:%M')}"
         kind_id, kind_name = kind(point)
         self.append(art(f"{kind_id}.svg", 40))
         texts = Gtk.Box(
@@ -80,8 +81,13 @@ class PointCard(Gtk.Box):
         )
         button.update_property([Gtk.AccessibleProperty.LABEL], [name])
         button.connect("clicked", lambda *_: action())
-        self.append(button)
+        self.add_button(button)
         return button
+
+    def add_button(self, button: Gtk.Button) -> None:
+        """Every card has the same buttons, so a screen reader adds the moment."""
+        button.update_property([Gtk.AccessibleProperty.DESCRIPTION], [self.moment_text])
+        self.append(button)
 
     def show_space(self, frees: int | None, counting: bool, old: bool) -> None:
         """The space it frees, dimmed while that is old, or a spinner where it
@@ -136,7 +142,7 @@ class Timeline(Gtk.Box):
                 label=_("Restore"), css_classes=["restore"], valign=Gtk.Align.CENTER
             )
             button.connect("clicked", lambda *_, p=point, m=moment: restore(p, m))
-            card.append(button)
+            card.add_button(button)
             self.cards[point["name"]] = card
             row = Gtk.Box(spacing=12)
             row.append(

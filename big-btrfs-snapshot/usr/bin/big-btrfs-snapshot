@@ -971,9 +971,17 @@ scheduled() {
 }
 
 # A subvolume left at the top by a restore that stopped midway is a system
-# someone may need: it becomes a restore point, never deleted.
+# someone may need: it becomes a restore point, never deleted. The folder that
+# restore had claimed holds no system, and its record can be cut short.
 keep_leftovers() {
-	local part name
+	local part name dir other
+	for dir in "$snapshots"/*/; do
+		dir=${dir%/}
+		[[ ${dir##*/} =~ $NAME_PATTERN && ! -L $dir && (-f $dir/info.json || -f $dir/info.json.new) ]] || continue
+		other=$(find "$dir" -mindepth 1 ! -name info.json ! -name info.json.new -print -quit) && [[ -z $other ]] || continue
+		rm -f "$dir/info.json" "$dir/info.json.new"
+		rmdir "$dir"
+	done
 	for part in @ @home; do
 		[[ -e $top/$part.restoring ]] || continue
 		name=$(reserve_name) || fail 'Could not create a folder under %s.' "$snapshots"
@@ -1004,9 +1012,26 @@ run_restore_hooks() {
 			exec > >(tee -p /dev/null) 2>&1
 			trap - INT PIPE
 			TS_SNAPSHOT_PATH=$1 exec "$hook"
-		) 9>&- || return 1
+		) 9>&- || {
+			sync -f "$top"
+			return 1
+		}
 	done
+	# The computer can lose power right after this, and the loader needs the
+	# modules and the menu the hooks wrote.
+	sync -f "$top"
 	return 0
+}
+
+# The copy at $1 brings the list of restore points of its own day. Today's takes
+# its place, for a start before the hooks have written the new one. A link in
+# either system would lead out of it, so such a list stays.
+take_menu_list() {
+	local base today=$top/@$GRUB_SNAPSHOT_MENU its=$1$GRUB_SNAPSHOT_MENU
+	base=$(realpath -e "$top") || return 0
+	[[ -f $today && $(realpath -e "$today" 2>/dev/null) == "$base/@$GRUB_SNAPSHOT_MENU" ]] || return 0
+	[[ $(realpath -e "${its%/*}" 2>/dev/null) == "$base/${1##*/}${GRUB_SNAPSHOT_MENU%/*}" ]] || return 0
+	cp -T --remove-destination "$today" "$its.new" && mv -fT "$its.new" "$its" || rm -f "$its.new"
 }
 
 # Puts a copy of $part from $source in place of the one at the top, in one
@@ -1019,6 +1044,7 @@ swap_in() {
 		warn 'Could not copy %s from the restore point; nothing was changed.' "$part"
 		return 1
 	}
+	[[ $part == @ ]] && take_menu_list "$restoring"
 	# With --exchange the two swap names at once: there is never a moment
 	# without $part.
 	if ! mv --exchange -T "$restoring" "$top/$part"; then
@@ -1367,6 +1393,8 @@ list() {
 	for name in "${names[@]}"; do
 		# Free text from a file: no terminal control sequence reaches the screen.
 		comment=${comments[$name]//[$'\x01'-$'\x1f'$'\x7f']/ }
+		[[ $comment == "Before restoring '"* ]] &&
+			comment="$(gettext 'Before restoring')${comment#Before restoring}"
 		kinds=${tags[$name]//[$'\x01'-$'\x1f'$'\x7f']/ }
 		printf '%s  %-22s %s\n' "$name" "${kinds// /,}${pamac[$name]:+,pamac}" "$comment"
 	done
@@ -1541,7 +1569,8 @@ delete)
 	# restore points are settled by then, so others need not wait.
 	exec 9>&-
 	progress freeing 'Freeing the space…'
-	{ btrfs subvolume sync "$top" >/dev/null && btrfs filesystem sync "$top"; } ||
+	# The first commit starts the cleaning, which otherwise waits up to 30 s.
+	{ btrfs filesystem sync "$top" && btrfs subvolume sync "$top" >/dev/null && btrfs filesystem sync "$top"; } ||
 		warn 'Could not wait for the space to be freed.'
 	exit "$status"
 	;;

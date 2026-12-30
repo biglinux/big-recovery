@@ -480,8 +480,14 @@ run delete 2003-03-03_00-00-00 >/dev/null
 # pre-restore snapshot.
 # The hook also lists the records of the restore points as it finds them,
 # and writes to stderr as grub-install does.
+top
+mkdir -p "$mnt/@/boot/grub" "$mnt/timeshift-btrfs/snapshots/$first/@/boot/grub"
+echo today >"$mnt/@/boot/grub/grub-btrfs.cfg"
+echo old >"$mnt/timeshift-btrfs/snapshots/$first/@/boot/grub/grub-btrfs.cfg"
+untop
 cat >"$hooks/50-record" <<EOF
 #!/bin/sh
+cat "\${TS_SNAPSHOT_PATH%/timeshift-btrfs/*}/@/boot/grub/grub-btrfs.cfg" >$work/list-in-hook
 echo "\$TS_SNAPSHOT_PATH" >$work/hook-ran
 grep -l "Before restoring" "\${TS_SNAPSHOT_PATH%/$first}"/*/info.json >$work/records-in-hook
 cat "\$(dirname "\$(cat $work/records-in-hook)")/@/marker" >$work/replaced-in-hook
@@ -495,6 +501,7 @@ check "restore hook ran on the restore point" grep -q "/timeshift-btrfs/snapshot
 check "the replaced system's folder has its record while the hooks run" test -s "$work/records-in-hook"
 check "and the replaced system, for the boot menu they write" test "$(cat "$work/replaced-in-hook")" = 2
 check "which its record already lists" test "$(cat "$work/recorded-in-hook")" = '["@"]'
+check "the restored system starts with today's list of restore points" test "$(cat "$work/list-in-hook")" = today
 check "a hook's output stays out of the tool's stderr" test ! -s "$work/restore.err"
 top
 check "restored @" test "$(cat "$mnt/@/marker")" = 1
@@ -767,6 +774,8 @@ check "a restore goes on without systemd-run" test $? -eq 0
 top
 btrfs subvolume create "$mnt/@.restoring" >/dev/null
 echo leftover >"$mnt/@.restoring/marker"
+mkdir "$mnt/timeshift-btrfs/snapshots/2000-01-01_00-00-00"
+: >"$mnt/timeshift-btrfs/snapshots/2000-01-01_00-00-00/info.json"
 untop
 run restore "$first" >/dev/null
 check "restore after an interrupted one succeeds" test $? -eq 0
@@ -778,6 +787,9 @@ leftover_kept() {
 	return "$found"
 }
 check "the leftover is kept as a restore point" leftover_kept
+top
+check "and the empty folder it had claimed is gone" test ! -e "$mnt/timeshift-btrfs/snapshots/2000-01-01_00-00-00"
+untop
 
 # Links are never followed: a link where a restore point's @ should be is
 # skipped, and the target it points to stays.
