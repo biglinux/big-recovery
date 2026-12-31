@@ -494,13 +494,15 @@ class SnapshotsWindow(Adw.ApplicationWindow):
 
     def create_dialog(self) -> None:
         dialog = Adw.AlertDialog(heading=_("Create a restore point now?"))
-        entry = Adw.EntryRow(title=_("Name (optional)"))
+        entry = Adw.EntryRow(title=_("Name (optional)"), activates_default=True)
         group = Adw.PreferencesGroup()
         group.add(entry)
         dialog.set_extra_child(group)
         dialog.add_response("cancel", _("Cancel"))
         dialog.add_response("create", _("Create"))
         dialog.set_response_appearance("create", Adw.ResponseAppearance.SUGGESTED)
+        dialog.set_default_response("create")
+        dialog.set_focus(entry)
 
         def answered(_dialog: Adw.AlertDialog, response: str) -> None:
             if response == "create":
